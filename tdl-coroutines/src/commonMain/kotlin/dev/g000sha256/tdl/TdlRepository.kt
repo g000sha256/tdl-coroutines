@@ -47,6 +47,15 @@ internal class TdlRepository(
         }
     }
 
+    @Suppress("UNCHECKED_CAST")
+    fun <F : Any, M> execute(function: F): TdlResult<M> {
+        val dto = engine.execute(function = function)
+        when {
+            dto is Error -> return TdlResult.Failure(code = dto.code, message = dto.message)
+            else -> return TdlResult.Success(result = dto as M)
+        }
+    }
+
     private fun createUpdates(): Flow<Update> {
         val updates = MutableSharedFlow<Update?>(extraBufferCapacity = Int.MAX_VALUE)
         val stopped = AtomicBoolean(value = false)

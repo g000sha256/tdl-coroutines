@@ -120,4 +120,10 @@ internal class TdlEngine(
                 .third
         }
     }
+
+    fun <F : Any> execute(function: F): Any {
+        val requestJson = serialize(function = function)
+        val responseJson = native.execute(request = requestJson)
+        return deserializer.deserialize(json = responseJson)
+    }
 }
