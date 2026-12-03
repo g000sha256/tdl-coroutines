@@ -1069,6 +1069,20 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: actions/checkout@v7
+        with:
+          repository: openssl/openssl
+          ref: openssl-3.5.10
+          path: native-dependencies/openssl
+
+      - name: Checkout zlib
+        uses: actions/checkout@v7
+        with:
+          repository: madler/zlib
+          ref: ${{ env.TDL_ZLIB_VERSION }}
+          path: native-dependencies/zlib
+
       - name: Set up Java
         uses: ./.github/actions/set-up-java
 
@@ -1081,11 +1095,11 @@ jobs:
           msystem: MINGW64
           update: true
           install: >-
+            make
+            perl
             mingw-w64-x86_64-cmake
             mingw-w64-x86_64-gperf
-            mingw-w64-x86_64-openssl
             mingw-w64-x86_64-ninja
-            mingw-w64-x86_64-zlib
 
       - name: Build TDLib Native
         shell: msys2 {0}
@@ -1110,15 +1124,29 @@ jobs:
           export PATH="$KONAN_LLVM/bin:$KONAN_MINGW/bin:$PATH"
           "$KONAN_CLANG" --version
 
-          cd td
-          mkdir build
-          cd build
-          cmake \
+          KONAN_TARGET=x86_64-pc-windows-gnu
+          KONAN_CC="$KONAN_CLANG --target=$KONAN_TARGET --sysroot=$(cygpath -m "$KONAN_MINGW")"
+          OPENSSL_DIR="$PWD/native-dependencies/openssl"
+          ZLIB_DIR="$PWD/native-dependencies/zlib"
+
+          (
+            cd "$OPENSSL_DIR"
+            CC="$KONAN_CC" AR=gcc-ar RANLIB=gcc-ranlib CFLAGS="-O3 -fno-stack-protector" \
+              perl Configure mingw64 no-module no-shared no-tests
+            make -j"$(nproc)" build_libs
+          )
+          make -C "$ZLIB_DIR" -f win32/Makefile.gcc -j"$(nproc)" libz.a \
+            CC="$KONAN_CC" AR=gcc-ar CFLAGS="-O3 -Wall -fno-stack-protector"
+
+          cmake -S td -B td/build \
             -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DBUILD_TESTING=OFF \
-            -DCMAKE_INSTALL_PREFIX:PATH=../tdlib \
+            -DCMAKE_INSTALL_PREFIX="$PWD/td/tdlib" \
             -DOPENSSL_USE_STATIC_LIBS=TRUE \
+            -DOPENSSL_ROOT_DIR="$OPENSSL_DIR" \
+            -DZLIB_INCLUDE_DIR="$ZLIB_DIR" \
+            -DZLIB_LIBRARY="$ZLIB_DIR/libz.a" \
             -DCMAKE_C_FLAGS="-std=gnu17 -fno-stack-protector" \
             -DCMAKE_CXX_FLAGS="--driver-mode=g++ -fno-stack-protector" \
             -DCMAKE_EXE_LINKER_FLAGS="$KONAN_LINKER_FLAGS" \
@@ -1126,13 +1154,12 @@ jobs:
             -DCMAKE_MODULE_LINKER_FLAGS="$KONAN_LINKER_FLAGS" \
             -DCMAKE_C_COMPILER="$KONAN_CLANG" \
             -DCMAKE_CXX_COMPILER="$KONAN_CLANG" \
-            -DCMAKE_C_COMPILER_TARGET=x86_64-pc-windows-gnu \
-            -DCMAKE_CXX_COMPILER_TARGET=x86_64-pc-windows-gnu \
+            -DCMAKE_C_COMPILER_TARGET="$KONAN_TARGET" \
+            -DCMAKE_CXX_COMPILER_TARGET="$KONAN_TARGET" \
             -DCMAKE_SYSROOT="$KONAN_MINGW" \
             -DCMAKE_AR="$KONAN_MINGW/bin/gcc-ar.exe" \
-            -DCMAKE_RANLIB="$KONAN_MINGW/bin/gcc-ranlib.exe" \
-            ..
-          cmake --build . --target install
+            -DCMAKE_RANLIB="$KONAN_MINGW/bin/gcc-ranlib.exe"
+          cmake --build td/build --target install
 
       - name: Copy files
         shell: msys2 {0}
@@ -1144,9 +1171,8 @@ jobs:
           
           cp td/tdlib/include/td/telegram/tdjson_export.h "$DEST/include/td/telegram/"
           find td/tdlib/lib/ -name "*.a" ! -name "libtdjson.dll.a" -exec cp {} "$DEST/libs/" \;
-          cp /mingw64/lib/libssl.a "$DEST/libs/"
-          cp /mingw64/lib/libcrypto.a "$DEST/libs/"
-          cp /mingw64/lib/libz.a "$DEST/libs/"
+          cp native-dependencies/openssl/lib{ssl,crypto}.a "$DEST/libs/"
+          cp native-dependencies/zlib/libz.a "$DEST/libs/"
 
       - name: SHA256 checksums
         shell: msys2 {0}
