@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The user or the chat was banned in the community; implies ban in all chats in the community.
+ * The user or the chat was banned in the community; implies a ban in all chats in the community.
  */
 public class CommunityMemberStatusBanned public constructor() : CommunityMemberStatus() {
     override fun equals(other: Any?): Boolean {

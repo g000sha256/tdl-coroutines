@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Contains an HTTP URL for TON Center Streaming API.
+ * Contains an HTTP URL for the TON Center Streaming API.
  *
  * @property url The URL.
  * @property expiresIn Time after which the URL expires.

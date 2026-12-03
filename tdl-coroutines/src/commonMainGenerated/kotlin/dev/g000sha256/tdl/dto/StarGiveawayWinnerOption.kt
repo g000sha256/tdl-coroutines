@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * Describes an option for the number of winners of a Telegram Star giveaway.
  *
- * @property winnerCount The number of users that will be chosen as winners.
+ * @property winnerCount The number of users who will be chosen as winners.
  * @property wonStarCount The number of Telegram Stars that will be won by the winners of the giveaway.
  * @property isDefault True, if the option must be chosen by default.
  */

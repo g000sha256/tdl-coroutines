@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Describes a message that can be used for quick reply.
+ * Describes a message that can be used for a quick reply.
  *
  * @property id Unique message identifier among all quick replies.
  * @property sendingState The sending state of the message; may be null if the message isn't being sent and didn't fail to be sent.

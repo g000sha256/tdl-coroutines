@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,9 +26,9 @@ import kotlin.String
  * User rights changed in a chat; for bots only.
  *
  * @property chatId Chat identifier.
- * @property actorUserId Identifier of the user, changing the rights.
+ * @property actorUserId Identifier of the user changing the rights.
  * @property date Point in time (Unix timestamp) when the user rights were changed.
- * @property inviteLink If user has joined the chat using an invite link, the invite link; may be null.
+ * @property inviteLink If the user has joined the chat using an invite link, the invite link; may be null.
  * @property viaJoinRequest True, if the user has joined the chat after sending a join request and being approved by an administrator.
  * @property viaChatFolderInviteLink True, if the user has joined the chat using an invite link for a chat folder.
  * @property oldChatMember Previous chat member.

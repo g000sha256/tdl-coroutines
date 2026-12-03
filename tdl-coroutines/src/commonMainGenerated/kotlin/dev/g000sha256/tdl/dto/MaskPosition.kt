@@ -26,8 +26,8 @@ import kotlin.String
  * Position on a photo where a mask is placed.
  *
  * @property point Part of the face, relative to which the mask is placed.
- * @property xShift Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. (For example, -1.0 will place the mask just to the left of the default mask position.)
- * @property yShift Shift by Y-axis measured in heights of the mask scaled to the face size, from top to bottom. (For example, 1.0 will place the mask just below the default mask position.)
+ * @property xShift Shift along the X-axis measured in widths of the mask scaled to the face size, from left to right. (For example, -1.0 will place the mask just to the left of the default mask position.)
+ * @property yShift Shift along the Y-axis measured in heights of the mask scaled to the face size, from top to bottom. (For example, 1.0 will place the mask just below the default mask position.)
  * @property scale Mask scaling coefficient. (For example, 2.0 means a doubled size.)
  */
 public class MaskPosition public constructor(

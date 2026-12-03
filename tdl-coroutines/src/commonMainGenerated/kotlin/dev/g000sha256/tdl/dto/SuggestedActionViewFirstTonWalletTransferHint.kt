@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Suggests the user to view a hint about receiving of the first TON wallet transfer.
+ * Suggests that the user view a hint about receiving the first TON wallet transfer.
  */
 public class SuggestedActionViewFirstTonWalletTransferHint public constructor() : SuggestedAction() {
     override fun equals(other: Any?): Boolean {

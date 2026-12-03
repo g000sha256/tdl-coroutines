@@ -25,7 +25,7 @@ import kotlin.String
  * A rich message.
  *
  * @property message The rich message to send.
- * @property clearDraft Pass true to delete message draft in the chat.
+ * @property clearDraft Pass true to delete the message draft in the chat.
  */
 public class InputMessageRichMessage public constructor(
     public val message: InputRichMessage,

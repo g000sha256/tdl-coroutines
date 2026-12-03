@@ -27,8 +27,8 @@ import kotlin.String
  *
  * @property userId Identifier of the user who bought the gift.
  * @property gift The gift.
- * @property commissionPerMille The number of Grams received by the Telegram for each 1000 Grams received by the seller of the gift.
- * @property commissionGramAmount The Gram amount that was received by the Telegram; in the smallest units of the currency.
+ * @property commissionPerMille The number of Grams received by Telegram for each 1000 Grams received by the seller of the gift.
+ * @property commissionGramAmount The Gram amount that was received by Telegram, in the smallest units of the currency.
  * @property viaOffer True, if the gift was sold through a purchase offer.
  */
 public class TonTransactionTypeUpgradedGiftSale public constructor(

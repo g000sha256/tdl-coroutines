@@ -26,13 +26,13 @@ import kotlin.String
 /**
  * Information about the OAuth authorization.
  *
- * @property userId Identifier of the user for which the link was generated; may be 0 if unknown. The corresponding user may be unknown. If the user is logged in the application, then they must be chosen for authorization by default.
+ * @property userId Identifier of the user for whom the link was generated; may be 0 if unknown. The corresponding user may be unknown. If the user is logged in to the application, then they must be chosen for authorization by default.
  * @property url An HTTP URL where the user authorizes.
  * @property domain A domain of the URL.
  * @property fromApp True, if the authorization originates from an application.
  * @property verifiedAppName Verified name of the application; if empty, then &quot;Unverified App&quot; must be shown instead.
  * @property botUserId User identifier of a bot linked with the website.
- * @property requestWriteAccess True, if the user must be asked for the permission to the bot to send them messages.
+ * @property requestWriteAccess True, if the user must be asked for the permission for the bot to send them messages.
  * @property requestPhoneNumberAccess True, if the user must be asked for the permission to share their phone number.
  * @property requestTonWalletAccess True, if access to the user's TON wallet is requested by the app. If true and the user agrees to give access, then use createTonConnectSession with dappClientId and tonConnectManifestUrl to create the TON Connect session, then setTonConnectSessionWalletClientId, then create a tonWalletOwnershipProof for the given domain with the payload tonProofPayload, and then pass all data to acceptOauthRequest in the parameter tonConnectConnectData.
  * @property dappClientId Hex-encoded public X25519 key of the dApp; may be empty if TON wallet access wasn't requested.
@@ -42,7 +42,7 @@ import kotlin.String
  * @property platform Operating system the browser is running on.
  * @property ipAddress IP address from which the authorization is performed, in human-readable format.
  * @property location Human-readable description of a country and a region from which the authorization is performed, based on the IP address.
- * @property matchCodeFirst True, if code matching dialog must be shown first and checkOauthRequestMatchCode must be called before acceptOauthRequest. Otherwise, checkOauthRequestMatchCode must not be called.
+ * @property matchCodeFirst True, if a code matching dialog must be shown first and checkOauthRequestMatchCode must be called before acceptOauthRequest. Otherwise, checkOauthRequestMatchCode must not be called.
  * @property matchCodes The list of codes to match; may be empty if irrelevant.
  */
 public class OauthLinkInfo public constructor(

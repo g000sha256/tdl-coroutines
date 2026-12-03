@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The link is a link that allows to select some chats.
+ * The link is a link that allows selecting some chats.
  */
 public class InternalLinkTypeChatSelection public constructor() : InternalLinkType() {
     override fun equals(other: Any?): Boolean {

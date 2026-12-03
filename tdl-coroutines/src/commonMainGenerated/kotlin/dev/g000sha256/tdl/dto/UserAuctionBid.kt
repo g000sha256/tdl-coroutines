@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,8 +28,8 @@ import kotlin.String
  * @property starCount The number of Telegram Stars that were put in the bid.
  * @property bidDate Point in time (Unix timestamp) when the bid was made.
  * @property nextBidStarCount The minimum number of Telegram Stars that can be put for the next bid.
- * @property ownerId Identifier of the user or the chat that will receive the auctioned item. If the auction is opened in context of another user or chat, then a warning is supposed to be shown to the current user.
- * @property wasReturned True, if the bid was returned to the user, because it was outbid and can't win anymore.
+ * @property ownerId Identifier of the user or the chat that will receive the auctioned item. If the auction is opened in the context of another user or chat, then a warning is supposed to be shown to the current user.
+ * @property wasReturned True, if the bid was returned to the user because it was outbid and can't win anymore.
  */
 public class UserAuctionBid public constructor(
     public val starCount: Long,

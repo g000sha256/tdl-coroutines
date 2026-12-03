@@ -33,21 +33,21 @@ import kotlin.String
  * @property boostLevel Approximate boost level for the chat.
  * @property hasAutomaticTranslation True, if automatic translation of messages is enabled in the channel.
  * @property hasLinkedChat True, if the channel has a discussion group, or the supergroup is the designated discussion group for a channel.
- * @property hasLocation True, if the supergroup is connected to a location, i.e. the supergroup is a location-based supergroup.
- * @property signMessages True, if messages sent to the channel contains name of the sender. This field is only applicable to channels.
+ * @property hasLocation True, if the supergroup is connected to a location, i.e., the supergroup is a location-based supergroup.
+ * @property signMessages True, if messages sent to the channel contain the name of the sender. This field is only applicable to channels.
  * @property showMessageSender True, if messages sent to the channel have information about the sender user. This field is only applicable to channels.
  * @property joinToSendMessages True, if users need to join the supergroup before they can send messages. May be false only for discussion supergroups and channel direct messages groups.
  * @property joinByRequest True, if all users directly joining the supergroup need to be approved by supergroup administrators.
  * @property isSlowModeEnabled True, if the slow mode is enabled in the supergroup.
  * @property isChannel True, if the supergroup is a channel, which can have an unlimited number of subscribers, but only administrators can post there and see the list of subscribers.
- * @property isBroadcastGroup True, if the supergroup is a broadcast group, i.e. only administrators can send messages and there is no limit on the number of members.
+ * @property isBroadcastGroup True, if the supergroup is a broadcast group, i.e., only administrators can send messages and there is no limit on the number of members.
  * @property isForum True, if the supergroup is a forum with topics.
- * @property isDirectMessagesGroup True, if the supergroup is a direct message group for a channel chat.
+ * @property isDirectMessagesGroup True, if the supergroup is a direct messages group for a channel chat.
  * @property isAdministeredDirectMessagesGroup True, if the supergroup is a direct messages group for a channel chat that is administered by the current user.
- * @property verificationStatus Information about verification status of the supergroup or channel; may be null if none.
- * @property hasDirectMessagesGroup True, if the channel has direct messages group.
- * @property hasForumTabs True, if the supergroup is a forum, which topics are shown in the same way as in channel direct messages groups.
- * @property hasForumSidebar True, if the supergroup is a forum, which topics are shown in a sidebar. If true, then hasForumTabs is false.
+ * @property verificationStatus Information about the verification status of the supergroup or channel; may be null if none.
+ * @property hasDirectMessagesGroup True, if the channel has a direct messages group.
+ * @property hasForumTabs True, if the supergroup is a forum whose topics are shown in the same way as in channel direct messages groups.
+ * @property hasForumSidebar True, if the supergroup is a forum whose topics are shown in a sidebar. If true, then hasForumTabs is false.
  * @property restrictionInfo Information about the restrictions that must be applied to the corresponding supergroup or channel chat; may be null if none.
  * @property paidMessageStarCount Number of Telegram Stars that must be paid by non-administrator users of the supergroup chat for each sent message.
  * @property activeStoryState State of active stories of the supergroup or channel; may be null if there are no active stories.

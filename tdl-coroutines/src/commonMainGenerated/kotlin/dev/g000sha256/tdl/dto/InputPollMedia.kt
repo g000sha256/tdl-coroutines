@@ -18,6 +18,6 @@ package dev.g000sha256.tdl.dto
 
 /**
  * This class is an abstract base class.
- * The content of a poll media to send.
+ * The content of poll media to send.
  */
 public sealed class InputPollMedia protected constructor()

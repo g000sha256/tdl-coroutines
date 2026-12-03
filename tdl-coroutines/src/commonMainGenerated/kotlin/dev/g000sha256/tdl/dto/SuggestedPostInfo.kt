@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,13 +22,13 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Contains information about a suggested post. If the post can be approved or declined, then changes to the post can be also suggested. Use sendMessage with reply to the message and suggested post information to suggest message changes. Use addOffer to suggest price or time changes.
+ * Contains information about a suggested post. If the post can be approved or declined, then changes to the post can also be suggested. Use sendMessage with a reply to the message and suggested post information to suggest message changes. Use addOffer to suggest price or time changes.
  *
  * @property price Price of the suggested post; may be null if the post is non-paid.
  * @property sendDate Point in time (Unix timestamp) when the post is expected to be published; 0 if the specific date isn't set yet.
  * @property state State of the post.
- * @property canBeApproved True, if the suggested post can be approved by the current user using approveSuggestedPost; updates aren't sent when value of this field changes.
- * @property canBeDeclined True, if the suggested post can be declined by the current user using declineSuggestedPost; updates aren't sent when value of this field changes.
+ * @property canBeApproved True, if the suggested post can be approved by the current user using approveSuggestedPost; updates aren't sent when the value of this field changes.
+ * @property canBeDeclined True, if the suggested post can be declined by the current user using declineSuggestedPost; updates aren't sent when the value of this field changes.
  */
 public class SuggestedPostInfo public constructor(
     public val price: SuggestedPostPrice?,

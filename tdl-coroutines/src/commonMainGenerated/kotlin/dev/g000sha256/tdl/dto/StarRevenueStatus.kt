@@ -28,7 +28,7 @@ import kotlin.String
  * @property currentAmount The Telegram Star amount that isn't withdrawn yet.
  * @property availableAmount The Telegram Star amount that is available for withdrawal.
  * @property withdrawalEnabled True, if Telegram Stars can be withdrawn now or later.
- * @property nextWithdrawalIn Time left before the next withdrawal can be started, in seconds; 0 if withdrawal can be started now.
+ * @property nextWithdrawalIn Time left before the next withdrawal can be started, in seconds; 0 if a withdrawal can be started now.
  */
 public class StarRevenueStatus public constructor(
     public val totalAmount: StarAmount,

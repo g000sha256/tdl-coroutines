@@ -30,7 +30,7 @@ import kotlin.String
  * @property parameters The parameters of the affiliate program.
  * @property connectionDate Point in time (Unix timestamp) when the affiliate program was connected.
  * @property isDisconnected True, if the program was canceled by the bot, or disconnected by the chat owner and isn't available anymore.
- * @property userCount The number of users that used the affiliate program.
+ * @property userCount The number of users who used the affiliate program.
  * @property revenueStarCount The number of Telegram Stars that were earned by the affiliate program.
  */
 public class ConnectedAffiliateProgram public constructor(

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Suggests the user to check whether authorization phone number is correct and change the phone number if it is inaccessible.
+ * Suggests that the user check whether the authorization phone number is correct and change the phone number if it is inaccessible.
  */
 public class SuggestedActionCheckPhoneNumber public constructor() : SuggestedAction() {
     override fun equals(other: Any?): Boolean {

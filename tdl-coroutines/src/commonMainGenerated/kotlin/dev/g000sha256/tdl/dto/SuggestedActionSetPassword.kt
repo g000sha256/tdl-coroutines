@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,9 +22,9 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Suggests the user to set a 2-step verification password to be able to log in again.
+ * Suggests that the user set a 2-step verification password to be able to log in again.
  *
- * @property authorizationDelay The number of days to pass between consecutive authorizations if the user declines to set password; if 0, then the user is advised to set the password for security reasons.
+ * @property authorizationDelay The number of days to pass between consecutive authorizations if the user declines to set a password; if 0, then the user is advised to set the password for security reasons.
  */
 public class SuggestedActionSetPassword public constructor(
     public val authorizationDelay: Int,

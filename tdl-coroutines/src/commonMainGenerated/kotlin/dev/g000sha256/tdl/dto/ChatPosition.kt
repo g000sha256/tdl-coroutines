@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,7 +26,7 @@ import kotlin.String
  * Describes a position of a chat in a chat list.
  *
  * @property list The chat list.
- * @property order A parameter used to determine order of the chat in the chat list. Chats must be sorted by the pair (order, chat.id) in descending order.
+ * @property order A parameter used to determine the order of the chat in the chat list. Chats must be sorted by the pair (order, chat.id) in descending order.
  * @property isPinned True, if the chat is pinned in the chat list.
  * @property source Source of the chat in the chat list; may be null.
  */

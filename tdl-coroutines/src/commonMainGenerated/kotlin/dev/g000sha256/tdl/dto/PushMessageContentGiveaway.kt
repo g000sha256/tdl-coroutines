@@ -24,8 +24,8 @@ import kotlin.String
 /**
  * A message with a giveaway.
  *
- * @property winnerCount Number of users who will receive giveaway prizes; 0 for pinned message.
- * @property prize Prize of the giveaway; may be null for pinned message.
+ * @property winnerCount Number of users who will receive giveaway prizes; 0 for a pinned message.
+ * @property prize Prize of the giveaway; may be null for a pinned message.
  * @property isPinned True, if the message is a pinned message with the specified content.
  */
 public class PushMessageContentGiveaway public constructor(

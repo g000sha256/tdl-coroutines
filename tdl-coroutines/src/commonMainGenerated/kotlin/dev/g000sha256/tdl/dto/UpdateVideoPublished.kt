@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * An automatically scheduled message with video has been successfully sent after conversion.
+ * An automatically scheduled message with a video has been successfully sent after conversion.
  *
  * @property chatId Identifier of the chat with the message.
  * @property messageId Identifier of the sent message.

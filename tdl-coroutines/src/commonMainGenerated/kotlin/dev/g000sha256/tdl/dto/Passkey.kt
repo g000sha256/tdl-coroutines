@@ -28,7 +28,7 @@ import kotlin.String
  * @property id Unique identifier of the passkey.
  * @property name Name of the passkey.
  * @property additionDate Point in time (Unix timestamp) when the passkey was added.
- * @property lastUsageDate Point in time (Unix timestamp) when the passkey was used last time; 0 if never.
+ * @property lastUsageDate Point in time (Unix timestamp) when the passkey was last used; 0 if never.
  * @property softwareIconCustomEmojiId Identifier of the custom emoji that is used as the icon of the software that created the passkey; 0 if unknown.
  */
 public class Passkey public constructor(

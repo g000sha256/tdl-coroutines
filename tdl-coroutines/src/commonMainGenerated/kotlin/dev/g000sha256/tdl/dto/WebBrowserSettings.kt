@@ -26,9 +26,9 @@ import kotlin.String
  * Describes web browser settings.
  *
  * @property openExternalBrowser True, if links are opened in an external browser by default.
- * @property externalExceptions The list of websites which must always be opened in an external browser.
- * @property inAppExceptions The list of websites which must always be opened in the in-app browser.
- * @property displayCloseButton True, if a close button must be shown in the in-app browser; for Android app only.
+ * @property externalExceptions The list of websites that must always be opened in an external browser.
+ * @property inAppExceptions The list of websites that must always be opened in the in-app browser.
+ * @property displayCloseButton True, if a close button must be shown in the in-app browser; for the Android app only.
  */
 public class WebBrowserSettings public constructor(
     public val openExternalBrowser: Boolean,

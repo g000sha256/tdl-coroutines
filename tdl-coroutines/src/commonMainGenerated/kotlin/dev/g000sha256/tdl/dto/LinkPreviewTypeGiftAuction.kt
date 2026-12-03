@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
  * The link is a link to a gift auction.
  *
  * @property gift The gift.
- * @property auctionEndDate Point in time (Unix timestamp) when the auction will be ended.
+ * @property auctionEndDate Point in time (Unix timestamp) when the auction will end.
  */
 public class LinkPreviewTypeGiftAuction public constructor(
     public val gift: Gift,

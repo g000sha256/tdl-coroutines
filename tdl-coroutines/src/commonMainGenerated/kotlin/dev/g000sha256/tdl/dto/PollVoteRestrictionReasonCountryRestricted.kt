@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The user is from a country, users from which aren't allowed to vote.
+ * The user is from a country whose users aren't allowed to vote.
  *
  * @property countryCode Two-letter ISO 3166-1 alpha-2 code of the current user's country.
  */

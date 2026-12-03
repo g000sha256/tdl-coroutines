@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Represents an attribute of an NFT in the TON blockchain.
+ * Represents an attribute of an NFT on the TON blockchain.
  *
  * @property traitType Trait type.
  * @property value Value of the attribute.

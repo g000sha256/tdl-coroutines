@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property limitedGifts True, if limited regular gifts are accepted.
  * @property upgradedGifts True, if upgraded gifts and regular gifts that can be upgraded for free are accepted.
  * @property giftsFromChannels True, if gifts from channels are accepted subject to other restrictions.
- * @property premiumSubscription True, if Telegram Premium subscription is accepted.
+ * @property premiumSubscription True, if a Telegram Premium subscription is accepted.
  */
 public class AcceptedGiftTypes public constructor(
     public val unlimitedGifts: Boolean,

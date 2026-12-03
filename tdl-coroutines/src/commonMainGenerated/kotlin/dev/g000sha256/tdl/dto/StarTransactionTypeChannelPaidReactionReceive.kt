@@ -23,10 +23,10 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * The transaction is a receiving of a paid reaction to a message by the channel chat; relevant for channel chats only.
+ * The transaction is the receiving of a paid reaction to a message by the channel chat; relevant for channel chats only.
  *
  * @property userId Identifier of the user who added the paid reaction.
- * @property messageId Identifier of the reacted message; may be 0 or an identifier of a deleted message.
+ * @property messageId Identifier of the message that was reacted to; may be 0 or an identifier of a deleted message.
  */
 public class StarTransactionTypeChannelPaidReactionReceive public constructor(
     public val userId: Long,

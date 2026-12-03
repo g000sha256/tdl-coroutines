@@ -27,7 +27,7 @@ import kotlin.String
  *
  * @property info Basic information about the topic.
  * @property lastMessage Last message in the topic; may be null if unknown.
- * @property order A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order.
+ * @property order A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order.
  * @property isPinned True, if the topic is pinned in the topic list.
  * @property unreadCount Number of unread messages in the topic.
  * @property lastReadInboxMessageId Identifier of the last read incoming message.

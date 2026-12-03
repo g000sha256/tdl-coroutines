@@ -22,11 +22,11 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The transaction is a receiving of a paid message; relevant for regular users, supergroup and channel chats only.
+ * The transaction is the receiving of a paid message; relevant for regular users and supergroup and channel chats only.
  *
  * @property senderId Identifier of the sender of the message.
  * @property messageCount Number of received paid messages.
- * @property commissionPerMille The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars paid for message sending.
+ * @property commissionPerMille The number of Telegram Stars received by Telegram for each 1000 Telegram Stars paid for message sending.
  * @property commissionStarAmount The Telegram Star amount that was received by Telegram; can be negative for refunds.
  */
 public class StarTransactionTypePaidMessageReceive public constructor(

@@ -26,7 +26,7 @@ import kotlin.String
  * A message with an existing shared widget; for bots only.
  *
  * @property widgetId Identifier of the shared widget.
- * @property chatData Data of the widget, which is specific to the chat.
+ * @property chatData Data of the widget that is specific to the chat.
  * @property caption Widget caption; pass null to use an empty caption; 0-getOption(&quot;message&#95;caption&#95;length&#95;max&quot;) characters.
  * @property showCaptionAboveMedia True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget.
  */

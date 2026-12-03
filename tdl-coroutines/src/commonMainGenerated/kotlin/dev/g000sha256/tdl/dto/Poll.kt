@@ -30,21 +30,21 @@ import kotlin.String
  * @property id Unique poll identifier.
  * @property question Poll question; 1-300 characters; may contain only custom emoji entities.
  * @property options List of poll answer options.
- * @property totalVoterCount Total number of voters, participating in the poll.
+ * @property totalVoterCount Total number of voters participating in the poll.
  * @property recentVoterIds Identifiers of recent voters, if the poll is non-anonymous and poll results are available.
  * @property canGetVoters True, if the current user can get voters in the poll using getPollVoters.
- * @property canSeeResults True, if the current user can see results of the poll.
+ * @property canSeeResults True, if the current user can see the results of the poll.
  * @property isAnonymous True, if the poll is anonymous.
  * @property allowsMultipleAnswers True, if multiple answer options can be chosen simultaneously.
  * @property allowsRevoting True, if the poll can be answered multiple times.
- * @property membersOnly True, if only the users that are members of the chat for more than a day will be able to vote.
- * @property countryCodes The list of two-letter ISO 3166-1 alpha-2 codes of countries, users from which will be able to vote. If empty, then all users can participate in the poll.
- * @property optionOrder The list of 0-based poll option identifiers in which the options of the poll must be shown; empty if the order of options must not be changed.
+ * @property membersOnly True, if only the users who have been members of the chat for more than a day will be able to vote.
+ * @property countryCodes The list of two-letter ISO 3166-1 alpha-2 codes of countries whose users will be able to vote. If empty, then all users can participate in the poll.
+ * @property optionOrder The list of 0-based poll option identifiers in the order in which the options of the poll must be shown; empty if the order of options must not be changed.
  * @property type Type of the poll.
  * @property openPeriod Amount of time the poll will be active after creation, in seconds.
  * @property closeDate Point in time (Unix timestamp) when the poll will automatically be closed.
  * @property isClosed True, if the poll is closed.
- * @property voteRestrictionReason The reason describing, why the current user can't vote in the poll; may be null if the user can vote in the poll.
+ * @property voteRestrictionReason The reason describing why the current user can't vote in the poll; may be null if the user can vote in the poll.
  */
 public class Poll public constructor(
     public val id: Long,

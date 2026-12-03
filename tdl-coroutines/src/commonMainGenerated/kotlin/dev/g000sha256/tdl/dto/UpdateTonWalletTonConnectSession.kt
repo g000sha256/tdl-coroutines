@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A session of a TON Connect has changed.
+ * A TON Connect session has changed.
  *
  * @property session The new state of the session.
  */

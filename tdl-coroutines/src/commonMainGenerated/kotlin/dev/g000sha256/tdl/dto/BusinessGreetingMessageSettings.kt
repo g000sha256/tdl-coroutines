@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Describes settings for greeting messages that are automatically sent by a Telegram Business account as response to incoming messages in an inactive private chat.
+ * Describes settings for greeting messages that are automatically sent by a Telegram Business account as a response to incoming messages in an inactive private chat.
  *
  * @property shortcutId Unique quick reply shortcut identifier for the greeting messages.
  * @property recipients Chosen recipients of the greeting messages.

@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * A transfer of TON Grams to or from the wallet.
  *
- * @property amount The amount of received cryptocurrency, in the smallest units of the cryptocurrency; negative for outgoing transactions.
+ * @property amount The received amount, in the smallest units of TON Grams; negative for outgoing transactions.
  * @property isGasless True, if the fee was paid by Telegram.
  * @property comment Comment added to the transaction.
  * @property isCommentEncrypted True, if the comment is encrypted and must be decrypted using the user's private key.

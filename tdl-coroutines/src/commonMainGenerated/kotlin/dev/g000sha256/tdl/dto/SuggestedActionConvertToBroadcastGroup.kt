@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Suggests the user to convert specified supergroup to a broadcast group.
+ * Suggests that the user convert the specified supergroup to a broadcast group.
  *
  * @property supergroupId Supergroup identifier.
  */

@@ -23,7 +23,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Represents an NFT in the TON blockchain.
+ * Represents an NFT on the TON blockchain.
  *
  * @property collectionAddress Address of the collection to which the NFT belongs; may be empty if unknown.
  * @property address Address of the NFT.

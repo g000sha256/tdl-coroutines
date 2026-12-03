@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * The link is a link to a story. Link preview description is unavailable.
+ * The link is a link to a story. The link preview description is unavailable.
  *
  * @property storyPosterChatId The identifier of the chat that posted the story.
  * @property storyId Story identifier.

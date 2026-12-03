@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,10 +23,10 @@ import kotlin.IntArray
 import kotlin.String
 
 /**
- * Contains information about supported accent color for user/chat name, background of empty chat photo, replies to messages and link previews.
+ * Contains information about a supported accent color for user/chat name, background of empty chat photo, replies to messages, and link previews.
  *
  * @property id Accent color identifier.
- * @property builtInAccentColorId Identifier of a built-in color to use in places, where only one color is needed; 0-6.
+ * @property builtInAccentColorId Identifier of a built-in color to use in places where only one color is needed; 0-6.
  * @property lightThemeColors The list of 1-3 colors in RGB format, describing the accent color, as expected to be shown in light themes.
  * @property darkThemeColors The list of 1-3 colors in RGB format, describing the accent color, as expected to be shown in dark themes.
  * @property minChannelChatBoostLevel The minimum chat boost level required to use the color in a channel chat.

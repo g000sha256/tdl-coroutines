@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Contains information about one website the current user is logged in with Telegram.
+ * Contains information about one website the current user is logged in to with Telegram.
  *
  * @property id Website identifier.
  * @property domainName The domain name of the website.
@@ -31,7 +31,7 @@ import kotlin.String
  * @property browser The version of a browser used to log in.
  * @property platform Operating system the browser is running on.
  * @property logInDate Point in time (Unix timestamp) when the user was logged in.
- * @property lastActiveDate Point in time (Unix timestamp) when obtained authorization was last used.
+ * @property lastActiveDate Point in time (Unix timestamp) when the obtained authorization was last used.
  * @property ipAddress IP address from which the user was logged in, in human-readable format.
  * @property location Human-readable description of a country and a region from which the user was logged in, based on the IP address.
  */

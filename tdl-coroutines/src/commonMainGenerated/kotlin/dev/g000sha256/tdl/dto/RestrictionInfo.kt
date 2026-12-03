@@ -24,8 +24,8 @@ import kotlin.String
 /**
  * Contains information about restrictions that must be applied to a chat or a message.
  *
- * @property restrictionReason A human-readable description of the reason why access to the content must be restricted. If empty, then the content can be accessed, but may be covered by hidden with 18+ spoiler anyway.
- * @property hasSensitiveContent True, if media content of the messages must be hidden with 18+ spoiler. Use value of the option &quot;can&#95;ignore&#95;sensitive&#95;content&#95;restrictions&quot; to check whether the current user can ignore the restriction. If age verification parameters were received in updateAgeVerificationParameters, then the user must complete age verification to ignore the restriction. Set the option &quot;ignore&#95;sensitive&#95;content&#95;restrictions&quot; to true if the user passes age verification.
+ * @property restrictionReason A human-readable description of the reason why access to the content must be restricted. If empty, then the content can be accessed, but may be hidden with an 18+ spoiler anyway.
+ * @property hasSensitiveContent True, if the media content of the messages must be hidden with an 18+ spoiler. Use the value of the option &quot;can&#95;ignore&#95;sensitive&#95;content&#95;restrictions&quot; to check whether the current user can ignore the restriction. If age verification parameters were received in updateAgeVerificationParameters, then the user must complete age verification to ignore the restriction. Set the option &quot;ignore&#95;sensitive&#95;content&#95;restrictions&quot; to true if the user passes age verification.
  */
 public class RestrictionInfo public constructor(
     public val restrictionReason: String,

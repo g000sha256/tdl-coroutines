@@ -22,12 +22,12 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The link is a link to a chat by its username. Call searchPublicChat with the given chat username to process the link. If the chat is found, open its profile information screen or the chat itself. If draft text isn't empty and the chat is a private chat with a regular user, then put the draft text in the input field.
+ * The link is a link to a chat by its username. Call searchPublicChat with the given chat username to process the link. If the chat is found, open its profile information screen or the chat itself. If the draft text isn't empty and the chat is a private chat with a regular user, then put the draft text in the input field.
  *
  * @property chatUsername Username of the chat.
- * @property draftText Draft text for message to send in the chat.
- * @property openProfile True, if chat profile information screen must be opened; otherwise, the chat itself must be opened.
- * @property unpaidMessagesToken Token, which allows the current user to send unpaid messages; may be empty if none. If the token isn't empty and the chat is a private chat with a regular user, then call applyUnpaidMessagesToken with the user and the token.
+ * @property draftText Draft text for the message to send in the chat.
+ * @property openProfile True, if the chat profile information screen must be opened; otherwise, the chat itself must be opened.
+ * @property unpaidMessagesToken Token that allows the current user to send unpaid messages; may be empty if none. If the token isn't empty and the chat is a private chat with a regular user, then call applyUnpaidMessagesToken with the user and the token.
  */
 public class InternalLinkTypePublicChat public constructor(
     public val chatUsername: String,

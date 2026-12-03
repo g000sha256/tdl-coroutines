@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
  * Information about the sponsor of an advertisement.
  *
  * @property url URL of the sponsor to be opened when the advertisement is clicked.
- * @property photo Photo of the sponsor; may be null if must not be shown.
+ * @property photo Photo of the sponsor; may be null if it must not be shown.
  * @property info Additional optional information about the sponsor to be shown along with the advertisement.
  */
 public class AdvertisementSponsor public constructor(

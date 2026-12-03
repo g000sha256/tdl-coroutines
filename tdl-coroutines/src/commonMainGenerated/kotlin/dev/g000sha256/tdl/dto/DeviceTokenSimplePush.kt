@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A token for Simple Push API for Firefox OS.
+ * A token for the Simple Push API for Firefox OS.
  *
  * @property endpoint Absolute URL exposed by the push service where the application server can send push messages; may be empty to deregister a device.
  */

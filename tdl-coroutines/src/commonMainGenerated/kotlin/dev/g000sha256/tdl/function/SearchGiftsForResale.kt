@@ -29,6 +29,8 @@ internal class SearchGiftsForResale internal constructor(
     internal val order: GiftForResaleOrder,
     internal val forCrafting: Boolean,
     internal val forStars: Boolean,
+    internal val forGrams: Boolean,
+    internal val forFragment: Boolean,
     internal val attributes: Array<UpgradedGiftAttributeId>,
     internal val offset: String,
     internal val limit: Int,

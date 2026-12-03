@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,10 +23,10 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Represents a ready to send inline message. Use sendInlineQueryResultMessage to send the message.
+ * Represents a ready-to-send inline message. Use sendInlineQueryResultMessage to send the message.
  *
  * @property inlineQueryId Unique identifier of the inline query to pass to sendInlineQueryResultMessage.
- * @property result Resulted inline message of the query.
+ * @property result Resulting inline message of the query.
  * @property chatTypes Types of the chats to which the message can be sent.
  */
 public class PreparedInlineMessage public constructor(

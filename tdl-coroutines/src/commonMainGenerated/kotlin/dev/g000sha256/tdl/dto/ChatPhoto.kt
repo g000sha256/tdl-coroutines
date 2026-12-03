@@ -27,7 +27,7 @@ import kotlin.String
  * Describes a chat or user profile photo.
  *
  * @property id Unique photo identifier.
- * @property addedDate Point in time (Unix timestamp) when the photo has been added.
+ * @property addedDate Point in time (Unix timestamp) when the photo was added.
  * @property minithumbnail Photo minithumbnail; may be null.
  * @property sizes Available variants of the photo in JPEG format, in different sizes.
  * @property animation A big (up to 1280x1280) animated variant of the photo in MPEG4 format; may be null.

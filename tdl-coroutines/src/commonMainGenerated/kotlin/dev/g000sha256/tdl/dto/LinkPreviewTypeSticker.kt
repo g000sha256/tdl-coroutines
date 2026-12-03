@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,7 +24,7 @@ import kotlin.String
 /**
  * The link is a link to a sticker.
  *
- * @property sticker The sticker. It can be an arbitrary WEBP image and can have dimensions bigger than 512.
+ * @property sticker The sticker. It can be an arbitrary WEBP image and can have dimensions larger than 512.
  */
 public class LinkPreviewTypeSticker public constructor(
     public val sticker: Sticker,

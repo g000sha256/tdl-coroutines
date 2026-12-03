@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Unread votes were added or removed from a poll message.
+ * Unread votes were added to or removed from a poll message.
  *
  * @property chatId Chat identifier.
  * @property messageId Message identifier.

@@ -27,8 +27,8 @@ import kotlin.String
  * @property canManageCommunity True, if the user is an administrator. Implied by any other privilege.
  * @property canChangeInfo True, if the administrator can change the community name, photo, and other settings.
  * @property canEditChatList True, if the user can change the chats added to the community.
- * @property canPromoteMembers True, if the administrator can add new administrators with a subset of their own privileges or demote administrators that were directly or indirectly promoted by them.
- * @property canBanMembers True, if the administrator can ban, or unban community members.
+ * @property canPromoteMembers True, if the administrator can add new administrators with a subset of their own privileges or demote administrators who were directly or indirectly promoted by them.
+ * @property canBanMembers True, if the administrator can ban or unban community members.
  */
 public class CommunityAdministratorRights public constructor(
     public val canManageCommunity: Boolean,

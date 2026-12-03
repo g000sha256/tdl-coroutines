@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The sender or receiver of the message has paid for upgrade of the gift, which has been completed.
+ * The sender or receiver of the message has paid for the upgrade of the gift, which has been completed.
  */
 public class UpgradedGiftOriginPrepaidUpgrade public constructor() : UpgradedGiftOrigin() {
     override fun equals(other: Any?): Boolean {

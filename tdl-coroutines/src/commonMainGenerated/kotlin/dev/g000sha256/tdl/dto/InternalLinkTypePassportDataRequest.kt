@@ -23,13 +23,13 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * The link contains a request of Telegram passport data. Call getPassportAuthorizationForm with the given parameters to process the link if the link was received from outside of the application; otherwise, ignore it.
+ * The link contains a request for Telegram Passport data. Call getPassportAuthorizationForm with the given parameters to process the link if the link was received from outside of the application; otherwise, ignore it.
  *
- * @property botUserId User identifier of the service's bot; the corresponding user may be unknown yet.
+ * @property botUserId User identifier of the service's bot; the corresponding user may not be known yet.
  * @property scope Telegram Passport element types requested by the service.
  * @property publicKey Service's public key.
  * @property nonce Unique request identifier provided by the service.
- * @property callbackUrl An HTTP URL to open once the request is finished, canceled, or failed with the parameters tg&#95;passport=success, tg&#95;passport=cancel, or tg&#95;passport=error&amp;error=... respectively. If empty, then onActivityResult method must be used to return response on Android, or the link tgbot{bot&#95;user&#95;id}://passport/success or tgbot{bot&#95;user&#95;id}://passport/cancel must be opened otherwise.
+ * @property callbackUrl An HTTP URL to open once the request is finished, canceled, or failed with the parameters tg&#95;passport=success, tg&#95;passport=cancel, or tg&#95;passport=error&amp;error=..., respectively. If empty, then the onActivityResult method must be used to return the response on Android, or the link tgbot{bot&#95;user&#95;id}://passport/success or tgbot{bot&#95;user&#95;id}://passport/cancel must be opened otherwise.
  */
 public class InternalLinkTypePassportDataRequest public constructor(
     public val botUserId: Long,

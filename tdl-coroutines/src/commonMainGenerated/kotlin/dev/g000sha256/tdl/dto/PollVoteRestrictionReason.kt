@@ -18,6 +18,6 @@ package dev.g000sha256.tdl.dto
 
 /**
  * This class is an abstract base class.
- * Reason of vote restriction in the poll for the current user.
+ * Reason for vote restriction in the poll for the current user.
  */
 public sealed class PollVoteRestrictionReason protected constructor()

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Describes a refund for failed withdrawal of earnings through Fragment.
+ * Describes a refund for a failed withdrawal of earnings through Fragment.
  *
  * @property refundDate Point in time (Unix timestamp) when the transaction was refunded.
  */

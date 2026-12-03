@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,8 +24,8 @@ import kotlin.String
 /**
  * A message with an upgraded gift.
  *
- * @property isUpgrade True, if the gift was obtained by upgrading of a previously received gift; otherwise, if isPrepaidUpgrade == false, then this is a transferred or resold gift.
- * @property isPrepaidUpgrade True, if the message is about completion of prepaid upgrade of the gift instead of actual receiving of a new gift.
+ * @property isUpgrade True, if the gift was obtained by upgrading a previously received gift; otherwise, if isPrepaidUpgrade == false, then this is a transferred or resold gift.
+ * @property isPrepaidUpgrade True, if the message is about the completion of a prepaid upgrade of the gift instead of the actual receipt of a new gift.
  */
 public class PushMessageContentUpgradedGift public constructor(
     public val isUpgrade: Boolean,

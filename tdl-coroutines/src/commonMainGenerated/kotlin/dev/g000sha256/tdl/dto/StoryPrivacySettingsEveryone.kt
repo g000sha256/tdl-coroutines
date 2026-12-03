@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * The story can be viewed by everyone.
  *
- * @property exceptUserIds Identifiers of the users that can't see the story; always unknown and empty for non-owned stories.
+ * @property exceptUserIds Identifiers of the users who can't see the story; always unknown and empty for non-owned stories.
  */
 public class StoryPrivacySettingsEveryone public constructor(
     public val exceptUserIds: LongArray,

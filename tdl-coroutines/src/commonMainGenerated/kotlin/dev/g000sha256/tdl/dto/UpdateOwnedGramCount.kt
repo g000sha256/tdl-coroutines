@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * The number of TON Grams owned by the current user has changed.
  *
- * @property gramAmount The new amount of owned Grams; in the smallest units of the cryptocurrency.
+ * @property gramAmount The new owned amount, in the smallest units of TON Grams.
  */
 public class UpdateOwnedGramCount public constructor(
     public val gramAmount: Long,

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -34,9 +34,9 @@ import kotlin.String
  * @property userAdministratorRights Expected user administrator rights in the chat; may be null if they aren't restricted.
  * @property botAdministratorRights Expected bot administrator rights in the chat; may be null if they aren't restricted.
  * @property botIsMember True, if the bot must be a member of the chat; for basic group and supergroup chats only.
- * @property requestTitle Pass true to request title of the chat; bots only.
- * @property requestUsername Pass true to request username of the chat; bots only.
- * @property requestPhoto Pass true to request photo of the chat; bots only.
+ * @property requestTitle Pass true to request the title of the chat; bots only.
+ * @property requestUsername Pass true to request the username of the chat; bots only.
+ * @property requestPhoto Pass true to request the photo of the chat; bots only.
  */
 public class KeyboardButtonTypeRequestChat public constructor(
     public val id: Int,

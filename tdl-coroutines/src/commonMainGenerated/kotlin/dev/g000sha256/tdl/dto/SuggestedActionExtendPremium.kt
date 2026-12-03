@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,9 +22,9 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Suggests the user to extend their expiring Telegram Premium subscription.
+ * Suggests that the user extend their expiring Telegram Premium subscription.
  *
- * @property managePremiumSubscriptionUrl A URL for managing Telegram Premium subscription.
+ * @property managePremiumSubscriptionUrl A URL for managing the Telegram Premium subscription.
  */
 public class SuggestedActionExtendPremium public constructor(
     public val managePremiumSubscriptionUrl: String,

@@ -26,45 +26,45 @@ import kotlin.String
  * Contains properties of a message and describes actions that can be done with the message right now.
  *
  * @property canAddOffer True, if an offer can be added to the message using addOffer.
- * @property canAddTasks True, if tasks can be added to the message's checklist using addChecklistTasks if the current user has Telegram Premium subscription.
+ * @property canAddTasks True, if tasks can be added to the message's checklist using addChecklistTasks if the current user has a Telegram Premium subscription.
  * @property canBeApproved True, if the message is a suggested post that can be approved by the user using approveSuggestedPost.
- * @property canBeCopied True, if content of the message can be copied using inputMessageForwarded or forwardMessages with copy options.
- * @property canBeCopiedToSecretChat True, if content of the message can be copied to a secret chat using inputMessageForwarded or forwardMessages with copy options.
+ * @property canBeCopied True, if the content of the message can be copied using inputMessageForwarded or forwardMessages with copy options.
+ * @property canBeCopiedToSecretChat True, if the content of the message can be copied to a secret chat using inputMessageForwarded or forwardMessages with copy options.
  * @property canBeDeclined True, if the message is a suggested post that can be declined by the user using declineSuggestedPost.
  * @property canBeDeletedOnlyForSelf True, if the message can be deleted only for the current user while other users will continue to see it using the method deleteMessages with revoke == false.
  * @property canBeDeletedForAllUsers True, if the message can be deleted for all users using the method deleteMessages with revoke == true.
- * @property canBeEdited True, if the message can be edited using the methods editMessageText, editMessageCaption, or editMessageReplyMarkup. For live location, poll, and checklist messages this field shows whether editMessageLiveLocation, stopPoll, or editMessageChecklist respectively can be used with this message.
+ * @property canBeEdited True, if the message can be edited using the methods editMessageText, editMessageCaption, or editMessageReplyMarkup. For live location, poll, and checklist messages, this field shows whether editMessageLiveLocation, stopPoll, or editMessageChecklist respectively can be used with this message.
  * @property canBeForwarded True, if the message can be forwarded using inputMessageForwarded or forwardMessages without copy options.
- * @property canBePaid True, if the message can be paid using inputInvoiceMessage.
+ * @property canBePaid True, if the message can be paid for using inputInvoiceMessage.
  * @property canBePinned True, if the message can be pinned or unpinned in the chat using pinChatMessage or unpinChatMessage.
- * @property canBeReplied True, if the message can be replied in the same chat and forum topic using inputMessageReplyToMessage. Ephemeral messages can be replied only by other ephemeral messages.
- * @property canBeRepliedInAnotherChat True, if the message can be replied in another chat or forum topic using inputMessageReplyToExternalMessage.
- * @property canBeSaved True, if content of the message can be saved locally.
+ * @property canBeReplied True, if the message can be replied to in the same chat and forum topic using inputMessageReplyToMessage. Ephemeral messages can be replied to only by other ephemeral messages.
+ * @property canBeRepliedInAnotherChat True, if the message can be replied to in another chat or forum topic using inputMessageReplyToExternalMessage.
+ * @property canBeSaved True, if the content of the message can be saved locally.
  * @property canBeSharedInStory True, if the message can be shared in a story using inputStoryAreaTypeMessage.
  * @property canDeleteReactions True, if the user can delete reactions of other users in the message using the method deleteMessageReactionsFromSender.
  * @property canEditMedia True, if the message can be edited using the method editMessageMedia.
- * @property canEditSchedulingState True, if scheduling state of the message can be edited.
+ * @property canEditSchedulingState True, if the scheduling state of the message can be edited.
  * @property canEditSuggestedPostInfo True, if another price or post send time can be suggested using addOffer.
- * @property canGetAuthor True, if author of the message sent on behalf of a chat can be received through getMessageAuthor.
+ * @property canGetAuthor True, if the author of the message sent on behalf of a chat can be received through getMessageAuthor.
  * @property canGetEmbeddingCode True, if code for message embedding can be received using getMessageEmbeddingCode.
  * @property canGetLink True, if a link can be generated for the message using getMessageLink.
  * @property canGetMediaTimestampLinks True, if media timestamp links can be generated for media timestamp entities in the message text, caption, or link preview description using getMessageLink.
  * @property canGetMessageThread True, if information about the message thread is available through getMessageThread and getMessageThreadHistory.
  * @property canGetPollVoteStatistics True, if the message is a poll and vote statistics are available through getPollVoteStatistics.
- * @property canGetReadDate True, if read date of the message can be received through getMessageReadDate.
+ * @property canGetReadDate True, if the read date of the message can be received through getMessageReadDate.
  * @property canGetStatistics True, if message statistics are available through getMessageStatistics and message forwards can be received using getMessagePublicForwards.
- * @property canGetVideoAdvertisements True, if advertisements for video of the message can be received through getVideoMessageAdvertisements.
- * @property canGetViewers True, if chat members already viewed the message can be received through getMessageViewers.
- * @property canMarkTasksAsDone True, if tasks can be marked as done or not done in the message's checklist using markChecklistTasksAsDone if the current user has Telegram Premium subscription.
+ * @property canGetVideoAdvertisements True, if advertisements for the video of the message can be received through getVideoMessageAdvertisements.
+ * @property canGetViewers True, if chat members who already viewed the message can be received through getMessageViewers.
+ * @property canMarkTasksAsDone True, if tasks can be marked as done or not done in the message's checklist using markChecklistTasksAsDone if the current user has a Telegram Premium subscription.
  * @property canRecognizeSpeech True, if speech can be recognized for the message through recognizeSpeech.
  * @property canReportChat True, if the message can be reported using reportChat.
  * @property canReportReactions True, if reactions on the message can be reported through reportMessageReactions.
  * @property canReportSupergroupSpam True, if the message can be reported using reportSupergroupSpam.
- * @property canSetFactCheck True, if fact check for the message can be changed through setMessageFactCheck.
+ * @property canSetFactCheck True, if the fact-check for the message can be changed through setMessageFactCheck.
  * @property customEmojiIds Identifiers of custom emoji used in the message.
- * @property hasProtectedContentByCurrentUser True, if content of the message can't be saved locally, because it is protected by the current user; if true, then canBeSaved is false.
- * @property hasProtectedContentByOtherUser True, if content of the message can't be saved locally, because it is protected by the other user; if true, then canBeSaved is false.
- * @property needShowStatistics True, if message statistics must be available from context menu of the message.
+ * @property hasProtectedContentByCurrentUser True, if the content of the message can't be saved locally because it is protected by the current user; if true, then canBeSaved is false.
+ * @property hasProtectedContentByOtherUser True, if the content of the message can't be saved locally because it is protected by the other user; if true, then canBeSaved is false.
+ * @property needShowStatistics True, if message statistics must be available from the context menu of the message.
  */
 public class MessageProperties public constructor(
     public val canAddOffer: Boolean,

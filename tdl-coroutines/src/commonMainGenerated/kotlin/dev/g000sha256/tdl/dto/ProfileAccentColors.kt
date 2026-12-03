@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,7 +27,7 @@ import kotlin.String
  *
  * @property paletteColors The list of 1-2 colors in RGB format, describing the colors, as expected to be shown in the color palette settings.
  * @property backgroundColors The list of 1-2 colors in RGB format, describing the colors, as expected to be used for the profile photo background.
- * @property storyColors The list of 2 colors in RGB format, describing the colors of the gradient to be used for the unread active story indicator around profile photo.
+ * @property storyColors The list of 2 colors in RGB format, describing the colors of the gradient to be used for the unread active story indicator around the profile photo.
  */
 public class ProfileAccentColors public constructor(
     public val paletteColors: IntArray,

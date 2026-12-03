@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,10 +22,10 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A user in the chat came within proximity alert range.
+ * A user in the chat came within the proximity alert range.
  *
  * @property travelerId The identifier of a user or chat that triggered the proximity alert.
- * @property watcherId The identifier of a user or chat that subscribed for the proximity alert.
+ * @property watcherId The identifier of a user or chat that subscribed to the proximity alert.
  * @property distance The distance between the users.
  */
 public class MessageProximityAlertTriggered public constructor(

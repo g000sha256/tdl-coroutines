@@ -27,7 +27,7 @@ import kotlin.String
  *
  * @property suggestedPostMessageId Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message.
  * @property starAmount The amount of received Telegram Stars.
- * @property gramAmount The amount of received TON Grams; in the smallest units of the cryptocurrency.
+ * @property gramAmount The received amount, in the smallest units of TON Grams.
  */
 public class MessageSuggestedPostPaid public constructor(
     public val suggestedPostMessageId: Long,

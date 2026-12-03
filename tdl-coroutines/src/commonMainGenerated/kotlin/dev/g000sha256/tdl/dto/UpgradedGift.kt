@@ -23,10 +23,10 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Describes an upgraded gift that can be transferred to another owner or transferred to the TON blockchain as an NFT.
+ * Describes an upgraded gift that can be transferred to another owner or minted as an NFT on the TON blockchain.
  *
  * @property id Unique identifier of the gift.
- * @property regularGiftId Unique identifier of the regular gift from which the gift was upgraded; may be 0 for short period of time for old gifts from database.
+ * @property regularGiftId Unique identifier of the regular gift from which the gift was upgraded; may be 0 for a short period of time for old gifts from the database.
  * @property publisherChatId Identifier of the chat that published the gift; 0 if none.
  * @property title The title of the upgraded gift.
  * @property name Unique name of the upgraded gift that can be used with internalLinkTypeUpgradedGift or sendResoldGift.
@@ -38,22 +38,25 @@ import kotlin.String
  * @property isPremium True, if the original gift could have been bought only by Telegram Premium subscribers.
  * @property isThemeAvailable True, if the gift can be used to set a theme in a chat.
  * @property usedThemeChatId Identifier of the chat for which the gift is used to set a theme; 0 if none or the gift isn't owned by the current user.
- * @property hostId Identifier of the user or the chat to which the upgraded gift was assigned from blockchain; may be null if none or unknown.
+ * @property hostId Identifier of the user or the chat to which the minted gift is linked; may be null if none or unknown.
  * @property ownerId Identifier of the user or the chat that owns the upgraded gift; may be null if none or unknown.
- * @property ownerAddress Address of the gift NFT owner in TON blockchain; may be empty if none. Append the address to getOption(&quot;ton&#95;blockchain&#95;explorer&#95;url&quot;) to get a link with information about the address.
- * @property ownerName Name of the owner for the case when owner identifier and address aren't known.
- * @property giftAddress Address of the gift NFT in TON blockchain; may be empty if none. Append the address to getOption(&quot;ton&#95;blockchain&#95;explorer&#95;url&quot;) to get a link with information about the address.
+ * @property ownerAddress Address of the gift NFT owner on the TON blockchain; may be empty if none. Append the address to getOption(&quot;ton&#95;blockchain&#95;explorer&#95;url&quot;) to get a link with information about the address.
+ * @property ownerName Name of the owner for the case when the owner identifier and address aren't known.
+ * @property giftAddress Address of the gift NFT on the TON blockchain; empty if the gift isn't minted. Append the address to getOption(&quot;ton&#95;blockchain&#95;explorer&#95;url&quot;) to get a link with information about the address.
  * @property canBeTonWalletCardBackground True, if the gift NFT can be used as backgroundNftAddress in setTonWalletCardStickers.
  * @property model Model of the upgraded gift.
  * @property symbol Symbol of the upgraded gift.
  * @property backdrop Backdrop of the upgraded gift.
  * @property originalDetails Information about the originally sent gift; may be null if unknown.
- * @property colors Colors that can be set for user's name, background of empty chat photo, replies to messages and link previews; may be null if none or unknown.
+ * @property colors Colors that can be set for user's name, background of empty chat photo, replies to messages, and link previews; may be null if none or unknown.
+ * @property usesOnChainResale True, if the gift must be bought, put up for sale, and delisted using getGiftOnChainPurchaseTransaction, getGiftOnChainListingTransaction, and getGiftOnChainDelistingTransaction; otherwise, sendResoldGift and setGiftResalePrice must be used.
  * @property resaleParameters Resale parameters of the gift; may be null if resale isn't possible.
+ * @property feeBasisPoints The fee for the sale of the gift, in basis points; 1 basis point is 0.01%; 0 if unknown. The fee is deducted from the price received by the seller.
  * @property canSendPurchaseOffer True, if an offer to purchase the gift can be sent using sendGiftPurchaseOffer.
+ * @property minOnChainPurchaseOfferGramAmount The minimum price for an on-chain offer to purchase the gift, in the smallest units of TON Grams; 0 if on-chain purchase offers can't be sent for the gift.
  * @property craftProbabilityPerMille Probability that the gift adds to the chance of successful crafting of a new gift; 0 if the gift can't be used for crafting.
- * @property valueCurrency ISO 4217 currency code of the currency in which value of the gift is represented; may be empty if unavailable.
- * @property valueAmount Estimated value of the gift; in the smallest units of the currency; 0 if unavailable.
+ * @property valueCurrency ISO 4217 currency code of the currency in which the value of the gift is represented; may be empty if unavailable.
+ * @property valueAmount Estimated value of the gift, in the smallest units of the currency; 0 if unavailable.
  * @property valueUsdAmount Estimated value of the gift in USD; in USD cents; 0 if unavailable.
  */
 public class UpgradedGift public constructor(
@@ -81,8 +84,11 @@ public class UpgradedGift public constructor(
     public val backdrop: UpgradedGiftBackdrop,
     public val originalDetails: UpgradedGiftOriginalDetails?,
     public val colors: UpgradedGiftColors?,
+    public val usesOnChainResale: Boolean,
     public val resaleParameters: GiftResaleParameters?,
+    public val feeBasisPoints: Int,
     public val canSendPurchaseOffer: Boolean,
+    public val minOnChainPurchaseOfferGramAmount: Long,
     public val craftProbabilityPerMille: Int,
     public val valueCurrency: String,
     public val valueAmount: Long,
@@ -171,10 +177,19 @@ public class UpgradedGift public constructor(
         if (other.colors != colors) {
             return false
         }
+        if (other.usesOnChainResale != usesOnChainResale) {
+            return false
+        }
         if (other.resaleParameters != resaleParameters) {
             return false
         }
+        if (other.feeBasisPoints != feeBasisPoints) {
+            return false
+        }
         if (other.canSendPurchaseOffer != canSendPurchaseOffer) {
+            return false
+        }
+        if (other.minOnChainPurchaseOfferGramAmount != minOnChainPurchaseOfferGramAmount) {
             return false
         }
         if (other.craftProbabilityPerMille != craftProbabilityPerMille) {
@@ -215,8 +230,11 @@ public class UpgradedGift public constructor(
         hashCode = 31 * hashCode + backdrop.hashCode()
         hashCode = 31 * hashCode + originalDetails.hashCode()
         hashCode = 31 * hashCode + colors.hashCode()
+        hashCode = 31 * hashCode + usesOnChainResale.hashCode()
         hashCode = 31 * hashCode + resaleParameters.hashCode()
+        hashCode = 31 * hashCode + feeBasisPoints.hashCode()
         hashCode = 31 * hashCode + canSendPurchaseOffer.hashCode()
+        hashCode = 31 * hashCode + minOnChainPurchaseOfferGramAmount.hashCode()
         hashCode = 31 * hashCode + craftProbabilityPerMille.hashCode()
         hashCode = 31 * hashCode + valueCurrency.hashCode()
         hashCode = 31 * hashCode + valueAmount.hashCode()
@@ -300,11 +318,20 @@ public class UpgradedGift public constructor(
             append("colors=")
             append(colors)
             append(", ")
+            append("usesOnChainResale=")
+            append(usesOnChainResale)
+            append(", ")
             append("resaleParameters=")
             append(resaleParameters)
             append(", ")
+            append("feeBasisPoints=")
+            append(feeBasisPoints)
+            append(", ")
             append("canSendPurchaseOffer=")
             append(canSendPurchaseOffer)
+            append(", ")
+            append("minOnChainPurchaseOfferGramAmount=")
+            append(minOnChainPurchaseOfferGramAmount)
             append(", ")
             append("craftProbabilityPerMille=")
             append(craftProbabilityPerMille)

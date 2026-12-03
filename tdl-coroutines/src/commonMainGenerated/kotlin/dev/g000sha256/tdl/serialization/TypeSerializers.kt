@@ -73,6 +73,10 @@ import dev.g000sha256.tdl.dto.BackgroundTypeWallpaper
 import dev.g000sha256.tdl.dto.BlockList
 import dev.g000sha256.tdl.dto.BlockListMain
 import dev.g000sha256.tdl.dto.BlockListStories
+import dev.g000sha256.tdl.dto.BotCallbackQueryMode
+import dev.g000sha256.tdl.dto.BotCallbackQueryModeAuto
+import dev.g000sha256.tdl.dto.BotCallbackQueryModeDefault
+import dev.g000sha256.tdl.dto.BotCallbackQueryModeInline
 import dev.g000sha256.tdl.dto.BotCommandScope
 import dev.g000sha256.tdl.dto.BotCommandScopeAllChatAdministrators
 import dev.g000sha256.tdl.dto.BotCommandScopeAllGroupChats
@@ -81,6 +85,22 @@ import dev.g000sha256.tdl.dto.BotCommandScopeChat
 import dev.g000sha256.tdl.dto.BotCommandScopeChatAdministrators
 import dev.g000sha256.tdl.dto.BotCommandScopeChatMember
 import dev.g000sha256.tdl.dto.BotCommandScopeDefault
+import dev.g000sha256.tdl.dto.BotSetting
+import dev.g000sha256.tdl.dto.BotSettingAllowsUsersToCreateTopics
+import dev.g000sha256.tdl.dto.BotSettingCallbackQueryMode
+import dev.g000sha256.tdl.dto.BotSettingCanCommunicateWithBots
+import dev.g000sha256.tdl.dto.BotSettingCanConnectToBusiness
+import dev.g000sha256.tdl.dto.BotSettingCanJoinGroups
+import dev.g000sha256.tdl.dto.BotSettingCanManageBots
+import dev.g000sha256.tdl.dto.BotSettingCanReadAllGroupMessages
+import dev.g000sha256.tdl.dto.BotSettingHasTopicSidebar
+import dev.g000sha256.tdl.dto.BotSettingHasTopics
+import dev.g000sha256.tdl.dto.BotSettingInlineFeedback
+import dev.g000sha256.tdl.dto.BotSettingInlineQueryPlaceholder
+import dev.g000sha256.tdl.dto.BotSettingIsGuard
+import dev.g000sha256.tdl.dto.BotSettingIsInline
+import dev.g000sha256.tdl.dto.BotSettingNeedLocation
+import dev.g000sha256.tdl.dto.BotSettingSupportsGuestQueries
 import dev.g000sha256.tdl.dto.BotWriteAccessAllowReason
 import dev.g000sha256.tdl.dto.BotWriteAccessAllowReasonAcceptedRequest
 import dev.g000sha256.tdl.dto.BotWriteAccessAllowReasonAddedToAttachmentMenu
@@ -169,6 +189,7 @@ import dev.g000sha256.tdl.dto.CanTransferOwnershipResultSessionTooFresh
 import dev.g000sha256.tdl.dto.ChatAction
 import dev.g000sha256.tdl.dto.ChatActionBar
 import dev.g000sha256.tdl.dto.ChatActionBarAddContact
+import dev.g000sha256.tdl.dto.ChatActionBarBotInvite
 import dev.g000sha256.tdl.dto.ChatActionBarInviteMembers
 import dev.g000sha256.tdl.dto.ChatActionBarJoinRequest
 import dev.g000sha256.tdl.dto.ChatActionBarReportAddBlock
@@ -425,6 +446,17 @@ import dev.g000sha256.tdl.dto.GiftForResaleOrder
 import dev.g000sha256.tdl.dto.GiftForResaleOrderNumber
 import dev.g000sha256.tdl.dto.GiftForResaleOrderPrice
 import dev.g000sha256.tdl.dto.GiftForResaleOrderPriceChangeDate
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferState
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferStateAccepted
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferStateCanceled
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferStateCanceling
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferStateDeclined
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferStateExpired
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferStatePending
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferStateSettled
+import dev.g000sha256.tdl.dto.GiftOnChainSaleTransaction
+import dev.g000sha256.tdl.dto.GiftOnChainSaleTransactionFixedPrice
+import dev.g000sha256.tdl.dto.GiftOnChainSaleTransactionFragment
 import dev.g000sha256.tdl.dto.GiftPurchaseOfferState
 import dev.g000sha256.tdl.dto.GiftPurchaseOfferStateAccepted
 import dev.g000sha256.tdl.dto.GiftPurchaseOfferStatePending
@@ -642,6 +674,7 @@ import dev.g000sha256.tdl.dto.InternalLinkTypeAttachmentMenuBot
 import dev.g000sha256.tdl.dto.InternalLinkTypeAuthenticationCode
 import dev.g000sha256.tdl.dto.InternalLinkTypeBackground
 import dev.g000sha256.tdl.dto.InternalLinkTypeBotAddToChannel
+import dev.g000sha256.tdl.dto.InternalLinkTypeBotInvite
 import dev.g000sha256.tdl.dto.InternalLinkTypeBotStart
 import dev.g000sha256.tdl.dto.InternalLinkTypeBotStartInGroup
 import dev.g000sha256.tdl.dto.InternalLinkTypeBusinessChat
@@ -739,6 +772,7 @@ import dev.g000sha256.tdl.dto.LinkPreviewTypeApp
 import dev.g000sha256.tdl.dto.LinkPreviewTypeArticle
 import dev.g000sha256.tdl.dto.LinkPreviewTypeAudio
 import dev.g000sha256.tdl.dto.LinkPreviewTypeBackground
+import dev.g000sha256.tdl.dto.LinkPreviewTypeBotInvite
 import dev.g000sha256.tdl.dto.LinkPreviewTypeChannelBoost
 import dev.g000sha256.tdl.dto.LinkPreviewTypeChat
 import dev.g000sha256.tdl.dto.LinkPreviewTypeDirectMessagesChat
@@ -789,6 +823,7 @@ import dev.g000sha256.tdl.dto.MessageAnimatedEmoji
 import dev.g000sha256.tdl.dto.MessageAnimation
 import dev.g000sha256.tdl.dto.MessageAudio
 import dev.g000sha256.tdl.dto.MessageBasicGroupChatCreate
+import dev.g000sha256.tdl.dto.MessageBotInvite
 import dev.g000sha256.tdl.dto.MessageBotWriteAccessAllowed
 import dev.g000sha256.tdl.dto.MessageCall
 import dev.g000sha256.tdl.dto.MessageChatAddMembers
@@ -933,6 +968,7 @@ import dev.g000sha256.tdl.dto.MessageTopicThread
 import dev.g000sha256.tdl.dto.MessageUnpaidMessagesAllowedByLink
 import dev.g000sha256.tdl.dto.MessageUnsupported
 import dev.g000sha256.tdl.dto.MessageUpgradedGift
+import dev.g000sha256.tdl.dto.MessageUpgradedGiftOnChainPurchaseOffer
 import dev.g000sha256.tdl.dto.MessageUpgradedGiftPurchaseOffer
 import dev.g000sha256.tdl.dto.MessageUpgradedGiftPurchaseOfferRejected
 import dev.g000sha256.tdl.dto.MessageUsersShared
@@ -1657,6 +1693,15 @@ import dev.g000sha256.tdl.dto.TonWalletTransactionType
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeKeyChange
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeNftTransfer
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeOnRampDeposit
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftDelisting
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftListing
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftOfferAcceptance
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftOfferCancellation
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftOfferCreation
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftOfferDecline
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftOfferExpiration
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftPurchase
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftSale
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftTransfer
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTransfer
 import dev.g000sha256.tdl.dto.TonWalletTransferReceiver
@@ -1732,6 +1777,7 @@ import dev.g000sha256.tdl.dto.UpdateChatReadOutbox
 import dev.g000sha256.tdl.dto.UpdateChatRemovedFromList
 import dev.g000sha256.tdl.dto.UpdateChatReplyMarkup
 import dev.g000sha256.tdl.dto.UpdateChatRevenueAmount
+import dev.g000sha256.tdl.dto.UpdateChatTextCompositionParameters
 import dev.g000sha256.tdl.dto.UpdateChatTheme
 import dev.g000sha256.tdl.dto.UpdateChatTitle
 import dev.g000sha256.tdl.dto.UpdateChatUnreadMentionCount
@@ -1891,6 +1937,8 @@ import dev.g000sha256.tdl.dto.UpgradedGiftOrigin
 import dev.g000sha256.tdl.dto.UpgradedGiftOriginBlockchain
 import dev.g000sha256.tdl.dto.UpgradedGiftOriginCraft
 import dev.g000sha256.tdl.dto.UpgradedGiftOriginOffer
+import dev.g000sha256.tdl.dto.UpgradedGiftOriginOnChainOffer
+import dev.g000sha256.tdl.dto.UpgradedGiftOriginOnChainResale
 import dev.g000sha256.tdl.dto.UpgradedGiftOriginPrepaidUpgrade
 import dev.g000sha256.tdl.dto.UpgradedGiftOriginResale
 import dev.g000sha256.tdl.dto.UpgradedGiftOriginTransfer
@@ -2123,6 +2171,34 @@ internal fun serialize(dto: UserType): JsonElement {
     }
 }
 
+internal fun serialize(dto: BotCallbackQueryMode): JsonElement {
+    when(dto) {
+        is BotCallbackQueryModeDefault -> return serialize(dto = dto)
+        is BotCallbackQueryModeAuto -> return serialize(dto = dto)
+        is BotCallbackQueryModeInline -> return serialize(dto = dto)
+    }
+}
+
+internal fun serialize(dto: BotSetting): JsonElement {
+    when(dto) {
+        is BotSettingIsInline -> return serialize(dto = dto)
+        is BotSettingInlineQueryPlaceholder -> return serialize(dto = dto)
+        is BotSettingNeedLocation -> return serialize(dto = dto)
+        is BotSettingInlineFeedback -> return serialize(dto = dto)
+        is BotSettingCanJoinGroups -> return serialize(dto = dto)
+        is BotSettingCanReadAllGroupMessages -> return serialize(dto = dto)
+        is BotSettingCanConnectToBusiness -> return serialize(dto = dto)
+        is BotSettingCanManageBots -> return serialize(dto = dto)
+        is BotSettingSupportsGuestQueries -> return serialize(dto = dto)
+        is BotSettingIsGuard -> return serialize(dto = dto)
+        is BotSettingHasTopics -> return serialize(dto = dto)
+        is BotSettingAllowsUsersToCreateTopics -> return serialize(dto = dto)
+        is BotSettingHasTopicSidebar -> return serialize(dto = dto)
+        is BotSettingCanCommunicateWithBots -> return serialize(dto = dto)
+        is BotSettingCallbackQueryMode -> return serialize(dto = dto)
+    }
+}
+
 internal fun serialize(dto: BusinessAwayMessageSchedule): JsonElement {
     when(dto) {
         is BusinessAwayMessageScheduleAlways -> return serialize(dto = dto)
@@ -2167,6 +2243,18 @@ internal fun serialize(dto: GiftPurchaseOfferState): JsonElement {
         is GiftPurchaseOfferStatePending -> return serialize(dto = dto)
         is GiftPurchaseOfferStateAccepted -> return serialize(dto = dto)
         is GiftPurchaseOfferStateRejected -> return serialize(dto = dto)
+    }
+}
+
+internal fun serialize(dto: GiftOnChainPurchaseOfferState): JsonElement {
+    when(dto) {
+        is GiftOnChainPurchaseOfferStatePending -> return serialize(dto = dto)
+        is GiftOnChainPurchaseOfferStateSettled -> return serialize(dto = dto)
+        is GiftOnChainPurchaseOfferStateAccepted -> return serialize(dto = dto)
+        is GiftOnChainPurchaseOfferStateCanceling -> return serialize(dto = dto)
+        is GiftOnChainPurchaseOfferStateDeclined -> return serialize(dto = dto)
+        is GiftOnChainPurchaseOfferStateCanceled -> return serialize(dto = dto)
+        is GiftOnChainPurchaseOfferStateExpired -> return serialize(dto = dto)
     }
 }
 
@@ -2231,6 +2319,8 @@ internal fun serialize(dto: UpgradedGiftOrigin): JsonElement {
         is UpgradedGiftOriginPrepaidUpgrade -> return serialize(dto = dto)
         is UpgradedGiftOriginOffer -> return serialize(dto = dto)
         is UpgradedGiftOriginCraft -> return serialize(dto = dto)
+        is UpgradedGiftOriginOnChainResale -> return serialize(dto = dto)
+        is UpgradedGiftOriginOnChainOffer -> return serialize(dto = dto)
     }
 }
 
@@ -2241,6 +2331,13 @@ internal fun serialize(dto: UpgradedGiftAttributeRarity): JsonElement {
         is UpgradedGiftAttributeRarityRare -> return serialize(dto = dto)
         is UpgradedGiftAttributeRarityEpic -> return serialize(dto = dto)
         is UpgradedGiftAttributeRarityLegendary -> return serialize(dto = dto)
+    }
+}
+
+internal fun serialize(dto: GiftOnChainSaleTransaction): JsonElement {
+    when(dto) {
+        is GiftOnChainSaleTransactionFragment -> return serialize(dto = dto)
+        is GiftOnChainSaleTransactionFixedPrice -> return serialize(dto = dto)
     }
 }
 
@@ -2388,6 +2485,15 @@ internal fun serialize(dto: TonWalletTransactionType): JsonElement {
         is TonWalletTransactionTypeTransfer -> return serialize(dto = dto)
         is TonWalletTransactionTypeNftTransfer -> return serialize(dto = dto)
         is TonWalletTransactionTypeTelegramGiftTransfer -> return serialize(dto = dto)
+        is TonWalletTransactionTypeTelegramGiftPurchase -> return serialize(dto = dto)
+        is TonWalletTransactionTypeTelegramGiftSale -> return serialize(dto = dto)
+        is TonWalletTransactionTypeTelegramGiftListing -> return serialize(dto = dto)
+        is TonWalletTransactionTypeTelegramGiftDelisting -> return serialize(dto = dto)
+        is TonWalletTransactionTypeTelegramGiftOfferCreation -> return serialize(dto = dto)
+        is TonWalletTransactionTypeTelegramGiftOfferAcceptance -> return serialize(dto = dto)
+        is TonWalletTransactionTypeTelegramGiftOfferCancellation -> return serialize(dto = dto)
+        is TonWalletTransactionTypeTelegramGiftOfferDecline -> return serialize(dto = dto)
+        is TonWalletTransactionTypeTelegramGiftOfferExpiration -> return serialize(dto = dto)
         is TonWalletTransactionTypeKeyChange -> return serialize(dto = dto)
     }
 }
@@ -2722,6 +2828,7 @@ internal fun serialize(dto: ChatActionBar): JsonElement {
         is ChatActionBarAddContact -> return serialize(dto = dto)
         is ChatActionBarSharePhoneNumber -> return serialize(dto = dto)
         is ChatActionBarJoinRequest -> return serialize(dto = dto)
+        is ChatActionBarBotInvite -> return serialize(dto = dto)
     }
 }
 
@@ -2934,6 +3041,7 @@ internal fun serialize(dto: LinkPreviewType): JsonElement {
         is LinkPreviewTypeArticle -> return serialize(dto = dto)
         is LinkPreviewTypeAudio -> return serialize(dto = dto)
         is LinkPreviewTypeBackground -> return serialize(dto = dto)
+        is LinkPreviewTypeBotInvite -> return serialize(dto = dto)
         is LinkPreviewTypeChannelBoost -> return serialize(dto = dto)
         is LinkPreviewTypeChat -> return serialize(dto = dto)
         is LinkPreviewTypeDirectMessagesChat -> return serialize(dto = dto)
@@ -3194,6 +3302,7 @@ internal fun serialize(dto: MessageContent): JsonElement {
         is MessageCustomServiceAction -> return serialize(dto = dto)
         is MessageGameScore -> return serialize(dto = dto)
         is MessageManagedBotCreated -> return serialize(dto = dto)
+        is MessageBotInvite -> return serialize(dto = dto)
         is MessagePaymentSuccessful -> return serialize(dto = dto)
         is MessagePaymentSuccessfulBot -> return serialize(dto = dto)
         is MessagePaymentRefunded -> return serialize(dto = dto)
@@ -3213,6 +3322,7 @@ internal fun serialize(dto: MessageContent): JsonElement {
         is MessageRefundedUpgradedGift -> return serialize(dto = dto)
         is MessageUpgradedGiftPurchaseOffer -> return serialize(dto = dto)
         is MessageUpgradedGiftPurchaseOfferRejected -> return serialize(dto = dto)
+        is MessageUpgradedGiftOnChainPurchaseOffer -> return serialize(dto = dto)
         is MessagePaidMessagesRefunded -> return serialize(dto = dto)
         is MessagePaidMessagePriceChanged -> return serialize(dto = dto)
         is MessageDirectMessagePriceChanged -> return serialize(dto = dto)
@@ -4302,6 +4412,7 @@ internal fun serialize(dto: InternalLinkType): JsonElement {
         is InternalLinkTypeAuthenticationCode -> return serialize(dto = dto)
         is InternalLinkTypeBackground -> return serialize(dto = dto)
         is InternalLinkTypeBotAddToChannel -> return serialize(dto = dto)
+        is InternalLinkTypeBotInvite -> return serialize(dto = dto)
         is InternalLinkTypeBotStart -> return serialize(dto = dto)
         is InternalLinkTypeBotStartInGroup -> return serialize(dto = dto)
         is InternalLinkTypeBusinessChat -> return serialize(dto = dto)
@@ -4621,6 +4732,7 @@ internal fun serialize(dto: Update): JsonElement {
         is UpdateChatBusinessBotManageBar -> return serialize(dto = dto)
         is UpdateChatAvailableReactions -> return serialize(dto = dto)
         is UpdateChatDraftMessage -> return serialize(dto = dto)
+        is UpdateChatTextCompositionParameters -> return serialize(dto = dto)
         is UpdateChatEmojiStatus -> return serialize(dto = dto)
         is UpdateChatMessageSender -> return serialize(dto = dto)
         is UpdateChatMessageAutoDeleteTime -> return serialize(dto = dto)

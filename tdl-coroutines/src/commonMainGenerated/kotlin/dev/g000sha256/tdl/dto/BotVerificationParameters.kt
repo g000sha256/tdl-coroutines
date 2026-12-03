@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property iconCustomEmojiId Identifier of the custom emoji that is used as the verification sign.
  * @property organizationName Name of the organization that provides verification.
  * @property defaultCustomDescription Default custom description of verification reason to be used as placeholder in setMessageSenderBotVerification; may be null if none.
- * @property canSetCustomDescription True, if the bot is allowed to provide custom description for verified entities.
+ * @property canSetCustomDescription True, if the bot is allowed to provide a custom description for verified entities.
  */
 public class BotVerificationParameters public constructor(
     public val iconCustomEmojiId: Long,

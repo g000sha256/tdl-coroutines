@@ -23,11 +23,11 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A detailed statistics about TON Grams earned by the current user.
+ * Detailed statistics about TON Grams earned by the current user.
  *
- * @property revenueByDayGraph A graph containing amount of revenue in a given day.
+ * @property revenueByDayGraph A graph containing the amount of revenue on a given day.
  * @property status Amount of earned revenue.
- * @property usdRate Current exchange rate of nanogram to USD cents.
+ * @property usdRate Current exchange rate of a nanogram to USD cents.
  */
 public class GramRevenueStatistics public constructor(
     public val revenueByDayGraph: StatisticalGraph,

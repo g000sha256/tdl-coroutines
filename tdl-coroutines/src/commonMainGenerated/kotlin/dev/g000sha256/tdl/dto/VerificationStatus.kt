@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Contains information about verification status of a chat or a user.
+ * Contains information about the verification status of a chat or a user.
  *
  * @property isVerified True, if the chat or the user is verified by Telegram.
  * @property isScam True, if the chat or the user is marked as scam by Telegram.

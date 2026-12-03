@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,9 +28,9 @@ import kotlin.String
  * @property fromChatId Identifier for the chat this forwarded message came from.
  * @property messageId Identifier of the message to forward. A message can be forwarded only if messageProperties.canBeForwarded.
  * @property inGameShare Pass true if a game message is being shared from a launched game; applies only to game messages.
- * @property replaceVideoStartTimestamp Pass true to replace video start timestamp in the forwarded message.
+ * @property replaceVideoStartTimestamp Pass true to replace the video start timestamp in the forwarded message.
  * @property newVideoStartTimestamp The new video start timestamp; ignored if replaceVideoStartTimestamp == false.
- * @property copyOptions Options to be used to copy content of the message without reference to the original sender; pass null to forward the message as usual.
+ * @property copyOptions Options to be used to copy the content of the message without reference to the original sender; pass null to forward the message as usual.
  */
 public class InputMessageForwarded public constructor(
     public val fromChatId: Long,

@@ -27,10 +27,11 @@ import kotlin.String
  *
  * @property senderUserId Sender of the transfer; 0 if unknown.
  * @property transactionId Unique identifier of the transaction; may be empty if the transfer isn't sent yet. Use getTonWalletTransaction to get additional information about the transaction.
- * @property peerAddress Address in the TON blockchain of the transaction peer.
- * @property amount The amount of received cryptocurrency, in the smallest units of the cryptocurrency; negative for outgoing transactions.
+ * @property peerAddress Address on the TON blockchain of the transaction peer.
+ * @property amount The received amount, in the smallest units of TON Grams; negative for outgoing transactions.
  * @property comment Comment added to the transaction.
  * @property isCommentEncrypted True, if the comment is encrypted and must be decrypted using the receiver's or sender's private key.
+ * @property onRampProviderName Name of the on-ramp provider if the transfer is an on-ramp deposit; empty otherwise.
  */
 public class MessageTonWalletTransfer public constructor(
     public val senderUserId: Long,
@@ -39,6 +40,7 @@ public class MessageTonWalletTransfer public constructor(
     public val amount: Long,
     public val comment: String,
     public val isCommentEncrypted: Boolean,
+    public val onRampProviderName: String,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -66,7 +68,10 @@ public class MessageTonWalletTransfer public constructor(
         if (other.comment != comment) {
             return false
         }
-        return other.isCommentEncrypted == isCommentEncrypted
+        if (other.isCommentEncrypted != isCommentEncrypted) {
+            return false
+        }
+        return other.onRampProviderName == onRampProviderName
     }
 
     override fun hashCode(): Int {
@@ -77,6 +82,7 @@ public class MessageTonWalletTransfer public constructor(
         hashCode = 31 * hashCode + amount.hashCode()
         hashCode = 31 * hashCode + comment.hashCode()
         hashCode = 31 * hashCode + isCommentEncrypted.hashCode()
+        hashCode = 31 * hashCode + onRampProviderName.hashCode()
         return hashCode
     }
 
@@ -101,6 +107,9 @@ public class MessageTonWalletTransfer public constructor(
             append(", ")
             append("isCommentEncrypted=")
             append(isCommentEncrypted)
+            append(", ")
+            append("onRampProviderName=")
+            append(onRampProviderName)
             append(")")
         }
     }

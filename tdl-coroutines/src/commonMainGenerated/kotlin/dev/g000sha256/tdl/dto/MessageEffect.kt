@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,8 +27,8 @@ import kotlin.String
  *
  * @property id Unique identifier of the effect.
  * @property staticIcon Static icon for the effect in WEBP format; may be null if none.
- * @property emoji Emoji corresponding to the effect that can be used if static icon isn't available.
- * @property isPremium True, if Telegram Premium subscription is required to use the effect.
+ * @property emoji Emoji corresponding to the effect that can be used if the static icon isn't available.
+ * @property isPremium True, if a Telegram Premium subscription is required to use the effect.
  * @property type Type of the effect.
  */
 public class MessageEffect public constructor(

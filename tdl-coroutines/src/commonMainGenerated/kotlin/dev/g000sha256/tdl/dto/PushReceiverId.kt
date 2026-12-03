@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * Contains a globally unique push receiver identifier, which can be used to identify which account has received a push notification.
  *
- * @property id The globally unique identifier of push notification subscription.
+ * @property id The globally unique identifier of the push notification subscription.
  */
 public class PushReceiverId public constructor(
     public val id: Long,

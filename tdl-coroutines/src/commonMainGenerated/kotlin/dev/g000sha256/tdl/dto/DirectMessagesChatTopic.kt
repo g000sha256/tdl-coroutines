@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property chatId Identifier of the chat to which the topic belongs.
  * @property id Unique topic identifier.
  * @property senderId Identifier of the user or chat that sends the messages to the topic.
- * @property order A parameter used to determine order of the topic in the topic list. Topics must be sorted by the order in descending order.
+ * @property order A parameter used to determine the order of the topic in the topic list. Topics must be sorted by the order in descending order.
  * @property canSendUnpaidMessages True, if the other party can send unpaid messages even if the chat has paid messages enabled.
  * @property isMarkedAsUnread True, if the topic is marked as unread.
  * @property unreadCount Number of unread messages in the chat.

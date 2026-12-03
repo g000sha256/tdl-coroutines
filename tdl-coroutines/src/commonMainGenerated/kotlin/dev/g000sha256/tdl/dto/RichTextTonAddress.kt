@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * An address in the TON blockchain.
+ * An address on the TON blockchain.
  *
  * @property text Text.
  * @property address The address.

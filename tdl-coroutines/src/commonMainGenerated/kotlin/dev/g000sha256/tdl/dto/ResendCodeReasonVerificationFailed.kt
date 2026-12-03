@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The code is re-sent, because device verification has failed.
+ * The code is re-sent because device verification has failed.
  *
  * @property errorMessage Cause of the verification failure, for example, &quot;PLAY&#95;SERVICES&#95;NOT&#95;AVAILABLE&quot;, &quot;APNS&#95;RECEIVE&#95;TIMEOUT&quot;, or &quot;APNS&#95;INIT&#95;FAILED&quot;.
  */

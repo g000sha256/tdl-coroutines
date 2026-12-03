@@ -26,7 +26,7 @@ import kotlin.String
 /**
  * Contains a list of chat revenue transactions.
  *
- * @property gramAmount The amount of owned TON Grams; in the smallest units of the cryptocurrency.
+ * @property gramAmount The owned amount, in the smallest units of TON Grams.
  * @property transactions List of transactions.
  * @property nextOffset The offset for the next request. If empty, then there are no more results.
  */

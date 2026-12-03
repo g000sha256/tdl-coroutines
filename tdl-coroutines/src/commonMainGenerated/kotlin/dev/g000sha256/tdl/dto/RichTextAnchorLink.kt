@@ -25,7 +25,7 @@ import kotlin.String
  * A link to an anchor on the same page.
  *
  * @property text The link text.
- * @property anchorName The anchor name. If the name is empty, the link must bring back to top.
+ * @property anchorName The anchor name. If the name is empty, the link must bring back to the top.
  * @property url An HTTP URL that opens the anchor.
  */
 public class RichTextAnchorLink public constructor(

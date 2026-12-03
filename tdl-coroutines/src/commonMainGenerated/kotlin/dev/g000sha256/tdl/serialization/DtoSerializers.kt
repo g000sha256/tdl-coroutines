@@ -108,6 +108,9 @@ import dev.g000sha256.tdl.dto.Birthdate
 import dev.g000sha256.tdl.dto.BlockListMain
 import dev.g000sha256.tdl.dto.BlockListStories
 import dev.g000sha256.tdl.dto.BotAccessSettings
+import dev.g000sha256.tdl.dto.BotCallbackQueryModeAuto
+import dev.g000sha256.tdl.dto.BotCallbackQueryModeDefault
+import dev.g000sha256.tdl.dto.BotCallbackQueryModeInline
 import dev.g000sha256.tdl.dto.BotCommand
 import dev.g000sha256.tdl.dto.BotCommandScopeAllChatAdministrators
 import dev.g000sha256.tdl.dto.BotCommandScopeAllGroupChats
@@ -122,6 +125,21 @@ import dev.g000sha256.tdl.dto.BotMediaPreview
 import dev.g000sha256.tdl.dto.BotMediaPreviewInfo
 import dev.g000sha256.tdl.dto.BotMediaPreviews
 import dev.g000sha256.tdl.dto.BotMenuButton
+import dev.g000sha256.tdl.dto.BotSettingAllowsUsersToCreateTopics
+import dev.g000sha256.tdl.dto.BotSettingCallbackQueryMode
+import dev.g000sha256.tdl.dto.BotSettingCanCommunicateWithBots
+import dev.g000sha256.tdl.dto.BotSettingCanConnectToBusiness
+import dev.g000sha256.tdl.dto.BotSettingCanJoinGroups
+import dev.g000sha256.tdl.dto.BotSettingCanManageBots
+import dev.g000sha256.tdl.dto.BotSettingCanReadAllGroupMessages
+import dev.g000sha256.tdl.dto.BotSettingHasTopicSidebar
+import dev.g000sha256.tdl.dto.BotSettingHasTopics
+import dev.g000sha256.tdl.dto.BotSettingInlineFeedback
+import dev.g000sha256.tdl.dto.BotSettingInlineQueryPlaceholder
+import dev.g000sha256.tdl.dto.BotSettingIsGuard
+import dev.g000sha256.tdl.dto.BotSettingIsInline
+import dev.g000sha256.tdl.dto.BotSettingNeedLocation
+import dev.g000sha256.tdl.dto.BotSettingSupportsGuestQueries
 import dev.g000sha256.tdl.dto.BotVerification
 import dev.g000sha256.tdl.dto.BotVerificationParameters
 import dev.g000sha256.tdl.dto.BotWriteAccessAllowReasonAcceptedRequest
@@ -222,6 +240,7 @@ import dev.g000sha256.tdl.dto.CanTransferOwnershipResultPasswordTooFresh
 import dev.g000sha256.tdl.dto.CanTransferOwnershipResultSessionTooFresh
 import dev.g000sha256.tdl.dto.Chat
 import dev.g000sha256.tdl.dto.ChatActionBarAddContact
+import dev.g000sha256.tdl.dto.ChatActionBarBotInvite
 import dev.g000sha256.tdl.dto.ChatActionBarInviteMembers
 import dev.g000sha256.tdl.dto.ChatActionBarJoinRequest
 import dev.g000sha256.tdl.dto.ChatActionBarReportAddBlock
@@ -361,6 +380,7 @@ import dev.g000sha256.tdl.dto.ChatMembersFilterContacts
 import dev.g000sha256.tdl.dto.ChatMembersFilterMembers
 import dev.g000sha256.tdl.dto.ChatMembersFilterMention
 import dev.g000sha256.tdl.dto.ChatMembersFilterRestricted
+import dev.g000sha256.tdl.dto.ChatMessageCounts
 import dev.g000sha256.tdl.dto.ChatMessageSender
 import dev.g000sha256.tdl.dto.ChatMessageSenders
 import dev.g000sha256.tdl.dto.ChatNotificationSettings
@@ -592,6 +612,16 @@ import dev.g000sha256.tdl.dto.GiftForResale
 import dev.g000sha256.tdl.dto.GiftForResaleOrderNumber
 import dev.g000sha256.tdl.dto.GiftForResaleOrderPrice
 import dev.g000sha256.tdl.dto.GiftForResaleOrderPriceChangeDate
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferStateAccepted
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferStateCanceled
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferStateCanceling
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferStateDeclined
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferStateExpired
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferStatePending
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferStateSettled
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferTransaction
+import dev.g000sha256.tdl.dto.GiftOnChainSaleTransactionFixedPrice
+import dev.g000sha256.tdl.dto.GiftOnChainSaleTransactionFragment
 import dev.g000sha256.tdl.dto.GiftPurchaseLimits
 import dev.g000sha256.tdl.dto.GiftPurchaseOfferStateAccepted
 import dev.g000sha256.tdl.dto.GiftPurchaseOfferStatePending
@@ -837,6 +867,7 @@ import dev.g000sha256.tdl.dto.InternalLinkTypeAttachmentMenuBot
 import dev.g000sha256.tdl.dto.InternalLinkTypeAuthenticationCode
 import dev.g000sha256.tdl.dto.InternalLinkTypeBackground
 import dev.g000sha256.tdl.dto.InternalLinkTypeBotAddToChannel
+import dev.g000sha256.tdl.dto.InternalLinkTypeBotInvite
 import dev.g000sha256.tdl.dto.InternalLinkTypeBotStart
 import dev.g000sha256.tdl.dto.InternalLinkTypeBotStartInGroup
 import dev.g000sha256.tdl.dto.InternalLinkTypeBusinessChat
@@ -935,6 +966,7 @@ import dev.g000sha256.tdl.dto.LinkPreviewTypeApp
 import dev.g000sha256.tdl.dto.LinkPreviewTypeArticle
 import dev.g000sha256.tdl.dto.LinkPreviewTypeAudio
 import dev.g000sha256.tdl.dto.LinkPreviewTypeBackground
+import dev.g000sha256.tdl.dto.LinkPreviewTypeBotInvite
 import dev.g000sha256.tdl.dto.LinkPreviewTypeChannelBoost
 import dev.g000sha256.tdl.dto.LinkPreviewTypeChat
 import dev.g000sha256.tdl.dto.LinkPreviewTypeDirectMessagesChat
@@ -994,6 +1026,7 @@ import dev.g000sha256.tdl.dto.MessageAnimation
 import dev.g000sha256.tdl.dto.MessageAudio
 import dev.g000sha256.tdl.dto.MessageAutoDeleteTime
 import dev.g000sha256.tdl.dto.MessageBasicGroupChatCreate
+import dev.g000sha256.tdl.dto.MessageBotInvite
 import dev.g000sha256.tdl.dto.MessageBotWriteAccessAllowed
 import dev.g000sha256.tdl.dto.MessageCalendar
 import dev.g000sha256.tdl.dto.MessageCalendarDay
@@ -1145,6 +1178,7 @@ import dev.g000sha256.tdl.dto.MessageTopicThread
 import dev.g000sha256.tdl.dto.MessageUnpaidMessagesAllowedByLink
 import dev.g000sha256.tdl.dto.MessageUnsupported
 import dev.g000sha256.tdl.dto.MessageUpgradedGift
+import dev.g000sha256.tdl.dto.MessageUpgradedGiftOnChainPurchaseOffer
 import dev.g000sha256.tdl.dto.MessageUpgradedGiftPurchaseOffer
 import dev.g000sha256.tdl.dto.MessageUpgradedGiftPurchaseOfferRejected
 import dev.g000sha256.tdl.dto.MessageUsersShared
@@ -1678,6 +1712,8 @@ import dev.g000sha256.tdl.dto.SharedChat
 import dev.g000sha256.tdl.dto.SharedUser
 import dev.g000sha256.tdl.dto.ShippingOption
 import dev.g000sha256.tdl.dto.SpeechRecognitionLanguages
+import dev.g000sha256.tdl.dto.SpeechRecognitionModel
+import dev.g000sha256.tdl.dto.SpeechRecognitionModels
 import dev.g000sha256.tdl.dto.SpeechRecognitionResultError
 import dev.g000sha256.tdl.dto.SpeechRecognitionResultPending
 import dev.g000sha256.tdl.dto.SpeechRecognitionResultText
@@ -1882,6 +1918,7 @@ import dev.g000sha256.tdl.dto.TestVectorIntObject
 import dev.g000sha256.tdl.dto.TestVectorString
 import dev.g000sha256.tdl.dto.TestVectorStringObject
 import dev.g000sha256.tdl.dto.Text
+import dev.g000sha256.tdl.dto.TextCompositionParameters
 import dev.g000sha256.tdl.dto.TextCompositionStyle
 import dev.g000sha256.tdl.dto.TextCompositionStyleExample
 import dev.g000sha256.tdl.dto.TextEntities
@@ -1954,6 +1991,7 @@ import dev.g000sha256.tdl.dto.TonConnectSessions
 import dev.g000sha256.tdl.dto.TonNft
 import dev.g000sha256.tdl.dto.TonNftAttribute
 import dev.g000sha256.tdl.dto.TonNfts
+import dev.g000sha256.tdl.dto.TonSmartContractInitialState
 import dev.g000sha256.tdl.dto.TonTransaction
 import dev.g000sha256.tdl.dto.TonTransactionTypeFragmentDeposit
 import dev.g000sha256.tdl.dto.TonTransactionTypeFragmentWithdrawal
@@ -1968,6 +2006,7 @@ import dev.g000sha256.tdl.dto.TonTransactions
 import dev.g000sha256.tdl.dto.TonWalletCard
 import dev.g000sha256.tdl.dto.TonWalletCardSticker
 import dev.g000sha256.tdl.dto.TonWalletGaslessTransfersInfo
+import dev.g000sha256.tdl.dto.TonWalletMessage
 import dev.g000sha256.tdl.dto.TonWalletOwnershipProof
 import dev.g000sha256.tdl.dto.TonWalletOwnershipProofChallenge
 import dev.g000sha256.tdl.dto.TonWalletSecretPhrase
@@ -1978,6 +2017,15 @@ import dev.g000sha256.tdl.dto.TonWalletTransactionStateSucceeded
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeKeyChange
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeNftTransfer
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeOnRampDeposit
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftDelisting
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftListing
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftOfferAcceptance
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftOfferCancellation
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftOfferCreation
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftOfferDecline
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftOfferExpiration
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftPurchase
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftSale
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftTransfer
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTransfer
 import dev.g000sha256.tdl.dto.TonWalletTransactions
@@ -2054,6 +2102,7 @@ import dev.g000sha256.tdl.dto.UpdateChatReadOutbox
 import dev.g000sha256.tdl.dto.UpdateChatRemovedFromList
 import dev.g000sha256.tdl.dto.UpdateChatReplyMarkup
 import dev.g000sha256.tdl.dto.UpdateChatRevenueAmount
+import dev.g000sha256.tdl.dto.UpdateChatTextCompositionParameters
 import dev.g000sha256.tdl.dto.UpdateChatTheme
 import dev.g000sha256.tdl.dto.UpdateChatTitle
 import dev.g000sha256.tdl.dto.UpdateChatUnreadMentionCount
@@ -2221,6 +2270,8 @@ import dev.g000sha256.tdl.dto.UpgradedGiftModelCount
 import dev.g000sha256.tdl.dto.UpgradedGiftOriginBlockchain
 import dev.g000sha256.tdl.dto.UpgradedGiftOriginCraft
 import dev.g000sha256.tdl.dto.UpgradedGiftOriginOffer
+import dev.g000sha256.tdl.dto.UpgradedGiftOriginOnChainOffer
+import dev.g000sha256.tdl.dto.UpgradedGiftOriginOnChainResale
 import dev.g000sha256.tdl.dto.UpgradedGiftOriginPrepaidUpgrade
 import dev.g000sha256.tdl.dto.UpgradedGiftOriginResale
 import dev.g000sha256.tdl.dto.UpgradedGiftOriginTransfer
@@ -2595,6 +2646,16 @@ internal fun serialize(dto: TextCompositionStyle): JsonElement {
         put(key = "prompt", string = dto.prompt)
         put(key = "creator_user_id", long = dto.creatorUserId)
         put(key = "english_example", value = dto.englishExample) { data -> serialize(dto = data) }
+    }
+}
+
+internal fun serialize(dto: TextCompositionParameters): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "textCompositionParameters")
+        put(key = "translate_to_language_code", string = dto.translateToLanguageCode)
+        put(key = "style_name", string = dto.styleName)
+        put(key = "add_emojis", boolean = dto.addEmojis)
+        put(key = "fix_text", boolean = dto.fixText)
     }
 }
 
@@ -3560,6 +3621,129 @@ internal fun serialize(dto: BotAccessSettings): JsonElement {
     }
 }
 
+internal fun serialize(dto: BotCallbackQueryModeDefault): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botCallbackQueryModeDefault")
+    }
+}
+
+internal fun serialize(dto: BotCallbackQueryModeAuto): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botCallbackQueryModeAuto")
+    }
+}
+
+internal fun serialize(dto: BotCallbackQueryModeInline): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botCallbackQueryModeInline")
+    }
+}
+
+internal fun serialize(dto: BotSettingIsInline): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botSettingIsInline")
+        put(key = "is_inline", boolean = dto.isInline)
+    }
+}
+
+internal fun serialize(dto: BotSettingInlineQueryPlaceholder): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botSettingInlineQueryPlaceholder")
+        put(key = "placeholder", string = dto.placeholder)
+    }
+}
+
+internal fun serialize(dto: BotSettingNeedLocation): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botSettingNeedLocation")
+        put(key = "need_location", boolean = dto.needLocation)
+    }
+}
+
+internal fun serialize(dto: BotSettingInlineFeedback): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botSettingInlineFeedback")
+        put(key = "share_denominator", int = dto.shareDenominator)
+    }
+}
+
+internal fun serialize(dto: BotSettingCanJoinGroups): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botSettingCanJoinGroups")
+        put(key = "can_join_groups", boolean = dto.canJoinGroups)
+    }
+}
+
+internal fun serialize(dto: BotSettingCanReadAllGroupMessages): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botSettingCanReadAllGroupMessages")
+        put(key = "can_read_all_group_messages", boolean = dto.canReadAllGroupMessages)
+    }
+}
+
+internal fun serialize(dto: BotSettingCanConnectToBusiness): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botSettingCanConnectToBusiness")
+        put(key = "can_connect_to_business", boolean = dto.canConnectToBusiness)
+    }
+}
+
+internal fun serialize(dto: BotSettingCanManageBots): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botSettingCanManageBots")
+        put(key = "can_manage_bots", boolean = dto.canManageBots)
+    }
+}
+
+internal fun serialize(dto: BotSettingSupportsGuestQueries): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botSettingSupportsGuestQueries")
+        put(key = "supports_guest_queries", boolean = dto.supportsGuestQueries)
+    }
+}
+
+internal fun serialize(dto: BotSettingIsGuard): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botSettingIsGuard")
+        put(key = "is_guard", boolean = dto.isGuard)
+    }
+}
+
+internal fun serialize(dto: BotSettingHasTopics): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botSettingHasTopics")
+        put(key = "has_topics", boolean = dto.hasTopics)
+    }
+}
+
+internal fun serialize(dto: BotSettingAllowsUsersToCreateTopics): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botSettingAllowsUsersToCreateTopics")
+        put(key = "allows_users_to_create_topics", boolean = dto.allowsUsersToCreateTopics)
+    }
+}
+
+internal fun serialize(dto: BotSettingHasTopicSidebar): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botSettingHasTopicSidebar")
+        put(key = "has_topic_sidebar", boolean = dto.hasTopicSidebar)
+    }
+}
+
+internal fun serialize(dto: BotSettingCanCommunicateWithBots): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botSettingCanCommunicateWithBots")
+        put(key = "can_communicate_with_bots", boolean = dto.canCommunicateWithBots)
+    }
+}
+
+internal fun serialize(dto: BotSettingCallbackQueryMode): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "botSettingCallbackQueryMode")
+        put(key = "mode", value = dto.mode) { data -> serialize(dto = data) }
+    }
+}
+
 internal fun serialize(dto: BotVerificationParameters): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "botVerificationParameters")
@@ -4047,6 +4231,52 @@ internal fun serialize(dto: GiftPurchaseOfferStateRejected): JsonElement {
     }
 }
 
+internal fun serialize(dto: GiftOnChainPurchaseOfferStatePending): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "giftOnChainPurchaseOfferStatePending")
+    }
+}
+
+internal fun serialize(dto: GiftOnChainPurchaseOfferStateSettled): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "giftOnChainPurchaseOfferStateSettled")
+    }
+}
+
+internal fun serialize(dto: GiftOnChainPurchaseOfferStateAccepted): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "giftOnChainPurchaseOfferStateAccepted")
+    }
+}
+
+internal fun serialize(dto: GiftOnChainPurchaseOfferStateCanceling): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "giftOnChainPurchaseOfferStateCanceling")
+    }
+}
+
+internal fun serialize(dto: GiftOnChainPurchaseOfferStateDeclined): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "giftOnChainPurchaseOfferStateDeclined")
+        put(key = "refund_amount", long = dto.refundAmount)
+    }
+}
+
+internal fun serialize(dto: GiftOnChainPurchaseOfferStateCanceled): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "giftOnChainPurchaseOfferStateCanceled")
+        put(key = "refund_amount", long = dto.refundAmount)
+        put(key = "fine_amount", long = dto.fineAmount)
+    }
+}
+
+internal fun serialize(dto: GiftOnChainPurchaseOfferStateExpired): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "giftOnChainPurchaseOfferStateExpired")
+        put(key = "refund_amount", long = dto.refundAmount)
+    }
+}
+
 internal fun serialize(dto: SuggestedPostPriceStar): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "suggestedPostPriceStar")
@@ -4452,7 +4682,10 @@ internal fun serialize(dto: GiftResaleParameters): JsonElement {
         put(key = "@type", string = "giftResaleParameters")
         put(key = "star_count", long = dto.starCount)
         put(key = "gram_cent_count", long = dto.gramCentCount)
+        put(key = "gram_amount", long = dto.gramAmount)
         put(key = "gram_only", boolean = dto.gramOnly)
+        put(key = "is_fixed_on_chain", boolean = dto.isFixedOnChain)
+        put(key = "can_be_managed", boolean = dto.canBeManaged)
     }
 }
 
@@ -4528,6 +4761,20 @@ internal fun serialize(dto: UpgradedGiftOriginOffer): JsonElement {
 internal fun serialize(dto: UpgradedGiftOriginCraft): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "upgradedGiftOriginCraft")
+    }
+}
+
+internal fun serialize(dto: UpgradedGiftOriginOnChainResale): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "upgradedGiftOriginOnChainResale")
+        put(key = "gram_amount", long = dto.gramAmount)
+    }
+}
+
+internal fun serialize(dto: UpgradedGiftOriginOnChainOffer): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "upgradedGiftOriginOnChainOffer")
+        put(key = "gram_amount", long = dto.gramAmount)
     }
 }
 
@@ -4674,8 +4921,11 @@ internal fun serialize(dto: UpgradedGift): JsonElement {
         put(key = "backdrop", value = dto.backdrop) { data -> serialize(dto = data) }
         put(key = "original_details", value = dto.originalDetails) { data -> serialize(dto = data) }
         put(key = "colors", value = dto.colors) { data -> serialize(dto = data) }
+        put(key = "uses_on_chain_resale", boolean = dto.usesOnChainResale)
         put(key = "resale_parameters", value = dto.resaleParameters) { data -> serialize(dto = data) }
+        put(key = "fee_basis_points", int = dto.feeBasisPoints)
         put(key = "can_send_purchase_offer", boolean = dto.canSendPurchaseOffer)
+        put(key = "min_on_chain_purchase_offer_gram_amount", long = dto.minOnChainPurchaseOfferGramAmount)
         put(key = "craft_probability_per_mille", int = dto.craftProbabilityPerMille)
         put(key = "value_currency", string = dto.valueCurrency)
         put(key = "value_amount", long = dto.valueAmount)
@@ -4695,7 +4945,7 @@ internal fun serialize(dto: UpgradedGiftValueInfo): JsonElement {
         put(key = "last_sale_date", int = dto.lastSaleDate)
         put(key = "last_sale_price", long = dto.lastSalePrice)
         put(key = "is_last_sale_on_fragment", boolean = dto.isLastSaleOnFragment)
-        put(key = "minimum_price", long = dto.minimumPrice)
+        put(key = "min_price", long = dto.minPrice)
         put(key = "average_sale_price", long = dto.averageSalePrice)
         put(key = "telegram_listed_gift_count", int = dto.telegramListedGiftCount)
         put(key = "fragment_listed_gift_count", int = dto.fragmentListedGiftCount)
@@ -4712,6 +4962,58 @@ internal fun serialize(dto: UpgradedGiftDepositInfo): JsonElement {
     }
 }
 
+internal fun serialize(dto: TonSmartContractInitialState): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "tonSmartContractInitialState")
+        put(key = "code", bytes = dto.code)
+        put(key = "data", bytes = dto.data)
+    }
+}
+
+internal fun serialize(dto: TonWalletMessage): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "tonWalletMessage")
+        put(key = "destination_address", string = dto.destinationAddress)
+        put(key = "gram_amount", long = dto.gramAmount)
+        put(key = "send_mode", int = dto.sendMode)
+        put(key = "body", bytes = dto.body)
+        put(key = "initial_state", value = dto.initialState) { data -> serialize(dto = data) }
+    }
+}
+
+internal fun serialize(dto: GiftOnChainPurchaseOfferTransaction): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "giftOnChainPurchaseOfferTransaction")
+        put(key = "offer_address", string = dto.offerAddress)
+        put(key = "expiration_date", int = dto.expirationDate)
+        put(key = "message", value = dto.message) { data -> serialize(dto = data) }
+        put(key = "gasless_message", value = dto.gaslessMessage) { data -> serialize(dto = data) }
+        put(key = "rent_budget_amount", long = dto.rentBudgetAmount)
+        put(key = "execution_allowance_amount", long = dto.executionAllowanceAmount)
+        put(key = "forward_amount", long = dto.forwardAmount)
+        put(key = "fine_amount", long = dto.fineAmount)
+    }
+}
+
+internal fun serialize(dto: GiftOnChainSaleTransactionFragment): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "giftOnChainSaleTransactionFragment")
+        put(key = "nft_address", string = dto.nftAddress)
+        put(key = "payload", bytes = dto.payload)
+        put(key = "gram_amount", long = dto.gramAmount)
+        put(key = "is_gasless_transfer_available", boolean = dto.isGaslessTransferAvailable)
+    }
+}
+
+internal fun serialize(dto: GiftOnChainSaleTransactionFixedPrice): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "giftOnChainSaleTransactionFixedPrice")
+        put(key = "sale_address", string = dto.saleAddress)
+        put(key = "messages", objects = dto.messages) { data -> serialize(dto = data) }
+        put(key = "gasless_messages", objects = dto.gaslessMessages) { data -> serialize(dto = data) }
+    }
+}
+
 internal fun serialize(dto: UpgradeGiftResult): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "upgradeGiftResult")
@@ -4723,7 +5025,7 @@ internal fun serialize(dto: UpgradeGiftResult): JsonElement {
         put(key = "drop_original_details_star_count", long = dto.dropOriginalDetailsStarCount)
         put(key = "next_transfer_date", int = dto.nextTransferDate)
         put(key = "next_resale_date", int = dto.nextResaleDate)
-        put(key = "export_date", int = dto.exportDate)
+        put(key = "mint_date", int = dto.mintDate)
     }
 }
 
@@ -4914,7 +5216,7 @@ internal fun serialize(dto: ReceivedGift): JsonElement {
         put(key = "drop_original_details_star_count", long = dto.dropOriginalDetailsStarCount)
         put(key = "next_transfer_date", int = dto.nextTransferDate)
         put(key = "next_resale_date", int = dto.nextResaleDate)
-        put(key = "export_date", int = dto.exportDate)
+        put(key = "mint_date", int = dto.mintDate)
         put(key = "prepaid_upgrade_hash", string = dto.prepaidUpgradeHash)
         put(key = "craft_date", int = dto.craftDate)
     }
@@ -5850,6 +6152,99 @@ internal fun serialize(dto: TonWalletTransactionTypeTelegramGiftTransfer): JsonE
     }
 }
 
+internal fun serialize(dto: TonWalletTransactionTypeTelegramGiftPurchase): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "tonWalletTransactionTypeTelegramGiftPurchase")
+        put(key = "nft", value = dto.nft) { data -> serialize(dto = data) }
+        put(key = "amount", long = dto.amount)
+    }
+}
+
+internal fun serialize(dto: TonWalletTransactionTypeTelegramGiftSale): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "tonWalletTransactionTypeTelegramGiftSale")
+        put(key = "nft", value = dto.nft) { data -> serialize(dto = data) }
+        put(key = "amount", long = dto.amount)
+    }
+}
+
+internal fun serialize(dto: TonWalletTransactionTypeTelegramGiftListing): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "tonWalletTransactionTypeTelegramGiftListing")
+        put(key = "nft", value = dto.nft) { data -> serialize(dto = data) }
+        put(key = "old_price", long = dto.oldPrice)
+        put(key = "price", long = dto.price)
+        put(key = "amount", long = dto.amount)
+    }
+}
+
+internal fun serialize(dto: TonWalletTransactionTypeTelegramGiftDelisting): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "tonWalletTransactionTypeTelegramGiftDelisting")
+        put(key = "nft", value = dto.nft) { data -> serialize(dto = data) }
+        put(key = "amount", long = dto.amount)
+    }
+}
+
+internal fun serialize(dto: TonWalletTransactionTypeTelegramGiftOfferCreation): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "tonWalletTransactionTypeTelegramGiftOfferCreation")
+        put(key = "nft", value = dto.nft) { data -> serialize(dto = data) }
+        put(key = "offer_address", string = dto.offerAddress)
+        put(key = "counterparty_address", string = dto.counterpartyAddress)
+        put(key = "price", long = dto.price)
+        put(key = "amount", long = dto.amount)
+        put(key = "service_fee_amount", long = dto.serviceFeeAmount)
+        put(key = "expiration_date", int = dto.expirationDate)
+    }
+}
+
+internal fun serialize(dto: TonWalletTransactionTypeTelegramGiftOfferAcceptance): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "tonWalletTransactionTypeTelegramGiftOfferAcceptance")
+        put(key = "nft", value = dto.nft) { data -> serialize(dto = data) }
+        put(key = "is_buyer", boolean = dto.isBuyer)
+        put(key = "offer_address", string = dto.offerAddress)
+        put(key = "counterparty_address", string = dto.counterpartyAddress)
+        put(key = "price", long = dto.price)
+        put(key = "service_fee_amount", long = dto.serviceFeeAmount)
+    }
+}
+
+internal fun serialize(dto: TonWalletTransactionTypeTelegramGiftOfferCancellation): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "tonWalletTransactionTypeTelegramGiftOfferCancellation")
+        put(key = "nft", value = dto.nft) { data -> serialize(dto = data) }
+        put(key = "offer_address", string = dto.offerAddress)
+        put(key = "counterparty_address", string = dto.counterpartyAddress)
+        put(key = "price", long = dto.price)
+        put(key = "refund_amount", long = dto.refundAmount)
+        put(key = "fine_amount", long = dto.fineAmount)
+    }
+}
+
+internal fun serialize(dto: TonWalletTransactionTypeTelegramGiftOfferDecline): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "tonWalletTransactionTypeTelegramGiftOfferDecline")
+        put(key = "nft", value = dto.nft) { data -> serialize(dto = data) }
+        put(key = "offer_address", string = dto.offerAddress)
+        put(key = "counterparty_address", string = dto.counterpartyAddress)
+        put(key = "price", long = dto.price)
+        put(key = "refund_amount", long = dto.refundAmount)
+    }
+}
+
+internal fun serialize(dto: TonWalletTransactionTypeTelegramGiftOfferExpiration): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "tonWalletTransactionTypeTelegramGiftOfferExpiration")
+        put(key = "nft", value = dto.nft) { data -> serialize(dto = data) }
+        put(key = "offer_address", string = dto.offerAddress)
+        put(key = "counterparty_address", string = dto.counterpartyAddress)
+        put(key = "price", long = dto.price)
+        put(key = "refund_amount", long = dto.refundAmount)
+    }
+}
+
 internal fun serialize(dto: TonWalletTransactionTypeKeyChange): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "tonWalletTransactionTypeKeyChange")
@@ -5865,6 +6260,7 @@ internal fun serialize(dto: TonWalletTransaction): JsonElement {
         put(key = "peer_domain", string = dto.peerDomain)
         put(key = "date", int = dto.date)
         put(key = "fee_amount", long = dto.feeAmount)
+        put(key = "is_suspected_spam", boolean = dto.isSuspectedSpam)
         put(key = "state", value = dto.state) { data -> serialize(dto = data) }
         put(key = "type", value = dto.type) { data -> serialize(dto = data) }
     }
@@ -7636,6 +8032,13 @@ internal fun serialize(dto: MessageCalendar): JsonElement {
     }
 }
 
+internal fun serialize(dto: ChatMessageCounts): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "chatMessageCounts")
+        put(key = "counts", ints = dto.counts)
+    }
+}
+
 internal fun serialize(dto: BusinessMessage): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "businessMessage")
@@ -8185,6 +8588,7 @@ internal fun serialize(dto: Chat): JsonElement {
         put(key = "pending_join_requests", value = dto.pendingJoinRequests) { data -> serialize(dto = data) }
         put(key = "reply_markup_message_id", long = dto.replyMarkupMessageId)
         put(key = "draft_message", value = dto.draftMessage) { data -> serialize(dto = data) }
+        put(key = "text_composition_parameters", value = dto.textCompositionParameters) { data -> serialize(dto = data) }
         put(key = "client_data", string = dto.clientData)
     }
 }
@@ -8283,6 +8687,15 @@ internal fun serialize(dto: ChatActionBarJoinRequest): JsonElement {
         put(key = "title", string = dto.title)
         put(key = "is_channel", boolean = dto.isChannel)
         put(key = "request_date", int = dto.requestDate)
+    }
+}
+
+internal fun serialize(dto: ChatActionBarBotInvite): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "chatActionBarBotInvite")
+        put(key = "can_unarchive", boolean = dto.canUnarchive)
+        put(key = "inviter_user_id", long = dto.inviterUserId)
+        put(key = "owner_user_id", long = dto.ownerUserId)
     }
 }
 
@@ -9281,7 +9694,7 @@ internal fun serialize(dto: PageBlockBlockQuote): JsonElement {
 internal fun serialize(dto: PageBlockExpandableBlockQuote): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "pageBlockExpandableBlockQuote")
-        put(key = "text", value = dto.text) { data -> serialize(dto = data) }
+        put(key = "blocks", objects = dto.blocks) { data -> serialize(dto = data) }
         put(key = "credit", value = dto.credit) { data -> serialize(dto = data) }
     }
 }
@@ -9528,6 +9941,12 @@ internal fun serialize(dto: LinkPreviewTypeBackground): JsonElement {
         put(key = "@type", string = "linkPreviewTypeBackground")
         put(key = "document", value = dto.document) { data -> serialize(dto = data) }
         put(key = "background_type", value = dto.backgroundType) { data -> serialize(dto = data) }
+    }
+}
+
+internal fun serialize(dto: LinkPreviewTypeBotInvite): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "linkPreviewTypeBotInvite")
     }
 }
 
@@ -11347,6 +11766,13 @@ internal fun serialize(dto: MessageManagedBotCreated): JsonElement {
     }
 }
 
+internal fun serialize(dto: MessageBotInvite): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "messageBotInvite")
+        put(key = "inviter_user_id", long = dto.inviterUserId)
+    }
+}
+
 internal fun serialize(dto: MessagePaymentSuccessful): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "messagePaymentSuccessful")
@@ -11514,6 +11940,7 @@ internal fun serialize(dto: MessageTonWalletTransfer): JsonElement {
         put(key = "amount", long = dto.amount)
         put(key = "comment", string = dto.comment)
         put(key = "is_comment_encrypted", boolean = dto.isCommentEncrypted)
+        put(key = "on_ramp_provider_name", string = dto.onRampProviderName)
     }
 }
 
@@ -11571,7 +11998,7 @@ internal fun serialize(dto: MessageUpgradedGift): JsonElement {
         put(key = "drop_original_details_star_count", long = dto.dropOriginalDetailsStarCount)
         put(key = "next_transfer_date", int = dto.nextTransferDate)
         put(key = "next_resale_date", int = dto.nextResaleDate)
-        put(key = "export_date", int = dto.exportDate)
+        put(key = "mint_date", int = dto.mintDate)
         put(key = "craft_date", int = dto.craftDate)
     }
 }
@@ -11603,6 +12030,20 @@ internal fun serialize(dto: MessageUpgradedGiftPurchaseOfferRejected): JsonEleme
         put(key = "price", value = dto.price) { data -> serialize(dto = data) }
         put(key = "offer_message_id", long = dto.offerMessageId)
         put(key = "was_expired", boolean = dto.wasExpired)
+    }
+}
+
+internal fun serialize(dto: MessageUpgradedGiftOnChainPurchaseOffer): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "messageUpgradedGiftOnChainPurchaseOffer")
+        put(key = "gift", value = dto.gift) { data -> serialize(dto = data) }
+        put(key = "is_buyer", boolean = dto.isBuyer)
+        put(key = "state", value = dto.state) { data -> serialize(dto = data) }
+        put(key = "offer_address", string = dto.offerAddress)
+        put(key = "gram_amount", long = dto.gramAmount)
+        put(key = "fee_basis_points", int = dto.feeBasisPoints)
+        put(key = "expiration_date", int = dto.expirationDate)
+        put(key = "offer_message_id", long = dto.offerMessageId)
     }
 }
 
@@ -12296,7 +12737,7 @@ internal fun serialize(dto: InputPageBlockBlockQuote): JsonElement {
 internal fun serialize(dto: InputPageBlockExpandableBlockQuote): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "inputPageBlockExpandableBlockQuote")
-        put(key = "text", value = dto.text) { data -> serialize(dto = data) }
+        put(key = "blocks", objects = dto.blocks) { data -> serialize(dto = data) }
         put(key = "credit", value = dto.credit) { data -> serialize(dto = data) }
     }
 }
@@ -14415,6 +14856,24 @@ internal fun serialize(dto: SpeechRecognitionLanguages): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "speechRecognitionLanguages")
         put(key = "language_codes", strings = dto.languageCodes)
+    }
+}
+
+internal fun serialize(dto: SpeechRecognitionModel): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "speechRecognitionModel")
+        put(key = "document", value = dto.document) { data -> serialize(dto = data) }
+        put(key = "language_codes", strings = dto.languageCodes)
+        put(key = "version", int = dto.version)
+    }
+}
+
+internal fun serialize(dto: SpeechRecognitionModels): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "speechRecognitionModels")
+        put(key = "models", objects = dto.models) { data -> serialize(dto = data) }
+        put(key = "language_detection_model", value = dto.languageDetectionModel) { data -> serialize(dto = data) }
+        put(key = "voice_activity_detection_model", value = dto.voiceActivityDetectionModel) { data -> serialize(dto = data) }
     }
 }
 
@@ -17833,6 +18292,13 @@ internal fun serialize(dto: InternalLinkTypeBotAddToChannel): JsonElement {
     }
 }
 
+internal fun serialize(dto: InternalLinkTypeBotInvite): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "internalLinkTypeBotInvite")
+        put(key = "bot_username", string = dto.botUsername)
+    }
+}
+
 internal fun serialize(dto: InternalLinkTypeBotStart): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "internalLinkTypeBotStart")
@@ -19776,6 +20242,14 @@ internal fun serialize(dto: UpdateChatDraftMessage): JsonElement {
         put(key = "chat_id", long = dto.chatId)
         put(key = "draft_message", value = dto.draftMessage) { data -> serialize(dto = data) }
         put(key = "positions", objects = dto.positions) { data -> serialize(dto = data) }
+    }
+}
+
+internal fun serialize(dto: UpdateChatTextCompositionParameters): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "updateChatTextCompositionParameters")
+        put(key = "chat_id", long = dto.chatId)
+        put(key = "text_composition_parameters", value = dto.textCompositionParameters) { data -> serialize(dto = data) }
     }
 }
 

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * A new incoming shipping query; for bots only. Only for invoices with flexible price.
+ * A new incoming shipping query; for bots only. Only for invoices with a flexible price.
  *
  * @property id Unique query identifier.
  * @property senderUserId Identifier of the user who sent the query.

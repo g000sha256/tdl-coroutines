@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The monthly limit for the number of posted stories exceeded. The user needs to buy Telegram Premium or wait specified time.
+ * The monthly limit for the number of posted stories was exceeded. The user needs to buy Telegram Premium or wait for the specified time.
  *
  * @property retryAfter Time left before the user can post the next story, in seconds.
  */

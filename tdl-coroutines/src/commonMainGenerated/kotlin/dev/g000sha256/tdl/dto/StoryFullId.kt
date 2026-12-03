@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Contains identifier of a story along with identifier of the chat that posted it.
+ * Contains the identifier of a story along with the identifier of the chat that posted it.
  *
  * @property posterChatId Identifier of the chat that posted the story.
  * @property storyId Unique story identifier among stories of the chat.

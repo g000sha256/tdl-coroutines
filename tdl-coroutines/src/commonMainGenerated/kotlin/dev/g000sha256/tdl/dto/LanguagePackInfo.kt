@@ -25,7 +25,7 @@ import kotlin.String
  * Contains information about a language pack.
  *
  * @property id Unique language pack identifier.
- * @property baseLanguagePackId Identifier of a base language pack; may be empty. If a string is missed in the language pack, then it must be fetched from base language pack. Unsupported in custom language packs.
+ * @property baseLanguagePackId Identifier of a base language pack; may be empty. If a string is missing in the language pack, then it must be fetched from the base language pack. Unsupported in custom language packs.
  * @property name Language name.
  * @property nativeName Name of the language in that language.
  * @property pluralCode A language code to be used to apply plural forms. See https://www.unicode.org/cldr/charts/latest/supplemental/language&#95;plural&#95;rules.html for more information.
@@ -36,7 +36,7 @@ import kotlin.String
  * @property totalStringCount Total number of non-deleted strings from the language pack.
  * @property translatedStringCount Total number of translated strings from the language pack.
  * @property localStringCount Total number of non-deleted strings from the language pack available locally.
- * @property translationUrl Link to language translation interface; empty for custom local language packs.
+ * @property translationUrl Link to the language translation interface; empty for custom local language packs.
  */
 public class LanguagePackInfo public constructor(
     public val id: String,

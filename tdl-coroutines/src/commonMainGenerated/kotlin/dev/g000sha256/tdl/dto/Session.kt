@@ -39,7 +39,7 @@ import kotlin.String
  * @property deviceModel Model of the device the application has been run or is running on, as provided by the application.
  * @property platform Operating system the application has been run or is running on, as provided by the application.
  * @property systemVersion Version of the operating system the application has been run or is running on, as provided by the application.
- * @property logInDate Point in time (Unix timestamp) when the user has logged in.
+ * @property logInDate Point in time (Unix timestamp) when the user logged in.
  * @property lastActiveDate Point in time (Unix timestamp) when the session was last used.
  * @property ipAddress IP address from which the session was created, in human-readable format.
  * @property location A human-readable description of the location from which the session was created, based on the IP address.

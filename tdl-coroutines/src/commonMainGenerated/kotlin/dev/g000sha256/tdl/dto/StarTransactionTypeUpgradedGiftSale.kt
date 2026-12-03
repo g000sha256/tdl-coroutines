@@ -27,7 +27,7 @@ import kotlin.String
  *
  * @property userId Identifier of the user who bought the gift.
  * @property gift The gift.
- * @property commissionPerMille The number of Telegram Stars received by the Telegram for each 1000 Telegram Stars received by the seller of the gift.
+ * @property commissionPerMille The number of Telegram Stars received by Telegram for each 1000 Telegram Stars received by the seller of the gift.
  * @property commissionStarAmount The Telegram Star amount that was received by Telegram; can be negative for refunds.
  * @property viaOffer True, if the gift was sold through a purchase offer.
  */

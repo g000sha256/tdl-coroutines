@@ -25,8 +25,8 @@ import kotlin.String
  * Contains properties of a poll option and describes actions that can be done with the option right now.
  *
  * @property canBeDeleted True, if the option can be deleted using deletePollOption.
- * @property canBeReplied True, if the poll option can be replied in the same chat and forum topic using inputMessageReplyToMessage.
- * @property canBeRepliedInAnotherChat True, if the poll option can be replied in another chat or forum topic using inputMessageReplyToExternalMessage.
+ * @property canBeReplied True, if the poll option can be replied to in the same chat and forum topic using inputMessageReplyToMessage.
+ * @property canBeRepliedInAnotherChat True, if the poll option can be replied to in another chat or forum topic using inputMessageReplyToExternalMessage.
  * @property canGetLink True, if a link can be generated for the poll option using getMessageLink.
  */
 public class PollOptionProperties public constructor(

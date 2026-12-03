@@ -17,6 +17,7 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
+import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
@@ -24,11 +25,11 @@ import kotlin.String
 /**
  * An expandable block quote.
  *
- * @property text Quote text.
+ * @property blocks Quote blocks.
  * @property credit Quote credit; pass null if none.
  */
 public class InputPageBlockExpandableBlockQuote public constructor(
-    public val text: RichText,
+    public val blocks: Array<InputPageBlock>,
     public val credit: RichText?,
 ) : InputPageBlock() {
     override fun equals(other: Any?): Boolean {
@@ -42,7 +43,8 @@ public class InputPageBlockExpandableBlockQuote public constructor(
             return false
         }
         other as InputPageBlockExpandableBlockQuote
-        if (other.text != text) {
+        val blocksEquals = other.blocks.contentDeepEquals(blocks)
+        if (!blocksEquals) {
             return false
         }
         return other.credit == credit
@@ -50,7 +52,7 @@ public class InputPageBlockExpandableBlockQuote public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + text.hashCode()
+        hashCode = 31 * hashCode + blocks.contentDeepHashCode()
         hashCode = 31 * hashCode + credit.hashCode()
         return hashCode
     }
@@ -59,8 +61,10 @@ public class InputPageBlockExpandableBlockQuote public constructor(
         return buildString {
             append("InputPageBlockExpandableBlockQuote")
             append("(")
-            append("text=")
-            append(text)
+            append("blocks=")
+            blocks
+                .contentDeepToString()
+                .also { append(it) }
             append(", ")
             append("credit=")
             append(credit)

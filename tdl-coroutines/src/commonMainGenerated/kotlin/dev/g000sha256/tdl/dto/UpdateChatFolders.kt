@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,7 +26,7 @@ import kotlin.String
  * The list of chat folders or a chat folder has changed.
  *
  * @property chatFolders The new list of chat folders.
- * @property mainChatListPosition Position of the main chat list among chat folders, 0-based.
+ * @property mainChatListPosition Position of the main chat list among chat folders; 0-based.
  * @property areTagsEnabled True, if folder tags are enabled.
  */
 public class UpdateChatFolders public constructor(

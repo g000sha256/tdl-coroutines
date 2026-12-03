@@ -29,7 +29,7 @@ import kotlin.String
  * @property performer Performer of the audio file.
  * @property audioUrl The URL of the audio file.
  * @property audioDuration Audio file duration, in seconds.
- * @property replyMarkup The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null.
+ * @property replyMarkup The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null.
  * @property inputMessageContent The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageAudio, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
  */
 public class InputInlineQueryResultAudio public constructor(

@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * Tags used in Saved Messages or a Saved Messages topic have changed.
  *
- * @property savedMessagesTopicId Identifier of Saved Messages topic which tags were changed; 0 if tags for the whole chat have changed.
+ * @property savedMessagesTopicId Identifier of the Saved Messages topic whose tags were changed; 0 if tags for the whole chat have changed.
  * @property tags The new tags.
  */
 public class UpdateSavedMessagesTags public constructor(

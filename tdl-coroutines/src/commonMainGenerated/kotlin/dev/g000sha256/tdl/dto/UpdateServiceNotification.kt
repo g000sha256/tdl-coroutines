@@ -22,9 +22,9 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A service notification from the server was received. Upon receiving this the application must show a popup with the content of the notification.
+ * A service notification from the server was received. Upon receiving this, the application must show a popup with the content of the notification.
  *
- * @property type Notification type. If type begins with &quot;AUTH&#95;KEY&#95;DROP&#95;&quot;, then two buttons &quot;Cancel&quot; and &quot;Log out&quot; must be shown under notification; if user presses the second, all local data must be destroyed using Destroy method.
+ * @property type Notification type. If the type begins with &quot;AUTH&#95;KEY&#95;DROP&#95;&quot;, then two buttons &quot;Cancel&quot; and &quot;Log out&quot; must be shown under the notification; if the user presses the second, all local data must be destroyed using the Destroy method.
  * @property content Notification content.
  */
 public class UpdateServiceNotification public constructor(

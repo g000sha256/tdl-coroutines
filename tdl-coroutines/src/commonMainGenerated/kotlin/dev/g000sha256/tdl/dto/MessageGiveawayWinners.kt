@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,10 +26,10 @@ import kotlin.String
 /**
  * A giveaway with public winners has been completed for the chat.
  *
- * @property boostedChatId Identifier of the supergroup or channel chat, which was automatically boosted by the winners of the giveaway.
+ * @property boostedChatId Identifier of the supergroup or channel chat that was automatically boosted by the winners of the giveaway.
  * @property giveawayMessageId Identifier of the message with the giveaway in the boosted chat.
  * @property additionalChatCount Number of other chats that participated in the giveaway.
- * @property actualWinnersSelectionDate Point in time (Unix timestamp) when the winners were selected. May be bigger than winners selection date specified in parameters of the giveaway.
+ * @property actualWinnersSelectionDate Point in time (Unix timestamp) when the winners were selected. May be later than the winners selection date specified in the parameters of the giveaway.
  * @property onlyNewMembers True, if only new members of the chats were eligible for the giveaway.
  * @property wasRefunded True, if the giveaway was canceled and was fully refunded.
  * @property prize Prize of the giveaway.

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property phoneNumber Phone number of the user.
  * @property firstName First name of the user; 1-64 characters.
  * @property lastName Last name of the user; 0-64 characters.
- * @property vcard Additional data about the user in a form of vCard; 0-2048 bytes in length.
+ * @property vcard Additional data about the user in the form of a vCard; 0-2048 bytes in length.
  * @property userId Identifier of the user, if known; 0 otherwise.
  */
 public class Contact public constructor(

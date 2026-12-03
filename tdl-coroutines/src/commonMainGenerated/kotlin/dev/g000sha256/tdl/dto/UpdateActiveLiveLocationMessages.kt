@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The list of messages with active live location that need to be updated by the application has changed. The list is persistent across application restarts only if the message database is used.
+ * The list of messages with an active live location that need to be updated by the application has changed. The list is persistent across application restarts only if the message database is used.
  *
  * @property messages The list of messages with active live locations.
  */

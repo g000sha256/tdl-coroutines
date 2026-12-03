@@ -27,7 +27,7 @@ import kotlin.String
  *
  * @property length Animation width and height.
  * @property file Information about the animation file.
- * @property mainFrameTimestamp Timestamp of the frame, used as a static chat photo.
+ * @property mainFrameTimestamp Timestamp of the frame used as a static chat photo.
  */
 public class AnimatedChatPhoto public constructor(
     public val length: Int,

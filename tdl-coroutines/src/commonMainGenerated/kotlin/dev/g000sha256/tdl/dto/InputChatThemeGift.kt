@@ -24,7 +24,7 @@ import kotlin.String
 /**
  * A theme based on an upgraded gift.
  *
- * @property name Name of the upgraded gift. A gift can be used only in one chat at a time. When the same gift is used in another chat, theme in the previous chat is reset to default.
+ * @property name Name of the upgraded gift. A gift can be used only in one chat at a time. When the same gift is used in another chat, the theme in the previous chat is reset to the default.
  */
 public class InputChatThemeGift public constructor(
     public val name: String,

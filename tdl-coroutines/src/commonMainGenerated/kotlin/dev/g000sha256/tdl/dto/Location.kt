@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * Describes a location on planet Earth.
  *
- * @property latitude Latitude of the location in degrees; as defined by the sender.
+ * @property latitude Latitude of the location, in degrees; as defined by the sender.
  * @property longitude Longitude of the location, in degrees; as defined by the sender.
  * @property horizontalAccuracy The estimated horizontal accuracy of the location, in meters; as defined by the sender. 0 if unknown.
  */

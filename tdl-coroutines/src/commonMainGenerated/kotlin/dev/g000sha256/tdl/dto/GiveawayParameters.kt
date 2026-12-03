@@ -27,12 +27,12 @@ import kotlin.String
 /**
  * Describes parameters of a giveaway.
  *
- * @property boostedChatId Identifier of the supergroup or channel chat, which will be automatically boosted by the winners of the giveaway for duration of the Telegram Premium subscription, or for the specified time. If the chat is a channel, then canPostMessages administrator right is required in the channel, otherwise, the user must be an administrator in the supergroup.
- * @property additionalChatIds Identifiers of other supergroup or channel chats that must be subscribed by the users to be eligible for the giveaway. There can be up to getOption(&quot;giveaway&#95;additional&#95;chat&#95;count&#95;max&quot;) additional chats.
+ * @property boostedChatId Identifier of the supergroup or channel chat that will be automatically boosted by the winners of the giveaway for the duration of the Telegram Premium subscription, or for the specified time. If the chat is a channel, then canPostMessages administrator right is required in the channel; otherwise, the user must be an administrator in the supergroup.
+ * @property additionalChatIds Identifiers of other supergroup or channel chats to which the users must be subscribed to be eligible for the giveaway. There can be up to getOption(&quot;giveaway&#95;additional&#95;chat&#95;count&#95;max&quot;) additional chats.
  * @property winnersSelectionDate Point in time (Unix timestamp) when the giveaway is expected to be performed; must be 60-getOption(&quot;giveaway&#95;duration&#95;max&quot;) seconds in the future in scheduled giveaways.
  * @property onlyNewMembers True, if only new members of the chats will be eligible for the giveaway.
  * @property hasPublicWinners True, if the list of winners of the giveaway will be available to everyone.
- * @property countryCodes The list of two-letter ISO 3166-1 alpha-2 codes of countries, users from which will be eligible for the giveaway. If empty, then all users can participate in the giveaway. There can be up to getOption(&quot;giveaway&#95;country&#95;count&#95;max&quot;) chosen countries. Users with phone number that was bought at https://fragment.com can participate in any giveaway and the country code &quot;FT&quot; must not be specified in the list.
+ * @property countryCodes The list of two-letter ISO 3166-1 alpha-2 codes of countries whose users will be eligible for the giveaway. If empty, then all users can participate in the giveaway. There can be up to getOption(&quot;giveaway&#95;country&#95;count&#95;max&quot;) chosen countries. Users with a phone number that was bought at https://fragment.com can participate in any giveaway and the country code &quot;FT&quot; must not be specified in the list.
  * @property prizeDescription Additional description of the giveaway prize; 0-128 characters.
  */
 public class GiveawayParameters public constructor(

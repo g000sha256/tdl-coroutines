@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,10 +23,10 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Contains a list of chat members joined a chat via an invite link.
+ * Contains a list of chat members who joined a chat via an invite link.
  *
  * @property totalCount Approximate total number of chat members found.
- * @property members List of chat members, joined a chat via an invite link.
+ * @property members List of chat members who joined a chat via an invite link.
  */
 public class ChatInviteLinkMembers public constructor(
     public val totalCount: Int,

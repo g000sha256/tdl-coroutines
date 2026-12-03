@@ -25,7 +25,7 @@ import kotlin.String
  * A message with a live location.
  *
  * @property location The current location.
- * @property expiresIn Left time for which the location can be updated, in seconds. If 0, then the location can't be updated anymore. The update updateMessageContent is not sent when this field changes.
+ * @property expiresIn Remaining time for which the location can be updated, in seconds. If 0, then the location can't be updated anymore. The update updateMessageContent is not sent when this field changes.
  */
 public class MessageLiveLocation public constructor(
     public val location: LiveLocation,

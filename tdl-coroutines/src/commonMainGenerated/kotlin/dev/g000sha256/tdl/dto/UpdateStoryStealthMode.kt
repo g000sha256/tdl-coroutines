@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,7 +24,7 @@ import kotlin.String
 /**
  * Story stealth mode settings have changed.
  *
- * @property activeUntilDate Point in time (Unix timestamp) until stealth mode is active; 0 if it is disabled.
+ * @property activeUntilDate Point in time (Unix timestamp) until which stealth mode is active; 0 if it is disabled.
  * @property cooldownUntilDate Point in time (Unix timestamp) when stealth mode can be enabled again; 0 if there is no active cooldown.
  */
 public class UpdateStoryStealthMode public constructor(

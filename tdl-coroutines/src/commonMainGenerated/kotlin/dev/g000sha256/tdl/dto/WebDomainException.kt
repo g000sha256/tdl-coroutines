@@ -25,10 +25,10 @@ import kotlin.String
 /**
  * Describes an exception for built-in browser usage.
  *
- * @property url URL for which the exception is done.
+ * @property url URL for which the exception is made.
  * @property domain Domain of the URL. All URLs on the domain and subdomains of the domain are subject to the exception.
  * @property title Title of the website.
- * @property faviconCustomEmojiId Identifier of the custom emoji with favicon of the website; may be 0 if unknown, in which case the first letter of the domain must be used.
+ * @property faviconCustomEmojiId Identifier of the custom emoji with the favicon of the website; may be 0 if unknown, in which case the first letter of the domain must be used.
  */
 public class WebDomainException public constructor(
     public val url: String,

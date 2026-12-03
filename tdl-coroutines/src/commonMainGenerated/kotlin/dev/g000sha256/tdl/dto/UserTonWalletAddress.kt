@@ -27,7 +27,7 @@ import kotlin.String
  * Contains TON wallet address of a user.
  *
  * @property userId Identifier of the user; 0 if unknown.
- * @property walletAddress Address of the user's wallet in the TON blockchain.
+ * @property walletAddress Address of the user's wallet on the TON blockchain.
  * @property publicKey Public key of the user.
  */
 public class UserTonWalletAddress public constructor(

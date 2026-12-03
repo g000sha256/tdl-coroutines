@@ -23,7 +23,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Describes position of a rectangle area on a story media or a TON wallet card.
+ * Describes position of a rectangular area on story media or a TON wallet card.
  *
  * @property xPercentage The abscissa of the rectangle's center, as a percentage of the media or the card width.
  * @property yPercentage The ordinate of the rectangle's center, as a percentage of the media or the card height.

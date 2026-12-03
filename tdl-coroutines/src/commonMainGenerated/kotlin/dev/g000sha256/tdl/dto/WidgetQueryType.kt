@@ -18,6 +18,6 @@ package dev.g000sha256.tdl.dto
 
 /**
  * This class is an abstract base class.
- * Describes type of a widget query.
+ * Describes type of widget query.
  */
 public sealed class WidgetQueryType protected constructor()

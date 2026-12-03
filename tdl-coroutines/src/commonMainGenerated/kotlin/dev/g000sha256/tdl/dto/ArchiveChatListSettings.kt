@@ -22,11 +22,11 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Contains settings for automatic moving of chats to and from the Archive chat lists.
+ * Contains settings for automatic moving of chats to and from the Archive chat list.
  *
  * @property archiveAndMuteNewChatsFromUnknownUsers True, if new chats from non-contacts will be automatically archived and muted. Can be set to true only if the option &quot;can&#95;archive&#95;and&#95;mute&#95;new&#95;chats&#95;from&#95;unknown&#95;users&quot; is true.
  * @property keepUnmutedChatsArchived True, if unmuted chats will be kept in the Archive chat list when they get a new message.
- * @property keepChatsFromFoldersArchived True, if unmuted chats, that are always included or pinned in a folder, will be kept in the Archive chat list when they get a new message. Ignored if keepUnmutedChatsArchived == true.
+ * @property keepChatsFromFoldersArchived True, if unmuted chats that are always included or pinned in a folder will be kept in the Archive chat list when they get a new message. Ignored if keepUnmutedChatsArchived == true.
  */
 public class ArchiveChatListSettings public constructor(
     public val archiveAndMuteNewChatsFromUnknownUsers: Boolean,

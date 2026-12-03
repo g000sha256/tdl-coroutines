@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * A payment has been sent to a bot or a business account.
  *
- * @property invoiceChatId Identifier of the chat, containing the corresponding invoice message.
+ * @property invoiceChatId Identifier of the chat containing the corresponding invoice message.
  * @property invoiceMessageId Identifier of the message with the corresponding invoice; may be 0 or an identifier of a deleted message.
  * @property currency Currency for the price of the product.
  * @property totalAmount Total price for the product, in the smallest units of the currency.

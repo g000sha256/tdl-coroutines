@@ -24,7 +24,7 @@ import kotlin.String
 /**
  * The speech recognition failed.
  *
- * @property error Recognition error. An error with a message &quot;MSG&#95;VOICE&#95;TOO&#95;LONG&quot; is returned when media duration is too big to be recognized.
+ * @property error Recognition error. An error with a message &quot;MSG&#95;VOICE&#95;TOO&#95;LONG&quot; is returned when the media duration is too long to be recognized.
  */
 public class SpeechRecognitionResultError public constructor(
     public val error: Error,

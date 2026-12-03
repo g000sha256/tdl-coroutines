@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,13 +28,13 @@ import kotlin.String
  * @property features The list of features.
  * @property minProfileBackgroundCustomEmojiBoostLevel The minimum boost level required to set custom emoji for profile background.
  * @property minBackgroundCustomEmojiBoostLevel The minimum boost level required to set custom emoji for reply header and link preview background; for channel chats only.
- * @property minEmojiStatusBoostLevel The minimum boost level required to set emoji status.
+ * @property minEmojiStatusBoostLevel The minimum boost level required to set an emoji status.
  * @property minChatThemeBackgroundBoostLevel The minimum boost level required to set a chat theme background as chat background.
- * @property minCustomBackgroundBoostLevel The minimum boost level required to set custom chat background.
- * @property minCustomEmojiStickerSetBoostLevel The minimum boost level required to set custom emoji sticker set for the chat; for supergroup chats only.
- * @property minAutomaticTranslationBoostLevel The minimum boost level allowing to enable automatic translation of messages for non-Premium users; for channel chats only.
- * @property minSpeechRecognitionBoostLevel The minimum boost level allowing to recognize speech in video note and voice note messages for non-Premium users; for supergroup chats only.
- * @property minSponsoredMessageDisableBoostLevel The minimum boost level allowing to disable sponsored messages in the chat; for channel chats only.
+ * @property minCustomBackgroundBoostLevel The minimum boost level required to set a custom chat background.
+ * @property minCustomEmojiStickerSetBoostLevel The minimum boost level required to set a custom emoji sticker set for the chat; for supergroup chats only.
+ * @property minAutomaticTranslationBoostLevel The minimum boost level required to enable automatic translation of messages for non-Premium users; for channel chats only.
+ * @property minSpeechRecognitionBoostLevel The minimum boost level required to recognize speech in video note and voice note messages for non-Premium users; for supergroup chats only.
+ * @property minSponsoredMessageDisableBoostLevel The minimum boost level required to disable sponsored messages in the chat; for channel chats only.
  */
 public class ChatBoostFeatures public constructor(
     public val features: Array<ChatBoostLevelFeatures>,

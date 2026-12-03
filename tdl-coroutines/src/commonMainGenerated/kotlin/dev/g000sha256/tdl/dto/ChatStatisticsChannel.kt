@@ -24,9 +24,9 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A detailed statistics about a channel chat.
+ * Detailed statistics about a channel chat.
  *
- * @property period A period to which the statistics applies.
+ * @property period A period to which the statistics apply.
  * @property memberCount Number of members in the chat.
  * @property meanMessageViewCount Mean number of times the recently sent messages were viewed.
  * @property meanMessageShareCount Mean number of times the recently sent messages were shared.
@@ -35,19 +35,19 @@ import kotlin.String
  * @property meanStoryShareCount Mean number of times the recently posted stories were shared.
  * @property meanStoryReactionCount Mean number of times reactions were added to the recently posted stories.
  * @property enabledNotificationsPercentage A percentage of users with enabled notifications for the chat; 0-100.
- * @property memberCountGraph A graph containing number of members in the chat.
- * @property joinGraph A graph containing number of members joined and left the chat.
- * @property muteGraph A graph containing number of members muted and unmuted the chat.
- * @property viewCountByHourGraph A graph containing number of message views in a given hour in the last two weeks.
- * @property viewCountBySourceGraph A graph containing number of message views per source.
- * @property joinBySourceGraph A graph containing number of new member joins per source.
- * @property languageGraph A graph containing number of users viewed chat messages per language.
- * @property messageInteractionGraph A graph containing number of chat message views and shares.
- * @property messageReactionGraph A graph containing number of reactions on messages.
- * @property storyInteractionGraph A graph containing number of story views and shares.
- * @property storyReactionGraph A graph containing number of reactions on stories.
- * @property instantViewInteractionGraph A graph containing number of views of associated with the chat instant views.
- * @property recentInteractions Detailed statistics about number of views and shares of recently sent messages and posted stories.
+ * @property memberCountGraph A graph containing the number of members in the chat.
+ * @property joinGraph A graph containing the number of members who joined and left the chat.
+ * @property muteGraph A graph containing the number of members who muted and unmuted the chat.
+ * @property viewCountByHourGraph A graph containing the number of message views in a given hour in the last two weeks.
+ * @property viewCountBySourceGraph A graph containing the number of message views per source.
+ * @property joinBySourceGraph A graph containing the number of new member joins per source.
+ * @property languageGraph A graph containing the number of users who viewed chat messages per language.
+ * @property messageInteractionGraph A graph containing the number of chat message views and shares.
+ * @property messageReactionGraph A graph containing the number of reactions on messages.
+ * @property storyInteractionGraph A graph containing the number of story views and shares.
+ * @property storyReactionGraph A graph containing the number of reactions on stories.
+ * @property instantViewInteractionGraph A graph containing the number of views of instant views associated with the chat.
+ * @property recentInteractions Detailed statistics about the number of views and shares of recently sent messages and posted stories.
  */
 public class ChatStatisticsChannel public constructor(
     public val period: DateRange,

@@ -27,8 +27,8 @@ import kotlin.String
  * @property registrationMonth Month when the user was registered in Telegram; 0-12; may be 0 if unknown.
  * @property registrationYear Year when the user was registered in Telegram; 0-9999; may be 0 if unknown.
  * @property phoneNumberCountryCode A two-letter ISO 3166-1 alpha-2 country code based on the phone number of the user; may be empty if unknown.
- * @property lastNameChangeDate Point in time (Unix timestamp) when the user changed name last time; 0 if unknown.
- * @property lastPhotoChangeDate Point in time (Unix timestamp) when the user changed photo last time; 0 if unknown.
+ * @property lastNameChangeDate Point in time (Unix timestamp) when the user last changed their name; 0 if unknown.
+ * @property lastPhotoChangeDate Point in time (Unix timestamp) when the user last changed their photo; 0 if unknown.
  */
 public class AccountInfo public constructor(
     public val registrationMonth: Int,

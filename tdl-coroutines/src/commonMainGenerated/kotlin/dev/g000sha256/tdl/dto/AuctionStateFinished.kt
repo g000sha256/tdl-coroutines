@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,12 +26,12 @@ import kotlin.String
  * Contains information about a finished auction.
  *
  * @property startDate Point in time (Unix timestamp) when the auction started.
- * @property endDate Point in time (Unix timestamp) when the auction will be ended.
+ * @property endDate Point in time (Unix timestamp) when the auction will end.
  * @property averagePrice Average price of bought items in Telegram Stars.
- * @property acquiredItemCount The number of items that were purchased by the current user on the auction.
+ * @property acquiredItemCount The number of items that were purchased by the current user at the auction.
  * @property telegramListedItemCount Number of items from the auction being resold on Telegram.
  * @property fragmentListedItemCount Number of items from the auction being resold on Fragment.
- * @property fragmentUrl The HTTPS link to the Fragment for the resold items; may be empty if there are no such items being sold on Fragment.
+ * @property fragmentUrl The HTTPS link to Fragment for the resold items; may be empty if there are no such items being sold on Fragment.
  */
 public class AuctionStateFinished public constructor(
     public val startDate: Int,

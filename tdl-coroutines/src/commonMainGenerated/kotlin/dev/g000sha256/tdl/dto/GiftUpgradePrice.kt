@@ -23,10 +23,10 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Describes a price required to pay to upgrade a gift.
+ * Describes a price that must be paid to upgrade a gift.
  *
  * @property date Point in time (Unix timestamp) when the price will be in effect.
- * @property starCount The Telegram Star amount required to pay to upgrade the gift.
+ * @property starCount The Telegram Star amount that must be paid to upgrade the gift.
  */
 public class GiftUpgradePrice public constructor(
     public val date: Int,

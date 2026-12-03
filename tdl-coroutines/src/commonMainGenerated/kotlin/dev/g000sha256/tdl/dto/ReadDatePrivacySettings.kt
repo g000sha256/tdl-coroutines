@@ -22,9 +22,9 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Contains privacy settings for message read date in private chats. Read dates are always shown to the users that can see online status of the current user regardless of this setting.
+ * Contains privacy settings for message read date in private chats. Read dates are always shown to the users who can see the online status of the current user regardless of this setting.
  *
- * @property showReadDate True, if message read date is shown to other users in private chats. If false and the current user isn't a Telegram Premium user, then they will not be able to see others' message read date.
+ * @property showReadDate True, if the message read date is shown to other users in private chats. If false and the current user isn't a Telegram Premium user, then they will not be able to see others' message read date.
  */
 public class ReadDatePrivacySettings public constructor(
     public val showReadDate: Boolean,

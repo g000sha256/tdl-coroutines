@@ -24,7 +24,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Contains a list of users and chats that spend most money on paid messages and reactions in a live story.
+ * Contains a list of users and chats that spend the most money on paid messages and reactions in a live story.
  *
  * @property totalStarCount Total amount of spent Telegram Stars.
  * @property topDonors List of top donors in the live story.

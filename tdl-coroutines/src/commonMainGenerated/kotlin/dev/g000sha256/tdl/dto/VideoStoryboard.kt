@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,10 +24,10 @@ import kotlin.String
 /**
  * Describes a storyboard for a video.
  *
- * @property storyboardFile A JPEG file that contains tiled previews of video.
+ * @property storyboardFile A JPEG file that contains tiled previews of the video.
  * @property width Width of a tile.
  * @property height Height of a tile.
- * @property mapFile File that describes mapping of position in the video to a tile in the JPEG file.
+ * @property mapFile File that describes the mapping of a position in the video to a tile in the JPEG file.
  */
 public class VideoStoryboard public constructor(
     public val storyboardFile: File,

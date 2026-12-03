@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,11 +23,11 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Contains information about subscription plan that must be paid by the user to use a chat invite link.
+ * Contains information about the subscription plan that must be paid for by the user to use a chat invite link.
  *
- * @property pricing Information about subscription plan that must be paid by the user to use the link.
+ * @property pricing Information about the subscription plan that must be paid for by the user to use the link.
  * @property canReuse True, if the user has already paid for the subscription and can use joinChatByInviteLink to join the subscribed chat again.
- * @property formId Identifier of the payment form to use for subscription payment; 0 if the subscription can't be paid.
+ * @property formId Identifier of the payment form to use for subscription payment; 0 if the subscription can't be paid for.
  */
 public class ChatInviteLinkSubscriptionInfo public constructor(
     public val pricing: StarSubscriptionPricing,

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,7 +24,7 @@ import kotlin.String
 /**
  * Contains the description of an error in a Telegram Passport element.
  *
- * @property type Type of the Telegram Passport element which has the error.
+ * @property type Type of the Telegram Passport element that has the error.
  * @property message Error message.
  * @property source Error source.
  */

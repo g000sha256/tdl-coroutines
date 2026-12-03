@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,7 +24,7 @@ import kotlin.String
 /**
  * The canInviteUsers permission of a supergroup chat was toggled.
  *
- * @property canInviteUsers New value of canInviteUsers permission.
+ * @property canInviteUsers New value of the canInviteUsers permission.
  */
 public class ChatEventInvitesToggled public constructor(
     public val canInviteUsers: Boolean,

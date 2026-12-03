@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * An address in the TON blockchain.
+ * An address on the TON blockchain.
  */
 public class TextEntityTypeTonAddress public constructor() : TextEntityType() {
     override fun equals(other: Any?): Boolean {

@@ -53,6 +53,7 @@ import dev.g000sha256.tdl.dto.BotMediaPreview
 import dev.g000sha256.tdl.dto.BotMediaPreviewInfo
 import dev.g000sha256.tdl.dto.BotMediaPreviews
 import dev.g000sha256.tdl.dto.BotMenuButton
+import dev.g000sha256.tdl.dto.BotSetting
 import dev.g000sha256.tdl.dto.BusinessAwayMessageSettings
 import dev.g000sha256.tdl.dto.BusinessChatLink
 import dev.g000sha256.tdl.dto.BusinessChatLinkInfo
@@ -113,6 +114,7 @@ import dev.g000sha256.tdl.dto.ChatMember
 import dev.g000sha256.tdl.dto.ChatMemberStatus
 import dev.g000sha256.tdl.dto.ChatMembers
 import dev.g000sha256.tdl.dto.ChatMembersFilter
+import dev.g000sha256.tdl.dto.ChatMessageCounts
 import dev.g000sha256.tdl.dto.ChatMessageSenders
 import dev.g000sha256.tdl.dto.ChatNotificationSettings
 import dev.g000sha256.tdl.dto.ChatPermissions
@@ -188,6 +190,8 @@ import dev.g000sha256.tdl.dto.GiftChatThemes
 import dev.g000sha256.tdl.dto.GiftCollection
 import dev.g000sha256.tdl.dto.GiftCollections
 import dev.g000sha256.tdl.dto.GiftForResaleOrder
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferTransaction
+import dev.g000sha256.tdl.dto.GiftOnChainSaleTransaction
 import dev.g000sha256.tdl.dto.GiftResalePrice
 import dev.g000sha256.tdl.dto.GiftResaleResult
 import dev.g000sha256.tdl.dto.GiftSettings
@@ -365,6 +369,7 @@ import dev.g000sha256.tdl.dto.Session
 import dev.g000sha256.tdl.dto.Sessions
 import dev.g000sha256.tdl.dto.ShippingOption
 import dev.g000sha256.tdl.dto.SpeechRecognitionLanguages
+import dev.g000sha256.tdl.dto.SpeechRecognitionModels
 import dev.g000sha256.tdl.dto.SponsoredChats
 import dev.g000sha256.tdl.dto.SponsoredMessages
 import dev.g000sha256.tdl.dto.StakeDiceState
@@ -412,6 +417,7 @@ import dev.g000sha256.tdl.dto.TestVectorIntObject
 import dev.g000sha256.tdl.dto.TestVectorString
 import dev.g000sha256.tdl.dto.TestVectorStringObject
 import dev.g000sha256.tdl.dto.Text
+import dev.g000sha256.tdl.dto.TextCompositionParameters
 import dev.g000sha256.tdl.dto.TextCompositionStyle
 import dev.g000sha256.tdl.dto.TextCompositionStyleExample
 import dev.g000sha256.tdl.dto.TextEntities
@@ -496,6 +502,7 @@ import dev.g000sha256.tdl.dto.UpdateChatReadOutbox
 import dev.g000sha256.tdl.dto.UpdateChatRemovedFromList
 import dev.g000sha256.tdl.dto.UpdateChatReplyMarkup
 import dev.g000sha256.tdl.dto.UpdateChatRevenueAmount
+import dev.g000sha256.tdl.dto.UpdateChatTextCompositionParameters
 import dev.g000sha256.tdl.dto.UpdateChatTheme
 import dev.g000sha256.tdl.dto.UpdateChatTitle
 import dev.g000sha256.tdl.dto.UpdateChatUnreadMentionCount
@@ -743,7 +750,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val messageInteractionInfoUpdates: Flow<UpdateMessageInteractionInfo>
 
     /**
-     * The message content was opened. Updates voice note messages to &quot;listened&quot;, video note messages to &quot;viewed&quot; and starts the self-destruct timer.
+     * The message content was opened. Updates voice note messages to &quot;listened&quot;, video note messages to &quot;viewed&quot;, and starts the self-destruct timer.
      */
     public abstract val messageContentOpenedUpdates: Flow<UpdateMessageContentOpened>
 
@@ -758,7 +765,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val messageUnreadReactionsUpdates: Flow<UpdateMessageUnreadReactions>
 
     /**
-     * Unread votes were added or removed from a poll message.
+     * Unread votes were added to or removed from a poll message.
      */
     public abstract val messageContainsUnreadPollVotesUpdates:
             Flow<UpdateMessageContainsUnreadPollVotes>
@@ -769,7 +776,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val messageFactCheckUpdates: Flow<UpdateMessageFactCheck>
 
     /**
-     * Information about suggested post of a message was changed.
+     * Information about the suggested post of a message was changed.
      */
     public abstract val messageSuggestedPostInfoUpdates: Flow<UpdateMessageSuggestedPostInfo>
 
@@ -779,7 +786,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val messageLiveLocationViewedUpdates: Flow<UpdateMessageLiveLocationViewed>
 
     /**
-     * An automatically scheduled message with video has been successfully sent after conversion.
+     * An automatically scheduled message with a video has been successfully sent after conversion.
      */
     public abstract val videoPublishedUpdates: Flow<UpdateVideoPublished>
 
@@ -844,7 +851,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val chatActionBarUpdates: Flow<UpdateChatActionBar>
 
     /**
-     * The bar for managing business bot was changed in a chat.
+     * The bar for managing a business bot was changed in a chat.
      */
     public abstract val chatBusinessBotManageBarUpdates: Flow<UpdateChatBusinessBotManageBar>
 
@@ -859,7 +866,13 @@ public abstract class TdlClient internal constructor() {
     public abstract val chatDraftMessageUpdates: Flow<UpdateChatDraftMessage>
 
     /**
-     * Chat emoji status has changed.
+     * Default parameters for text composition with AI in a chat have changed.
+     */
+    public abstract val chatTextCompositionParametersUpdates:
+            Flow<UpdateChatTextCompositionParameters>
+
+    /**
+     * The emoji status of a chat has changed.
      */
     public abstract val chatEmojiStatusUpdates: Flow<UpdateChatEmojiStatus>
 
@@ -914,7 +927,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val chatUnreadPollVoteCountUpdates: Flow<UpdateChatUnreadPollVoteCount>
 
     /**
-     * A chat video chat state has changed.
+     * A chat's video chat state has changed.
      */
     public abstract val chatVideoChatUpdates: Flow<UpdateChatVideoChat>
 
@@ -925,7 +938,7 @@ public abstract class TdlClient internal constructor() {
             Flow<UpdateChatDefaultDisableNotification>
 
     /**
-     * A chat content was allowed or restricted for saving.
+     * Chat content was allowed or restricted for saving.
      */
     public abstract val chatHasProtectedContentUpdates: Flow<UpdateChatHasProtectedContent>
 
@@ -940,7 +953,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val chatIsMarkedAsUnreadUpdates: Flow<UpdateChatIsMarkedAsUnread>
 
     /**
-     * A chat default appearance has changed.
+     * A chat's default appearance has changed.
      */
     public abstract val chatViewAsTopicsUpdates: Flow<UpdateChatViewAsTopics>
 
@@ -965,7 +978,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val chatFoldersUpdates: Flow<UpdateChatFolders>
 
     /**
-     * The number of online group members has changed. This update with non-zero number of online group members is sent only for currently opened chats. There is no guarantee that it is sent just after the number of online users has changed.
+     * The number of online group members has changed. This update with a non-zero number of online group members is sent only for currently opened chats. There is no guarantee that it is sent just after the number of online users has changed.
      */
     public abstract val chatOnlineMemberCountUpdates: Flow<UpdateChatOnlineMemberCount>
 
@@ -975,7 +988,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val savedMessagesTopicUpdates: Flow<UpdateSavedMessagesTopic>
 
     /**
-     * Number of Saved Messages topics has changed.
+     * The number of Saved Messages topics has changed.
      */
     public abstract val savedMessagesTopicCountUpdates: Flow<UpdateSavedMessagesTopicCount>
 
@@ -985,7 +998,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val directMessagesChatTopicUpdates: Flow<UpdateDirectMessagesChatTopic>
 
     /**
-     * Number of messages in a topic has changed; for Saved Messages and channel direct messages chat topics only.
+     * The number of messages in a topic has changed; for Saved Messages and channel direct messages chat topics only.
      */
     public abstract val topicMessageCountUpdates: Flow<UpdateTopicMessageCount>
 
@@ -1046,12 +1059,12 @@ public abstract class TdlClient internal constructor() {
     public abstract val notificationGroupUpdates: Flow<UpdateNotificationGroup>
 
     /**
-     * Contains active notifications that were shown on previous application launches. This update is sent only if the message database is used. In that case it comes once before any updateNotification and updateNotificationGroup update.
+     * Contains active notifications that were shown on previous application launches. This update is sent only if the message database is used. In that case, it comes once before any updateNotification and updateNotificationGroup updates.
      */
     public abstract val activeNotificationsUpdates: Flow<UpdateActiveNotifications>
 
     /**
-     * Describes whether there are some pending notification updates. Can be used to prevent application from killing, while there are some pending notifications.
+     * Describes whether there are some pending notification updates. Can be used to prevent the application from being killed while there are some pending notifications.
      */
     public abstract val havePendingNotificationsUpdates: Flow<UpdateHavePendingNotifications>
 
@@ -1061,7 +1074,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val deleteMessagesUpdates: Flow<UpdateDeleteMessages>
 
     /**
-     * A message sender activity in the chat has changed.
+     * A message sender's activity in the chat has changed.
      */
     public abstract val chatActionUpdates: Flow<UpdateChatAction>
 
@@ -1126,7 +1139,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val communityFullInfoUpdates: Flow<UpdateCommunityFullInfo>
 
     /**
-     * A service notification from the server was received. Upon receiving this the application must show a popup with the content of the notification.
+     * A service notification from the server was received. Upon receiving this, the application must show a popup with the content of the notification.
      */
     public abstract val serviceNotificationUpdates: Flow<UpdateServiceNotification>
 
@@ -1156,17 +1169,17 @@ public abstract class TdlClient internal constructor() {
     public abstract val fileDownloadsUpdates: Flow<UpdateFileDownloads>
 
     /**
-     * A file was added to the file download list. This update is sent only after file download list is loaded for the first time.
+     * A file was added to the file download list. This update is sent only after the file download list is loaded for the first time.
      */
     public abstract val fileAddedToDownloadsUpdates: Flow<UpdateFileAddedToDownloads>
 
     /**
-     * A file download was changed. This update is sent only after file download list is loaded for the first time.
+     * A file download was changed. This update is sent only after the file download list is loaded for the first time.
      */
     public abstract val fileDownloadUpdates: Flow<UpdateFileDownload>
 
     /**
-     * A file was removed from the file download list. This update is sent only after file download list is loaded for the first time.
+     * A file was removed from the file download list. This update is sent only after the file download list is loaded for the first time.
      */
     public abstract val fileRemovedFromDownloadsUpdates: Flow<UpdateFileRemovedFromDownloads>
 
@@ -1183,7 +1196,7 @@ public abstract class TdlClient internal constructor() {
             Flow<UpdateApplicationRecaptchaVerificationRequired>
 
     /**
-     * New call was created or information about a call was updated.
+     * A new call was created or information about a call was updated.
      */
     public abstract val callUpdates: Flow<UpdateCall>
 
@@ -1198,7 +1211,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val groupCallParticipantUpdates: Flow<UpdateGroupCallParticipant>
 
     /**
-     * The list of group call participants that can send and receive encrypted call data has changed; for group calls not bound to a chat only.
+     * The list of group call participants who can send and receive encrypted call data has changed; for group calls not bound to a chat only.
      */
     public abstract val groupCallParticipantsUpdates: Flow<UpdateGroupCallParticipants>
 
@@ -1228,7 +1241,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val groupCallMessagesDeletedUpdates: Flow<UpdateGroupCallMessagesDeleted>
 
     /**
-     * The list of top donors in live story group call has changed.
+     * The list of top donors in the live story group call has changed.
      */
     public abstract val liveStoryTopDonorsUpdates: Flow<UpdateLiveStoryTopDonors>
 
@@ -1238,7 +1251,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val newCallSignalingDataUpdates: Flow<UpdateNewCallSignalingData>
 
     /**
-     * State of a gift auction was updated.
+     * The state of a gift auction was updated.
      */
     public abstract val giftAuctionStateUpdates: Flow<UpdateGiftAuctionState>
 
@@ -1253,12 +1266,12 @@ public abstract class TdlClient internal constructor() {
     public abstract val userPrivacySettingRulesUpdates: Flow<UpdateUserPrivacySettingRules>
 
     /**
-     * Number of unread messages in a chat list has changed. This update is sent only if the message database is used.
+     * The number of unread messages in a chat list has changed. This update is sent only if the message database is used.
      */
     public abstract val unreadMessageCountUpdates: Flow<UpdateUnreadMessageCount>
 
     /**
-     * Number of unread chats, i.e. with unread messages or marked as unread, has changed. This update is sent only if the message database is used.
+     * The number of unread chats, i.e., with unread messages or marked as unread, has changed. This update is sent only if the message database is used.
      */
     public abstract val unreadChatCountUpdates: Flow<UpdateUnreadChatCount>
 
@@ -1293,7 +1306,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val chatActiveStoriesUpdates: Flow<UpdateChatActiveStories>
 
     /**
-     * Number of chats in a story list has changed.
+     * The number of chats in a story list has changed.
      */
     public abstract val storyListChatCountUpdates: Flow<UpdateStoryListChatCount>
 
@@ -1303,13 +1316,13 @@ public abstract class TdlClient internal constructor() {
     public abstract val storyStealthModeUpdates: Flow<UpdateStoryStealthMode>
 
     /**
-     * Lists of suffixes allowed in secondary bot usernames, which can be added additionally to the main username if the bot's owner has a Telegram Premium subscription.
+     * Lists of suffixes allowed in secondary bot usernames, which can be added in addition to the main username if the bot's owner has a Telegram Premium subscription.
      */
     public abstract val allowedBotUsernamePremiumSuffixesUpdates:
             Flow<UpdateAllowedBotUsernamePremiumSuffixes>
 
     /**
-     * Lists of bots which Mini Apps must be allowed to read text from clipboard and must be opened without a warning.
+     * Lists of bots whose Mini Apps must be allowed to read text from the clipboard and must be opened without a warning.
      */
     public abstract val trustedMiniAppBotsUpdates: Flow<UpdateTrustedMiniAppBots>
 
@@ -1424,7 +1437,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val unconfirmedSessionUpdates: Flow<UpdateUnconfirmedSession>
 
     /**
-     * The list of bots added to attachment or side menu has changed.
+     * The list of bots added to the attachment or side menu has changed.
      */
     public abstract val attachmentMenuBotsUpdates: Flow<UpdateAttachmentMenuBots>
 
@@ -1459,7 +1472,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val savedMessagesTagsUpdates: Flow<UpdateSavedMessagesTags>
 
     /**
-     * The list of messages with active live location that need to be updated by the application has changed. The list is persistent across application restarts only if the message database is used.
+     * The list of messages with an active live location that need to be updated by the application has changed. The list is persistent across application restarts only if the message database is used.
      */
     public abstract val activeLiveLocationMessagesUpdates: Flow<UpdateActiveLiveLocationMessages>
 
@@ -1485,7 +1498,7 @@ public abstract class TdlClient internal constructor() {
             Flow<UpdateTonWalletGaslessTransfersInfo>
 
     /**
-     * A session of a TON Connect has changed.
+     * A TON Connect session has changed.
      */
     public abstract val tonWalletTonConnectSessionUpdates: Flow<UpdateTonWalletTonConnectSession>
 
@@ -1496,22 +1509,22 @@ public abstract class TdlClient internal constructor() {
             Flow<UpdateTonWalletTonConnectSessionDisconnectRequired>
 
     /**
-     * The revenue earned from sponsored messages in a chat has changed. If chat revenue screen is opened, then getChatRevenueTransactions may be called to fetch new transactions.
+     * The revenue earned from sponsored messages in a chat has changed. If the chat revenue screen is opened, then getChatRevenueTransactions may be called to fetch new transactions.
      */
     public abstract val chatRevenueAmountUpdates: Flow<UpdateChatRevenueAmount>
 
     /**
-     * The Telegram Star revenue earned by a user or a chat has changed. If Telegram Star transaction screen of the chat is opened, then getStarTransactions may be called to fetch new transactions.
+     * The Telegram Star revenue earned by a user or a chat has changed. If the Telegram Star transaction screen of the chat is opened, then getStarTransactions may be called to fetch new transactions.
      */
     public abstract val starRevenueStatusUpdates: Flow<UpdateStarRevenueStatus>
 
     /**
-     * The TON Gram revenue earned by the current user has changed. If Gram transaction screen of the chat is opened, then getTonTransactions may be called to fetch new transactions.
+     * The TON Gram revenue earned by the current user has changed. If the Gram transaction screen of the chat is opened, then getTonTransactions may be called to fetch new transactions.
      */
     public abstract val gramRevenueStatusUpdates: Flow<UpdateGramRevenueStatus>
 
     /**
-     * The parameters of speech recognition without Telegram Premium subscription have changed.
+     * The parameters of speech recognition without a Telegram Premium subscription have changed.
      */
     public abstract val speechRecognitionTrialUpdates: Flow<UpdateSpeechRecognitionTrial>
 
@@ -1541,7 +1554,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val animatedEmojiMessageClickedUpdates: Flow<UpdateAnimatedEmojiMessageClicked>
 
     /**
-     * The parameters of animation search through getOption(&quot;animation&#95;search&#95;bot&#95;username&quot;) bot have changed.
+     * The parameters of animation search through the getOption(&quot;animation&#95;search&#95;bot&#95;username&quot;) bot have changed.
      */
     public abstract val animationSearchParametersUpdates: Flow<UpdateAnimationSearchParameters>
 
@@ -1551,17 +1564,17 @@ public abstract class TdlClient internal constructor() {
     public abstract val textCompositionStylesUpdates: Flow<UpdateTextCompositionStyles>
 
     /**
-     * The list of suggested to the user actions has changed.
+     * The list of actions suggested to the user has changed.
      */
     public abstract val suggestedActionsUpdates: Flow<UpdateSuggestedActions>
 
     /**
-     * Download or upload file speed for the user was limited, but it can be restored by subscription to Telegram Premium. The notification can be postponed until a file being downloaded or uploaded is visible to the user. Use getOption(&quot;premium&#95;download&#95;speedup&quot;) or getOption(&quot;premium&#95;upload&#95;speedup&quot;) to get expected speedup after subscription to Telegram Premium.
+     * Download or upload file speed for the user was limited, but it can be restored by subscription to Telegram Premium. The notification can be postponed until a file being downloaded or uploaded is visible to the user. Use getOption(&quot;premium&#95;download&#95;speedup&quot;) or getOption(&quot;premium&#95;upload&#95;speedup&quot;) to get the expected speedup after subscription to Telegram Premium.
      */
     public abstract val speedLimitNotificationUpdates: Flow<UpdateSpeedLimitNotification>
 
     /**
-     * The list of contacts that had birthdays recently or will have birthday soon has changed.
+     * The list of contacts who had birthdays recently or will have a birthday soon has changed.
      */
     public abstract val contactCloseBirthdaysUpdates: Flow<UpdateContactCloseBirthdays>
 
@@ -1636,7 +1649,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val newWidgetCopyQueryUpdates: Flow<UpdateNewWidgetCopyQuery>
 
     /**
-     * A new incoming shipping query; for bots only. Only for invoices with flexible price.
+     * A new incoming shipping query; for bots only. Only for invoices with a flexible price.
      */
     public abstract val newShippingQueryUpdates: Flow<UpdateNewShippingQuery>
 
@@ -1656,7 +1669,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val newCustomQueryUpdates: Flow<UpdateNewCustomQuery>
 
     /**
-     * Subscription of a user to the bot was changed; for bots only.
+     * The subscription of a user to the bot was changed; for bots only.
      */
     public abstract val userSubscriptionUpdates: Flow<UpdateUserSubscription>
 
@@ -1691,7 +1704,7 @@ public abstract class TdlClient internal constructor() {
     public abstract val chatBoostUpdates: Flow<UpdateChatBoost>
 
     /**
-     * User changed its reactions on a message with public reactions; for bots only.
+     * A user changed their reactions on a message with public reactions; for bots only.
      */
     public abstract val messageReactionUpdates: Flow<UpdateMessageReaction>
 
@@ -1714,12 +1727,19 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun acceptCall(callId: Int, protocol: CallProtocol): TdlResult<Ok>
 
     /**
+     * Accepts an on-chain gift purchase offer received by the current user; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;). The gift must not be listed for sale. Other offers for the gift will be canceled after the gift is sold. Returns the transaction that must be sent from the TON wallet of the current user to accept the offer. The offer is accepted only after the transaction is executed on the TON blockchain and the gift is transferred to the buyer.
+     *
+     * @param messageId Identifier of the message messageUpgradedGiftOnChainPurchaseOffer with the offer in the chat 777000.
+     */
+    public abstract suspend fun acceptGiftOnChainPurchaseOffer(messageId: Long): TdlResult<GiftOnChainPurchaseOfferTransaction>
+
+    /**
      * Accepts an OAuth authorization request. Returns an HTTP URL to open after successful authorization. May return an empty link if just a toast about successful login has to be shown.
      *
      * @param url URL of the OAuth deep link.
      * @param matchCode The matching code chosen by the user.
-     * @param allowWriteAccess Pass true if the current user allowed the bot that was returned in getOauthLinkInfo, to send them messages.
-     * @param allowPhoneNumberAccess Pass true if the current user allowed the bot that was returned in getOauthLinkInfo, to access their phone number.
+     * @param allowWriteAccess Pass true if the current user allowed the bot that was returned in getOauthLinkInfo to send them messages.
+     * @param allowPhoneNumberAccess Pass true if the current user allowed the bot that was returned in getOauthLinkInfo to access their phone number.
      * @param tonConnectConnectData Pass data required to access the user's TON wallet via TON Connect if the current user allowed this; pass null if the access wasn't requested or the user declined access.
      */
     public abstract suspend fun acceptOauthRequest(
@@ -1746,7 +1766,7 @@ public abstract class TdlClient internal constructor() {
      * Adds a new media preview to the beginning of the list of media previews of a bot. Returns the added preview after addition is completed server-side. The total number of previews must not exceed getOption(&quot;bot&#95;media&#95;preview&#95;count&#95;max&quot;) for the given language.
      *
      * @param botUserId Identifier of the target bot. The bot must be owned and must have the main Web App.
-     * @param languageCode A two-letter ISO 639-1 language code for which preview is added. If empty, then the preview will be shown to all users for whose languages there are no dedicated previews. If non-empty, then there must be an official language pack of the same name, which is returned by getLocalizationTargetInfo.
+     * @param languageCode A two-letter ISO 639-1 language code for which the preview is added. If empty, then the preview will be shown to all users for whose languages there are no dedicated previews. If non-empty, then there must be an official language pack of the same name, which is returned by getLocalizationTargetInfo.
      * @param content Content of the added preview.
      */
     public abstract suspend fun addBotMediaPreview(
@@ -1756,10 +1776,10 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<BotMediaPreview>
 
     /**
-     * Adds a secondary username to a bot. Can be called only if userTypeBot.canBeEdited, the bot has no secondary username and the current user has Telegram Premium subscription. May return an error with a message &quot;OWNER&#95;USERNAMES&#95;LIMIT&#95;EXCEEDED&quot; if the current user already owns at least getOption(&quot;secondary&#95;bot&#95;username&#95;count&#95;max&quot;) bots with a secondary username.
+     * Adds a secondary username to a bot. Can be called only if userTypeBot.canBeEdited, the bot has no secondary username, and the current user has a Telegram Premium subscription. May return an error with a message &quot;OWNER&#95;USERNAMES&#95;LIMIT&#95;EXCEEDED&quot; if the current user already owns at least getOption(&quot;secondary&#95;bot&#95;username&#95;count&#95;max&quot;) bots with a secondary username.
      *
      * @param botUserId Identifier of the target bot.
-     * @param username The new secondary username; must be non-empty. Use checkBotUsername to check username validness.
+     * @param username The new secondary username; must be non-empty. Use checkBotUsername to check username validity.
      */
     public abstract suspend fun addBotSecondaryUsername(botUserId: Long, username: String): TdlResult<Ok>
 
@@ -1772,7 +1792,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun addChatFolderByInviteLink(inviteLink: String, chatIds: LongArray): TdlResult<Ok>
 
     /**
-     * Adds a new member to a chat; requires canInviteUsers member right. Members can't be added to private or secret chats. Returns information about members that weren't added.
+     * Adds a new member to a chat; requires canInviteUsers member right. Members can't be added to private or secret chats. Returns information about members who weren't added.
      *
      * @param chatId Chat identifier.
      * @param userId Identifier of the user.
@@ -1785,7 +1805,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<FailedToAddMembers>
 
     /**
-     * Adds multiple new members to a chat; requires canInviteUsers member right. Currently, this method is available only in supergroups and channels. This method can't be used to join a chat. Members can't be added to a channel if it has more than 200 members. Returns information about members that weren't added.
+     * Adds multiple new members to a chat; requires canInviteUsers member right. Currently, this method is available only in supergroups and channels. This method can't be used to join a chat. Members can't be added to a channel if it has more than 200 members. Returns information about members who weren't added.
      *
      * @param chatId Chat identifier.
      * @param userIds Identifiers of the users to be added to the chat. The maximum number of added users is 20 for supergroups and 100 for channels.
@@ -1793,7 +1813,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun addChatMembers(chatId: Long, userIds: LongArray): TdlResult<FailedToAddMembers>
 
     /**
-     * Adds a chat to a chat list. A chat can't be simultaneously in Main and Archive chat lists, so it is automatically removed from another one if needed.
+     * Adds a chat to a chat list. A chat can't be simultaneously in the Main and Archive chat lists, so it is automatically removed from the other one if needed.
      *
      * @param chatId Chat identifier.
      * @param chatList The chat list. Use getChatListsToAddChat to get suitable chat lists.
@@ -1804,7 +1824,7 @@ public abstract class TdlClient internal constructor() {
      * Adds a message to the list of welcome messages of a chat; requires canSendWelcomeMessages administrator right in the chat. There can be up to getOption(&quot;welcome&#95;message&#95;count&#95;max&quot;) welcome messages in a chat.
      *
      * @param chatId The identifier of the chat.
-     * @param inputMessageContent The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation, inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote, inputMessageLocation, inputMessageVenue, inputMessageContact.
+     * @param inputMessageContent The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation, inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote, inputMessageLocation, inputMessageVenue, or inputMessageContact.
      */
     public abstract suspend fun addChatWelcomeMessage(chatId: Long, inputMessageContent: InputMessageContent): TdlResult<Ok>
 
@@ -1825,7 +1845,7 @@ public abstract class TdlClient internal constructor() {
      * Adds a chat to a community. If the current user isn't allowed to change the list of chats in the community, then a request to add the chat is sent to administrators of the community instead and the method fails with the error &quot;COMMUNITY&#95;REQUEST&#95;CREATED&quot;.
      *
      * @param communityId Identifier of the community.
-     * @param chatId Identifier of the chat to add; only chats with owned bots and owned basic group, supergroup and channel chats are allowed; basic group chats will be automatically upgraded to supergroup chats. A community can have up to getOption(&quot;community&#95;chat&#95;count&#95;max&quot;) supergroup and channel chats and up to getOption(&quot;community&#95;bot&#95;count&#95;max&quot;) chats with bots; otherwise, the method fails with the error &quot;COMMUNITY&#95;PEERS&#95;TOO&#95;MUCH&quot;.
+     * @param chatId Identifier of the chat to add; only chats with owned bots and owned basic group, supergroup, and channel chats are allowed; basic group chats will be automatically upgraded to supergroup chats. A community can have up to getOption(&quot;community&#95;chat&#95;count&#95;max&quot;) supergroup and channel chats and up to getOption(&quot;community&#95;bot&#95;count&#95;max&quot;) chats with bots; otherwise, the method fails with the error &quot;COMMUNITY&#95;PEERS&#95;TOO&#95;MUCH&quot;.
      * @param isHidden Pass true if the chat will be visible only to administrators of the community.
      */
     public abstract suspend fun addCommunityChat(
@@ -1848,7 +1868,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Adds a custom server language pack to the list of installed language packs in current localization target. Can be called before authorization.
+     * Adds a custom server language pack to the list of installed language packs in the current localization target. Can be called before authorization.
      *
      * @param languagePackId Identifier of a language pack to be added.
      */
@@ -1862,7 +1882,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun addFavoriteSticker(sticker: InputFile): TdlResult<Ok>
 
     /**
-     * Adds a file from a message to the list of file downloads. Download progress and completion of the download will be notified through updateFile updates. If message database is used, the list of file downloads is persistent across application restarts. The downloading is independent of download using downloadFile, i.e. it continues if downloadFile is canceled or is used to download a part of the file.
+     * Adds a file from a message to the list of file downloads. Download progress and completion of the download will be notified through updateFile updates. If the message database is used, the list of file downloads is persistent across application restarts. The downloading is independent of download using downloadFile, i.e., it continues if downloadFile is canceled or is used to download a part of the file.
      *
      * @param fileId Identifier of the file to download.
      * @param chatId Chat identifier of the message with the file.
@@ -1881,7 +1901,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param ownerId Identifier of the user or the channel chat that owns the collection.
      * @param collectionId Identifier of the gift collection.
-     * @param receivedGiftIds Identifier of the gifts to add to the collection; 1-getOption(&quot;gift&#95;collection&#95;size&#95;max&quot;) identifiers. If after addition the collection has more than getOption(&quot;gift&#95;collection&#95;size&#95;max&quot;) gifts, then the last ones are removed from the collection.
+     * @param receivedGiftIds Identifiers of the gifts to add to the collection; 1-getOption(&quot;gift&#95;collection&#95;size&#95;max&quot;) identifiers. If after addition the collection has more than getOption(&quot;gift&#95;collection&#95;size&#95;max&quot;) gifts, then the last ones are removed from the collection.
      */
     public abstract suspend fun addGiftCollectionGifts(
         ownerId: MessageSender,
@@ -1894,7 +1914,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Target chat; channel direct messages chats aren't supported.
      * @param senderId Identifier of the sender of the message.
-     * @param replyTo Information about the message or story to be replied; pass null if none.
+     * @param replyTo Information about the message or story to be replied to; pass null if none.
      * @param disableNotification Pass true to disable notification for the message.
      * @param inputMessageContent The content of the message to be added.
      */
@@ -1907,7 +1927,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Message>
 
     /**
-     * Adds a message to TDLib internal log. Can be called synchronously.
+     * Adds a message to the TDLib internal log. Can be called synchronously.
      *
      * @param verbosityLevel The minimum verbosity level needed for the message to be logged; 0-1023.
      * @param text Text of a message to log.
@@ -1915,7 +1935,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun addLogMessage(verbosityLevel: Int, text: String): TdlResult<Ok>
 
     /**
-     * Adds a passkey allowed to be used for the login by the current user and returns the added passkey. Call getPasskeyParameters to get parameters for creating of the passkey.
+     * Adds a passkey allowed to be used for the login by the current user and returns the added passkey. Call getPasskeyParameters to get parameters for creating the passkey.
      *
      * @param clientData JSON-encoded client data.
      * @param attestationObject Passkey attestation object.
@@ -1947,10 +1967,10 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun addNetworkStatistics(entry: NetworkStatisticsEntry): TdlResult<Ok>
 
     /**
-     * Sends a suggested post based on a previously sent message in a channel direct messages chat. Can be also used to suggest price or time change for an existing suggested post. Returns the sent message.
+     * Sends a suggested post based on a previously sent message in a channel direct messages chat. Can also be used to suggest a price or time change for an existing suggested post. Returns the sent message.
      *
      * @param chatId Identifier of the channel direct messages chat.
-     * @param messageId Identifier of the message in the chat which will be sent as suggested post. Use messageProperties.canAddOffer to check whether an offer can be added or messageProperties.canEditSuggestedPostInfo to check whether price or time of sending of the post can be changed.
+     * @param messageId Identifier of the message in the chat that will be sent as a suggested post. Use messageProperties.canAddOffer to check whether an offer can be added or messageProperties.canEditSuggestedPostInfo to check whether the price or sending time of the post can be changed.
      * @param options Options to be used to send the message. New information about the suggested post must always be specified.
      */
     public abstract suspend fun addOffer(
@@ -1960,7 +1980,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Message>
 
     /**
-     * Adds pending paid reaction in a live story group call. Can't be used in live stories posted by the current user. Call commitPendingLiveStoryReactions or removePendingLiveStoryReactions to actually send all pending reactions when the undo timer is over or abort the sending.
+     * Adds a pending paid reaction in a live story group call. Can't be used in live stories posted by the current user. Call commitPendingLiveStoryReactions or removePendingLiveStoryReactions to actually send all pending reactions when the undo timer is over or abort the sending.
      *
      * @param groupCallId Group call identifier.
      * @param starCount Number of Telegram Stars to be used for the reaction. The total number of pending paid reactions must not exceed getOption(&quot;paid&#95;group&#95;call&#95;message&#95;star&#95;count&#95;max&quot;).
@@ -1973,7 +1993,7 @@ public abstract class TdlClient internal constructor() {
      * @param chatId Identifier of the chat to which the message belongs.
      * @param messageId Identifier of the message.
      * @param starCount Number of Telegram Stars to be used for the reaction. The total number of pending paid reactions must not exceed getOption(&quot;paid&#95;reaction&#95;star&#95;count&#95;max&quot;).
-     * @param type Type of the paid reaction; pass null if the user didn't choose reaction type explicitly, for example, the reaction is set from the message bubble.
+     * @param type Type of the paid reaction; pass null if the user didn't choose the reaction type explicitly, for example, if the reaction is set from the message bubble.
      */
     public abstract suspend fun addPendingPaidMessageReaction(
         chatId: Long,
@@ -2016,13 +2036,13 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<AddedProxy>
 
     /**
-     * Adds a message to a quick reply shortcut via inline bot. If shortcut doesn't exist and there are less than getOption(&quot;quick&#95;reply&#95;shortcut&#95;count&#95;max&quot;) shortcuts, then a new shortcut is created. The shortcut must not contain more than getOption(&quot;quick&#95;reply&#95;shortcut&#95;message&#95;count&#95;max&quot;) messages after adding the new message. Returns the added message.
+     * Adds a message to a quick reply shortcut via an inline bot. If the shortcut doesn't exist and there are fewer than getOption(&quot;quick&#95;reply&#95;shortcut&#95;count&#95;max&quot;) shortcuts, then a new shortcut is created. The shortcut must not contain more than getOption(&quot;quick&#95;reply&#95;shortcut&#95;message&#95;count&#95;max&quot;) messages after adding the new message. Returns the added message.
      *
      * @param shortcutName Name of the target shortcut.
-     * @param replyToMessageId Identifier of a quick reply message in the same shortcut to be replied; pass 0 if none.
+     * @param replyToMessageId Identifier of a quick reply message in the same shortcut to be replied to; pass 0 if none.
      * @param queryId Identifier of the inline query.
      * @param resultId Identifier of the inline query result.
-     * @param hideViaBot Pass true to hide the bot, via which the message is sent. Can be used only for bots getOption(&quot;animation&#95;search&#95;bot&#95;username&quot;) and getOption(&quot;photo&#95;search&#95;bot&#95;username&quot;).
+     * @param hideViaBot Pass true to hide the bot via which the message is sent. Can be used only for bots getOption(&quot;animation&#95;search&#95;bot&#95;username&quot;) and getOption(&quot;photo&#95;search&#95;bot&#95;username&quot;).
      */
     public abstract suspend fun addQuickReplyShortcutInlineQueryResultMessage(
         shortcutName: String,
@@ -2033,11 +2053,11 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<QuickReplyMessage>
 
     /**
-     * Adds a message to a quick reply shortcut. If shortcut doesn't exist and there are less than getOption(&quot;quick&#95;reply&#95;shortcut&#95;count&#95;max&quot;) shortcuts, then a new shortcut is created. The shortcut must not contain more than getOption(&quot;quick&#95;reply&#95;shortcut&#95;message&#95;count&#95;max&quot;) messages after adding the new message. Returns the added message.
+     * Adds a message to a quick reply shortcut. If the shortcut doesn't exist and there are fewer than getOption(&quot;quick&#95;reply&#95;shortcut&#95;count&#95;max&quot;) shortcuts, then a new shortcut is created. The shortcut must not contain more than getOption(&quot;quick&#95;reply&#95;shortcut&#95;message&#95;count&#95;max&quot;) messages after adding the new message. Returns the added message.
      *
      * @param shortcutName Name of the target shortcut.
-     * @param replyToMessageId Identifier of a quick reply message in the same shortcut to be replied; pass 0 if none.
-     * @param inputMessageContent The content of the message to be added; inputMessagePaidMedia, inputMessageForwarded and inputMessageLiveLocation aren't supported.
+     * @param replyToMessageId Identifier of a quick reply message in the same shortcut to be replied to; pass 0 if none.
+     * @param inputMessageContent The content of the message to be added; inputMessagePaidMedia, inputMessageForwarded, and inputMessageLiveLocation aren't supported.
      */
     public abstract suspend fun addQuickReplyShortcutMessage(
         shortcutName: String,
@@ -2046,10 +2066,10 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<QuickReplyMessage>
 
     /**
-     * Adds 2-10 messages grouped together into an album to a quick reply shortcut. Currently, only audio, document, photo and video messages can be grouped into an album. Documents and audio files can be only grouped in an album with messages of the same type. Returns sent messages.
+     * Adds 2-10 messages grouped together into an album to a quick reply shortcut. Currently, only audio, document, photo, and video messages can be grouped into an album. Documents and audio files can only be grouped in an album with messages of the same type. Returns the sent messages.
      *
      * @param shortcutName Name of the target shortcut.
-     * @param replyToMessageId Identifier of a quick reply message in the same shortcut to be replied; pass 0 if none.
+     * @param replyToMessageId Identifier of a quick reply message in the same shortcut to be replied to; pass 0 if none.
      * @param inputMessageContents Contents of messages to be sent. At most 10 messages can be added to an album. All messages must have the same value of showCaptionAboveMedia.
      */
     public abstract suspend fun addQuickReplyShortcutMessageAlbum(
@@ -2091,7 +2111,7 @@ public abstract class TdlClient internal constructor() {
      * Adds a new sticker to a set.
      *
      * @param userId Sticker set owner; ignored for regular users.
-     * @param name Sticker set name. The sticker set must be owned by the current user, and contain less than 200 stickers for custom emoji sticker sets and less than 120 otherwise.
+     * @param name Sticker set name. The sticker set must be owned by the current user, and contain fewer than 200 stickers for custom emoji sticker sets and fewer than 120 otherwise.
      * @param sticker Sticker to add to the set.
      */
     public abstract suspend fun addStickerToSet(
@@ -2105,7 +2125,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Identifier of the chat that owns the stories.
      * @param storyAlbumId Identifier of the story album.
-     * @param storyIds Identifier of the stories to add to the album; 1-getOption(&quot;story&#95;album&#95;size&#95;max&quot;) identifiers. If after addition the album has more than getOption(&quot;story&#95;album&#95;size&#95;max&quot;) stories, then the last ones are removed from the album.
+     * @param storyIds Identifiers of the stories to add to the album; 1-getOption(&quot;story&#95;album&#95;size&#95;max&quot;) identifiers. If after addition the album has more than getOption(&quot;story&#95;album&#95;size&#95;max&quot;) stories, then the last ones are removed from the album.
      */
     public abstract suspend fun addStoryAlbumStories(
         chatId: Long,
@@ -2114,14 +2134,14 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<StoryAlbum>
 
     /**
-     * Adds a custom text composition style to the list of used by the user styles. May return an error with a message &quot;TONES&#95;SAVED&#95;TOO&#95;MANY&quot; if the maximum number of added custom styles getOption(&quot;added&#95;text&#95;composition&#95;style&#95;count&#95;max&quot;) has been reached.
+     * Adds a custom text composition style to the list of styles used by the user. May return an error with a message &quot;TONES&#95;SAVED&#95;TOO&#95;MANY&quot; if the maximum number of added custom styles getOption(&quot;added&#95;text&#95;composition&#95;style&#95;count&#95;max&quot;) has been reached.
      *
      * @param name Name of the style.
      */
     public abstract suspend fun addTextCompositionStyle(name: String): TdlResult<Ok>
 
     /**
-     * Adds a special handling for the opening of the specified URL.
+     * Adds special handling for the opening of the specified URL.
      *
      * @param openExternalBrowser Pass true if the specified website must be opened in an external browser; pass false to open it in the in-app browser. There can be at most 100 exceptions in each list of the exceptions.
      * @param url URL of the website.
@@ -2212,7 +2232,7 @@ public abstract class TdlClient internal constructor() {
      * Sets the result of a pre-checkout query; for bots only.
      *
      * @param preCheckoutQueryId Identifier of the pre-checkout query.
-     * @param errorMessage An error message, empty on success.
+     * @param errorMessage An error message; empty on success.
      */
     public abstract suspend fun answerPreCheckoutQuery(preCheckoutQueryId: Long, errorMessage: String): TdlResult<Ok>
 
@@ -2221,7 +2241,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param shippingQueryId Identifier of the shipping query.
      * @param shippingOptions Available shipping options.
-     * @param errorMessage An error message, empty on success.
+     * @param errorMessage An error message; empty on success.
      */
     public abstract suspend fun answerShippingQuery(
         shippingQueryId: Long,
@@ -2245,7 +2265,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Sets the result of interaction with a Web App and sends corresponding message on behalf of the user to the chat from which the query originated; for bots only.
+     * Sets the result of interaction with a Web App and sends the corresponding message on behalf of the user to the chat from which the query originated; for bots only.
      *
      * @param webAppQueryId Identifier of the Web App query.
      * @param result The result of the query.
@@ -2268,7 +2288,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun applyPremiumGiftCode(code: String): TdlResult<Ok>
 
     /**
-     * Allows the current user to send unpaid messages to the given user, which requires payment for incoming messages, using a token from an internal link of the type internalLinkTypePublicChat, internalLinkTypeUserPhoneNumber, or internalLinkTypeUserToken. The first message sent to the user will be preceded by a messageUnpaidMessagesAllowedByLink message. Repeated calls and calls for the current user have no effect.
+     * Allows the current user to send unpaid messages to the given user, who requires payment for incoming messages, using a token from an internal link of the type internalLinkTypePublicChat, internalLinkTypeUserPhoneNumber, or internalLinkTypeUserToken. The first message sent to the user will be preceded by a messageUnpaidMessagesAllowedByLink message. Repeated calls and calls for the current user have no effect.
      *
      * @param userId Identifier of the user.
      * @param token Token from the link.
@@ -2289,7 +2309,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Informs server about an in-store purchase. For official applications only.
+     * Informs the server about an in-store purchase. For official applications only.
      *
      * @param transaction Information about the transaction.
      * @param purpose Transaction purpose.
@@ -2315,12 +2335,12 @@ public abstract class TdlClient internal constructor() {
      * Bans users from a group call not bound to a chat; requires groupCall.isOwned. Only the owner of the group call can invite the banned users back.
      *
      * @param groupCallId Group call identifier.
-     * @param userIds Identifiers of group call participants to ban; identifiers of unknown users from the update updateGroupCallParticipants can be also passed to the method.
+     * @param userIds Identifiers of group call participants to ban; identifiers of unknown users from the update updateGroupCallParticipants can also be passed to the method.
      */
     public abstract suspend fun banGroupCallParticipants(groupCallId: Int, userIds: LongArray): TdlResult<Ok>
 
     /**
-     * Blocks an original sender of a message in the Replies chat.
+     * Blocks the original sender of a message in the Replies chat.
      *
      * @param messageId The identifier of an incoming message in the Replies chat.
      * @param deleteMessage Pass true to delete the message.
@@ -2343,7 +2363,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun boostChat(chatId: Long, slotIds: IntArray): TdlResult<ChatBoostSlots>
 
     /**
-     * Pays for upgrade of a regular gift that is owned by another user or channel chat.
+     * Pays for the upgrade of a regular gift that is owned by another user or channel chat.
      *
      * @param ownerId Identifier of the user or the channel chat that owns the gift.
      * @param prepaidUpgradeHash Prepaid upgrade hash as received along with the gift.
@@ -2356,7 +2376,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Checks whether the specified bot can send messages to the user. Returns a 404 error if can't and the access can be granted by call to allowBotToSendMessages.
+     * Checks whether the specified bot can send messages to the user. Returns a 404 error if it can't and the access can be granted by a call to allowBotToSendMessages.
      *
      * @param botUserId Identifier of the target bot.
      */
@@ -2365,7 +2385,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Checks whether the current user can post a story on behalf of a chat; requires canPostStories administrator right for supergroup and channel chats.
      *
-     * @param chatId Chat identifier. Pass Saved Messages chat identifier when posting a story on behalf of the current user.
+     * @param chatId Chat identifier. Pass the Saved Messages chat identifier when posting a story on behalf of the current user.
      */
     public abstract suspend fun canPostStory(chatId: Long): TdlResult<CanPostStoryResult>
 
@@ -2392,7 +2412,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun canSendMessageToUser(userId: Long, onlyLocal: Boolean): TdlResult<CanSendMessageToUserResult>
 
     /**
-     * Checks whether the current session can be used to transfer a chat ownership to another user.
+     * Checks whether the current session can be used to transfer chat ownership to another user.
      */
     public abstract suspend fun canTransferOwnership(): TdlResult<CanTransferOwnershipResult>
 
@@ -2400,12 +2420,19 @@ public abstract class TdlClient internal constructor() {
      * Stops the downloading of a file. If a file has already been downloaded, does nothing.
      *
      * @param fileId Identifier of a file to stop downloading.
-     * @param onlyIfPending Pass true to stop downloading only if it hasn't been started, i.e. request hasn't been sent to server.
+     * @param onlyIfPending Pass true to stop downloading only if it hasn't been started, i.e., the request hasn't been sent to the server.
      */
     public abstract suspend fun cancelDownloadFile(fileId: Int, onlyIfPending: Boolean): TdlResult<Ok>
 
     /**
-     * Cancels reset of 2-step verification password. The method can be called if passwordState.pendingResetDate > 0.
+     * Cancels an on-chain gift purchase offer sent by the current user; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;). A fine may be charged if the offer is canceled before it expires. Returns the transaction that must be sent from the TON wallet of the current user to cancel the offer. The offer is canceled only after the transaction is executed on the TON blockchain.
+     *
+     * @param messageId Identifier of the message messageUpgradedGiftOnChainPurchaseOffer with the offer in the chat 777000.
+     */
+    public abstract suspend fun cancelGiftOnChainPurchaseOffer(messageId: Long): TdlResult<GiftOnChainPurchaseOfferTransaction>
+
+    /**
+     * Cancels the reset of the 2-step verification password. The method can be called if passwordState.pendingResetDate > 0.
      */
     public abstract suspend fun cancelPasswordReset(): TdlResult<Ok>
 
@@ -2422,7 +2449,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun cancelRecoveryEmailAddressVerification(): TdlResult<PasswordState>
 
     /**
-     * Changes imported contacts using the list of contacts saved on the device. Imports newly added contacts and, if at least the file database is enabled, deletes recently deleted contacts. Query result depends on the result of the previous query, so only one query is possible at the same time.
+     * Changes imported contacts using the list of contacts saved on the device. Imports newly added contacts and, if at least the file database is enabled, deletes recently deleted contacts. The query result depends on the result of the previous query, so only one query is possible at the same time.
      *
      * @param contacts The new list of contacts to import.
      */
@@ -2445,12 +2472,12 @@ public abstract class TdlClient internal constructor() {
      * Changes web browser settings.
      *
      * @param openExternalBrowser Pass true if links must be opened in an external browser by default.
-     * @param displayCloseButton Pass true if a close button must be shown in the in-app browser; for Android app only.
+     * @param displayCloseButton Pass true if a close button must be shown in the in-app browser; for the Android app only.
      */
     public abstract suspend fun changeWebBrowserSettings(openExternalBrowser: Boolean, displayCloseButton: Boolean): TdlResult<Ok>
 
     /**
-     * Checks the authentication token of a bot; to log in as a bot. Works only when the current authorization state is authorizationStateWaitPhoneNumber. Can be used instead of setAuthenticationPhoneNumber and checkAuthenticationCode to log in.
+     * Checks the authentication token of a bot to log in as a bot. Works only when the current authorization state is authorizationStateWaitPhoneNumber. Can be used instead of setAuthenticationPhoneNumber and checkAuthenticationCode to log in.
      *
      * @param token The bot token.
      */
@@ -2523,7 +2550,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun checkAuthenticationWebToken(token: String, dcId: Int): TdlResult<Ok>
 
     /**
-     * Checks whether a username can be set for a new bot or assigned as a secondary username to an existing bot. Use checkChatUsername to check username for other chat types.
+     * Checks whether a username can be set for a new bot or assigned as a secondary username to an existing bot. Use checkChatUsername to check a username for other chat types.
      *
      * @param username Username to be checked.
      * @param isSecondary Pass true to check whether the username is suitable as a secondary username for an existing bot; pass false to check whether the username is suitable for createBot.
@@ -2547,7 +2574,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Checks whether a username can be set for a chat.
      *
-     * @param chatId Chat identifier; must be identifier of a supergroup chat, or a channel chat, or a private chat with self, or 0 if the chat is being created.
+     * @param chatId Chat identifier; must be an identifier of a supergroup chat, or a channel chat, or a private chat with self, or 0 if the chat is being created.
      * @param username Username to be checked.
      */
     public abstract suspend fun checkChatUsername(chatId: Long, username: String): TdlResult<CheckChatUsernameResult>
@@ -2555,7 +2582,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Checks whether the maximum number of owned public chats has been reached. Returns corresponding error if the limit was reached. The limit can be increased with Telegram Premium.
      *
-     * @param type Type of the public chats, for which to check the limit.
+     * @param type Type of the public chats for which to check the limit.
      */
     public abstract suspend fun checkCreatedPublicChatsLimit(type: PublicChatType): TdlResult<Ok>
 
@@ -2574,7 +2601,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun checkLoginEmailAddressCode(code: EmailAddressAuthentication): TdlResult<Ok>
 
     /**
-     * Checks a match-code for an OAuth authorization request. If fails, then the authorization request has failed. Otherwise, authorization confirmation dialog must be shown and the link must be processed using acceptOauthRequest or declineOauthRequest.
+     * Checks a match-code for an OAuth authorization request. If it fails, then the authorization request has failed. Otherwise, an authorization confirmation dialog must be shown and the link must be processed using acceptOauthRequest or declineOauthRequest.
      *
      * @param url URL of the OAuth deep link.
      * @param matchCode The matching code chosen by the user.
@@ -2603,7 +2630,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun checkPremiumGiftCode(code: String): TdlResult<PremiumGiftCodeInfo>
 
     /**
-     * Checks validness of a name for a quick reply shortcut. Can be called synchronously.
+     * Checks the validity of a name for a quick reply shortcut. Can be called synchronously.
      *
      * @param name The name of the shortcut; 1-32 characters.
      */
@@ -2624,14 +2651,14 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun checkStickerSetName(name: String): TdlResult<CheckStickerSetNameResult>
 
     /**
-     * Returns information about balance of the current user in the bot https://t.me/walt; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;).
+     * Returns information about the balance of the current user in the bot https://t.me/walt; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;).
      */
     public abstract suspend fun checkWalletBotBalance(): TdlResult<WalletBotBalance>
 
     /**
-     * Checks whether a file can be downloaded and saved locally by Web App request.
+     * Checks whether a file can be downloaded and saved locally by a Web App request.
      *
-     * @param botUserId Identifier of the bot, providing the Web App.
+     * @param botUserId Identifier of the bot providing the Web App.
      * @param fileName Name of the file.
      * @param url URL of the file.
      */
@@ -2676,7 +2703,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun clearAutosaveSettingsExceptions(): TdlResult<Ok>
 
     /**
-     * Clears all imported contacts, contact list remains unchanged.
+     * Clears all imported contacts; the contact list remains unchanged.
      */
     public abstract suspend fun clearImportedContacts(): TdlResult<Ok>
 
@@ -2710,7 +2737,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun clearSearchedForTags(clearCashtags: Boolean): TdlResult<Ok>
 
     /**
-     * Informs TDLib that a message with an animated emoji was clicked by the user. Returns a big animated sticker to be played or a 404 error if usual animation needs to be played.
+     * Informs TDLib that a message with an animated emoji was clicked by the user. Returns a big animated sticker to be played or a 404 error if the usual animation needs to be played.
      *
      * @param chatId Chat identifier of the message.
      * @param messageId Identifier of the clicked message.
@@ -2733,7 +2760,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Informs TDLib that the user clicked Premium subscription button on the Premium features screen.
+     * Informs TDLib that the user clicked the Premium subscription button on the Premium features screen.
      */
     public abstract suspend fun clickPremiumSubscriptionButton(): TdlResult<Ok>
 
@@ -2759,7 +2786,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Informs TDLib that a gift auction was closed by the user.
      *
-     * @param giftId Identifier of the gift, which auction was closed.
+     * @param giftId Identifier of the gift whose auction was closed.
      */
     public abstract suspend fun closeGiftAuction(giftId: Long): TdlResult<Ok>
 
@@ -2781,7 +2808,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Informs TDLib that a previously opened Web App was closed.
      *
-     * @param webAppLaunchId Identifier of Web App launch, received from openWebApp.
+     * @param webAppLaunchId Identifier of the Web App launch, received from openWebApp.
      */
     public abstract suspend fun closeWebApp(webAppLaunchId: Long): TdlResult<Ok>
 
@@ -2840,7 +2867,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun confirmBusinessConnectedBot(botUserId: Long): TdlResult<Ok>
 
     /**
-     * Confirms QR code authentication on another device. Returns created session on success.
+     * Confirms QR code authentication on another device. Returns the created session on success.
      *
      * @param link A link from a QR code. The link must be scanned by the in-app camera.
      */
@@ -2857,14 +2884,14 @@ public abstract class TdlClient internal constructor() {
      * Connects an affiliate program to the given affiliate. Returns information about the connected affiliate program.
      *
      * @param affiliate The affiliate to which the affiliate program will be connected.
-     * @param botUserId Identifier of the bot, which affiliate program is connected.
+     * @param botUserId Identifier of the bot whose affiliate program is connected.
      */
     public abstract suspend fun connectAffiliateProgram(affiliate: AffiliateType, botUserId: Long): TdlResult<ConnectedAffiliateProgram>
 
     /**
      * Crafts a new gift from other gifts that will be permanently lost.
      *
-     * @param receivedGiftIds Identifier of the gifts to use for crafting. In the case of a successful craft, the resulting gift will have the number of the first gift. Consequently, unless getOption(&quot;can&#95;craft&#95;from&#95;withdrawn&#95;first&#95;gift&quot;) is true, the first gift must not have been withdrawn to the TON blockchain as an NFT and must have an empty giftAddress.
+     * @param receivedGiftIds Identifiers of the gifts to use for crafting. In the case of a successful craft, the resulting gift will have the number of the first gift. Consequently, unless getOption(&quot;can&#95;craft&#95;with&#95;minted&#95;first&#95;gift&quot;) is true, the first gift must not be minted, which means it must have an empty giftAddress.
      */
     public abstract suspend fun craftGift(receivedGiftIds: Array<String>): TdlResult<CraftGiftResult>
 
@@ -2872,16 +2899,16 @@ public abstract class TdlClient internal constructor() {
      * Returns an existing chat corresponding to a known basic group.
      *
      * @param basicGroupId Basic group identifier.
-     * @param force Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect.
+     * @param force Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect.
      */
     public abstract suspend fun createBasicGroupChat(basicGroupId: Long, force: Boolean): TdlResult<Chat>
 
     /**
-     * Creates a bot which will be managed by another bot. Returns the created bot. May return an error with a message &quot;BOT&#95;CREATE&#95;LIMIT&#95;EXCEEDED&quot; if the user already owns the maximum allowed number of bots as per getOption(&quot;owned&#95;bot&#95;count&#95;max&quot;). An internal link &quot;https://t.me/BotFather?start=deletebot&quot; can be processed to handle the error.
+     * Creates a bot that will be managed by another bot. Returns the created bot. May return an error with a message &quot;BOT&#95;CREATE&#95;LIMIT&#95;EXCEEDED&quot; if the user already owns the maximum allowed number of bots as per getOption(&quot;owned&#95;bot&#95;count&#95;max&quot;). An internal link &quot;https://t.me/BotFather?start=deletebot&quot; can be processed to handle the error.
      *
      * @param managerBotUserId Identifier of the bot that will manage the created bot.
      * @param name Name of the bot; 1-64 characters.
-     * @param username Username of the bot. The username must end with &quot;bot&quot; or a string from updateAllowedBotUsernamePremiumSuffixes case-insensitive. Use checkBotUsername to find whether the name is suitable. If the username doesn't end with &quot;bot&quot;, then the current user must have Telegram Premium subscription, the chosen username will be assigned as secondary and an additional regular username ending with &quot;bot&quot; will be automatically assigned to the created bot.
+     * @param username Username of the bot. The username must end with &quot;bot&quot; or a string from updateAllowedBotUsernamePremiumSuffixes, case-insensitive. Use checkBotUsername to find whether the name is suitable. If the username doesn't end with &quot;bot&quot;, then the current user must have a Telegram Premium subscription, the chosen username will be assigned as secondary and an additional regular username ending with &quot;bot&quot; will be automatically assigned to the created bot.
      * @param viaLink Pass true if the bot is created from an internalLinkTypeRequestManagedBot link.
      */
     public abstract suspend fun createBot(
@@ -2892,7 +2919,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<User>
 
     /**
-     * Creates a business chat link for the current account. Requires Telegram Business subscription. There can be up to getOption(&quot;business&#95;chat&#95;link&#95;count&#95;max&quot;) links created. Returns the created link.
+     * Creates a business chat link for the current account. Requires a Telegram Business subscription. There can be up to getOption(&quot;business&#95;chat&#95;link&#95;count&#95;max&quot;) links created. Returns the created link.
      *
      * @param linkInfo Information about the link to create.
      */
@@ -2912,7 +2939,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<CallId>
 
     /**
-     * Creates new chat folder. Returns information about the created chat folder. There can be up to getOption(&quot;chat&#95;folder&#95;count&#95;max&quot;) chat folders, but the limit can be increased with Telegram Premium.
+     * Creates a new chat folder. Returns information about the created chat folder. There can be up to getOption(&quot;chat&#95;folder&#95;count&#95;max&quot;) chat folders, but the limit can be increased with Telegram Premium.
      *
      * @param folder The new chat folder.
      */
@@ -2932,12 +2959,12 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<ChatFolderInviteLink>
 
     /**
-     * Creates a new invite link for a chat. Available for basic groups, supergroups, and channels. Requires administrator privileges and canInviteUsers right in the chat.
+     * Creates a new invite link for a chat. Available in basic groups, supergroups, and channels. Requires administrator privileges and canInviteUsers right in the chat.
      *
      * @param chatId Chat identifier.
      * @param name Invite link name; 0-32 characters.
      * @param expirationDate Point in time (Unix timestamp) when the link will expire; pass 0 if never.
-     * @param memberLimit The maximum number of chat members that can join the chat via the link simultaneously; 0-99999; pass 0 if not limited.
+     * @param memberLimit The maximum number of chat members who can join the chat via the link simultaneously; 0-99999; pass 0 if not limited.
      * @param createsJoinRequest Pass true if users joining the chat via the link need to be approved by chat administrators. In this case, memberLimit must be 0.
      */
     public abstract suspend fun createChatInviteLink(
@@ -2953,7 +2980,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Chat identifier.
      * @param name Invite link name; 0-32 characters.
-     * @param subscriptionPricing Information about subscription plan that will be applied to the users joining the chat via the link. Subscription period must be 2592000 in production environment, and 60 or 300 if Telegram test environment is used.
+     * @param subscriptionPricing Information about the subscription plan that will be applied to the users joining the chat via the link. The subscription period must be 2592000 in the production environment, and 60 or 300 if the Telegram test environment is used.
      */
     public abstract suspend fun createChatSubscriptionInviteLink(
         chatId: Long,
@@ -2962,10 +2989,10 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<ChatInviteLink>
 
     /**
-     * Creates a new community for the given chat. Returns identifier of the created community.
+     * Creates a new community for the given chat. Returns the identifier of the created community.
      *
      * @param name Name of the new community.
-     * @param chatId Identifier of the chat in the community; only chats with owned bots and owned basic group, supergroup and channel chats are allowed; basic group chats will be automatically upgraded to supergroup chats.
+     * @param chatId Identifier of the chat in the community; only chats with owned bots and owned basic group, supergroup, and channel chats are allowed; basic group chats will be automatically upgraded to supergroup chats.
      * @param isChatHidden Pass true if the chat will be visible only to administrators of the community.
      */
     public abstract suspend fun createCommunity(
@@ -2980,7 +3007,7 @@ public abstract class TdlClient internal constructor() {
      * @param chatId Identifier of the chat.
      * @param name Name of the topic; 1-128 characters.
      * @param isNameImplicit Pass true if the name of the topic wasn't entered explicitly; for chats with bots only.
-     * @param icon Icon of the topic. Icon color must be one of 0x6FB9F0, 0xFFD67E, 0xCB86DB, 0x8EEE98, 0xFF93B2, or 0xFB6F5F. Telegram Premium users can use any custom emoji as topic icon, other users can use only a custom emoji returned by getForumTopicDefaultIcons.
+     * @param icon Icon of the topic. The icon color must be one of 0x6FB9F0, 0xFFD67E, 0xCB86DB, 0x8EEE98, 0xFF93B2, or 0xFB6F5F. Telegram Premium users can use any custom emoji as topic icon; other users can use only a custom emoji returned by getForumTopicDefaultIcons.
      */
     public abstract suspend fun createForumTopic(
         chatId: Long,
@@ -2994,7 +3021,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param ownerId Identifier of the user or the channel chat that received the gifts.
      * @param name Name of the collection; 1-12 characters.
-     * @param receivedGiftIds Identifier of the gifts to add to the collection; 0-getOption(&quot;gift&#95;collection&#95;size&#95;max&quot;) identifiers.
+     * @param receivedGiftIds Identifiers of the gifts to add to the collection; 0-getOption(&quot;gift&#95;collection&#95;size&#95;max&quot;) identifiers.
      */
     public abstract suspend fun createGiftCollection(
         ownerId: MessageSender,
@@ -3005,14 +3032,14 @@ public abstract class TdlClient internal constructor() {
     /**
      * Creates a new group call that isn't bound to a chat.
      *
-     * @param joinParameters Parameters to join the call; pass null to only create call link without joining the call.
+     * @param joinParameters Parameters to join the call; pass null to only create a call link without joining the call.
      */
     public abstract suspend fun createGroupCall(joinParameters: GroupCallJoinParameters? = null): TdlResult<GroupCallInfo>
 
     /**
      * Creates a link for the given invoice; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which to send the request.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which to send the request.
      * @param invoice Information about the invoice of the type inputMessageInvoice.
      */
     public abstract suspend fun createInvoiceLink(businessConnectionId: String, invoice: InputMessageContent): TdlResult<HttpUrl>
@@ -3042,7 +3069,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param userId Sticker set owner; ignored for regular users.
      * @param title Sticker set title; 1-64 characters.
-     * @param name Sticker set name. Can contain only English letters, digits and underscores. Must end with &#42;&quot;&#95;by&#95;`<bot username>`&quot;&#42; (&#42;`<bot_username>`&#42; is case insensitive) for bots; 0-64 characters. If empty, then the name returned by getSuggestedStickerSetName will be used automatically.
+     * @param name Sticker set name. Can contain only English letters, digits, and underscores. Must end with &#42;&quot;&#95;by&#95;`<bot username>`&quot;&#42; (&#42;`<bot_username>`&#42; is case-insensitive) for bots; 0-64 characters. If empty, then the name returned by getSuggestedStickerSetName will be used automatically.
      * @param stickerType Type of the stickers in the set.
      * @param needsRepainting Pass true if stickers in the sticker set must be repainted; for custom emoji sticker sets only.
      * @param stickers List of stickers to be added to the set; 1-200 stickers for custom emoji sticker sets, and 1-120 stickers otherwise. For TGS stickers, uploadStickerFile must be used before the sticker is shown.
@@ -3112,7 +3139,7 @@ public abstract class TdlClient internal constructor() {
      * Returns an existing chat corresponding to a given user.
      *
      * @param userId User identifier.
-     * @param force Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect.
+     * @param force Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect.
      */
     public abstract suspend fun createPrivateChat(userId: Long, force: Boolean): TdlResult<Chat>
 
@@ -3153,12 +3180,12 @@ public abstract class TdlClient internal constructor() {
      * Returns an existing chat corresponding to a known supergroup or channel.
      *
      * @param supergroupId Supergroup or channel identifier.
-     * @param force Pass true to create the chat without a network request. In this case all information about the chat except its type, title and photo can be incorrect.
+     * @param force Pass true to create the chat without a network request. In this case, all information about the chat except its type, title, and photo can be incorrect.
      */
     public abstract suspend fun createSupergroupChat(supergroupId: Long, force: Boolean): TdlResult<Chat>
 
     /**
-     * Creates a new temporary password for processing payments and withdrawal of upgraded gifts.
+     * Creates a new temporary password.
      *
      * @param password The 2-step verification password of the current user.
      * @param validFor Time during which the temporary password will be valid, in seconds; must be between 60 and 86400.
@@ -3189,17 +3216,17 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun createTonConnectSession(dappClientId: String, manifestUrl: String): TdlResult<TonConnectSession>
 
     /**
-     * Creates a TON wallet for the specified regular user; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;). The current user must have positive TON wallet balance.
+     * Creates a TON wallet for the specified regular user; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;). The current user must have a positive TON wallet balance.
      *
      * @param userId Identifier of the user.
      */
     public abstract suspend fun createUserTonWallet(userId: Long): TdlResult<UserTonWalletAddress>
 
     /**
-     * Creates a video chat (a group call bound to a chat); for basic groups, supergroups and channels only; requires canManageVideoChats administrator right.
+     * Creates a video chat (a group call bound to a chat); for basic groups, supergroups, and channels only; requires canManageVideoChats administrator right.
      *
      * @param chatId Identifier of a chat in which the video chat will be created.
-     * @param title Group call title; if empty, chat title will be used.
+     * @param title Group call title; if empty, the chat title will be used.
      * @param startDate Point in time (Unix timestamp) when the group call is expected to be started by an administrator; 0 to start the video chat immediately. The date must be at least 10 seconds and at most 8 days in the future.
      * @param isRtmpStream Pass true to create an RTMP stream instead of an ordinary video chat.
      */
@@ -3209,6 +3236,13 @@ public abstract class TdlClient internal constructor() {
         startDate: Int,
         isRtmpStream: Boolean,
     ): TdlResult<GroupCallId>
+
+    /**
+     * Declines an on-chain gift purchase offer received by the current user. The offer is declined and the buyer is refunded only after the offer is canceled on the TON blockchain.
+     *
+     * @param messageId Identifier of the message messageUpgradedGiftOnChainPurchaseOffer with the offer in the chat 777000.
+     */
+    public abstract suspend fun declineGiftOnChainPurchaseOffer(messageId: Long): TdlResult<Ok>
 
     /**
      * Declines an invitation to an active group call via messageGroupCall. Can be called both by the sender and the receiver of the invitation.
@@ -3242,7 +3276,7 @@ public abstract class TdlClient internal constructor() {
      * Decrypts group call data received by tgcalls.
      *
      * @param groupCallId Group call identifier. The call must not be a video chat.
-     * @param participantId Identifier of the group call participant, which sent the data.
+     * @param participantId Identifier of the group call participant who sent the data.
      * @param dataChannel Data channel for which data was encrypted; pass null if unknown.
      * @param data Data to decrypt.
      */
@@ -3287,7 +3321,7 @@ public abstract class TdlClient internal constructor() {
      * Deletes all revoked chat invite links created by a given chat administrator. Requires administrator privileges and canInviteUsers right in the chat for own links and owner privileges for other links.
      *
      * @param chatId Chat identifier.
-     * @param creatorUserId User identifier of a chat administrator, which links will be deleted. Must be an identifier of the current user for non-owner.
+     * @param creatorUserId User identifier of a chat administrator whose links will be deleted. Must be an identifier of the current user for non-owners.
      */
     public abstract suspend fun deleteAllRevokedChatInviteLinks(chatId: Long, creatorUserId: Long): TdlResult<Ok>
 
@@ -3328,36 +3362,36 @@ public abstract class TdlClient internal constructor() {
     /**
      * Deletes messages on behalf of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection through which the messages were received.
-     * @param messageIds Identifier of the messages.
+     * @param businessConnectionId Unique identifier of the business connection through which the messages were received.
+     * @param messageIds Identifiers of the messages.
      */
     public abstract suspend fun deleteBusinessMessages(businessConnectionId: String, messageIds: LongArray): TdlResult<Ok>
 
     /**
      * Deletes a story posted by the bot on behalf of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection.
+     * @param businessConnectionId Unique identifier of the business connection.
      * @param storyId Identifier of the story to delete.
      */
     public abstract suspend fun deleteBusinessStory(businessConnectionId: String, storyId: Int): TdlResult<Ok>
 
     /**
-     * Deletes a chat along with all messages in the corresponding chat for all chat members. For group chats this will release the usernames and remove all members. Use the field chat.canBeDeletedForAllUsers to find whether the method can be applied to the chat.
+     * Deletes a chat along with all messages in the corresponding chat for all chat members. For group chats, this will release the usernames and remove all members. Use the field chat.canBeDeletedForAllUsers to find whether the method can be applied to the chat.
      *
      * @param chatId Chat identifier.
      */
     public abstract suspend fun deleteChat(chatId: Long): TdlResult<Ok>
 
     /**
-     * Deletes background in a specific chat.
+     * Deletes the background in a specific chat.
      *
      * @param chatId Chat identifier.
-     * @param restorePrevious Pass true to restore previously set background. Can be used only in private and secret chats with non-deleted users if userFullInfo.setChatBackground == true. Supposed to be used from messageChatSetBackground messages with the currently set background that was set for both sides by the other user.
+     * @param restorePrevious Pass true to restore the previously set background. Can be used only in private and secret chats with non-deleted users if userFullInfo.setChatBackground == true. Supposed to be used from messageChatSetBackground messages with the currently set background that was set for both sides by the other user.
      */
     public abstract suspend fun deleteChatBackground(chatId: Long, restorePrevious: Boolean): TdlResult<Ok>
 
     /**
-     * Deletes existing chat folder.
+     * Deletes an existing chat folder.
      *
      * @param chatFolderId Chat folder identifier.
      * @param leaveChatIds Identifiers of the chats to leave. The chats must be pinned or always included in the folder.
@@ -3373,7 +3407,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun deleteChatFolderInviteLink(chatFolderId: Int, inviteLink: String): TdlResult<Ok>
 
     /**
-     * Deletes all messages in the chat. Use chat.canBeDeletedOnlyForSelf and chat.canBeDeletedForAllUsers fields to find whether and how the method can be applied to the chat.
+     * Deletes all messages in the chat. Use the chat.canBeDeletedOnlyForSelf and chat.canBeDeletedForAllUsers fields to find whether and how the method can be applied to the chat.
      *
      * @param chatId Chat identifier.
      * @param removeFromChatList Pass true to remove the chat from all chat lists.
@@ -3440,7 +3474,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun deleteCommunity(communityId: Long): TdlResult<Ok>
 
     /**
-     * Deletes default background for chats.
+     * Deletes the default background for chats.
      *
      * @param forDarkTheme Pass true if the background is deleted for a dark theme.
      */
@@ -3450,7 +3484,7 @@ public abstract class TdlClient internal constructor() {
      * Deletes all messages in the topic in a channel direct messages chat administered by the current user.
      *
      * @param chatId Chat identifier of the channel direct messages chat.
-     * @param topicId Identifier of the topic which messages will be deleted.
+     * @param topicId Identifier of the topic whose messages will be deleted.
      */
     public abstract suspend fun deleteDirectMessagesChatTopicHistory(chatId: Long, topicId: Long): TdlResult<Ok>
 
@@ -3458,7 +3492,7 @@ public abstract class TdlClient internal constructor() {
      * Deletes all messages between the specified dates in the topic in a channel direct messages chat administered by the current user. Messages sent in the last 30 seconds will not be deleted.
      *
      * @param chatId Chat identifier of the channel direct messages chat.
-     * @param topicId Identifier of the topic which messages will be deleted.
+     * @param topicId Identifier of the topic whose messages will be deleted.
      * @param minDate The minimum date of the messages to delete.
      * @param maxDate The maximum date of the messages to delete.
      */
@@ -3490,7 +3524,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun deleteFile(fileId: Int): TdlResult<Ok>
 
     /**
-     * Deletes all messages from a topic in a forum supergroup chat or a chat with a bot with topics; requires canDeleteMessages administrator right in the supergroup unless the user is creator of the topic, the topic has no messages from other users and has at most 11 messages.
+     * Deletes all messages from a topic in a forum supergroup chat or a chat with a bot with topics; requires canDeleteMessages administrator right in the supergroup unless the user is the creator of the topic, the topic has no messages from other users and has at most 11 messages.
      *
      * @param chatId Identifier of the chat.
      * @param forumTopicId Forum topic identifier.
@@ -3498,9 +3532,9 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun deleteForumTopic(chatId: Long, forumTopicId: Int): TdlResult<Ok>
 
     /**
-     * Deletes a gift without receiving Telegram Stars for it. Use receivedGift.canBeDeleted or messageGift.canBeDeleted to check whether the gift can be deleted.
+     * Deletes a gift without receiving Telegram Stars for it. Use receivedGift.canBeDeleted or messageGift.canBeDeleted to check whether the gift can be deleted. The gift may be deleted even if it can still be sold using sellGift.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which to send the request; for bots only.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which to send the request; for bots only.
      * @param receivedGiftId Identifier of the gift.
      */
     public abstract suspend fun deleteGift(businessConnectionId: String, receivedGiftId: String): TdlResult<Ok>
@@ -3540,14 +3574,14 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Deletes all information about a language pack in the current localization target. The language pack which is currently in use (including base language pack) or is being synchronized can't be deleted. Can be called before authorization.
+     * Deletes all information about a language pack in the current localization target. The language pack that is currently in use (including the base language pack) or is being synchronized can't be deleted. Can be called before authorization.
      *
      * @param languagePackId Identifier of the language pack to delete.
      */
     public abstract suspend fun deleteLanguagePack(languagePackId: String): TdlResult<Ok>
 
     /**
-     * Removes message ephemeral content and reverts message state to the original.
+     * Removes the ephemeral content of a message and reverts the message state to the original.
      *
      * @param chatId The chat the message belongs to.
      * @param messageId Identifier of the message.
@@ -3572,7 +3606,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Chat identifier.
      * @param messageIds Identifiers of the messages to be deleted. Use messageProperties.canBeDeletedOnlyForSelf and messageProperties.canBeDeletedForAllUsers to get suitable messages.
-     * @param revoke Pass true to delete messages for all chat members. Always true for supergroups, channels and secret chats.
+     * @param revoke Pass true to delete messages for all chat members. Always true for supergroups, channels, and secret chats.
      */
     public abstract suspend fun deleteMessages(
         chatId: Long,
@@ -3615,7 +3649,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun deleteQuickReplyShortcut(shortcutId: Int): TdlResult<Ok>
 
     /**
-     * Deletes specified quick reply messages.
+     * Deletes the specified quick reply messages.
      *
      * @param shortcutId Unique identifier of the quick reply shortcut to which the messages belong.
      * @param messageIds Unique identifiers of the messages.
@@ -3638,14 +3672,14 @@ public abstract class TdlClient internal constructor() {
     /**
      * Deletes all messages in a Saved Messages topic.
      *
-     * @param savedMessagesTopicId Identifier of Saved Messages topic which messages will be deleted.
+     * @param savedMessagesTopicId Identifier of the Saved Messages topic whose messages will be deleted.
      */
     public abstract suspend fun deleteSavedMessagesTopicHistory(savedMessagesTopicId: Long): TdlResult<Ok>
 
     /**
      * Deletes all messages between the specified dates in a Saved Messages topic. Messages sent in the last 30 seconds will not be deleted.
      *
-     * @param savedMessagesTopicId Identifier of Saved Messages topic which messages will be deleted.
+     * @param savedMessagesTopicId Identifier of the Saved Messages topic whose messages will be deleted.
      * @param minDate The minimum date of the messages to delete.
      * @param maxDate The maximum date of the messages to delete.
      */
@@ -3693,17 +3727,17 @@ public abstract class TdlClient internal constructor() {
     /**
      * Deletes the current TON wallet of the user and creates a new one; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;).
      *
-     * @param password Password of the current user; pass an empty string unless receive an error with a message &quot;PASSWORD&#95;MISSING&quot; for a passwordless request.
+     * @param password Password of the current user; pass an empty string unless an error with a message &quot;PASSWORD&#95;MISSING&quot; was received for a passwordless request.
      */
     public abstract suspend fun deleteTonWallet(password: String): TdlResult<Ok>
 
     /**
-     * Closes the TDLib instance, destroying all local data without a proper logout. The current user session will remain in the list of all active sessions. All local data will be destroyed. After the destruction completes updateAuthorizationState with authorizationStateClosed will be sent. Can be called before authorization.
+     * Closes the TDLib instance, destroying all local data without a proper logout. The current user session will remain in the list of all active sessions. All local data will be destroyed. After the destruction completes, updateAuthorizationState with authorizationStateClosed will be sent. Can be called before authorization.
      */
     public abstract suspend fun destroy(): TdlResult<Ok>
 
     /**
-     * Disables all active non-editable usernames of a supergroup or channel, requires owner privileges in the supergroup or channel.
+     * Disables all active non-editable usernames of a supergroup or channel; requires owner privileges in the supergroup or channel.
      *
      * @param supergroupId Identifier of the supergroup or channel.
      */
@@ -3717,7 +3751,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Disables backup of the TON wallet of the user. Works only if tonWalletState.isBackupEnabled is true.
      *
-     * @param password Password of the current user; pass an empty string unless receive an error with a message &quot;PASSWORD&#95;MISSING&quot; for a passwordless request.
+     * @param password Password of the current user; pass an empty string unless an error with a message &quot;PASSWORD&#95;MISSING&quot; was received for a passwordless request.
      */
     public abstract suspend fun disableTonWalletBackup(password: String): TdlResult<Ok>
 
@@ -3733,7 +3767,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param callId Call identifier.
      * @param isDisconnected Pass true if the user was disconnected.
-     * @param inviteLink If the call was upgraded to a group call, pass invite link to the group call.
+     * @param inviteLink If the call was upgraded to a group call, pass the invite link to the group call.
      * @param duration The call duration, in seconds.
      * @param isVideo Pass true if the call was a video call.
      * @param connectionId Identifier of the connection used during the call.
@@ -3764,12 +3798,12 @@ public abstract class TdlClient internal constructor() {
      * Closes a TON Connect session.
      *
      * @param sessionId Unique identifier of the TON Connect session to close.
-     * @param body Encrypted body of the disconnect event; may be empty if the session has already been closed. Use getTonConnectSessionNextEventId to get event identifier for the event.
+     * @param body Encrypted body of the disconnect event; may be empty if the session has already been closed. Use getTonConnectSessionNextEventId to get the event identifier for the event.
      */
     public abstract suspend fun disconnectTonConnectSession(sessionId: Long, body: ByteArray): TdlResult<Ok>
 
     /**
-     * Disconnects website from the current user's Telegram account.
+     * Disconnects a website from the current user's Telegram account.
      *
      * @param websiteId Website identifier.
      */
@@ -3796,8 +3830,8 @@ public abstract class TdlClient internal constructor() {
      * @param fileId Identifier of the file to download.
      * @param priority Priority of the download (1-32). The higher the priority, the earlier the file will be downloaded. If the priorities of two files are equal, then the last one for which downloadFile/addFileToDownloads was called will be downloaded first.
      * @param offset The starting position from which the file needs to be downloaded.
-     * @param limit Number of bytes which need to be downloaded starting from the &quot;offset&quot; position before the download will automatically be canceled; use 0 to download without a limit.
-     * @param synchronous Pass true to return response only after the file download has succeeded, has failed, has been canceled, or a new downloadFile request with different offset/limit parameters was sent; pass false to return file state immediately, just after the download has been started.
+     * @param limit Number of bytes that need to be downloaded starting from the &quot;offset&quot; position before the download will automatically be canceled; use 0 to download without a limit.
+     * @param synchronous Pass true to return the response only after the file download has succeeded, has failed, has been canceled, or a new downloadFile request with different offset/limit parameters was sent; pass false to return the file state immediately, just after the download has been started.
      */
     public abstract suspend fun downloadFile(
         fileId: Int,
@@ -3808,15 +3842,15 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<File>
 
     /**
-     * Drops original details for an upgraded gift.
+     * Drops the original details for an upgraded gift.
      *
      * @param receivedGiftId Identifier of the gift.
-     * @param starCount The Telegram Star amount required to pay for the operation.
+     * @param starCount The Telegram Star amount that must be paid for the operation.
      */
     public abstract suspend fun dropGiftOriginalDetails(receivedGiftId: String, starCount: Long): TdlResult<Ok>
 
     /**
-     * Replaces media preview in the list of media previews of a bot. Returns the new preview after edit is completed server-side.
+     * Replaces a media preview in the list of media previews of a bot. Returns the new preview after the edit is completed server-side.
      *
      * @param botUserId Identifier of the target bot. The bot must be owned and must have the main Web App.
      * @param languageCode Language code of the media preview to edit.
@@ -3831,7 +3865,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<BotMediaPreview>
 
     /**
-     * Edits a business chat link of the current account. Requires Telegram Business subscription. Returns the edited link.
+     * Edits a business chat link of the current account. Requires a Telegram Business subscription. Returns the edited link.
      *
      * @param link The link to edit.
      * @param linkInfo New description of the link.
@@ -3841,11 +3875,11 @@ public abstract class TdlClient internal constructor() {
     /**
      * Edits the caption of a message sent on behalf of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which the message was sent.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which the message was sent.
      * @param chatId The chat the message belongs to.
      * @param messageId Identifier of the message.
      * @param replyMarkup The new message reply markup; pass null if none.
-     * @param caption New message content caption; pass null to remove caption; 0-getOption(&quot;message&#95;caption&#95;length&#95;max&quot;) characters.
+     * @param caption New message content caption; pass null to remove the caption; 0-getOption(&quot;message&#95;caption&#95;length&#95;max&quot;) characters.
      * @param showCaptionAboveMedia Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages.
      */
     public abstract suspend fun editBusinessMessageCaption(
@@ -3860,7 +3894,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Edits the content of a checklist in a message sent on behalf of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which the message was sent.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which the message was sent.
      * @param chatId The chat the message belongs to.
      * @param messageId Identifier of the message.
      * @param replyMarkup The new message reply markup; pass null if none.
@@ -3877,7 +3911,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Edits the content of a live location in a message sent on behalf of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which the message was sent.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which the message was sent.
      * @param chatId The chat the message belongs to.
      * @param messageId Identifier of the message.
      * @param replyMarkup The new message reply markup; pass null if none.
@@ -3892,9 +3926,9 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<BusinessMessage>
 
     /**
-     * Edits the media content of a message with a text, an animation, an audio, a document, a photo or a video in a message sent on behalf of a business account; for bots only.
+     * Edits the media content of a message with a text, an animation, an audio, a document, a photo, or a video in a message sent on behalf of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which the message was sent.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which the message was sent.
      * @param chatId The chat the message belongs to.
      * @param messageId Identifier of the message.
      * @param replyMarkup The new message reply markup; pass null if none; for bots only.
@@ -3911,7 +3945,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Edits the reply markup of a message sent on behalf of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which the message was sent.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which the message was sent.
      * @param chatId The chat the message belongs to.
      * @param messageId Identifier of the message.
      * @param replyMarkup The new message reply markup; pass null if none.
@@ -3926,11 +3960,11 @@ public abstract class TdlClient internal constructor() {
     /**
      * Edits the text of a text or game message sent on behalf of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which the message was sent.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which the message was sent.
      * @param chatId The chat the message belongs to.
      * @param messageId Identifier of the message.
      * @param replyMarkup The new message reply markup; pass null if none.
-     * @param inputMessageContent New text content of the message. Must be of type inputMessageText or inputMessageRichMessage.
+     * @param inputMessageContent New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage.
      */
     public abstract suspend fun editBusinessMessageText(
         businessConnectionId: String,
@@ -3946,7 +3980,7 @@ public abstract class TdlClient internal constructor() {
      * @param storyPosterChatId Identifier of the chat that posted the story.
      * @param storyId Identifier of the story to edit.
      * @param content New content of the story.
-     * @param areas New clickable rectangle areas to be shown on the story media.
+     * @param areas New clickable rectangular areas to be shown on the story media.
      * @param caption New story caption.
      * @param privacySettings The new privacy settings for the story.
      */
@@ -3960,7 +3994,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Story>
 
     /**
-     * Edits existing chat folder. Returns information about the edited chat folder.
+     * Edits an existing chat folder. Returns information about the edited chat folder.
      *
      * @param chatFolderId Chat folder identifier.
      * @param folder The edited chat folder.
@@ -3983,13 +4017,13 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<ChatFolderInviteLink>
 
     /**
-     * Edits a non-primary invite link for a chat. Available in basic groups, supergroups, and channels. If the link creates a subscription, then expirationDate, memberLimit and createsJoinRequest must not be used. Requires administrator privileges and canInviteUsers right in the chat for own links and owner privileges for other links.
+     * Edits a non-primary invite link for a chat. Available in basic groups, supergroups, and channels. If the link creates a subscription, then expirationDate, memberLimit, and createsJoinRequest must not be used. Requires administrator privileges and canInviteUsers right in the chat for own links and owner privileges for other links.
      *
      * @param chatId Chat identifier.
      * @param inviteLink Invite link to be edited.
      * @param name Invite link name; 0-32 characters.
      * @param expirationDate Point in time (Unix timestamp) when the link will expire; pass 0 if never.
-     * @param memberLimit The maximum number of chat members that can join the chat via the link simultaneously; 0-99999; pass 0 if not limited.
+     * @param memberLimit The maximum number of chat members who can join the chat via the link simultaneously; 0-99999; pass 0 if not limited.
      * @param createsJoinRequest Pass true if users joining the chat via the link need to be approved by chat administrators. In this case, memberLimit must be 0.
      */
     public abstract suspend fun editChatInviteLink(
@@ -4019,7 +4053,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId The identifier of the chat.
      * @param welcomeMessageId The identifier of the welcome message.
-     * @param inputMessageContent New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation, inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote.
+     * @param inputMessageContent New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation, inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, or inputMessageVoiceNote.
      */
     public abstract suspend fun editChatWelcomeMessage(
         chatId: Long,
@@ -4041,7 +4075,7 @@ public abstract class TdlClient internal constructor() {
      * @param receiverUserId Identifier of the user who received the message.
      * @param ephemeralMessageId Identifier of the ephemeral message.
      * @param replyMarkup The new message reply markup; pass null if none.
-     * @param inputMessageContent New content of the message; pass null to edit only reply markup. Must be one of the following types: inputMessageText, inputMessageAnimation, inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote.
+     * @param inputMessageContent New content of the message; pass null to edit only reply markup. Must be one of the following types: inputMessageText, inputMessageAnimation, inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, or inputMessageVoiceNote.
      */
     public abstract suspend fun editEphemeralMessage(
         chatId: Long,
@@ -4058,7 +4092,7 @@ public abstract class TdlClient internal constructor() {
      * @param receiverUserId Identifier of the user who received the message.
      * @param ephemeralMessageId Identifier of the ephemeral message.
      * @param replyMarkup The new message reply markup; pass null if none.
-     * @param caption New message content caption; pass null to remove caption; 0-getOption(&quot;message&#95;caption&#95;length&#95;max&quot;) characters.
+     * @param caption New message content caption; pass null to remove the caption; 0-getOption(&quot;message&#95;caption&#95;length&#95;max&quot;) characters.
      * @param showCaptionAboveMedia Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages.
      */
     public abstract suspend fun editEphemeralMessageCaption(
@@ -4071,13 +4105,13 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Edits title and icon of a topic in a forum supergroup chat or a chat with a bot with topics; for supergroup chats requires canManageTopics administrator right unless the user is creator of the topic.
+     * Edits the title and icon of a topic in a forum supergroup chat or a chat with a bot with topics; for supergroup chats, requires canManageTopics administrator right unless the user is the creator of the topic.
      *
      * @param chatId Identifier of the chat.
      * @param forumTopicId Forum topic identifier.
      * @param name New name of the topic; 0-128 characters. If empty, the previous topic name is kept.
-     * @param editIconCustomEmoji Pass true to edit the icon of the topic. Icon of the General topic can't be edited.
-     * @param iconCustomEmojiId Identifier of the new custom emoji for topic icon; pass 0 to remove the custom emoji. Ignored if editIconCustomEmoji is false. Telegram Premium users can use any custom emoji, other users can use only a custom emoji returned by getForumTopicDefaultIcons.
+     * @param editIconCustomEmoji Pass true to edit the icon of the topic. The icon of the General topic can't be edited.
+     * @param iconCustomEmojiId Identifier of the new custom emoji for the topic icon; pass 0 to remove the custom emoji. Ignored if editIconCustomEmoji is false. Telegram Premium users can use any custom emoji; other users can use only a custom emoji returned by getForumTopicDefaultIcons.
      */
     public abstract suspend fun editForumTopic(
         chatId: Long,
@@ -4092,7 +4126,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param inlineMessageId Inline message identifier.
      * @param replyMarkup The new message reply markup; pass null if none.
-     * @param caption New message content caption; pass null to remove caption; 0-getOption(&quot;message&#95;caption&#95;length&#95;max&quot;) characters.
+     * @param caption New message content caption; pass null to remove the caption; 0-getOption(&quot;message&#95;caption&#95;length&#95;max&quot;) characters.
      * @param showCaptionAboveMedia Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages.
      */
     public abstract suspend fun editInlineMessageCaption(
@@ -4116,7 +4150,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Edits the media content of a message with a text, an animation, an audio, a document, a photo or a video in an inline message sent via a bot; for bots only.
+     * Edits the media content of a message with a text, an animation, an audio, a document, a photo, or a video in an inline message sent via a bot; for bots only.
      *
      * @param inlineMessageId Inline message identifier.
      * @param replyMarkup The new message reply markup; pass null if none; for bots only.
@@ -4141,7 +4175,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param inlineMessageId Inline message identifier.
      * @param replyMarkup The new message reply markup; pass null if none.
-     * @param inputMessageContent New text content of the message. Must be of type inputMessageText or inputMessageRichMessage; file upload isn't supported.
+     * @param inputMessageContent New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage; file upload isn't supported.
      */
     public abstract suspend fun editInlineMessageText(
         inlineMessageId: String,
@@ -4155,8 +4189,8 @@ public abstract class TdlClient internal constructor() {
      * @param inlineMessageId Inline message identifier.
      * @param editPublicData Pass true to edit public data of the widget.
      * @param publicData New public data of the widget; ignored if editPublicData is false.
-     * @param editChatData Pass true to edit data of the widget, which is specific to the chat.
-     * @param chatData New data of the widget, which is specific to the chat; ignored if editChatData is false.
+     * @param editChatData Pass true to edit data of the widget that is specific to the chat.
+     * @param chatData New data of the widget that is specific to the chat; ignored if editChatData is false.
      */
     public abstract suspend fun editInlineMessageWidgetData(
         inlineMessageId: String,
@@ -4172,7 +4206,7 @@ public abstract class TdlClient internal constructor() {
      * @param chatId The chat the message belongs to.
      * @param messageId Identifier of the message. Use messageProperties.canBeEdited to check whether the message can be edited.
      * @param replyMarkup The new message reply markup; pass null if none; for bots only.
-     * @param caption New message content caption; 0-getOption(&quot;message&#95;caption&#95;length&#95;max&quot;) characters; pass null to remove caption.
+     * @param caption New message content caption; 0-getOption(&quot;message&#95;caption&#95;length&#95;max&quot;) characters; pass null to remove the caption.
      * @param showCaptionAboveMedia Pass true to show the caption above the media; otherwise, the caption will be shown below the media. May be true only for animation, photo, and video messages.
      */
     public abstract suspend fun editMessageCaption(
@@ -4214,7 +4248,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Message>
 
     /**
-     * Edits the media content of a message, including message caption. If only the caption needs to be edited, use editMessageCaption instead. The type of message content in an album can't be changed with exception of replacing a photo with a video or vice versa. Returns the edited message after the edit is completed on the server side.
+     * Edits the media content of a message, including the message caption. If only the caption needs to be edited, use editMessageCaption instead. The type of message content in an album can't be changed with the exception of replacing a photo with a video or vice versa. Returns the edited message after the edit is completed on the server side.
      *
      * @param chatId The chat the message belongs to.
      * @param messageId Identifier of the message. Use messageProperties.canEditMedia to check whether the message can be edited.
@@ -4242,7 +4276,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Message>
 
     /**
-     * Edits the time when a scheduled message will be sent. Scheduling state of all messages in the same album or forwarded together with the message will be also changed.
+     * Edits the time when a scheduled message will be sent. The scheduling state of all messages in the same album or forwarded together with the message will also be changed.
      *
      * @param chatId The chat the message belongs to.
      * @param messageId Identifier of the message. Use messageProperties.canEditSchedulingState to check whether the message is suitable.
@@ -4255,12 +4289,12 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Edits the text of a message (or a text of a game message). Returns the edited message after the edit is completed on the server side.
+     * Edits the text of a message (or the text of a game message). Returns the edited message after the edit is completed on the server side.
      *
      * @param chatId The chat the message belongs to.
      * @param messageId Identifier of the message. Use messageProperties.canBeEdited to check whether the message can be edited.
      * @param replyMarkup The new message reply markup; pass null if none; for bots only.
-     * @param inputMessageContent New text content of the message. Must be of type inputMessageText or inputMessageRichMessage.
+     * @param inputMessageContent New text content of the message. Must be of the type inputMessageText or inputMessageRichMessage.
      */
     public abstract suspend fun editMessageText(
         chatId: Long,
@@ -4276,8 +4310,8 @@ public abstract class TdlClient internal constructor() {
      * @param messageId Identifier of the widget message.
      * @param editPublicData Pass true to edit public data of the widget.
      * @param publicData New public data of the widget; ignored if editPublicData is false.
-     * @param editChatData Pass true to edit data of the widget, which is specific to the chat.
-     * @param chatData New data of the widget, which is specific to the chat; ignored if editChatData is false.
+     * @param editChatData Pass true to edit data of the widget that is specific to the chat.
+     * @param chatData New data of the widget that is specific to the chat; ignored if editChatData is false.
      */
     public abstract suspend fun editMessageWidgetData(
         chatId: Long,
@@ -4304,7 +4338,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<AddedProxy>
 
     /**
-     * Asynchronously edits the text, media, or caption of a quick reply message. Use quickReplyMessage.canBeEdited to check whether a message can be edited. Media message can be edited only to a media message. Checklist messages can be edited only to a checklist message. The type of message content in an album can't be changed with exception of replacing a photo with a video or vice versa.
+     * Asynchronously edits the text, media, or caption of a quick reply message. Use quickReplyMessage.canBeEdited to check whether a message can be edited. A media message can be edited only to a media message. Checklist messages can be edited only to a checklist message. The type of message content in an album can't be changed with the exception of replacing a photo with a video or vice versa.
      *
      * @param shortcutId Unique identifier of the quick reply shortcut with the message.
      * @param messageId Identifier of the message.
@@ -4317,7 +4351,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Cancels or re-enables Telegram Star subscription.
+     * Cancels or re-enables a Telegram Star subscription.
      *
      * @param subscriptionId Identifier of the subscription to change.
      * @param isCanceled New value of isCanceled.
@@ -4325,12 +4359,12 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun editStarSubscription(subscriptionId: String, isCanceled: Boolean): TdlResult<Ok>
 
     /**
-     * Changes content and caption of a story. Can be called only if story.canBeEdited == true.
+     * Changes the content and caption of a story. Can be called only if story.canBeEdited == true.
      *
      * @param storyPosterChatId Identifier of the chat that posted the story.
      * @param storyId Identifier of the story to edit.
      * @param content New content of the story; pass null to keep the current content.
-     * @param areas New clickable rectangle areas to be shown on the story media; pass null to keep the current areas. Areas can't be edited if story content isn't changed.
+     * @param areas New clickable rectangular areas to be shown on the story media; pass null to keep the current areas. Areas can't be edited if the story content isn't changed.
      * @param caption New story caption; pass null to keep the current caption.
      */
     public abstract suspend fun editStory(
@@ -4342,11 +4376,11 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Changes cover of a video story. Can be called only if story.canBeEdited == true and the story isn't being edited now.
+     * Changes the cover of a video story. Can be called only if story.canBeEdited == true and the story isn't being edited now.
      *
      * @param storyPosterChatId Identifier of the chat that posted the story.
      * @param storyId Identifier of the story to edit.
-     * @param coverFrameTimestamp New timestamp of the frame, which will be used as video thumbnail.
+     * @param coverFrameTimestamp New timestamp of the frame that will be used as the video thumbnail.
      */
     public abstract suspend fun editStoryCover(
         storyPosterChatId: Long,
@@ -4355,7 +4389,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Changes music attached to a story. Can be called only if story.canBeEdited == true and the story isn't being edited now.
+     * Changes the music attached to a story. Can be called only if story.canBeEdited == true and the story isn't being edited now.
      *
      * @param storyPosterChatId Identifier of the chat that posted the story.
      * @param storyId Identifier of the story to edit.
@@ -4385,7 +4419,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<TextCompositionStyle>
 
     /**
-     * Cancels or re-enables Telegram Star subscription for a user; for bots only.
+     * Cancels or re-enables a Telegram Star subscription for a user; for bots only.
      *
      * @param userId User identifier.
      * @param telegramPaymentChargeId Telegram payment identifier of the subscription.
@@ -4420,18 +4454,18 @@ public abstract class TdlClient internal constructor() {
     /**
      * Enables backup of the TON wallet of the user. Works only if tonWalletState.canEnableBackup is true.
      *
-     * @param secretPhrase The secret phrase of the user's TON wallet as a space separated list of words.
+     * @param secretPhrase The secret phrase of the user's TON wallet as a space-separated list of words.
      * @param proof Proof of the TON wallet ownership; use getTonWalletOwnershipProofChallenge to get a challenge for the proof.
      */
     public abstract suspend fun enableTonWalletBackup(secretPhrase: String, proof: TonWalletOwnershipProof): TdlResult<Ok>
 
     /**
-     * Encrypts group call data before sending them over network using tgcalls.
+     * Encrypts group call data before sending it over the network using tgcalls.
      *
      * @param groupCallId Group call identifier. The call must not be a video chat.
      * @param dataChannel Data channel for which data is encrypted.
      * @param data Data to encrypt.
-     * @param unencryptedPrefixSize Size of data prefix that must be kept unencrypted.
+     * @param unencryptedPrefixSize Size of the data prefix that must be kept unencrypted.
      */
     public abstract suspend fun encryptGroupCallData(
         groupCallId: Int,
@@ -4505,7 +4539,7 @@ public abstract class TdlClient internal constructor() {
      * @param fromChatId Identifier of the chat from which to forward messages.
      * @param messageIds Identifiers of the messages to forward. Message identifiers must be in a strictly increasing order. At most 100 messages can be forwarded simultaneously. A message can be forwarded only if messageProperties.canBeForwarded.
      * @param options Options to be used to send the messages; pass null to use default options.
-     * @param sendCopy Pass true to copy content of the messages without reference to the original sender. Always true if the messages are forwarded to a secret chat or are local. Use messageProperties.canBeCopied and messageProperties.canBeCopiedToSecretChat to check whether the message is suitable.
+     * @param sendCopy Pass true to copy the content of the messages without reference to the original sender. Always true if the messages are forwarded to a secret chat or are local. Use messageProperties.canBeCopied and messageProperties.canBeCopiedToSecretChat to check whether the message is suitable.
      * @param removeCaption Pass true to remove media captions of message copies. Ignored if sendCopy is false.
      */
     public abstract suspend fun forwardMessages(
@@ -4531,7 +4565,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Returns information about a TON wallet with the given address; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;).
      *
-     * @param address Address in the TON blockchain.
+     * @param address Address on the TON blockchain.
      */
     public abstract suspend fun getAddressTonWallet(address: String): TdlResult<UserTonWalletAddress>
 
@@ -4543,12 +4577,12 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getAllPassportElements(password: String): TdlResult<PassportElements>
 
     /**
-     * Returns unique emoji that correspond to stickers to be found by the getStickers(stickerType, query, 1000000, chatId).
+     * Returns unique emoji that correspond to stickers to be found by getStickers(stickerType, query, 1000000, chatId).
      *
      * @param stickerType Type of the stickers to search for.
      * @param query Search query.
      * @param chatId Chat identifier for which to find stickers.
-     * @param returnOnlyMainEmoji Pass true if only main emoji for each found sticker must be included in the result.
+     * @param returnOnlyMainEmoji Pass true if only the main emoji for each found sticker must be included in the result.
      */
     public abstract suspend fun getAllStickerEmojis(
         stickerType: StickerType,
@@ -4565,17 +4599,17 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getAnimatedEmoji(emoji: String): TdlResult<AnimatedEmoji>
 
     /**
-     * Returns application config, provided by the server. Can be called before authorization.
+     * Returns the application config provided by the server. Can be called before authorization.
      */
     public abstract suspend fun getApplicationConfig(): TdlResult<JsonValue>
 
     /**
-     * Returns the link for downloading official Telegram application to be used when the current user invites friends to Telegram.
+     * Returns the link for downloading the official Telegram application to be used when the current user invites friends to Telegram.
      */
     public abstract suspend fun getApplicationDownloadLink(): TdlResult<HttpUrl>
 
     /**
-     * Returns settings for automatic moving of chats to and from the Archive chat lists.
+     * Returns settings for automatic moving of chats to and from the Archive chat list.
      */
     public abstract suspend fun getArchiveChatListSettings(): TdlResult<ArchiveChatListSettings>
 
@@ -4600,14 +4634,14 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getAttachedStickerSets(fileId: Int): TdlResult<StickerSets>
 
     /**
-     * Returns information about a bot that can be added to attachment or side menu.
+     * Returns information about a bot that can be added to the attachment or side menu.
      *
      * @param botUserId Bot's user identifier.
      */
     public abstract suspend fun getAttachmentMenuBot(botUserId: Long): TdlResult<AttachmentMenuBot>
 
     /**
-     * Returns parameters for authentication using a passkey as JSON-serialized string.
+     * Returns parameters for authentication using a passkey as a JSON-serialized string.
      */
     public abstract suspend fun getAuthenticationPasskeyParameters(): TdlResult<Text>
 
@@ -4718,7 +4752,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getBotName(botUserId: Long, languageCode: String): TdlResult<Text>
 
     /**
-     * Returns approximate number of bots similar to the given bot.
+     * Returns the approximate number of bots similar to the given bot.
      *
      * @param botUserId User identifier of the target bot.
      * @param returnLocal Pass true to get the number of bots without sending network requests, or -1 if the number of bots is unknown locally.
@@ -4735,7 +4769,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Returns the Telegram Star amount owned by a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection.
+     * @param businessConnectionId Unique identifier of the business connection.
      */
     public abstract suspend fun getBusinessAccountStarAmount(businessConnectionId: String): TdlResult<StarAmount>
 
@@ -4764,7 +4798,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getBusinessConnection(connectionId: String): TdlResult<BusinessConnection>
 
     /**
-     * Returns information about features, available to Business users.
+     * Returns information about features available to Business users.
      *
      * @param source Source of the request; pass null if the method is called from settings or some non-standard source.
      */
@@ -4831,14 +4865,14 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Stories>
 
     /**
-     * Returns the list of message sender identifiers, which can be used to send messages in a chat.
+     * Returns the list of message sender identifiers that can be used to send messages in a chat.
      *
      * @param chatId Chat identifier.
      */
     public abstract suspend fun getChatAvailableMessageSenders(chatId: Long): TdlResult<ChatMessageSenders>
 
     /**
-     * Returns the list of message sender identifiers, which can be used to send a paid reaction in a chat.
+     * Returns the list of message sender identifiers that can be used to send a paid reaction in a chat.
      *
      * @param chatId Chat identifier.
      */
@@ -4885,7 +4919,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Identifier of the chat.
      * @param onlyGiftCodes Pass true to receive only boosts received from gift codes and giveaways created by the chat.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of boosts to be returned; up to 100. For optimal performance, the number of returned boosts can be smaller than the specified limit.
      */
     public abstract suspend fun getChatBoosts(
@@ -4922,21 +4956,21 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getChatFolder(chatFolderId: Int): TdlResult<ChatFolder>
 
     /**
-     * Returns approximate number of chats in a being created chat folder. Main and archive chat lists must be fully preloaded for this function to work correctly.
+     * Returns the approximate number of chats in a chat folder being created. Main and archive chat lists must be fully preloaded for this function to work correctly.
      *
      * @param folder The new chat folder.
      */
     public abstract suspend fun getChatFolderChatCount(folder: ChatFolder): TdlResult<Count>
 
     /**
-     * Returns identifiers of pinned or always included chats from a chat folder, which are suggested to be left when the chat folder is deleted.
+     * Returns identifiers of pinned or always included chats from a chat folder that are suggested to be left when the chat folder is deleted.
      *
      * @param chatFolderId Chat folder identifier.
      */
     public abstract suspend fun getChatFolderChatsToLeave(chatFolderId: Int): TdlResult<Chats>
 
     /**
-     * Returns default icon name for a folder. Can be called synchronously.
+     * Returns the default icon name for a folder. Can be called synchronously.
      *
      * @param folder Chat folder.
      */
@@ -4982,18 +5016,18 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getChatInviteLink(chatId: Long, inviteLink: String): TdlResult<ChatInviteLink>
 
     /**
-     * Returns the list of chat administrators with number of their invite links. Requires owner privileges in the chat.
+     * Returns the list of chat administrators with the number of their invite links. Requires owner privileges in the chat.
      *
      * @param chatId Chat identifier.
      */
     public abstract suspend fun getChatInviteLinkCounts(chatId: Long): TdlResult<ChatInviteLinkCounts>
 
     /**
-     * Returns chat members joined a chat via an invite link. Requires administrator privileges and canInviteUsers right in the chat for own links and owner privileges for other links.
+     * Returns chat members who joined a chat via an invite link. Requires administrator privileges and canInviteUsers right in the chat for own links and owner privileges for other links.
      *
      * @param chatId Chat identifier.
      * @param inviteLink Invite link for which to return chat members.
-     * @param onlyWithExpiredSubscription Pass true if the link is a subscription link and only members with expired subscription must be returned.
+     * @param onlyWithExpiredSubscription Pass true if the link is a subscription link and only members with an expired subscription must be returned.
      * @param offsetMember A chat member from which to return next chat members; pass null to get results from the beginning.
      * @param limit The maximum number of chat members to return; up to 100.
      */
@@ -5006,13 +5040,13 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<ChatInviteLinkMembers>
 
     /**
-     * Returns invite links for a chat created by specified administrator. Requires administrator privileges and canInviteUsers right in the chat to get own links and owner privileges to get other links.
+     * Returns invite links for a chat created by the specified administrator. Requires administrator privileges and canInviteUsers right in the chat to get own links and owner privileges to get other links.
      *
      * @param chatId Chat identifier.
-     * @param creatorUserId User identifier of a chat administrator. Must be an identifier of the current user for non-owner.
+     * @param creatorUserId User identifier of a chat administrator. Must be an identifier of the current user for non-owners.
      * @param isRevoked Pass true if revoked links need to be returned instead of active or expired.
      * @param offsetDate Creation date of an invite link starting after which to return invite links; use 0 to get results from the beginning.
-     * @param offsetInviteLink Invite link starting after which to return invite links; use empty string to get results from the beginning.
+     * @param offsetInviteLink Invite link starting after which to return invite links; use an empty string to get results from the beginning.
      * @param limit The maximum number of invite links to return; up to 100.
      */
     public abstract suspend fun getChatInviteLinks(
@@ -5029,7 +5063,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Chat identifier.
      * @param inviteLink Invite link for which to return join requests. If empty, all join requests will be returned. Requires administrator privileges and canInviteUsers right in the chat for own links and owner privileges for other links.
-     * @param query A query to search for in the first names, last names and usernames of the users to return.
+     * @param query A query to search for in the first names, last names, and usernames of the users to return.
      * @param offsetRequest A chat join request from which to return next requests; pass null to get results from the beginning.
      * @param limit The maximum number of requests to join the chat to return.
      */
@@ -5057,7 +5091,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getChatMember(chatId: Long, memberId: MessageSender): TdlResult<ChatMember>
 
     /**
-     * Returns the last message sent in a chat no later than the specified date. Returns a 404 error if such message doesn't exist.
+     * Returns the last message sent in a chat no later than the specified date. Returns a 404 error if such a message doesn't exist.
      *
      * @param chatId Chat identifier.
      * @param date Point in time (Unix timestamp) relative to which to search for messages.
@@ -5065,10 +5099,10 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getChatMessageByDate(chatId: Long, date: Int): TdlResult<Message>
 
     /**
-     * Returns information about the next messages of the specified type in the chat split by days. Returns the results in reverse chronological order. Can return partial result for the last returned day. Behavior of this method depends on the value of the option &quot;utc&#95;time&#95;offset&quot;.
+     * Returns information about the next messages of the specified type in the chat split by days. Returns the results in reverse chronological order. Can return a partial result for the last returned day. The behavior of this method depends on the value of the option &quot;utc&#95;time&#95;offset&quot;.
      *
      * @param chatId Identifier of the chat in which to return information about messages.
-     * @param topicId Pass topic identifier to get the result only in specific topic; pass null to get the result in all topics; forum topics and message threads aren't supported.
+     * @param topicId Pass a topic identifier to get the result only in a specific topic; pass null to get the result in all topics; forum topics and message threads aren't supported.
      * @param filter Filter for message content. Filters searchMessagesFilterEmpty, searchMessagesFilterMention, searchMessagesFilterUnreadMention, searchMessagesFilterUnreadReaction, and searchMessagesFilterUnreadPollVote are unsupported in this function.
      * @param fromMessageId The message identifier from which to return information about messages; use 0 to get results from the last message.
      */
@@ -5080,10 +5114,10 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<MessageCalendar>
 
     /**
-     * Returns approximate number of messages of the specified type in the chat or its topic.
+     * Returns the approximate number of messages of the specified type in the chat or its topic.
      *
      * @param chatId Identifier of the chat in which to count messages.
-     * @param topicId Pass topic identifier to get number of messages only in specific topic; pass null to get number of messages in all topics; message threads aren't supported.
+     * @param topicId Pass a topic identifier to get the number of messages only in a specific topic; pass null to get the number of messages in all topics; message threads aren't supported.
      * @param filter Filter for message content; searchMessagesFilterEmpty is unsupported in this function.
      * @param returnLocal Pass true to get the number of messages without sending network requests, or -1 if the number of messages is unknown locally.
      */
@@ -5095,10 +5129,25 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Count>
 
     /**
-     * Returns approximate 1-based position of a message among messages, which can be found by the specified filter in the chat and topic. Cannot be used in secret chats.
+     * Returns approximate numbers of messages of the specified types in the chat or its topic.
      *
-     * @param chatId Identifier of the chat in which to find message position.
-     * @param topicId Pass topic identifier to get position among messages only in specific topic; pass null to get position among all chat messages; message threads aren't supported.
+     * @param chatId Identifier of the chat in which to count messages.
+     * @param topicId Pass a topic identifier to get the numbers of messages only in a specific topic; pass null to get the numbers of messages in all topics; message threads aren't supported.
+     * @param filters Filters for message content; searchMessagesFilterEmpty is unsupported in this function.
+     * @param returnLocal Pass true to get the numbers of messages without sending network requests; -1 is returned for the numbers of messages, which are unknown locally.
+     */
+    public abstract suspend fun getChatMessageCounts(
+        chatId: Long,
+        topicId: MessageTopic? = null,
+        filters: Array<SearchMessagesFilter>,
+        returnLocal: Boolean,
+    ): TdlResult<ChatMessageCounts>
+
+    /**
+     * Returns the approximate 1-based position of a message among messages that can be found by the specified filter in the chat and topic. Cannot be used in secret chats.
+     *
+     * @param chatId Identifier of the chat in which to find the message position.
+     * @param topicId Pass a topic identifier to get the position among messages only in a specific topic; pass null to get the position among all chat messages; message threads aren't supported.
      * @param filter Filter for message content; searchMessagesFilterEmpty, searchMessagesFilterUnreadMention, searchMessagesFilterUnreadReaction, searchMessagesFilterUnreadPollVote, and searchMessagesFilterFailedToSend are unsupported in this function.
      * @param messageId Message identifier.
      */
@@ -5118,7 +5167,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getChatNotificationSettingsExceptions(scope: NotificationSettingsScope? = null, compareSound: Boolean): TdlResult<Chats>
 
     /**
-     * Returns the user who will become the owner of the chat after 7 days if the current user does not return to the supergroup or channel during that period or immediately for basic groups; requires owner privileges in the chat. Available only for basic groups, supergroups, and channel chats.
+     * Returns the user who will become the owner of the chat after 7 days if the current user does not return to the supergroup or channel during that period or immediately for basic groups; requires owner privileges in the chat. Available only in basic groups, supergroups, and channel chats.
      *
      * @param chatId Chat identifier.
      */
@@ -5156,7 +5205,7 @@ public abstract class TdlClient internal constructor() {
      * Returns the list of revenue transactions for a chat. Currently, this method can be used only for channels if supergroupFullInfo.canGetRevenueStatistics == true or bots if userFullInfo.botInfo.canGetRevenueStatistics == true.
      *
      * @param chatId Chat identifier.
-     * @param offset Offset of the first transaction to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first transaction to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of transactions to be returned; up to 100.
      */
     public abstract suspend fun getChatRevenueTransactions(
@@ -5181,7 +5230,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getChatScheduledMessages(chatId: Long): TdlResult<Messages>
 
     /**
-     * Returns approximate number of chats similar to the given chat.
+     * Returns the approximate number of chats similar to the given chat.
      *
      * @param chatId Identifier of the target chat; must be an identifier of a channel chat.
      * @param returnLocal Pass true to get the number of chats without sending network requests, or -1 if the number of chats is unknown locally.
@@ -5196,12 +5245,12 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getChatSimilarChats(chatId: Long): TdlResult<Chats>
 
     /**
-     * Returns sparse positions of messages of the specified type in the chat to be used for Shared Media scroll implementation. Returns the results in reverse chronological order (i.e., in order of decreasing messageId). Cannot be used in secret chats or with searchMessagesFilterFailedToSend filter without an enabled message database.
+     * Returns sparse positions of messages of the specified type in the chat to be used for Shared Media scroll implementation. Returns the results in reverse chronological order (i.e., in order of decreasing messageId). Cannot be used in secret chats or with the searchMessagesFilterFailedToSend filter without an enabled message database.
      *
      * @param chatId Identifier of the chat in which to return information about message positions.
      * @param filter Filter for message content. Filters searchMessagesFilterEmpty, searchMessagesFilterMention, searchMessagesFilterUnreadMention, searchMessagesFilterUnreadReaction, and searchMessagesFilterUnreadPollVote are unsupported in this function.
      * @param fromMessageId The message identifier from which to return information about message positions.
-     * @param limit The expected number of message positions to be returned; 50-2000. A smaller number of positions can be returned, if there are not enough appropriate messages.
+     * @param limit The expected number of message positions to be returned; 50-2000. A smaller number of positions can be returned if there are not enough appropriate messages.
      * @param savedMessagesTopicId If not 0, only messages in the specified Saved Messages topic will be considered; pass 0 to consider all messages, or for chats other than Saved Messages.
      */
     public abstract suspend fun getChatSparseMessagePositions(
@@ -5235,13 +5284,13 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getChatStoryAlbums(chatId: Long): TdlResult<StoryAlbums>
 
     /**
-     * Returns interactions with a story posted in a chat. Can be used only if story is posted on behalf of a chat and the user is an administrator in the chat.
+     * Returns interactions with a story posted in a chat. Can be used only if the story is posted on behalf of a chat and the user is an administrator in the chat.
      *
      * @param storyPosterChatId The identifier of the poster of the story.
      * @param storyId Story identifier.
      * @param reactionType Pass the default heart reaction or a suggested reaction type to receive only interactions with the specified reaction type; pass null to receive all interactions; reactionTypePaid isn't supported.
      * @param preferForwards Pass true to get forwards and reposts first, then reactions, then other views; pass false to get interactions sorted just by interaction date.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of story interactions to return.
      */
     public abstract suspend fun getChatStoryInteractions(
@@ -5294,10 +5343,10 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getCommands(scope: BotCommandScope? = null, languageCode: String): TdlResult<BotCommands>
 
     /**
-     * Returns pending requests to add chats to a community. Administrators of the community with canEditChatList right receive all requests; other users receive only requests sent by them.
+     * Returns pending requests to add chats to a community. Administrators of the community with canEditChatList administrator right receive all requests; other users receive only requests sent by them.
      *
      * @param communityId Identifier of the community.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of requests to return.
      */
     public abstract suspend fun getCommunityAddChatRequests(
@@ -5314,7 +5363,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getCommunityFullInfo(communityId: Long): TdlResult<CommunityFullInfo>
 
     /**
-     * Returns chats in a community, which were joined by a member of the community; requires canBanMembers administrator right in the community. Can be used to show chats that will be affected by the member ban.
+     * Returns chats in a community that were joined by a member of the community; requires canBanMembers administrator right in the community. Can be used to show chats that will be affected by the member ban.
      *
      * @param communityId Identifier of the community.
      * @param memberId Identifier of the member.
@@ -5322,7 +5371,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getCommunityMemberChats(communityId: Long, memberId: MessageSender): TdlResult<CommunityMemberChats>
 
     /**
-     * Returns an affiliate program that was connected to the given affiliate by identifier of the bot that created the program.
+     * Returns an affiliate program that was connected to the given affiliate by the identifier of the bot that created the program.
      *
      * @param affiliate The affiliate to which the affiliate program is connected.
      * @param botUserId Identifier of the bot that created the program.
@@ -5333,7 +5382,7 @@ public abstract class TdlClient internal constructor() {
      * Returns affiliate programs that were connected to the given affiliate.
      *
      * @param affiliate The affiliate to which the affiliate programs were connected.
-     * @param offset Offset of the first affiliate program to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first affiliate program to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of affiliate programs to return.
      */
     public abstract suspend fun getConnectedAffiliatePrograms(
@@ -5365,7 +5414,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getCountry(countryCode: String): TdlResult<CountryInfo>
 
     /**
-     * Uses the current IP address to find the current country. Returns two-letter ISO 3166-1 alpha-2 country code. Can be called before authorization.
+     * Uses the current IP address to find the current country. Returns a two-letter ISO 3166-1 alpha-2 country code. Can be called before authorization.
      */
     public abstract suspend fun getCountryCode(): TdlResult<Text>
 
@@ -5389,7 +5438,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getCurrencyExchangeRates(): TdlResult<CurrencyExchangeRates>
 
     /**
-     * Returns all updates needed to restore current TDLib state, i.e. all actual updateAuthorizationState/updateUser/updateNewChat and others. This is especially useful if TDLib is run in a separate process. Can be called before initialization.
+     * Returns all updates needed to restore the current TDLib state, i.e., all actual updateAuthorizationState/updateUser/updateNewChat and others. This is especially useful if TDLib is run in a separate process. Can be called before initialization.
      */
     public abstract suspend fun getCurrentState(): TdlResult<Updates>
 
@@ -5425,7 +5474,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getDeepLinkInfo(link: String): TdlResult<DeepLinkInfo>
 
     /**
-     * Returns default list of custom emoji stickers for reply background.
+     * Returns the default list of custom emoji stickers for reply background.
      */
     public abstract suspend fun getDefaultBackgroundCustomEmojiStickers(): TdlResult<Stickers>
 
@@ -5435,7 +5484,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getDefaultChatEmojiStatuses(): TdlResult<EmojiStatusCustomEmojis>
 
     /**
-     * Returns default list of custom emoji stickers for placing on a chat photo.
+     * Returns the default list of custom emoji stickers for placing on a chat photo.
      */
     public abstract suspend fun getDefaultChatPhotoCustomEmojiStickers(): TdlResult<Stickers>
 
@@ -5445,12 +5494,12 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getDefaultEmojiStatuses(): TdlResult<EmojiStatusCustomEmojis>
 
     /**
-     * Returns default message auto-delete time setting for new chats.
+     * Returns the default message auto-delete time setting for new chats.
      */
     public abstract suspend fun getDefaultMessageAutoDeleteTime(): TdlResult<MessageAutoDeleteTime>
 
     /**
-     * Returns default list of custom emoji stickers for placing on a profile photo.
+     * Returns the default list of custom emoji stickers for placing on a profile photo.
      */
     public abstract suspend fun getDefaultProfilePhotoCustomEmojiStickers(): TdlResult<Stickers>
 
@@ -5466,7 +5515,7 @@ public abstract class TdlClient internal constructor() {
      * Returns messages in the topic in a channel direct messages chat administered by the current user. The messages are returned in reverse chronological order (i.e., in order of decreasing message.id).
      *
      * @param chatId Chat identifier of the channel direct messages chat.
-     * @param topicId Identifier of the topic which messages will be fetched.
+     * @param topicId Identifier of the topic whose messages will be fetched.
      * @param fromMessageId Identifier of the message starting from which messages must be fetched; use 0 to get results from the last message.
      * @param offset Specify 0 to get results from exactly the message fromMessageId or a negative number from -99 to -1 to get additionally -offset newer messages.
      * @param limit The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
@@ -5483,7 +5532,7 @@ public abstract class TdlClient internal constructor() {
      * Returns the last message sent in the topic in a channel direct messages chat administered by the current user no later than the specified date.
      *
      * @param chatId Chat identifier of the channel direct messages chat.
-     * @param topicId Identifier of the topic which messages will be fetched.
+     * @param topicId Identifier of the topic whose messages will be fetched.
      * @param date Point in time (Unix timestamp) relative to which to search for messages.
      */
     public abstract suspend fun getDirectMessagesChatTopicMessageByDate(
@@ -5520,22 +5569,22 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getEmojiReaction(emoji: String): TdlResult<EmojiReaction>
 
     /**
-     * Returns an HTTP URL which can be used to automatically log in to the translation platform and suggest new emoji replacements. The URL will be valid for 30 seconds after generation.
+     * Returns an HTTP URL that can be used to automatically log in to the translation platform and suggest new emoji replacements. The URL will be valid for 30 seconds after generation.
      *
      * @param languageCode Language code for which the emoji replacements will be suggested.
      */
     public abstract suspend fun getEmojiSuggestionsUrl(languageCode: String): TdlResult<HttpUrl>
 
     /**
-     * Returns an HTTP URL which can be used to automatically authorize the current user on a website after clicking an HTTP link. Use the method getExternalLinkInfo to find whether a prior user confirmation is needed. May return an empty link if just a toast about successful login has to be shown.
+     * Returns an HTTP URL that can be used to automatically authorize the current user on a website after clicking an HTTP link. Use the method getExternalLinkInfo to find whether a prior user confirmation is needed. May return an empty link if just a toast about successful login has to be shown.
      *
      * @param link The HTTP link.
-     * @param allowWriteAccess Pass true if the current user allowed the bot that was returned in getExternalLinkInfo, to send them messages.
+     * @param allowWriteAccess Pass true if the current user allowed the bot that was returned in getExternalLinkInfo to send them messages.
      */
     public abstract suspend fun getExternalLink(link: String, allowWriteAccess: Boolean): TdlResult<HttpUrl>
 
     /**
-     * Returns information about an action to be done when the current user clicks an external link. Don't use this method for links from secret chats if link preview is disabled in secret chats, and use directly getLinkWebBrowserType.
+     * Returns information about an action to be done when the current user clicks an external link. Don't use this method for links from secret chats if link preview is disabled in secret chats, and use getLinkWebBrowserType directly.
      *
      * @param link The link.
      */
@@ -5554,10 +5603,10 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getFile(fileId: Int): TdlResult<File>
 
     /**
-     * Returns file downloaded prefix size from a given offset, in bytes.
+     * Returns the size of the downloaded prefix of a file from a given offset, in bytes.
      *
      * @param fileId Identifier of the file.
-     * @param offset Offset from which downloaded prefix size needs to be calculated.
+     * @param offset Offset from which the downloaded prefix size needs to be calculated.
      */
     public abstract suspend fun getFileDownloadedPrefixSize(fileId: Int, offset: Long): TdlResult<FileDownloadedPrefixSize>
 
@@ -5584,7 +5633,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getForumTopic(chatId: Long, forumTopicId: Int): TdlResult<ForumTopic>
 
     /**
-     * Returns the list of custom emoji, which can be used as forum topic icon by all users.
+     * Returns the list of custom emoji that can be used as forum topic icon by all users.
      */
     public abstract suspend fun getForumTopicDefaultIcons(): TdlResult<Stickers>
 
@@ -5614,10 +5663,20 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getForumTopicLink(chatId: Long, forumTopicId: Int): TdlResult<MessageLink>
 
     /**
-     * Returns found forum topics in a forum supergroup chat or a chat with a bot with topics. This is a temporary method for getting information about topic list from the server.
+     * Returns the list of custom emoji that are most often used as icons of recent topics in a forum supergroup chat.
+     *
+     * @param chatId Identifier of the chat.
+     */
+    public abstract suspend fun getForumTopicPopularIcons(chatId: Long): TdlResult<Stickers>
+
+    /**
+     * Returns found forum topics in a forum supergroup chat or a chat with a bot with topics. This is a temporary method for getting information about the topic list from the server.
      *
      * @param chatId Identifier of the chat.
      * @param query Query to search for in the forum topic's name.
+     * @param iconCustomEmojiId If non-zero, then only topics with the icon with the given custom emoji identifier will be returned; must be 0 in chats with bots.
+     * @param excludeOpen Pass true to exclude open topics; must be false in chats with bots.
+     * @param excludeClosed Pass true to exclude closed topics; must be false in chats with bots.
      * @param offsetDate The date starting from which the results need to be fetched. Use 0 or any date in the future to get results from the last topic.
      * @param offsetMessageId The message identifier of the last message in the last found topic, or 0 for the first request.
      * @param offsetForumTopicId The forum topic identifier of the last found topic, or 0 for the first request.
@@ -5626,6 +5685,9 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getForumTopics(
         chatId: Long,
         query: String,
+        iconCustomEmojiId: Long,
+        excludeOpen: Boolean,
+        excludeClosed: Boolean,
         offsetDate: Int,
         offsetMessageId: Long,
         offsetForumTopicId: Int,
@@ -5654,23 +5716,23 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<GameHighScores>
 
     /**
-     * Returns the gifts that were acquired by the current user on a gift auction.
+     * Returns the gifts that were acquired by the current user at a gift auction.
      *
      * @param giftId Identifier of the auctioned gift.
      */
     public abstract suspend fun getGiftAuctionAcquiredGifts(giftId: Long): TdlResult<GiftAuctionAcquiredGifts>
 
     /**
-     * Returns auction state for a gift.
+     * Returns the auction state for a gift.
      *
      * @param auctionId Unique identifier of the auction.
      */
     public abstract suspend fun getGiftAuctionState(auctionId: String): TdlResult<GiftAuctionState>
 
     /**
-     * Returns available to the current user gift chat themes.
+     * Returns gift chat themes available to the current user.
      *
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of chat themes to return.
      */
     public abstract suspend fun getGiftChatThemes(offset: String, limit: Int): TdlResult<GiftChatThemes>
@@ -5683,6 +5745,45 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getGiftCollections(ownerId: MessageSender): TdlResult<GiftCollections>
 
     /**
+     * Returns a URL for minting an upgraded gift as an NFT on the TON blockchain; requires owner privileges for gifts owned by a chat. The user must have a valid temporary password; see createTemporaryPassword.
+     *
+     * @param receivedGiftId Identifier of the gift.
+     */
+    public abstract suspend fun getGiftMintingUrl(receivedGiftId: String): TdlResult<HttpUrl>
+
+    /**
+     * Returns a transaction that must be sent from the TON wallet of the current user to cancel the on-chain sale of an upgraded gift for which giftResaleParameters.canBeManaged is true; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;). The sale is canceled only after the transaction is executed on the TON blockchain. Then, the gift will be in the TON wallet of the current user.
+     *
+     * @param giftName Name of the upgraded gift.
+     */
+    public abstract suspend fun getGiftOnChainDelistingTransaction(giftName: String): TdlResult<GiftOnChainSaleTransaction>
+
+    /**
+     * Returns a transaction that must be sent from the TON wallet of the current user to put an upgraded gift for which upgradedGift.usesOnChainResale is true up for sale, or to change the price of a gift for which giftResaleParameters.isFixedOnChain and giftResaleParameters.canBeManaged are true; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;). The type of the sale is chosen by the server. The gift is put up for sale only after the transaction is executed on the TON blockchain and the sale smart contract confirms that it has received the gift. The price of the gift minus the fee specified in upgradedGift.feeBasisPoints will be received by the TON wallet of the current user when the gift is sold. If giftResaleParameters.isFixedOnChain is false, then the current sale must be canceled first using getGiftOnChainDelistingTransaction to change the price of the gift.
+     *
+     * @param giftName Name of the upgraded gift.
+     * @param gramAmount The price of the gift that the buyer will pay, in the smallest units of TON Grams. The price in 1/100 of a Gram must be in the range getOption(&quot;gift&#95;resale&#95;gram&#95;cent&#95;count&#95;min&quot;)-getOption(&quot;gift&#95;resale&#95;gram&#95;cent&#95;count&#95;max&quot;).
+     */
+    public abstract suspend fun getGiftOnChainListingTransaction(giftName: String, gramAmount: Long): TdlResult<GiftOnChainSaleTransaction>
+
+    /**
+     * Returns a transaction that must be sent from the TON wallet of the current user to buy an upgraded gift for which upgradedGift.usesOnChainResale is true; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;). Gifts for which giftResaleParameters.isFixedOnChain is true can be bought only if getOption(&quot;can&#95;buy&#95;on&#95;chain&#95;fixed&#95;price&#95;gifts&quot;) is true, and other gifts can be bought only if getOption(&quot;can&#95;buy&#95;on&#95;chain&#95;gifts&quot;) is true. The type of the returned transaction depends on the type of the sale. The gift will be received by the new owner after the transaction is executed on the TON blockchain. If the gift is bought for the current user, then it will be received by the TON wallet of the current user, and will be shown on the user's profile page if it is still in the wallet.
+     *
+     * @param giftName Name of the upgraded gift.
+     * @param ownerId Identifier of the user or the channel chat that will receive the gift; must be the current user if giftResaleParameters.isFixedOnChain is false.
+     * @param gramAmount The price of the gift, in the smallest units of TON Grams; must be equal to giftResaleParameters.gramAmount. The request fails with the error &quot;STARGIFT&#95;ONCHAIN&#95;PRICE&#95;CHANGED&quot; if the price has changed. The amount that will be paid can be greater than the price because of blockchain fees.
+     * @param text Text to show along with the gift; 0-getOption(&quot;gift&#95;text&#95;length&#95;max&quot;) characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed. Must be empty if the receiver enabled paid messages and the price of the gift is less than the price of a paid message to the user.
+     * @param isPrivate Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
+     */
+    public abstract suspend fun getGiftOnChainPurchaseTransaction(
+        giftName: String,
+        ownerId: MessageSender,
+        gramAmount: Long,
+        text: FormattedText,
+        isPrivate: Boolean,
+    ): TdlResult<GiftOnChainSaleTransaction>
+
+    /**
      * Returns examples of possible upgraded gifts for a regular gift.
      *
      * @param regularGiftId Identifier of the regular gift.
@@ -5690,10 +5791,10 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getGiftUpgradePreview(regularGiftId: Long): TdlResult<GiftUpgradePreview>
 
     /**
-     * Returns upgraded gifts of the current user, which can be used to craft other gifts.
+     * Returns upgraded gifts of the current user that can be used to craft other gifts.
      *
      * @param regularGiftId Identifier of the regular gift that will be used for crafting.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of gifts to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit.
      */
     public abstract suspend fun getGiftsForCrafting(
@@ -5705,7 +5806,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Returns information about a giveaway.
      *
-     * @param chatId Identifier of the channel chat which started the giveaway.
+     * @param chatId Identifier of the channel chat that started the giveaway.
      * @param messageId Identifier of the giveaway or a giveaway winners message in the chat.
      */
     public abstract suspend fun getGiveawayInfo(chatId: Long, messageId: Long): TdlResult<GiveawayInfo>
@@ -5730,9 +5831,9 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getGreetingStickers(): TdlResult<Stickers>
 
     /**
-     * Returns the most grossing Web App bots.
+     * Returns the highest-grossing Web App bots.
      *
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of bots to be returned; up to 100.
      */
     public abstract suspend fun getGrossingWebAppBots(offset: String, limit: Int): TdlResult<FoundUsers>
@@ -5747,7 +5848,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Returns information about participants of a non-joined group call that is not bound to a chat.
      *
-     * @param inputGroupCall The group call which participants will be returned.
+     * @param inputGroupCall The group call whose participants will be returned.
      * @param limit The maximum number of participants to return; must be positive.
      */
     public abstract suspend fun getGroupCallParticipants(inputGroupCall: InputGroupCall, limit: Int): TdlResult<GroupCallParticipants>
@@ -5803,7 +5904,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getImportedContactCount(): TdlResult<Count>
 
     /**
-     * Returns a list of recently inactive supergroups and channels. Can be used when user reaches limit on the number of joined supergroups and channels and receives the error &quot;CHANNELS&#95;TOO&#95;MUCH&quot;. Also, the limit can be increased with Telegram Premium.
+     * Returns a list of recently inactive supergroups and channels. Can be used when the user reaches the limit on the number of joined supergroups and channels and receives the error &quot;CHANNELS&#95;TOO&#95;MUCH&quot;. Also, the limit can be increased with Telegram Premium.
      */
     public abstract suspend fun getInactiveSupergroupChats(): TdlResult<Chats>
 
@@ -5820,9 +5921,9 @@ public abstract class TdlClient internal constructor() {
      *
      * @param botUserId Identifier of the target bot.
      * @param chatId Identifier of the chat where the query was sent.
-     * @param userLocation Location of the user; pass null if unknown or the bot doesn't need user's location.
+     * @param userLocation Location of the user; pass null if unknown or the bot doesn't need the user's location.
      * @param query Text of the query.
-     * @param offset Offset of the first entry to return; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return; use an empty string to get the first chunk of results.
      */
     public abstract suspend fun getInlineQueryResults(
         botUserId: Long,
@@ -5867,21 +5968,21 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getJoinedCommunities(): TdlResult<Communities>
 
     /**
-     * Converts a JsonValue object to corresponding JSON-serialized string. Can be called synchronously.
+     * Converts a JsonValue object to the corresponding JSON-serialized string. Can be called synchronously.
      *
      * @param jsonValue The JsonValue object.
      */
     public abstract suspend fun getJsonString(jsonValue: JsonValue): TdlResult<Text>
 
     /**
-     * Converts a JSON-serialized string to corresponding JsonValue object. Can be called synchronously.
+     * Converts a JSON-serialized string to the corresponding JsonValue object. Can be called synchronously.
      *
      * @param json The JSON-serialized string.
      */
     public abstract suspend fun getJsonValue(json: String): TdlResult<JsonValue>
 
     /**
-     * Returns emojis matching the keyword. Supported only if the file database is enabled. Order of results is unspecified.
+     * Returns emojis matching the keyword. Supported only if the file database is enabled. The order of results is unspecified.
      *
      * @param text Text to search for.
      * @param inputLanguageCodes List of possible IETF language tags of the user's input language; may be empty if unknown.
@@ -5889,7 +5990,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getKeywordEmojis(text: String, inputLanguageCodes: Array<String>): TdlResult<Emojis>
 
     /**
-     * Returns information about a language pack. Returned language pack identifier may be different from a provided one. Can be called before authorization.
+     * Returns information about a language pack. The returned language pack identifier may be different from the provided one. Can be called before authorization.
      *
      * @param languagePackId Language pack identifier.
      */
@@ -5927,21 +6028,21 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getLinkPreview(text: FormattedText, linkPreviewOptions: LinkPreviewOptions? = null): TdlResult<LinkPreview>
 
     /**
-     * Returns a type of the web browser which must be used to open the link.
+     * Returns the type of the web browser that must be used to open the link.
      *
      * @param link The HTTP link.
      */
     public abstract suspend fun getLinkWebBrowserType(link: String): TdlResult<WebBrowserType>
 
     /**
-     * Returns the list of message sender identifiers, on whose behalf messages can be sent to a live story.
+     * Returns the list of message sender identifiers on whose behalf messages can be sent to a live story.
      *
      * @param groupCallId Group call identifier.
      */
     public abstract suspend fun getLiveStoryAvailableMessageSenders(groupCallId: Int): TdlResult<ChatMessageSenders>
 
     /**
-     * Returns RTMP URL for streaming to a live story; requires canPostStories administrator right for channel chats.
+     * Returns the RTMP URL for streaming to a live story; requires canPostStories administrator right for channel chats.
      *
      * @param chatId Chat identifier.
      */
@@ -5969,14 +6070,14 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getLocalizationTargetInfo(onlyLocal: Boolean): TdlResult<LocalizationTargetInfo>
 
     /**
-     * Returns information about currently used log stream for internal logging of TDLib. Can be called synchronously.
+     * Returns information about the currently used log stream for internal logging of TDLib. Can be called synchronously.
      */
     public abstract suspend fun getLogStream(): TdlResult<LogStream>
 
     /**
-     * Returns current verbosity level for a specified TDLib internal log tag. Can be called synchronously.
+     * Returns the current verbosity level for a specified TDLib internal log tag. Can be called synchronously.
      *
-     * @param tag Logging tag to change verbosity level.
+     * @param tag Logging tag for which to change the verbosity level.
      */
     public abstract suspend fun getLogTagVerbosityLevel(tag: String): TdlResult<LogVerbosityLevel>
 
@@ -5986,7 +6087,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getLogTags(): TdlResult<LogTags>
 
     /**
-     * Returns current verbosity level of the internal logging of TDLib. Can be called synchronously.
+     * Returns the current verbosity level of the internal logging of TDLib. Can be called synchronously.
      */
     public abstract suspend fun getLogVerbosityLevel(): TdlResult<LogVerbosityLevel>
 
@@ -5996,7 +6097,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getLoginPasskeys(): TdlResult<Passkeys>
 
     /**
-     * Returns an HTTP URL which can be used to automatically authorize the user on a website after clicking an inline button of type inlineKeyboardButtonTypeLoginUrl. Use the method getLoginUrlInfo to find whether a prior user confirmation is needed. If an error is returned, then the button must be handled as an ordinary URL button.
+     * Returns an HTTP URL that can be used to automatically authorize the user on a website after clicking an inline button of the type inlineKeyboardButtonTypeLoginUrl. Use the method getLoginUrlInfo to find whether a prior user confirmation is needed. If an error is returned, then the button must be handled as an ordinary URL button.
      *
      * @param chatId Chat identifier of the message with the button.
      * @param messageId Message identifier of the message with the button.
@@ -6011,7 +6112,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<HttpUrl>
 
     /**
-     * Returns information about a button of type inlineKeyboardButtonTypeLoginUrl. The method needs to be called when the user presses the button.
+     * Returns information about a button of the type inlineKeyboardButtonTypeLoginUrl. The method needs to be called when the user presses the button.
      *
      * @param chatId Chat identifier of the message with the button.
      * @param messageId Message identifier of the message with the button. The message must not be scheduled.
@@ -6039,14 +6140,14 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<MainWebApp>
 
     /**
-     * Returns access settings of a managed bot; for bots only.
+     * Returns the access settings of a managed bot; for bots only.
      *
      * @param botUserId Identifier of the managed bot.
      */
     public abstract suspend fun getManagedBotAccessSettings(botUserId: Long): TdlResult<BotAccessSettings>
 
     /**
-     * Returns token of a managed bot; for bots only.
+     * Returns the token of a managed bot; for bots only.
      *
      * @param botUserId Identifier of the managed bot.
      * @param revoke Pass true to revoke the current token and create a new one.
@@ -6054,7 +6155,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getManagedBotToken(botUserId: Long, revoke: Boolean): TdlResult<Text>
 
     /**
-     * Returns information about a file with a map thumbnail in PNG format. Only map thumbnail files with size less than 1MB can be downloaded.
+     * Returns information about a file with a map thumbnail in PNG format. Only map thumbnail files with a size of less than 1 MB can be downloaded.
      *
      * @param location Location of the map center.
      * @param zoom Map zoom level; 13-20.
@@ -6085,7 +6186,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getMe(): TdlResult<User>
 
     /**
-     * Returns menu button set by the bot for the given user; for bots only.
+     * Returns the menu button set by the bot for the given user; for bots only.
      *
      * @param userId Identifier of the user or 0 to get the default menu button.
      */
@@ -6105,7 +6206,7 @@ public abstract class TdlClient internal constructor() {
      * @param chatId Identifier of the chat to which the message belongs.
      * @param messageId Identifier of the message. Use message.interactionInfo.reactions.canGetAddedReactions to check whether added reactions can be received for the message.
      * @param reactionType Type of the reactions to return; pass null to return all added reactions; reactionTypePaid isn't supported.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of reactions to be returned; must be positive and can't be greater than 100.
      */
     public abstract suspend fun getMessageAddedReactions(
@@ -6117,7 +6218,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<AddedReactions>
 
     /**
-     * Returns information about actual author of a message sent on behalf of a channel. The method can be called if messageProperties.canGetAuthor == true.
+     * Returns information about the actual author of a message sent on behalf of a channel. The method can be called if messageProperties.canGetAuthor == true.
      *
      * @param chatId Chat identifier.
      * @param messageId Identifier of the message.
@@ -6125,11 +6226,11 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getMessageAuthor(chatId: Long, messageId: Long): TdlResult<User>
 
     /**
-     * Returns reactions, which can be added to a message. The list can change after updateActiveEmojiReactions, updateChatAvailableReactions for the chat, or updateMessageInteractionInfo for the message.
+     * Returns reactions that can be added to a message. The list can change after updateActiveEmojiReactions, updateChatAvailableReactions for the chat, or updateMessageInteractionInfo for the message.
      *
      * @param chatId Identifier of the chat to which the message belongs.
      * @param messageId Identifier of the message.
-     * @param rowSize Number of reactions per row, 5-25.
+     * @param rowSize Number of reactions per row; 5-25.
      */
     public abstract suspend fun getMessageAvailableReactions(
         chatId: Long,
@@ -6145,11 +6246,11 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getMessageEffect(effectId: Long): TdlResult<MessageEffect>
 
     /**
-     * Returns an HTML code for embedding the message. Available only if messageProperties.canGetEmbeddingCode.
+     * Returns HTML code for embedding the message. Available only if messageProperties.canGetEmbeddingCode.
      *
      * @param chatId Identifier of the chat to which the message belongs.
      * @param messageId Identifier of the message.
-     * @param forAlbum Pass true to return an HTML code for embedding of the whole media album.
+     * @param forAlbum Pass true to return HTML code for embedding the whole media album.
      */
     public abstract suspend fun getMessageEmbeddingCode(
         chatId: Long,
@@ -6160,7 +6261,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Returns information about a file with messages exported from another application.
      *
-     * @param messageFileHead Beginning of the message file; up to 100 first lines.
+     * @param messageFileHead Beginning of the message file; up to the first 100 lines.
      */
     public abstract suspend fun getMessageFileType(messageFileHead: String): TdlResult<MessageFileType>
 
@@ -6200,7 +6301,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getMessageLinkInfo(url: String): TdlResult<MessageLinkInfo>
 
     /**
-     * Returns information about a message, if it is available without sending network request. Returns a 404 error if message isn't available locally. This is an offline method.
+     * Returns information about a message if it is available without sending a network request. Returns a 404 error if the message isn't available locally. This is an offline method.
      *
      * @param chatId Identifier of the chat the message belongs to.
      * @param messageId Identifier of the message to get.
@@ -6220,7 +6321,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Chat identifier of the message.
      * @param messageId Message identifier.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of messages and stories to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit.
      */
     public abstract suspend fun getMessagePublicForwards(
@@ -6231,7 +6332,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<PublicForwards>
 
     /**
-     * Returns read date of a recent outgoing message in a private chat. The method can be called if messageProperties.canGetReadDate == true.
+     * Returns the read date of a recent outgoing message in a private chat. The method can be called if messageProperties.canGetReadDate == true.
      *
      * @param chatId Chat identifier.
      * @param messageId Identifier of the message.
@@ -6260,10 +6361,10 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getMessageThread(chatId: Long, messageId: Long): TdlResult<MessageThreadInfo>
 
     /**
-     * Returns messages in a message thread of a message. Can be used only if messageProperties.canGetMessageThread == true. Message thread of a channel message is in the channel's linked supergroup. The messages are returned in reverse chronological order (i.e., in order of decreasing message.id). For optimal performance, the number of returned messages is chosen by TDLib.
+     * Returns messages in a message thread of a message. Can be used only if messageProperties.canGetMessageThread == true. The message thread of a channel message is in the channel's linked supergroup. The messages are returned in reverse chronological order (i.e., in order of decreasing message.id). For optimal performance, the number of returned messages is chosen by TDLib.
      *
      * @param chatId Chat identifier.
-     * @param messageId Message identifier, which thread history needs to be returned.
+     * @param messageId Identifier of the message whose thread history needs to be returned.
      * @param fromMessageId Identifier of the message starting from which history must be fetched; use 0 to get results from the last message.
      * @param offset Specify 0 to get results from exactly the message fromMessageId or a negative number from -99 to -1 to get additionally -offset newer messages.
      * @param limit The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
@@ -6277,7 +6378,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Messages>
 
     /**
-     * Returns viewers of a recent outgoing message in a basic group or a supergroup chat. For video notes and voice notes only users, opened content of the message, are returned. The method can be called if messageProperties.canGetViewers == true.
+     * Returns viewers of a recent outgoing message in a basic group or a supergroup chat. For video notes and voice notes, only users who opened the content of the message are returned. The method can be called if messageProperties.canGetViewers == true.
      *
      * @param chatId Chat identifier.
      * @param messageId Identifier of the message.
@@ -6285,7 +6386,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getMessageViewers(chatId: Long, messageId: Long): TdlResult<MessageViewers>
 
     /**
-     * Returns information about messages. If a message is not found, returns null on the corresponding position of the result.
+     * Returns information about messages. If a message is not found, returns null at the corresponding position of the result.
      *
      * @param chatId Identifier of the chat the messages belong to.
      * @param messageIds Identifiers of the messages to get.
@@ -6402,7 +6503,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getPaidMessageRevenue(userId: Long): TdlResult<StarCount>
 
     /**
-     * Returns parameters for creating of a new passkey as JSON-serialized string.
+     * Returns parameters for creating a new passkey as a JSON-serialized string.
      */
     public abstract suspend fun getPasskeyParameters(): TdlResult<Text>
 
@@ -6422,7 +6523,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<PassportAuthorizationForm>
 
     /**
-     * Returns already available Telegram Passport elements suitable for completing a Telegram Passport authorization form. Result can be received only once for each authorization form.
+     * Returns already available Telegram Passport elements suitable for completing a Telegram Passport authorization form. The result can be received only once for each authorization form.
      *
      * @param authorizationFormId Authorization form identifier.
      * @param password The 2-step verification password of the current user.
@@ -6443,7 +6544,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getPasswordState(): TdlResult<PasswordState>
 
     /**
-     * Returns an invoice payment form. This method must be called when the user presses inline button of the type inlineKeyboardButtonTypeBuy, or wants to buy access to media in a messagePaidMedia message.
+     * Returns an invoice payment form. This method must be called when the user presses an inline button of the type inlineKeyboardButtonTypeBuy, or wants to buy access to media in a messagePaidMedia message.
      *
      * @param inputInvoice The invoice.
      * @param theme Preferred payment form theme; pass null to use the default theme.
@@ -6486,7 +6587,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Chat identifier.
      * @param messageId Identifier of the message.
-     * @param pollOptionId Unique identifier of the answer option, which properties will be returned.
+     * @param pollOptionId Unique identifier of the answer option whose properties will be returned.
      */
     public abstract suspend fun getPollOptionProperties(
         chatId: Long,
@@ -6508,7 +6609,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<PollVoteStatistics>
 
     /**
-     * Returns message senders voted for the specified option in a poll; use poll.canGetVoters to check whether the method can be used. For optimal performance, the number of returned users is chosen by TDLib.
+     * Returns message senders who voted for the specified option in a poll; use poll.canGetVoters to check whether the method can be used. For optimal performance, the number of returned users is chosen by TDLib.
      *
      * @param chatId Identifier of the chat to which the poll belongs.
      * @param messageId Identifier of the message containing the poll.
@@ -6532,7 +6633,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getPreferredCountryLanguage(countryCode: String): TdlResult<Text>
 
     /**
-     * Returns information about features, available to Premium users.
+     * Returns information about features available to Premium users.
      *
      * @param source Source of the request; pass null if the method is called from some non-standard source.
      */
@@ -6544,9 +6645,9 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getPremiumGiftPaymentOptions(): TdlResult<PremiumGiftPaymentOptions>
 
     /**
-     * Returns available options for creating of Telegram Premium giveaway or manual distribution of Telegram Premium among chat members.
+     * Returns available options for creating a Telegram Premium giveaway or manual distribution of Telegram Premium among chat members.
      *
-     * @param boostedChatId Identifier of the supergroup or channel chat, which will be automatically boosted by receivers of the gift codes and which is administered by the user.
+     * @param boostedChatId Identifier of the supergroup or channel chat that will be automatically boosted by receivers of the gift codes and that is administered by the user.
      */
     public abstract suspend fun getPremiumGiveawayPaymentOptions(boostedChatId: Long): TdlResult<PremiumGiveawayPaymentOptions>
 
@@ -6558,14 +6659,14 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getPremiumInfoSticker(monthCount: Int): TdlResult<Sticker>
 
     /**
-     * Returns information about a limit, increased for Premium users. Returns a 404 error if the limit is unknown.
+     * Returns information about a limit increased for Premium users. Returns a 404 error if the limit is unknown.
      *
      * @param limitType Type of the limit.
      */
     public abstract suspend fun getPremiumLimit(limitType: PremiumLimitType): TdlResult<PremiumLimit>
 
     /**
-     * Returns state of Telegram Premium subscription and promotion videos for Premium features.
+     * Returns the state of the Telegram Premium subscription and promotion videos for Premium features.
      */
     public abstract suspend fun getPremiumState(): TdlResult<PremiumState>
 
@@ -6598,7 +6699,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getPreparedKeyboardButton(botUserId: Long, preparedButtonId: String): TdlResult<KeyboardButton>
 
     /**
-     * Returns the list of backdrops, which can be used as a background of a theme of the screen for sharing a link to a user or a chat.
+     * Returns the list of backdrops that can be used as a background of a theme of the screen for sharing a link to a user or a chat.
      */
     public abstract suspend fun getProfileShareThemeBackdrops(): TdlResult<ProfileShareThemeBackdrops>
 
@@ -6615,7 +6716,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getPublicPostSearchLimits(query: String): TdlResult<PublicPostSearchLimits>
 
     /**
-     * Returns a globally unique push notification subscription identifier for identification of an account, which has received a push notification. Can be called synchronously.
+     * Returns a globally unique push notification subscription identifier for identification of an account that has received a push notification. Can be called synchronously.
      *
      * @param payload JSON-encoded push notification payload.
      */
@@ -6636,19 +6737,19 @@ public abstract class TdlClient internal constructor() {
     /**
      * Returns gifts received by the given user or chat.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which to send the request; for bots only.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which to send the request; for bots only.
      * @param ownerId Identifier of the gift receiver.
-     * @param collectionId Pass collection identifier to get gifts only from the specified collection; pass 0 to get gifts regardless of collections.
+     * @param collectionId Pass a collection identifier to get gifts only from the specified collection; pass 0 to get gifts regardless of collections.
      * @param excludeUnsaved Pass true to exclude gifts that aren't saved to the chat's profile page. Always true for gifts received by other users and channel chats without canPostMessages administrator right.
      * @param excludeSaved Pass true to exclude gifts that are saved to the chat's profile page. Always false for gifts received by other users and channel chats without canPostMessages administrator right.
-     * @param excludeUnlimited Pass true to exclude gifts that can be purchased unlimited number of times.
-     * @param excludeUpgradable Pass true to exclude gifts that can be purchased limited number of times and can be upgraded.
-     * @param excludeNonUpgradable Pass true to exclude gifts that can be purchased limited number of times and can't be upgraded.
+     * @param excludeUnlimited Pass true to exclude gifts that can be purchased an unlimited number of times.
+     * @param excludeUpgradable Pass true to exclude gifts that can be purchased a limited number of times and can be upgraded.
+     * @param excludeNonUpgradable Pass true to exclude gifts that can be purchased a limited number of times and can't be upgraded.
      * @param excludeUpgraded Pass true to exclude upgraded gifts.
      * @param excludeWithoutColors Pass true to exclude gifts that can't be used in setUpgradedGiftColors.
      * @param excludeHosted Pass true to exclude gifts that are just hosted and are not owned by the owner.
      * @param sortByPrice Pass true to sort results by gift price instead of send date.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of gifts to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit.
      */
     public abstract suspend fun getReceivedGifts(
@@ -6717,7 +6818,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getRecoveryEmailAddress(password: String): TdlResult<RecoveryEmailAddress>
 
     /**
-     * Returns information about a file by its remote identifier. This is an offline method. Can be used to register a URL as a file for further uploading, or sending as a message. Even if the request succeeds, the file can be used only if it is still accessible to the user. For example, if the file is from a message, then the message must be not deleted and accessible to the user. If the file database is disabled, then the corresponding object with the file must be preloaded by the application.
+     * Returns information about a file by its remote identifier. This is an offline method. Can be used to register a URL as a file for further uploading or sending as a message. Even if the request succeeds, the file can be used only if it is still accessible to the user. For example, if the file is from a message, then the message must not be deleted and must be accessible to the user. If the file database is disabled, then the corresponding object with the file must be preloaded by the application.
      *
      * @param remoteFileId Remote identifier of the file to get.
      * @param fileType File type; pass null if unknown.
@@ -6725,7 +6826,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getRemoteFile(remoteFileId: String, fileType: FileType? = null): TdlResult<File>
 
     /**
-     * Returns information about a non-bundled message that is replied by a given message. Also, returns the pinned message for messagePinMessage, the game message for messageGameScore, the invoice message for messagePaymentSuccessful, the message with a previously set same background for messageChatSetBackground, the giveaway message for messageGiveawayCompleted, the checklist message for messageChecklistTasksDone, messageChecklistTasksAdded, the message with suggested post information for messageSuggestedPostApprovalFailed, messageSuggestedPostApproved, messageSuggestedPostDeclined, messageSuggestedPostPaid, messageSuggestedPostRefunded, the message with the regular gift that was upgraded for messageUpgradedGift with origin of the type upgradedGiftOriginUpgrade, the message with gift purchase offer for messageUpgradedGiftPurchaseOfferRejected, the message with the request to disable content protection for messageChatHasProtectedContentToggled, the message with the poll for messagePollOptionAdded and messagePollOptionDeleted, and the topic creation message for topic messages without non-bundled replied message. Returns a 404 error if the message doesn't exist.
+     * Returns information about a non-bundled message that is replied to by a given message. Also returns the pinned message for messagePinMessage, the game message for messageGameScore, the invoice message for messagePaymentSuccessful, the message with a previously set same background for messageChatSetBackground, the giveaway message for messageGiveawayCompleted, the checklist message for messageChecklistTasksDone and messageChecklistTasksAdded, the message with suggested post information for messageSuggestedPostApprovalFailed, messageSuggestedPostApproved, messageSuggestedPostDeclined, messageSuggestedPostPaid, and messageSuggestedPostRefunded, the message with the regular gift that was upgraded for messageUpgradedGift with origin of the type upgradedGiftOriginUpgrade, the message with the gift purchase offer for messageUpgradedGiftPurchaseOfferRejected and messageUpgradedGiftOnChainPurchaseOffer, the message with the request to disable content protection for messageChatHasProtectedContentToggled, the message with the poll for messagePollOptionAdded and messagePollOptionDeleted, and the topic creation message for topic messages without a non-bundled replied-to message. Returns a 404 error if the message doesn't exist.
      *
      * @param chatId Identifier of the chat the message belongs to.
      * @param messageId Identifier of the reply message.
@@ -6740,14 +6841,14 @@ public abstract class TdlClient internal constructor() {
     /**
      * Returns tags used in Saved Messages or a Saved Messages topic.
      *
-     * @param savedMessagesTopicId Identifier of Saved Messages topic which tags will be returned; pass 0 to get all Saved Messages tags.
+     * @param savedMessagesTopicId Identifier of the Saved Messages topic whose tags will be returned; pass 0 to get all Saved Messages tags.
      */
     public abstract suspend fun getSavedMessagesTags(savedMessagesTopicId: Long): TdlResult<SavedMessagesTags>
 
     /**
      * Returns messages in a Saved Messages topic. The messages are returned in reverse chronological order (i.e., in order of decreasing message.id).
      *
-     * @param savedMessagesTopicId Identifier of Saved Messages topic which messages will be fetched.
+     * @param savedMessagesTopicId Identifier of the Saved Messages topic whose messages will be fetched.
      * @param fromMessageId Identifier of the message starting from which messages must be fetched; use 0 to get results from the last message.
      * @param offset Specify 0 to get results from exactly the message fromMessageId or a negative number from -99 to -1 to get additionally -offset newer messages.
      * @param limit The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
@@ -6762,20 +6863,20 @@ public abstract class TdlClient internal constructor() {
     /**
      * Returns the last message sent in a Saved Messages topic no later than the specified date.
      *
-     * @param savedMessagesTopicId Identifier of Saved Messages topic which message will be returned.
+     * @param savedMessagesTopicId Identifier of the Saved Messages topic whose message will be returned.
      * @param date Point in time (Unix timestamp) relative to which to search for messages.
      */
     public abstract suspend fun getSavedMessagesTopicMessageByDate(savedMessagesTopicId: Long, date: Int): TdlResult<Message>
 
     /**
-     * Returns saved notification sound by its identifier. Returns a 404 error if there is no saved notification sound with the specified identifier.
+     * Returns a saved notification sound by its identifier. Returns a 404 error if there is no saved notification sound with the specified identifier.
      *
      * @param notificationSoundId Identifier of the notification sound.
      */
     public abstract suspend fun getSavedNotificationSound(notificationSoundId: Long): TdlResult<NotificationSound>
 
     /**
-     * Returns the list of saved notification sounds. If a sound isn't in the list, then default sound needs to be used.
+     * Returns the list of saved notification sounds. If a sound isn't in the list, then the default sound needs to be used.
      */
     public abstract suspend fun getSavedNotificationSounds(): TdlResult<NotificationSounds>
 
@@ -6814,11 +6915,18 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getSecretChat(secretChatId: Int): TdlResult<SecretChat>
 
     /**
-     * Returns 1-3 most probable languages of speech in voice notes.
+     * Returns the 1-3 most probable languages of speech in voice notes.
      *
      * @param chatId Identifier of the chat; pass 0 if none.
      */
     public abstract suspend fun getSpeechRecognitionLanguages(chatId: Long): TdlResult<SpeechRecognitionLanguages>
+
+    /**
+     * Returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings.
+     *
+     * @param version Version of the speech recognition library built into the application; must be positive.
+     */
+    public abstract suspend fun getSpeechRecognitionModels(version: Int): TdlResult<SpeechRecognitionModels>
 
     /**
      * Returns the current state of stake dice.
@@ -6828,7 +6936,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Returns a URL for a Telegram Ad platform account that can be used to set up advertisements for the chat paid in the owned Telegram Stars.
      *
-     * @param ownerId Identifier of the owner of the Telegram Stars; can be identifier of an owned bot, or identifier of an owned channel chat.
+     * @param ownerId Identifier of the owner of the Telegram Stars; can be an identifier of an owned bot, or an identifier of an owned channel chat.
      */
     public abstract suspend fun getStarAdAccountUrl(ownerId: MessageSender): TdlResult<HttpUrl>
 
@@ -6852,7 +6960,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Returns detailed Telegram Star revenue statistics.
      *
-     * @param ownerId Identifier of the owner of the Telegram Stars; can be identifier of the current user, an owned bot, or a supergroup or a channel chat with supergroupFullInfo.canGetStarRevenueStatistics == true.
+     * @param ownerId Identifier of the owner of the Telegram Stars; can be an identifier of the current user, an owned bot, or a supergroup or a channel chat with supergroupFullInfo.canGetStarRevenueStatistics == true.
      * @param isDark Pass true if a dark theme is used by the application.
      */
     public abstract suspend fun getStarRevenueStatistics(ownerId: MessageSender, isDark: Boolean): TdlResult<StarRevenueStatistics>
@@ -6861,17 +6969,17 @@ public abstract class TdlClient internal constructor() {
      * Returns the list of Telegram Star subscriptions for the current user.
      *
      * @param onlyExpiring Pass true to receive only expiring subscriptions for which there aren't enough Telegram Stars to extend.
-     * @param offset Offset of the first subscription to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first subscription to return as received from the previous request; use an empty string to get the first chunk of results.
      */
     public abstract suspend fun getStarSubscriptions(onlyExpiring: Boolean, offset: String): TdlResult<StarSubscriptions>
 
     /**
      * Returns the list of Telegram Star transactions for the specified owner.
      *
-     * @param ownerId Identifier of the owner of the Telegram Stars; can be the identifier of the current user, identifier of an owned bot, or identifier of a supergroup or a channel chat with supergroupFullInfo.canGetStarRevenueStatistics == true.
+     * @param ownerId Identifier of the owner of the Telegram Stars; can be the identifier of the current user, an identifier of an owned bot, or an identifier of a supergroup or a channel chat with supergroupFullInfo.canGetStarRevenueStatistics == true.
      * @param subscriptionId If non-empty, only transactions related to the Star Subscription will be returned.
      * @param direction Direction of the transactions to receive; pass null to get all transactions.
-     * @param offset Offset of the first transaction to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first transaction to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of transactions to return.
      */
     public abstract suspend fun getStarTransactions(
@@ -6885,7 +6993,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Returns a URL for Telegram Star withdrawal.
      *
-     * @param ownerId Identifier of the owner of the Telegram Stars; can be identifier of the current user, an owned bot, or an owned supergroup or channel chat.
+     * @param ownerId Identifier of the owner of the Telegram Stars; can be an identifier of the current user, an owned bot, or an owned supergroup or channel chat.
      * @param starCount The number of Telegram Stars to withdraw; must be between getOption(&quot;star&#95;withdrawal&#95;count&#95;min&quot;) and getOption(&quot;star&#95;withdrawal&#95;count&#95;max&quot;).
      * @param password The 2-step verification password of the current user.
      */
@@ -6896,11 +7004,11 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<HttpUrl>
 
     /**
-     * Loads an asynchronous or a zoomed in statistical graph.
+     * Loads an asynchronous or a zoomed-in statistical graph.
      *
      * @param chatId Chat identifier.
      * @param token The token for graph loading.
-     * @param x X-value for zoomed in graph or 0 otherwise.
+     * @param x X-value for a zoomed-in graph or 0 otherwise.
      */
     public abstract suspend fun getStatisticalGraph(
         chatId: Long,
@@ -6916,11 +7024,11 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getStickerEmojis(sticker: InputFile): TdlResult<Emojis>
 
     /**
-     * Returns outline of a sticker. This is an offline method. Returns a 404 error if the outline isn't known.
+     * Returns the outline of a sticker. This is an offline method. Returns a 404 error if the outline isn't known.
      *
      * @param stickerFileId File identifier of the sticker.
      * @param forAnimatedEmoji Pass true to get the outline scaled for animated emoji.
-     * @param forClickedAnimatedEmojiMessage Pass true to get the outline scaled for clicked animated emoji message.
+     * @param forClickedAnimatedEmojiMessage Pass true to get the outline scaled for a clicked animated emoji message.
      */
     public abstract suspend fun getStickerOutline(
         stickerFileId: Int,
@@ -6929,11 +7037,11 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Outline>
 
     /**
-     * Returns outline of a sticker as an SVG path. This is an offline method. Returns an empty string if the outline isn't known.
+     * Returns the outline of a sticker as an SVG path. This is an offline method. Returns an empty string if the outline isn't known.
      *
      * @param stickerFileId File identifier of the sticker.
      * @param forAnimatedEmoji Pass true to get the outline scaled for animated emoji.
-     * @param forClickedAnimatedEmojiMessage Pass true to get the outline scaled for clicked animated emoji message.
+     * @param forClickedAnimatedEmojiMessage Pass true to get the outline scaled for a clicked animated emoji message.
      */
     public abstract suspend fun getStickerOutlineSvgPath(
         stickerFileId: Int,
@@ -6949,14 +7057,14 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getStickerSet(setId: Long): TdlResult<StickerSet>
 
     /**
-     * Returns name of a sticker set by its identifier.
+     * Returns the name of a sticker set by its identifier.
      *
      * @param setId Identifier of the sticker set.
      */
     public abstract suspend fun getStickerSetName(setId: Long): TdlResult<Text>
 
     /**
-     * Returns stickers from the installed sticker sets that correspond to any of the given emoji or can be found by sticker-specific keywords. If the query is non-empty, then favorite, recently used or trending stickers may also be returned.
+     * Returns stickers from the installed sticker sets that correspond to any of the given emoji or can be found by sticker-specific keywords. If the query is non-empty, then favorite, recently used, or trending stickers may also be returned.
      *
      * @param stickerType Type of the stickers to return.
      * @param query Search query; a space-separated list of emojis or a keyword prefix. If empty, returns all known installed stickers.
@@ -7011,9 +7119,9 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Stories>
 
     /**
-     * Returns reactions, which can be chosen for a story.
+     * Returns reactions that can be chosen for a story.
      *
-     * @param rowSize Number of reactions per row, 5-25.
+     * @param rowSize Number of reactions per row; 5-25.
      */
     public abstract suspend fun getStoryAvailableReactions(rowSize: Int): TdlResult<AvailableReactions>
 
@@ -7021,11 +7129,11 @@ public abstract class TdlClient internal constructor() {
      * Returns interactions with a story. The method can be called only for stories posted on behalf of the current user.
      *
      * @param storyId Story identifier.
-     * @param query Query to search for in names, usernames and titles; may be empty to get all relevant interactions.
+     * @param query Query to search for in names, usernames, and titles; may be empty to get all relevant interactions.
      * @param onlyContacts Pass true to get only interactions by contacts; pass false to get all relevant interactions.
      * @param preferForwards Pass true to get forwards and reposts first, then reactions, then other views; pass false to get interactions sorted just by interaction date.
-     * @param preferWithReaction Pass true to get interactions with reaction first; pass false to get interactions sorted just by interaction date. Ignored if preferForwards == true.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param preferWithReaction Pass true to get interactions with a reaction first; pass false to get interactions sorted just by interaction date. Ignored if preferForwards == true.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of story interactions to return.
      */
     public abstract suspend fun getStoryInteractions(
@@ -7048,7 +7156,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param storyPosterChatId The identifier of the poster of the story.
      * @param storyId The identifier of the story.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of messages and stories to be returned; must be positive and can't be greater than 100. For optimal performance, the number of returned objects is chosen by TDLib and can be smaller than the specified limit.
      */
     public abstract suspend fun getStoryPublicForwards(
@@ -7072,7 +7180,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<StoryStatistics>
 
     /**
-     * Returns suggested name for saving a file in a given directory.
+     * Returns a suggested name for saving a file in a given directory.
      *
      * @param fileId Identifier of the file.
      * @param directory Directory in which the file is expected to be saved.
@@ -7087,17 +7195,17 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getSuggestedStickerSetName(title: String): TdlResult<Text>
 
     /**
-     * Returns a list of supergroup and channel chats owned by the current user, which can be added to a community.
+     * Returns a list of supergroup and channel chats owned by the current user that can be added to a community.
      */
     public abstract suspend fun getSuitableCommunityChats(): TdlResult<Chats>
 
     /**
-     * Returns a list of basic group and supergroup chats, which can be used as a discussion group for a channel. Returned basic group chats must be first upgraded to supergroups before they can be set as a discussion group. To set a returned supergroup as a discussion group, access to its old messages must be enabled using toggleSupergroupIsAllHistoryAvailable first.
+     * Returns a list of basic group and supergroup chats that can be used as a discussion group for a channel. Returned basic group chats must first be upgraded to supergroups before they can be set as a discussion group. To set a returned supergroup as a discussion group, access to its old messages must be enabled using toggleSupergroupIsAllHistoryAvailable first.
      */
     public abstract suspend fun getSuitableDiscussionChats(): TdlResult<Chats>
 
     /**
-     * Returns a list of channel chats, which can be used as a personal chat.
+     * Returns a list of channel chats that can be used as a personal chat.
      */
     public abstract suspend fun getSuitablePersonalChats(): TdlResult<Chats>
 
@@ -7131,7 +7239,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<ChatMembers>
 
     /**
-     * Returns localized name of the Telegram support user; for Telegram support only.
+     * Returns the localized name of the Telegram support user; for Telegram support only.
      */
     public abstract suspend fun getSupportName(): TdlResult<Text>
 
@@ -7168,19 +7276,19 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getTextEntities(text: String): TdlResult<TextEntities>
 
     /**
-     * Converts a themeParameters object to corresponding JSON-serialized string. Can be called synchronously.
+     * Converts a themeParameters object to the corresponding JSON-serialized string. Can be called synchronously.
      *
      * @param theme Theme parameters to convert to JSON.
      */
     public abstract suspend fun getThemeParametersJsonString(theme: ThemeParameters): TdlResult<Text>
 
     /**
-     * Returns up to 8 emoji statuses, which must be shown in the emoji status list for chats.
+     * Returns up to 8 emoji statuses that must be shown in the emoji status list for chats.
      */
     public abstract suspend fun getThemedChatEmojiStatuses(): TdlResult<EmojiStatusCustomEmojis>
 
     /**
-     * Returns up to 8 emoji statuses, which must be shown right after the default Premium Badge in the emoji status list for self status.
+     * Returns up to 8 emoji statuses that must be shown right after the default Premium badge in the emoji status list for self status.
      */
     public abstract suspend fun getThemedEmojiStatuses(): TdlResult<EmojiStatusCustomEmojis>
 
@@ -7190,7 +7298,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getTimeZones(): TdlResult<TimeZones>
 
     /**
-     * Returns a URL for TON Center Streaming API.
+     * Returns a URL for the TON Center Streaming API.
      */
     public abstract suspend fun getTonCenterStreamingApiUrl(): TdlResult<TonCenterStreamingApiUrl>
 
@@ -7224,7 +7332,7 @@ public abstract class TdlClient internal constructor() {
      * Returns the list of TON Gram transactions of the current user.
      *
      * @param direction Direction of the transactions to receive; pass null to get all transactions.
-     * @param offset Offset of the first transaction to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first transaction to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of transactions to return.
      */
     public abstract suspend fun getTonTransactions(
@@ -7239,22 +7347,22 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getTonWalletCardBackgroundGiftCollectionNames(): TdlResult<UpgradedGiftCollectionNames>
 
     /**
-     * Returns NFTs stored on the TON wallet of the user; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;).
+     * Returns NFTs stored on the TON wallet of the user; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;). The result also includes NFTs of the user that are put up for sale using a fixed-price sale contract.
      *
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of NFTs to be returned; must be positive and can't be greater than 20.
      */
     public abstract suspend fun getTonWalletNfts(offset: String, limit: Int): TdlResult<TonNfts>
 
     /**
-     * Returns a challenge which may be used to prove ownership of a TON wallet; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;).
+     * Returns a challenge that may be used to prove ownership of a TON wallet; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;).
      */
     public abstract suspend fun getTonWalletOwnershipProofChallenge(): TdlResult<TonWalletOwnershipProofChallenge>
 
     /**
      * Returns the secret phrase of the user's TON wallet. Works only if tonWalletState.canExportPhrase is true.
      *
-     * @param password Password of the current user; pass an empty string unless receive an error with a message &quot;PASSWORD&#95;MISSING&quot; for a passwordless request.
+     * @param password Password of the current user; pass an empty string unless an error with a message &quot;PASSWORD&#95;MISSING&quot; was received for a passwordless request.
      */
     public abstract suspend fun getTonWalletSecretPhrase(password: String): TdlResult<TonWalletSecretPhrase>
 
@@ -7276,7 +7384,7 @@ public abstract class TdlClient internal constructor() {
      * Returns the list of TON wallet transactions of the current user; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;).
      *
      * @param direction Direction of the transactions to receive; pass null to get all transactions.
-     * @param offset Offset of the first transaction to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first transaction to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of transactions to return.
      */
     public abstract suspend fun getTonWalletTransactions(
@@ -7314,7 +7422,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getUpgradedGift(name: String): TdlResult<UpgradedGift>
 
     /**
-     * Returns information needed to deposit an upgraded gift from the TON wallet of the current user to a Telegram account. Use sendTonWalletTransfer to complete transfer of the gift. The gift will be received by the new owner with a message about the gift after the transfer is confirmed in the blockchain.
+     * Returns information needed to deposit an upgraded gift from the TON wallet of the current user to a Telegram account. Use sendTonWalletTransaction to complete the transfer of the gift. The gift will be received by the new owner with a message about the gift after the transfer is confirmed on the blockchain.
      *
      * @param ownerId Identifier of the user or the channel chat that will receive the gift.
      * @param name Unique name of the upgraded gift.
@@ -7332,7 +7440,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getUpgradedGiftEmojiStatuses(): TdlResult<EmojiStatuses>
 
     /**
-     * Returns information about value of an upgraded gift by its name.
+     * Returns information about the value of an upgraded gift by its name.
      *
      * @param name Unique name of the upgraded gift.
      */
@@ -7352,14 +7460,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<GiftUpgradeVariants>
 
     /**
-     * Returns a URL for upgraded gift withdrawal in the TON blockchain as an NFT; requires owner privileges for gifts owned by a chat. The user must have a valid temporary password; see createTemporaryPassword.
-     *
-     * @param receivedGiftId Identifier of the gift.
-     */
-    public abstract suspend fun getUpgradedGiftWithdrawalUrl(receivedGiftId: String): TdlResult<HttpUrl>
-
-    /**
-     * Returns promotional animation for upgraded gifts.
+     * Returns the promotional animation for upgraded gifts.
      */
     public abstract suspend fun getUpgradedGiftsPromotionalAnimation(): TdlResult<Animation>
 
@@ -7386,11 +7487,11 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getUserFullInfo(userId: Long): TdlResult<UserFullInfo>
 
     /**
-     * Returns an HTTPS link, which can be used to get information about the current user.
+     * Returns an HTTPS link that can be used to get information about the current user.
      *
-     * @param removeMessagesFee Pass true to get a link, which allows other users to send unpaid messages to the current user. By default, a temporary link is returned in this case.
+     * @param removeMessagesFee Pass true to get a link that allows other users to send unpaid messages to the current user. By default, a temporary link is returned in this case.
      * @param returnPermanentLink Pass true to get a permanent link; ignored if removeMessagesFee is false. Can be used only if canGetPermanentLink is true in a previously received userLink.
-     * @param revokePreviousLinks Pass true to revoke previously created links, which allow other users to send unpaid messages to the current user; ignored if removeMessagesFee is false. If returnPermanentLink is true, then the permanent link is revoked too; otherwise, only temporary links are revoked.
+     * @param revokePreviousLinks Pass true to revoke previously created links that allow other users to send unpaid messages to the current user; ignored if removeMessagesFee is false. If returnPermanentLink is true, then the permanent link is revoked too; otherwise, only temporary links are revoked.
      */
     public abstract suspend fun getUserLink(
         removeMessagesFee: Boolean,
@@ -7419,7 +7520,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Audios>
 
     /**
-     * Returns the profile photos of a user. Personal and public photo aren't returned.
+     * Returns the profile photos of a user. Personal and public photos aren't returned.
      *
      * @param userId User identifier.
      * @param offset The number of photos to skip; must be non-negative.
@@ -7446,14 +7547,14 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getUserTonWalletAddresses(userIds: LongArray): TdlResult<UserTonWalletAddresses>
 
     /**
-     * Returns the list of participant identifiers, on whose behalf a video chat in the chat can be joined.
+     * Returns the list of participant identifiers on whose behalf a video chat in the chat can be joined.
      *
      * @param chatId Chat identifier.
      */
     public abstract suspend fun getVideoChatAvailableParticipants(chatId: Long): TdlResult<MessageSenders>
 
     /**
-     * Returns invite link to a video chat in a public chat.
+     * Returns an invite link to a video chat in a public chat.
      *
      * @param groupCallId Group call identifier.
      * @param canSelfUnmute Pass true if the invite link needs to contain an invite hash, passing which to joinVideoChat would allow the invited user to unmute themselves. Requires groupCall.canBeManaged right.
@@ -7461,7 +7562,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getVideoChatInviteLink(groupCallId: Int, canSelfUnmute: Boolean): TdlResult<HttpUrl>
 
     /**
-     * Returns RTMP URL for streaming to the video chat of a chat; requires canManageVideoChats administrator right.
+     * Returns the RTMP URL for streaming to the video chat of a chat; requires canManageVideoChats administrator right.
      *
      * @param chatId Chat identifier.
      */
@@ -7546,10 +7647,10 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<WidgetQueryAnswer>
 
     /**
-     * Allows to buy a Telegram Premium subscription for another user with payment in Telegram Stars; for bots only.
+     * Allows buying a Telegram Premium subscription for another user with payment in Telegram Stars; for bots only.
      *
      * @param userId Identifier of the user who will receive Telegram Premium.
-     * @param starCount The number of Telegram Stars to pay for subscription.
+     * @param starCount The number of Telegram Stars to pay for a subscription.
      * @param monthCount Number of months the Telegram Premium subscription will be active for the user.
      * @param text Text to show to the user receiving Telegram Premium; 0-getOption(&quot;gift&#95;text&#95;length&#95;max&quot;) characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed.
      */
@@ -7561,7 +7662,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Hides the list of contacts that have close birthdays for 24 hours.
+     * Hides the list of contacts who have close birthdays for 24 hours.
      */
     public abstract suspend fun hideContactCloseBirthdays(): TdlResult<Ok>
 
@@ -7593,7 +7694,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Increases a bid for an auction gift without changing gift text and receiver.
+     * Increases a bid for an auction gift without changing the gift text and receiver.
      *
      * @param giftId Identifier of the gift to put the bid on.
      * @param starCount The number of Telegram Stars to put in the bid.
@@ -7614,6 +7715,14 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<InviteGroupCallParticipantResult>
 
     /**
+     * Invites users to private chats with a bot owned by the current user. Can be called only if userTypeBot.canBeEdited == true. Each invited user will receive a message of the type messageBotInvite, and the bot will be able to send messages to that user. The request succeeds if at least one user was invited.
+     *
+     * @param botUserId Identifier of the bot.
+     * @param userIds Identifiers of the users to invite; 1-10 different users.
+     */
+    public abstract suspend fun inviteUsersToBot(botUserId: Long, userIds: LongArray): TdlResult<Ok>
+
+    /**
      * Invites users to an active video chat. Sends a service message of the type messageInviteVideoChatParticipants to the chat bound to the group call.
      *
      * @param groupCallId Group call identifier.
@@ -7622,7 +7731,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun inviteVideoChatParticipants(groupCallId: Int, userIds: LongArray): TdlResult<Ok>
 
     /**
-     * Checks whether the current user is required to set login email address.
+     * Checks whether the current user is required to set a login email address.
      */
     public abstract suspend fun isLoginEmailAddressRequired(): TdlResult<Ok>
 
@@ -7656,7 +7765,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun joinGroupCall(inputGroupCall: InputGroupCall, joinParameters: GroupCallJoinParameters): TdlResult<GroupCallInfo>
 
     /**
-     * Joins a group call of an active live story. Returns join response payload for tgcalls.
+     * Joins a group call of an active live story. Returns the join response payload for tgcalls.
      *
      * @param groupCallId Group call identifier.
      * @param joinParameters Parameters to join the call.
@@ -7664,10 +7773,10 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun joinLiveStory(groupCallId: Int, joinParameters: GroupCallJoinParameters): TdlResult<Text>
 
     /**
-     * Joins an active video chat. Returns join response payload for tgcalls.
+     * Joins an active video chat. Returns the join response payload for tgcalls.
      *
      * @param groupCallId Group call identifier.
-     * @param participantId Identifier of a group call participant, which will be used to join the call; pass null to join as self.
+     * @param participantId Identifier of a group call participant that will be used to join the call; pass null to join as self.
      * @param joinParameters Parameters to join the call.
      * @param inviteHash Invite hash as received from internalLinkTypeVideoChat.
      */
@@ -7683,7 +7792,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param giveawayId Unique identifier of the prepaid giveaway.
      * @param parameters Giveaway parameters.
-     * @param winnerCount The number of users to receive giveaway prize.
+     * @param winnerCount The number of users to receive a giveaway prize.
      * @param starCount The number of Telegram Stars to be distributed through the giveaway; pass 0 for Telegram Premium giveaways.
      */
     public abstract suspend fun launchPrepaidGiveaway(
@@ -7708,10 +7817,10 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun leaveGroupCall(groupCallId: Int): TdlResult<Ok>
 
     /**
-     * Informs TDLib that an audio was listened by the user.
+     * Informs TDLib that an audio file was listened to by the user.
      *
-     * @param audioFileId Identifier of the file with an audio.
-     * @param duration Duration of the listening to the audio, in seconds.
+     * @param audioFileId Identifier of the file with the audio.
+     * @param duration Duration of listening to the audio, in seconds.
      */
     public abstract suspend fun listenToAudio(audioFileId: Int, duration: Int): TdlResult<Ok>
 
@@ -7778,7 +7887,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun loadTonWalletGaslessTransfersInfo(): TdlResult<Ok>
 
     /**
-     * Loads state of the TON wallet of the current user; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;).
+     * Loads the state of the TON wallet of the current user; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;).
      */
     public abstract suspend fun loadTonWalletState(): TdlResult<Ok>
 
@@ -7803,24 +7912,32 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
+     * Mints an upgraded gift as an NFT on the TON blockchain and sends the NFT directly to the TON wallet of the current user, which is created automatically if the user has no wallet yet; requires owner privileges for gifts owned by a chat. The user must have a valid temporary password; see createTemporaryPassword. Minting is irreversible. The NFT will be received by the wallet in a few seconds after the request succeeds.
+     *
+     * @param receivedGiftId Identifier of the gift.
+     * @param keepOnProfile Pass true to keep the gift displayed on the user's or the chat's profile page after minting.
+     */
+    public abstract suspend fun mintGift(receivedGiftId: String, keepOnProfile: Boolean): TdlResult<Ok>
+
+    /**
      * Informs TDLib that a bot was opened from the list of similar bots.
      *
-     * @param botUserId Identifier of the original bot, which similar bots were requested.
+     * @param botUserId Identifier of the original bot for which similar bots were requested.
      * @param openedBotUserId Identifier of the opened bot.
      */
     public abstract suspend fun openBotSimilarBot(botUserId: Long, openedBotUserId: Long): TdlResult<Ok>
 
     /**
-     * Informs TDLib that the chat is opened by the user. Many useful activities depend on the chat being opened or closed (e.g., in supergroups and channels all updates are received only for opened chats).
+     * Informs TDLib that the chat is opened by the user. Many useful activities depend on the chat being opened or closed (e.g., in supergroups and channels, all updates are received only for opened chats).
      *
      * @param chatId Chat identifier.
      */
     public abstract suspend fun openChat(chatId: Long): TdlResult<Ok>
 
     /**
-     * Informs TDLib that a chat was opened from the list of similar chats. The method is independent of openChat and closeChat methods.
+     * Informs TDLib that a chat was opened from the list of similar chats. The method is independent of the openChat and closeChat methods.
      *
-     * @param chatId Identifier of the original chat, which similar chats were requested.
+     * @param chatId Identifier of the original chat for which similar chats were requested.
      * @param openedChatId Identifier of the opened chat.
      */
     public abstract suspend fun openChatSimilarChat(chatId: Long, openedChatId: Long): TdlResult<Ok>
@@ -7828,7 +7945,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Informs TDLib that a gift auction was opened by the user.
      *
-     * @param giftId Identifier of the gift, which auction was opened.
+     * @param giftId Identifier of the gift whose auction was opened.
      */
     public abstract suspend fun openGiftAuction(giftId: Long): TdlResult<Ok>
 
@@ -7859,10 +7976,10 @@ public abstract class TdlClient internal constructor() {
      * Informs TDLib that a Web App is being opened from the attachment menu, a botMenuButton button, an internalLinkTypeAttachmentMenuBot link, or an inlineKeyboardButtonTypeWebApp button. For each bot, a confirmation alert about data sent to the bot must be shown once.
      *
      * @param chatId Identifier of the chat in which the Web App is opened. The Web App can't be opened in secret chats.
-     * @param botUserId Identifier of the bot, providing the Web App. If the bot is restricted for the current user, then show an error instead of calling the method.
+     * @param botUserId Identifier of the bot providing the Web App. If the bot is restricted for the current user, then show an error instead of calling the method.
      * @param url The URL from an inlineKeyboardButtonTypeWebApp button, a botMenuButton button, an internalLinkTypeAttachmentMenuBot link, or an empty string otherwise.
      * @param topicId Topic in which the message will be sent; pass null if none.
-     * @param replyTo Information about the message or story to be replied in the message sent by the Web App; pass null if none.
+     * @param replyTo Information about the message or story to be replied to in the message sent by the Web App; pass null if none.
      * @param parameters Parameters to use to open the Web App.
      */
     public abstract suspend fun openWebApp(
@@ -7875,13 +7992,13 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<WebAppInfo>
 
     /**
-     * Optimizes storage usage, i.e. deletes some files and returns new storage usage statistics. Secret thumbnails can't be deleted.
+     * Optimizes storage usage, i.e., deletes some files and returns new storage usage statistics. Secret thumbnails can't be deleted.
      *
      * @param size Limit on the total size of files after deletion, in bytes. Pass -1 to use the default limit.
      * @param ttl Limit on the time that has passed since the last time a file was accessed (or creation time for some filesystems). Pass -1 to use the default limit.
      * @param count Limit on the total number of files after deletion. Pass -1 to use the default limit.
      * @param immunityDelay The amount of time after the creation of a file during which it can't be deleted, in seconds. Pass -1 to use the default value.
-     * @param fileTypes If non-empty, only files with the given types are considered. By default, all types except thumbnails, profile photos, stickers and wallpapers are deleted.
+     * @param fileTypes If non-empty, only files with the given types are considered. By default, all types except thumbnails, profile photos, stickers, and wallpapers are deleted.
      * @param chatIds If non-empty, only files from the given chats are considered. Use 0 as chat identifier to delete files not belonging to any chat (e.g., profile photos).
      * @param excludeChatIds If non-empty, files from the given chats are excluded. Use 0 as chat identifier to exclude all files not belonging to any chat (e.g., profile photos).
      * @param returnDeletedFileStatistics Pass true if statistics about the files that were deleted must be returned instead of the whole storage usage statistics. Affects only returned statistics.
@@ -7930,7 +8047,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Computes time needed to receive a response from a Telegram server through a proxy. Can be called before authorization.
+     * Computes the time needed to receive a response from a Telegram server through a proxy. Can be called before authorization.
      *
      * @param proxy The proxy to test; pass null to ping a Telegram server without a proxy.
      */
@@ -7943,7 +8060,7 @@ public abstract class TdlClient internal constructor() {
      * @param starCount The number of Telegram Stars to place in the bid.
      * @param userId Identifier of the user who will receive the gift.
      * @param text Text to show along with the gift; 0-getOption(&quot;gift&#95;text&#95;length&#95;max&quot;) characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed. Must be empty if the receiver enabled paid messages.
-     * @param isPrivate Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
+     * @param isPrivate Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
      */
     public abstract suspend fun placeGiftAuctionBid(
         giftId: Long,
@@ -7956,15 +8073,15 @@ public abstract class TdlClient internal constructor() {
     /**
      * Posts a new story on behalf of a chat; requires canPostStories administrator right for supergroup and channel chats. Returns a temporary story.
      *
-     * @param chatId Identifier of the chat that will post the story. Pass Saved Messages chat identifier when posting a story on behalf of the current user.
+     * @param chatId Identifier of the chat that will post the story. Pass the Saved Messages chat identifier when posting a story on behalf of the current user.
      * @param content Content of the story.
-     * @param areas Clickable rectangle areas to be shown on the story media; pass null if none.
+     * @param areas Clickable rectangular areas to be shown on the story media; pass null if none.
      * @param caption Story caption; pass null to use an empty caption; 0-getOption(&quot;story&#95;caption&#95;length&#95;max&quot;) characters; can have entities only if getOption(&quot;can&#95;use&#95;text&#95;entities&#95;in&#95;story&#95;caption&quot;).
-     * @param music Music to be attached to the story; pass null if none. The music can be up to 60 seconds long.
+     * @param music Music to be attached to the story; pass null if none. The music can be up to 60 seconds long. The bot getOption(&quot;audio&#95;search&#95;bot&#95;username&quot;) can be used to find the music files.
      * @param privacySettings The privacy settings for the story; ignored for stories posted on behalf of supergroup and channel chats.
      * @param albumIds Identifiers of story albums to which the story will be added upon posting. An album can have up to getOption(&quot;story&#95;album&#95;size&#95;max&quot;) stories.
-     * @param activePeriod Period after which the story is moved to archive, in seconds; must be one of 6 &#42; 3600, 12 &#42; 3600, 86400, or 2 &#42; 86400 for Telegram Premium users, and 86400 otherwise.
-     * @param fromStoryFullId Full identifier of the original story, which content was used to create the story; pass null if the story isn't repost of another story.
+     * @param activePeriod Period after which the story is moved to the archive, in seconds; must be one of 6 &#42; 3600, 12 &#42; 3600, 86400, or 2 &#42; 86400 for Telegram Premium users, and 86400 otherwise.
+     * @param fromStoryFullId Full identifier of the original story whose content was used to create the story; pass null if the story isn't a repost of another story.
      * @param isPostedToChatPage Pass true to keep the story accessible after expiration.
      * @param protectContent Pass true if the content of the story must be protected from forwarding and screenshotting.
      */
@@ -7983,7 +8100,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Story>
 
     /**
-     * Preliminarily uploads a file to the cloud before sending it in a message, which can be useful for uploading of being recorded voice and video notes. In all other cases there is no need to preliminary upload a file. Updates updateFile will be used to notify about upload progress. The upload will not be completed until the file is sent in a message.
+     * Preliminarily uploads a file to the cloud before sending it in a message, which can be useful for uploading voice and video notes that are being recorded. In all other cases, there is no need to upload a file in advance. Updates updateFile will be used to notify about upload progress. The upload will not be completed until the file is sent in a message.
      *
      * @param file File to upload.
      * @param fileType File type; pass null if unknown.
@@ -7999,12 +8116,12 @@ public abstract class TdlClient internal constructor() {
      * Processes new chats added to a shareable chat folder by its owner.
      *
      * @param chatFolderId Chat folder identifier.
-     * @param addedChatIds Identifiers of the new chats, which are added to the chat folder. The chats are automatically joined if they aren't joined yet.
+     * @param addedChatIds Identifiers of the new chats that are added to the chat folder. The chats are automatically joined if they aren't joined yet.
      */
     public abstract suspend fun processChatFolderNewChats(chatFolderId: Int, addedChatIds: LongArray): TdlResult<Ok>
 
     /**
-     * Processes request to disable hasProtectedContent in a chat.
+     * Processes a request to disable hasProtectedContent in a chat.
      *
      * @param chatId Chat identifier.
      * @param requestMessageId Identifier of the message with the request. The message must be incoming and have content of the type messageChatHasProtectedContentDisableRequested.
@@ -8072,7 +8189,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun processGiftPurchaseOffer(messageId: Long, accept: Boolean): TdlResult<Ok>
 
     /**
-     * Handles a push notification. Returns error with code 406 if the push notification is not supported and connection to the server is required to fetch new data. Can be called before authorization.
+     * Handles a push notification. Returns an error with code 406 if the push notification is not supported and a connection to the server is required to fetch new data. Can be called before authorization.
      *
      * @param payload JSON-encoded push notification payload with all fields sent by the server, and &quot;google.sent&#95;time&quot; and &quot;google.notification.sound&quot; fields added.
      */
@@ -8132,7 +8249,7 @@ public abstract class TdlClient internal constructor() {
      * Marks all mentions in a topic in a forum supergroup chat as read.
      *
      * @param chatId Chat identifier.
-     * @param forumTopicId Forum topic identifier in which mentions are marked as read.
+     * @param forumTopicId Identifier of the forum topic in which mentions are marked as read.
      */
     public abstract suspend fun readAllForumTopicMentions(chatId: Long, forumTopicId: Int): TdlResult<Ok>
 
@@ -8140,7 +8257,7 @@ public abstract class TdlClient internal constructor() {
      * Marks all poll votes in a topic in a forum supergroup chat as read.
      *
      * @param chatId Chat identifier.
-     * @param forumTopicId Forum topic identifier in which poll votes are marked as read.
+     * @param forumTopicId Identifier of the forum topic in which poll votes are marked as read.
      */
     public abstract suspend fun readAllForumTopicPollVotes(chatId: Long, forumTopicId: Int): TdlResult<Ok>
 
@@ -8148,14 +8265,14 @@ public abstract class TdlClient internal constructor() {
      * Marks all reactions in a topic in a forum supergroup chat or a chat with a bot with topics as read.
      *
      * @param chatId Chat identifier.
-     * @param forumTopicId Forum topic identifier in which reactions are marked as read.
+     * @param forumTopicId Identifier of the forum topic in which reactions are marked as read.
      */
     public abstract suspend fun readAllForumTopicReactions(chatId: Long, forumTopicId: Int): TdlResult<Ok>
 
     /**
      * Reads a message on behalf of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection through which the message was received.
+     * @param businessConnectionId Unique identifier of the business connection through which the message was received.
      * @param chatId The chat the message belongs to.
      * @param messageId Identifier of the message.
      */
@@ -8173,7 +8290,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun readChatList(chatList: ChatList): TdlResult<Ok>
 
     /**
-     * Reads a part of a file from the TDLib file cache and returns read bytes. This method is intended to be used only if the application has no direct access to TDLib's file system, because it is usually slower than a direct read from the file.
+     * Reads a part of a file from the TDLib file cache and returns the read bytes. This method is intended to be used only if the application has no direct access to TDLib's file system, because it is usually slower than a direct read from the file.
      *
      * @param fileId Identifier of the file. The file must be located in the TDLib file cache.
      * @param offset The offset from which to read the file.
@@ -8186,7 +8303,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Data>
 
     /**
-     * Re-adds quick reply messages which failed to add. Can be called only for messages for which messageSendingStateFailed.canRetry is true and after specified in messageSendingStateFailed.retryAfter time passed. If a message is re-added, the corresponding failed to send message is deleted. Returns the sent messages in the same order as the message identifiers passed in messageIds. If a message can't be re-added, null will be returned instead of the message.
+     * Re-adds quick reply messages that failed to add. Can be called only for messages for which messageSendingStateFailed.canRetry is true and after the time specified in messageSendingStateFailed.retryAfter has passed. If a message is re-added, the corresponding message that failed to send is deleted. Returns the sent messages in the same order as the message identifiers passed in messageIds. If a message can't be re-added, null will be returned instead of the message.
      *
      * @param shortcutName Name of the target shortcut.
      * @param messageIds Identifiers of the quick reply messages to re-add. Message identifiers must be in a strictly increasing order.
@@ -8202,7 +8319,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun recognizeSpeech(chatId: Long, messageId: Long): TdlResult<Ok>
 
     /**
-     * Recognizes speech in an audio file and returns the recognized text. The file must be in OGG format with Opus codec and must have size up to 1 MB. The same rules as for recognizeSpeech apply to the Telegram Premium requirement and speech recognition trial; must not be used in secret chats.
+     * Recognizes speech in an audio file and returns the recognized text; can be used only if getOption(&quot;can&#95;recognize&#95;speech&quot;) or speech recognition trial is available; must not be used in secret chats. The file must be in OGG format with the Opus codec and must have a size of up to 1 MB.
      *
      * @param audioFile The audio file.
      * @param recognitionId Unique identifier of the speech recognition, which will be used in updateSpeechRecognitionInFile to send partially recognized text; pass 0 if partial results aren't needed.
@@ -8236,9 +8353,9 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<PasswordState>
 
     /**
-     * Refunds a previously done payment in Telegram Stars; for bots only.
+     * Refunds a previously made payment in Telegram Stars; for bots only.
      *
-     * @param userId Identifier of the user who did the payment.
+     * @param userId Identifier of the user who made the payment.
      * @param telegramPaymentChargeId Telegram payment identifier.
      */
     public abstract suspend fun refundStarPayment(userId: Long, telegramPaymentChargeId: String): TdlResult<Ok>
@@ -8256,7 +8373,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param firstName The first name of the user; 1-64 characters.
      * @param lastName The last name of the user; 0-64 characters.
-     * @param disableNotification Pass true to disable notification about the current user joining Telegram for other users that added them to contact list.
+     * @param disableNotification Pass true to disable notification about the current user joining Telegram for other users who added them to the contact list.
      */
     public abstract suspend fun registerUser(
         firstName: String,
@@ -8297,7 +8414,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun removeChatActionBar(chatId: Long): TdlResult<Ok>
 
     /**
-     * Removes a chat from a community. Members of the chat, which aren't members of other chats in the community, will be removed from the community. Requires owner privileges in the supergroup or channel chat, or ownership of the bot for chats with bots, or canEditChatList administrator right in the community.
+     * Removes a chat from a community. Members of the chat who aren't members of other chats in the community will be removed from the community. Requires owner privileges in the supergroup or channel chat, or ownership of the bot for chats with bots, or canEditChatList administrator right in the community.
      *
      * @param communityId Identifier of the community.
      * @param chatId Identifier of the chat to remove.
@@ -8331,7 +8448,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param ownerId Identifier of the user or the channel chat that owns the collection.
      * @param collectionId Identifier of the gift collection.
-     * @param receivedGiftIds Identifier of the gifts to remove from the collection.
+     * @param receivedGiftIds Identifiers of the gifts to remove from the collection.
      */
     public abstract suspend fun removeGiftCollectionGifts(
         ownerId: MessageSender,
@@ -8340,7 +8457,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<GiftCollection>
 
     /**
-     * Removes background from the list of installed backgrounds.
+     * Removes a background from the list of installed backgrounds.
      *
      * @param backgroundId The background identifier.
      */
@@ -8369,16 +8486,16 @@ public abstract class TdlClient internal constructor() {
     /**
      * Removes the verification status of a user or a chat by an owned bot.
      *
-     * @param botUserId Identifier of the owned bot, which verified the user or the chat.
-     * @param verifiedId Identifier of the user or the supergroup or channel chat, which verification is removed.
+     * @param botUserId Identifier of the owned bot that verified the user or the chat.
+     * @param verifiedId Identifier of the user or the supergroup or channel chat whose verification is removed.
      */
     public abstract suspend fun removeMessageSenderBotVerification(botUserId: Long, verifiedId: MessageSender): TdlResult<Ok>
 
     /**
-     * Removes an active notification from notification list. Needs to be called only if the notification is removed by the current user.
+     * Removes an active notification from the notification list. Needs to be called only if the notification is removed by the current user.
      *
-     * @param notificationGroupId Identifier of notification group to which the notification belongs.
-     * @param notificationId Identifier of removed notification.
+     * @param notificationGroupId Identifier of the notification group to which the notification belongs.
+     * @param notificationId Identifier of the removed notification.
      */
     public abstract suspend fun removeNotification(notificationGroupId: Int, notificationId: Int): TdlResult<Ok>
 
@@ -8474,7 +8591,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Identifier of the chat that owns the stories.
      * @param storyAlbumId Identifier of the story album.
-     * @param storyIds Identifier of the stories to remove from the album.
+     * @param storyIds Identifiers of the stories to remove from the album.
      */
     public abstract suspend fun removeStoryAlbumStories(
         chatId: Long,
@@ -8483,7 +8600,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<StoryAlbum>
 
     /**
-     * Removes a custom text composition style from the list of used by the user styles. If the style was created by the current user, then it can only be deleted.
+     * Removes a custom text composition style from the list of styles used by the user. If the style was created by the current user, then it can only be deleted.
      *
      * @param name Name of the style.
      */
@@ -8498,21 +8615,21 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun removeTopChat(category: TopChatCategory, chatId: Long): TdlResult<Ok>
 
     /**
-     * Removes a special handling for the opening of the specified URL.
+     * Removes special handling for the opening of the specified URL.
      *
      * @param url URL of the website.
      */
     public abstract suspend fun removeWebBrowserSettingsException(url: String): TdlResult<Ok>
 
     /**
-     * Changes order of active usernames of the current user.
+     * Changes the order of active usernames of the current user.
      *
      * @param usernames The new order of active usernames. All currently active usernames must be specified.
      */
     public abstract suspend fun reorderActiveUsernames(usernames: Array<String>): TdlResult<Ok>
 
     /**
-     * Changes order of active usernames of a bot. Can be called only if userTypeBot.canBeEdited == true.
+     * Changes the order of active usernames of a bot. Can be called only if userTypeBot.canBeEdited == true.
      *
      * @param botUserId Identifier of the target bot.
      * @param usernames The new order of active usernames. All currently active usernames must be specified.
@@ -8520,7 +8637,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun reorderBotActiveUsernames(botUserId: Long, usernames: Array<String>): TdlResult<Ok>
 
     /**
-     * Changes order of media previews in the list of media previews of a bot.
+     * Changes the order of media previews in the list of media previews of a bot.
      *
      * @param botUserId Identifier of the target bot. The bot must be owned and must have the main Web App.
      * @param languageCode Language code of the media previews to reorder.
@@ -8536,16 +8653,16 @@ public abstract class TdlClient internal constructor() {
      * Changes the order of chat folders.
      *
      * @param chatFolderIds Identifiers of chat folders in the new correct order.
-     * @param mainChatListPosition Position of the main chat list among chat folders, 0-based. Can be non-zero only for Premium users.
+     * @param mainChatListPosition Position of the main chat list among chat folders; 0-based. Can be non-zero only for Premium users.
      */
     public abstract suspend fun reorderChatFolders(chatFolderIds: IntArray, mainChatListPosition: Int): TdlResult<Ok>
 
     /**
-     * Changes order of gifts in a collection. If the collection is owned by a channel chat, then requires canPostMessages administrator right in the channel chat. Returns the changed collection.
+     * Changes the order of gifts in a collection. If the collection is owned by a channel chat, then requires canPostMessages administrator right in the channel chat. Returns the changed collection.
      *
      * @param ownerId Identifier of the user or the channel chat that owns the collection.
      * @param collectionId Identifier of the gift collection.
-     * @param receivedGiftIds Identifier of the gifts to move to the beginning of the collection. All other gifts are placed in the current order after the specified gifts.
+     * @param receivedGiftIds Identifiers of the gifts to move to the beginning of the collection. All other gifts are placed in the current order after the specified gifts.
      */
     public abstract suspend fun reorderGiftCollectionGifts(
         ownerId: MessageSender,
@@ -8554,7 +8671,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<GiftCollection>
 
     /**
-     * Changes order of gift collections. If the collections are owned by a channel chat, then requires canPostMessages administrator right in the channel chat.
+     * Changes the order of gift collections. If the collections are owned by a channel chat, then requires canPostMessages administrator right in the channel chat.
      *
      * @param ownerId Identifier of the user or the channel chat that owns the collection.
      * @param collectionIds New order of gift collections.
@@ -8577,11 +8694,11 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun reorderQuickReplyShortcuts(shortcutIds: IntArray): TdlResult<Ok>
 
     /**
-     * Changes order of stories in an album. If the album is owned by a supergroup or a channel chat, then requires canEditStories administrator right in the chat. Returns the changed album.
+     * Changes the order of stories in an album. If the album is owned by a supergroup or a channel chat, then requires canEditStories administrator right in the chat. Returns the changed album.
      *
      * @param chatId Identifier of the chat that owns the stories.
      * @param storyAlbumId Identifier of the story album.
-     * @param storyIds Identifier of the stories to move to the beginning of the album. All other stories are placed in the current order after the specified stories.
+     * @param storyIds Identifiers of the stories to move to the beginning of the album. All other stories are placed in the current order after the specified stories.
      */
     public abstract suspend fun reorderStoryAlbumStories(
         chatId: Long,
@@ -8590,7 +8707,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<StoryAlbum>
 
     /**
-     * Changes order of story albums. If the albums are owned by a supergroup or a channel chat, then requires canEditStories administrator right in the chat.
+     * Changes the order of story albums. If the albums are owned by a supergroup or a channel chat, then requires canEditStories administrator right in the chat.
      *
      * @param chatId Identifier of the chat that owns the stories.
      * @param storyAlbumIds New order of story albums.
@@ -8598,7 +8715,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun reorderStoryAlbums(chatId: Long, storyAlbumIds: IntArray): TdlResult<Ok>
 
     /**
-     * Changes order of active usernames of a supergroup or channel, requires owner privileges in the supergroup or channel.
+     * Changes the order of active usernames of a supergroup or channel; requires owner privileges in the supergroup or channel.
      *
      * @param supergroupId Identifier of the supergroup or channel.
      * @param usernames The new order of active usernames. All currently active usernames must be specified.
@@ -8613,14 +8730,14 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun replaceLiveStoryRtmpUrl(chatId: Long): TdlResult<RtmpUrl>
 
     /**
-     * Replaces current primary invite link for a chat with a new primary invite link. Available for basic groups, supergroups, and channels. Requires administrator privileges and canInviteUsers right.
+     * Replaces the current primary invite link for a chat with a new primary invite link. Available in basic groups, supergroups, and channels. Requires administrator privileges and canInviteUsers right.
      *
      * @param chatId Chat identifier.
      */
     public abstract suspend fun replacePrimaryChatInviteLink(chatId: Long): TdlResult<ChatInviteLink>
 
     /**
-     * Replaces existing sticker in a set. The function is equivalent to removeStickerFromSet, then addStickerToSet, then setStickerPositionInSet.
+     * Replaces an existing sticker in a set. The function is equivalent to removeStickerFromSet, then addStickerToSet, then setStickerPositionInSet.
      *
      * @param userId Sticker set owner; ignored for regular users.
      * @param name Sticker set name. The sticker set must be owned by the current user.
@@ -8635,9 +8752,9 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Replaces the current TON wallet with another existing v6r2 wallet or changes private key of the current TON wallet; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;).
+     * Replaces the current TON wallet with another existing v6r2 wallet or changes the private key of the current TON wallet; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;).
      *
-     * @param password Password of the current user; pass an empty string unless receive an error with a message &quot;PASSWORD&#95;MISSING&quot; for a passwordless request.
+     * @param password Password of the current user; pass an empty string unless an error with a message &quot;PASSWORD&#95;MISSING&quot; was received for a passwordless request.
      * @param anchorPublicKey Original public key of the new TON wallet.
      * @param proof Proof of ownership of the new private key of the TON wallet; use getTonWalletOwnershipProofChallenge to get a challenge for the proof.
      */
@@ -8655,13 +8772,13 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun replaceVideoChatRtmpUrl(chatId: Long): TdlResult<RtmpUrl>
 
     /**
-     * Replies to a callback query with an ephemeral message; for bots only.
+     * Replies to a callback query with an ephemeral message; for bots only. Returns the sent message.
      *
      * @param callbackQueryId Identifier of the callback query.
      * @param replaceCallbackQueryMessage Pass true if the ephemeral message must replace the message from which the callback query originated.
      * @param protectContent Pass true if the content of the message must be protected from forwarding and saving.
      * @param replyMarkup The new message reply markup; pass null if none.
-     * @param inputMessageContent New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation, inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote, inputMessageLocation, inputMessageVenue, inputMessageContact.
+     * @param inputMessageContent New content of the message. Must be one of the following types: inputMessageText, inputMessageAnimation, inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote, inputMessageLocation, inputMessageVenue, or inputMessageContact.
      */
     public abstract suspend fun replyToCallbackQueryWithEphemeralMessage(
         callbackQueryId: Long,
@@ -8669,10 +8786,10 @@ public abstract class TdlClient internal constructor() {
         protectContent: Boolean,
         replyMarkup: ReplyMarkup? = null,
         inputMessageContent: InputMessageContent,
-    ): TdlResult<Ok>
+    ): TdlResult<Message>
 
     /**
-     * Reports that authentication code wasn't delivered via SMS; for official mobile applications only. Works only when the current authorization state is authorizationStateWaitCode.
+     * Reports that the authentication code wasn't delivered via SMS; for official mobile applications only. Works only when the current authorization state is authorizationStateWaitCode.
      *
      * @param mobileNetworkCode Current mobile network code.
      */
@@ -8726,7 +8843,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Chat identifier.
      * @param messageId Message identifier.
-     * @param senderId Identifier of the sender, which added the reaction.
+     * @param senderId Identifier of the sender who added the reaction.
      */
     public abstract suspend fun reportMessageReactions(
         chatId: Long,
@@ -8735,7 +8852,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Reports that authentication code wasn't delivered via SMS to the specified phone number; for official mobile applications only.
+     * Reports that the authentication code wasn't delivered via SMS to the specified phone number; for official mobile applications only.
      *
      * @param mobileNetworkCode Current mobile network code.
      */
@@ -8807,16 +8924,16 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun requestPasswordRecovery(): TdlResult<EmailAddressAuthenticationCodeInfo>
 
     /**
-     * Requests QR code authentication by scanning a QR code on another logged in device. Works only when the current authorization state is authorizationStateWaitPhoneNumber, or if there is no pending authentication query and the current authorization state is authorizationStateWaitPremiumPurchase, authorizationStateWaitEmailAddress, authorizationStateWaitEmailCode, authorizationStateWaitCode, authorizationStateWaitRegistration, or authorizationStateWaitPassword.
+     * Requests QR code authentication by scanning a QR code on another logged-in device. Works only when the current authorization state is authorizationStateWaitPhoneNumber, or if there is no pending authentication query and the current authorization state is authorizationStateWaitPremiumPurchase, authorizationStateWaitEmailAddress, authorizationStateWaitEmailCode, authorizationStateWaitCode, authorizationStateWaitRegistration, or authorizationStateWaitPassword.
      *
      * @param otherUserIds List of user identifiers of other users currently using the application.
      */
     public abstract suspend fun requestQrCodeAuthentication(otherUserIds: LongArray): TdlResult<Ok>
 
     /**
-     * Resends an authentication code to the user. Works only when the current authorization state is authorizationStateWaitCode, authorizationState.codeInfo.nextType is not null and the server-specified timeout has passed, or when the current authorization state is authorizationStateWaitEmailCode.
+     * Resends an authentication code to the user. Works only when the current authorization state is authorizationStateWaitCode, authorizationState.codeInfo.nextType is not null, and the server-specified timeout has passed, or when the current authorization state is authorizationStateWaitEmailCode.
      *
-     * @param reason Reason of code resending; pass null if unknown.
+     * @param reason Reason for code resending; pass null if unknown.
      */
     public abstract suspend fun resendAuthenticationCode(reason: ResendCodeReason? = null): TdlResult<Ok>
 
@@ -8831,11 +8948,11 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun resendLoginEmailAddressCode(): TdlResult<EmailAddressAuthenticationCodeInfo>
 
     /**
-     * Resends messages which failed to send. Can be called only for messages for which messageSendingStateFailed.canRetry is true and after specified in messageSendingStateFailed.retryAfter time passed. If a message is re-sent, the corresponding failed to send message is deleted. Returns the sent messages in the same order as the message identifiers passed in messageIds. If a message can't be re-sent, null will be returned instead of the message.
+     * Resends messages that failed to send. Can be called only for messages for which messageSendingStateFailed.canRetry is true and after the time specified in messageSendingStateFailed.retryAfter has passed. If a message is re-sent, the corresponding message that failed to send is deleted. Returns the sent messages in the same order as the message identifiers passed in messageIds. If a message can't be re-sent, null will be returned instead of the message.
      *
-     * @param chatId Identifier of the chat to send messages.
+     * @param chatId Identifier of the chat to which to send messages.
      * @param messageIds Identifiers of the messages to resend. Message identifiers must be in a strictly increasing order.
-     * @param quote New manually chosen quote from the message to be replied; pass null if none. Ignored if more than one message is re-sent, or if messageSendingStateFailed.needAnotherReplyQuote == false.
+     * @param quote New manually chosen quote from the message to be replied to; pass null if none. Ignored if more than one message is re-sent, or if messageSendingStateFailed.needAnotherReplyQuote == false.
      * @param paidMessageStarCount The number of Telegram Stars the user agreed to pay to send the messages. Ignored if messageSendingStateFailed.requiredPaidMessageStarCount == 0.
      */
     public abstract suspend fun resendMessages(
@@ -8848,7 +8965,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Resends the authentication code sent to a phone number. Works only if the previously received authenticationCodeInfo.nextType was not null and the server-specified timeout has passed.
      *
-     * @param reason Reason of code resending; pass null if unknown.
+     * @param reason Reason for code resending; pass null if unknown.
      */
     public abstract suspend fun resendPhoneNumberCode(reason: ResendCodeReason? = null): TdlResult<AuthenticationCodeInfo>
 
@@ -8863,12 +8980,12 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun resetAllNotificationSettings(): TdlResult<Ok>
 
     /**
-     * Resets the login email address. May return an error with a message &quot;TASK&#95;ALREADY&#95;EXISTS&quot; if reset is still pending. Works only when the current authorization state is authorizationStateWaitEmailCode and authorizationState.emailAddressResetState != null.
+     * Resets the login email address. May return an error with a message &quot;TASK&#95;ALREADY&#95;EXISTS&quot; if the reset is still pending. Works only when the current authorization state is authorizationStateWaitEmailCode and authorizationState.emailAddressResetState != null.
      */
     public abstract suspend fun resetAuthenticationEmailAddress(): TdlResult<Ok>
 
     /**
-     * Resets list of installed backgrounds to its default value.
+     * Resets the list of installed backgrounds to its default value.
      */
     public abstract suspend fun resetInstalledBackgrounds(): TdlResult<Ok>
 
@@ -8878,7 +8995,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun resetNetworkStatistics(): TdlResult<Ok>
 
     /**
-     * Removes 2-step verification password without previous password and access to recovery email address. The password can't be reset immediately and the request needs to be repeated after the specified time.
+     * Removes the 2-step verification password without the previous password and access to the recovery email address. The password can't be reset immediately and the request needs to be repeated after the specified time.
      */
     public abstract suspend fun resetPassword(): TdlResult<ResetPasswordResult>
 
@@ -8890,7 +9007,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun reuseStarSubscription(subscriptionId: String): TdlResult<Ok>
 
     /**
-     * Revokes invite link for a chat. Available in basic groups, supergroups, and channels. Requires administrator privileges and canInviteUsers right in the chat for own links and owner privileges for other links. If a primary link is revoked, then additionally to the revoked link returns new primary link.
+     * Revokes an invite link for a chat. Available in basic groups, supergroups, and channels. Requires administrator privileges and canInviteUsers right in the chat for own links and owner privileges for other links. If a primary link is revoked, then, in addition to the revoked link, the new primary link is returned.
      *
      * @param chatId Chat identifier.
      * @param inviteLink Invite link to be revoked.
@@ -8898,17 +9015,17 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun revokeChatInviteLink(chatId: Long, inviteLink: String): TdlResult<ChatInviteLinks>
 
     /**
-     * Revokes invite link for a group call. Requires groupCall.canBeManaged right for video chats or groupCall.isOwned otherwise.
+     * Revokes an invite link for a group call. Requires groupCall.canBeManaged right for video chats or groupCall.isOwned otherwise.
      *
      * @param groupCallId Group call identifier.
      */
     public abstract suspend fun revokeGroupCallInviteLink(groupCallId: Int): TdlResult<Ok>
 
     /**
-     * Saves application log event on the server. Can be called before authorization.
+     * Saves an application log event on the server. Can be called before authorization.
      *
      * @param type Event type.
-     * @param chatId Optional chat identifier, associated with the event.
+     * @param chatId Optional chat identifier associated with the event.
      * @param data The log event data.
      */
     public abstract suspend fun saveApplicationLogEvent(
@@ -8939,11 +9056,11 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun savePreparedKeyboardButton(userId: Long, button: KeyboardButton): TdlResult<Text>
 
     /**
-     * Searches affiliate programs that can be connected to the given affiliate.
+     * Searches for affiliate programs that can be connected to the given affiliate.
      *
-     * @param affiliate The affiliate for which affiliate programs are searched for.
+     * @param affiliate The affiliate for which affiliate programs are searched.
      * @param sortOrder Sort order for the results.
-     * @param offset Offset of the first affiliate program to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first affiliate program to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of affiliate programs to return.
      */
     public abstract suspend fun searchAffiliatePrograms(
@@ -8963,7 +9080,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Searches for call and group call messages. Returns the results in reverse chronological order (i.e., in order of decreasing message.id). For optimal performance, the number of returned messages is chosen by TDLib.
      *
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
      * @param onlyMissed Pass true to search only for messages with missed/declined calls.
      */
@@ -8974,7 +9091,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<FoundMessages>
 
     /**
-     * Searches a chat with an affiliate program. Returns the chat if found and the program is active.
+     * Searches for a chat with an affiliate program. Returns the chat if found and the program is active.
      *
      * @param username Username of the chat.
      * @param referrer The referrer from an internalLinkTypeChatAffiliateProgram link.
@@ -8982,7 +9099,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun searchChatAffiliateProgram(username: String, referrer: String): TdlResult<Chat>
 
     /**
-     * Searches for a specified query in the first name, last name and usernames of the members of a specified chat. Requires administrator rights if the chat is a channel.
+     * Searches for a specified query in the first name, last name, and usernames of the members of a specified chat. Requires administrator rights if the chat is a channel.
      *
      * @param chatId Chat identifier.
      * @param query Query to search for.
@@ -8997,10 +9114,10 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<ChatMembers>
 
     /**
-     * Searches for messages with given words in the chat. Returns the results in reverse chronological order, i.e. in order of decreasing message.id. Cannot be used in secret chats with a non-empty query (searchSecretMessages must be used instead), or without an enabled message database. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit. A combination of query, senderId, filter and topicId search criteria is expected to be supported, only if it is required for Telegram official application implementation.
+     * Searches for messages with given words in the chat. Returns the results in reverse chronological order, i.e., in order of decreasing message.id. Cannot be used in secret chats with a non-empty query (searchSecretMessages must be used instead), or without an enabled message database. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit. A combination of query, senderId, filter, and topicId search criteria is expected to be supported only if it is required for the official Telegram application implementation.
      *
      * @param chatId Identifier of the chat in which to search messages.
-     * @param topicId Pass topic identifier to search messages only in specific topic; pass null to search for messages in all topics.
+     * @param topicId Pass a topic identifier to search messages only in a specific topic; pass null to search for messages in all topics.
      * @param query Query to search for.
      * @param senderId Identifier of the sender of messages to search for; pass null to search for messages from any sender. Not supported in secret chats.
      * @param fromMessageId Identifier of the message starting from which history must be fetched; use 0 to get results from the last message.
@@ -9031,7 +9148,7 @@ public abstract class TdlClient internal constructor() {
      * Searches for the specified query in the title and username of already known chats. This is an offline method. Returns chats in the order seen in the main chat list.
      *
      * @param query Query to search for. If the query is empty, returns up to 50 recently found chats.
-     * @param typeFilter Additional filter for type of the chats to be returned; pass null to search for chats of all types.
+     * @param typeFilter Additional filter for the type of the chats to be returned; pass null to search for chats of all types.
      * @param limit The maximum number of chats to be returned.
      */
     public abstract suspend fun searchChats(
@@ -9041,10 +9158,10 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Chats>
 
     /**
-     * Searches for the specified query in the title and username of already known chats via request to the server. Returns chats in the order seen in the main chat list.
+     * Searches for the specified query in the title and username of already known chats via a request to the server. Returns chats in the order seen in the main chat list.
      *
      * @param query Query to search for.
-     * @param typeFilter Additional filter for type of the chats to be returned; pass null to search for chats of all types.
+     * @param typeFilter Additional filter for the type of the chats to be returned; pass null to search for chats of all types.
      * @param limit The maximum number of chats to be returned.
      */
     public abstract suspend fun searchChatsOnServer(
@@ -9054,7 +9171,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Chats>
 
     /**
-     * Searches for the specified query in the first names, last names and usernames of the known user contacts.
+     * Searches for the specified query in the first names, last names, and usernames of the known user contacts.
      *
      * @param query Query to search for; may be empty to return all contacts.
      * @param limit The maximum number of users to be returned.
@@ -9062,7 +9179,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun searchContacts(query: String, limit: Int): TdlResult<Users>
 
     /**
-     * Searches for emojis by keywords. Supported only if the file database is enabled. Order of results is unspecified.
+     * Searches for emojis by keywords. Supported only if the file database is enabled. The order of results is unspecified.
      *
      * @param text Text to search for.
      * @param inputLanguageCodes List of possible IETF language tags of the user's input language; may be empty if unknown.
@@ -9075,7 +9192,7 @@ public abstract class TdlClient internal constructor() {
      * @param query Query to search for; may be empty to return all downloaded files.
      * @param onlyActive Pass true to search only for active downloads, including paused.
      * @param onlyCompleted Pass true to search only for completed downloads.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of files to be returned.
      */
     public abstract suspend fun searchFileDownloads(
@@ -9087,14 +9204,16 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<FoundFileDownloads>
 
     /**
-     * Returns upgraded gifts that can be bought from other owners using sendResoldGift.
+     * Returns upgraded gifts that can be bought from other owners using sendResoldGift or getGiftOnChainPurchaseTransaction.
      *
      * @param giftId Identifier of the regular gift that was upgraded to a unique gift.
      * @param order Order in which the results will be sorted.
      * @param forCrafting Pass true to get only gifts suitable for crafting.
-     * @param forStars Pass true to get only gifts that can be bought using Telegram Stars.
-     * @param attributes Attributes used to filter received gifts. If multiple attributes of the same type are specified, then all of them are allowed. If none attributes of specific type are specified, then all values for this attribute type are allowed.
-     * @param offset Offset of the first entry to return as received from the previous request with the same order and attributes; use empty string to get the first chunk of results.
+     * @param forStars Pass true to get gifts that can be bought using Telegram Stars. If none of forStars, forGrams, and forFragment is true, then gifts that can be bought using Telegram Stars or TON Grams are returned, except gifts sold on-chain. The filter must be shown only if getOption(&quot;show&#95;gift&#95;resale&#95;star&#95;filter&quot;) is true and must be selected by default if getOption(&quot;select&#95;gift&#95;resale&#95;star&#95;filter&#95;by&#95;default&quot;) is true.
+     * @param forGrams Pass true to get gifts that can be bought using TON Grams, including gifts sold on-chain using a fixed-price sale contract if getOption(&quot;can&#95;buy&#95;on&#95;chain&#95;fixed&#95;price&#95;gifts&quot;) is true. The filter must be shown only if getOption(&quot;show&#95;gift&#95;resale&#95;gram&#95;filter&quot;) is true and must be selected by default if getOption(&quot;select&#95;gift&#95;resale&#95;gram&#95;filter&#95;by&#95;default&quot;) is true.
+     * @param forFragment Pass true to get gifts sold on-chain on Fragment; may be true only if getOption(&quot;can&#95;buy&#95;on&#95;chain&#95;gifts&quot;) is true. Must be false if forCrafting is true or if the gift will be bought for another user or a channel chat.
+     * @param attributes Attributes used to filter gifts. If multiple attributes of the same type are specified, then all of them are allowed. If no attributes of a specific type are specified, then all values for this attribute type are allowed.
+     * @param offset Offset of the first entry to return as received from the previous request with the same order and attributes; use an empty string to get the first chunk of results.
      * @param limit The maximum number of gifts to return.
      */
     public abstract suspend fun searchGiftsForResale(
@@ -9102,6 +9221,8 @@ public abstract class TdlClient internal constructor() {
         order: GiftForResaleOrder,
         forCrafting: Boolean,
         forStars: Boolean,
+        forGrams: Boolean,
+        forFragment: Boolean,
         attributes: Array<UpgradedGiftAttributeId>,
         offset: String,
         limit: Int,
@@ -9116,7 +9237,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun searchHashtags(prefix: String, limit: Int): TdlResult<Hashtags>
 
     /**
-     * Searches for installed sticker sets by looking for specified query in their title and name.
+     * Searches for installed sticker sets by looking for the specified query in their title and name.
      *
      * @param stickerType Type of the sticker sets to search for.
      * @param query Query to search for.
@@ -9133,10 +9254,10 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatList Chat list in which to search messages; pass null to search in all chats regardless of their chat list. Only Main and Archive chat lists are supported.
      * @param query Query to search for.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
      * @param filter Additional filter for messages to search; pass null to search for all messages. Filters searchMessagesFilterMention, searchMessagesFilterUnreadMention, searchMessagesFilterUnreadReaction, searchMessagesFilterUnreadPollVote, searchMessagesFilterFailedToSend, and searchMessagesFilterPinned are unsupported in this function.
-     * @param chatTypeFilter Additional filter for type of the chat of the searched messages; pass null to search for messages in all chats.
+     * @param chatTypeFilter Additional filter for the type of the chat of the searched messages; pass null to search for messages in all chats.
      * @param minDate If not 0, the minimum date of the messages to return.
      * @param maxDate If not 0, the maximum date of the messages to return.
      */
@@ -9160,17 +9281,17 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun searchOutgoingDocumentMessages(query: String, limit: Int): TdlResult<FoundMessages>
 
     /**
-     * Searches a public chat by its username. Currently, only private chats, supergroups and channels can be public. Returns the chat if found; otherwise, an error is returned.
+     * Searches for a public chat by its username. Currently, only private chats, supergroups, and channels can be public. Returns the chat if found; otherwise, an error is returned.
      *
      * @param username Username to be resolved.
      */
     public abstract suspend fun searchPublicChat(username: String): TdlResult<Chat>
 
     /**
-     * Searches public chats by looking for specified query in their username and title. Currently, only private chats, supergroups and channels can be public. Returns a meaningful number of results. Excludes private chats with contacts and chats from the chat list from the results.
+     * Searches for public chats by looking for the specified query in their username and title. Currently, only private chats, supergroups, and channels can be public. Returns a meaningful number of results. Excludes private chats with contacts and chats from the chat list from the results.
      *
      * @param query Query to search for.
-     * @param typeFilter Additional filter for type of the chats to be returned; pass null to search for chats of all types.
+     * @param typeFilter Additional filter for the type of the chats to be returned; pass null to search for chats of all types.
      */
     public abstract suspend fun searchPublicChats(query: String, typeFilter: SearchChatTypeFilter? = null): TdlResult<Chats>
 
@@ -9178,7 +9299,7 @@ public abstract class TdlClient internal constructor() {
      * Searches for public channel posts containing the given hashtag or cashtag. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
      *
      * @param tag Hashtag or cashtag to search for.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
      */
     public abstract suspend fun searchPublicMessagesByTag(
@@ -9191,7 +9312,7 @@ public abstract class TdlClient internal constructor() {
      * Searches for public channel posts using the given query. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
      *
      * @param query Query to search for.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
      * @param starCount The Telegram Star amount the user agreed to pay for the search; pass 0 for free searches.
      */
@@ -9206,7 +9327,7 @@ public abstract class TdlClient internal constructor() {
      * Searches for public stories by the given address location. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
      *
      * @param address Address of the location.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
      */
     public abstract suspend fun searchPublicStoriesByLocation(
@@ -9220,7 +9341,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param storyPosterChatId Identifier of the chat that posted the stories to search for; pass 0 to search stories in all chats.
      * @param tag Hashtag or cashtag to search for.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
      */
     public abstract suspend fun searchPublicStoriesByTag(
@@ -9235,7 +9356,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param venueProvider Provider of the venue.
      * @param venueId Identifier of the venue in the provider database.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of stories to be returned; up to 100. For optimal performance, the number of returned stories is chosen by TDLib and can be smaller than the specified limit.
      */
     public abstract suspend fun searchPublicStoriesByVenue(
@@ -9246,7 +9367,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<FoundStories>
 
     /**
-     * Searches for a given quote in a text. Returns found quote start position in UTF-16 code units. Returns a 404 error if the quote is not found. Can be called synchronously.
+     * Searches for a given quote in a text. Returns the start position of the found quote in UTF-16 code units. Returns a 404 error if the quote is not found. Can be called synchronously.
      *
      * @param text Text in which to search for the quote.
      * @param quote Quote to search for.
@@ -9262,7 +9383,7 @@ public abstract class TdlClient internal constructor() {
      * Searches for the specified query in the title and username of up to 50 recently found chats. This is an offline method.
      *
      * @param query Query to search for.
-     * @param typeFilter Additional filter for type of the chats to be returned; pass null to search for chats of all types.
+     * @param typeFilter Additional filter for the type of the chats to be returned; pass null to search for chats of all types.
      * @param limit The maximum number of chats to be returned.
      */
     public abstract suspend fun searchRecentlyFoundChats(
@@ -9272,7 +9393,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Chats>
 
     /**
-     * Searches for messages tagged by the given reaction and with the given words in the Saved Messages chat; for Telegram Premium users only. Returns the results in reverse chronological order, i.e. in order of decreasing message.id. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
+     * Searches for messages tagged by the given reaction and with the given words in the Saved Messages chat; for Telegram Premium users only. Returns the results in reverse chronological order, i.e., in order of decreasing message.id. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
      *
      * @param savedMessagesTopicId If not 0, only messages in the specified Saved Messages topic will be considered; pass 0 to consider all messages.
      * @param tag Tag to search for; pass null to return all suitable messages.
@@ -9295,7 +9416,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Identifier of the chat in which to search. Specify 0 to search in all secret chats.
      * @param query Query to search for. If empty, searchChatMessages must be used instead.
-     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param offset Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results.
      * @param limit The maximum number of messages to be returned; up to 100. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
      * @param filter Additional filter for messages to search; pass null to search for all messages.
      */
@@ -9311,12 +9432,12 @@ public abstract class TdlClient internal constructor() {
      * Searches for a sticker set by its name.
      *
      * @param name Name of the sticker set.
-     * @param ignoreCache Pass true to ignore local cache of sticker sets and always send a network request.
+     * @param ignoreCache Pass true to ignore the local cache of sticker sets and always send a network request.
      */
     public abstract suspend fun searchStickerSet(name: String, ignoreCache: Boolean): TdlResult<StickerSet>
 
     /**
-     * Searches for sticker sets by looking for specified query in their title and name. Excludes installed sticker sets from the results.
+     * Searches for sticker sets by looking for the specified query in their title and name. Excludes installed sticker sets from the results.
      *
      * @param stickerType Type of the sticker sets to return.
      * @param query Query to search for.
@@ -9343,7 +9464,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Stickers>
 
     /**
-     * Searches specified query by word prefixes in the provided strings. Returns 0-based positions of strings that matched. Can be called synchronously.
+     * Searches for the specified query by word prefixes in the provided strings. Returns 0-based positions of strings that matched. Can be called synchronously.
      *
      * @param strings The strings to search in for the query.
      * @param query Query to search for.
@@ -9358,14 +9479,14 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<FoundPositions>
 
     /**
-     * Searches a custom text composition style by its name.
+     * Searches for a custom text composition style by its name.
      *
      * @param name Name of the style.
      */
     public abstract suspend fun searchTextCompositionStyle(name: String): TdlResult<TextCompositionStyle>
 
     /**
-     * Searches a user by their phone number. Returns a 404 error if the user can't be found.
+     * Searches for a user by their phone number. Returns a 404 error if the user can't be found.
      *
      * @param phoneNumber Phone number to search for.
      * @param onlyLocal Pass true to get only locally available information without sending network requests.
@@ -9373,7 +9494,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun searchUserByPhoneNumber(phoneNumber: String, onlyLocal: Boolean): TdlResult<User>
 
     /**
-     * Searches a user by a token from the user's link.
+     * Searches for a user by a token from the user's link.
      *
      * @param token Token to search for.
      */
@@ -9388,17 +9509,17 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun searchWebApp(botUserId: Long, webAppShortName: String): TdlResult<FoundWebApp>
 
     /**
-     * Sells a gift for Telegram Stars; requires owner privileges for gifts owned by a chat.
+     * Sells a gift for Telegram Stars. Use receivedGift.sellStarCount or messageGift.sellStarCount to check whether the gift is sellable. A gift can be sold if it is sellable and not more than getOption(&quot;gift&#95;sell&#95;period&quot;) seconds have passed since the gift was sent.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which to send the request; for bots only.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which to send the request; for bots only.
      * @param receivedGiftId Identifier of the gift.
      */
     public abstract suspend fun sellGift(businessConnectionId: String, receivedGiftId: String): TdlResult<Ok>
 
     /**
-     * Sends Firebase Authentication SMS to the phone number of the user. Works only when the current authorization state is authorizationStateWaitCode and the server returned code of the type authenticationCodeTypeFirebaseAndroid or authenticationCodeTypeFirebaseIos.
+     * Sends a Firebase Authentication SMS to the phone number of the user. Works only when the current authorization state is authorizationStateWaitCode and the server returned a code of the type authenticationCodeTypeFirebaseAndroid or authenticationCodeTypeFirebaseIos.
      *
-     * @param token Play Integrity API or SafetyNet Attestation API token for the Android application, or secret from push notification for the iOS application.
+     * @param token Play Integrity API or SafetyNet Attestation API token for the Android application, or secret from a push notification for the iOS application.
      */
     public abstract suspend fun sendAuthenticationFirebaseSms(token: String): TdlResult<Ok>
 
@@ -9418,9 +9539,9 @@ public abstract class TdlClient internal constructor() {
     /**
      * Sends a message on behalf of a business account; for bots only. Returns the message after it was sent.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which to send the request.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which to send the request.
      * @param chatId Target chat.
-     * @param replyTo Information about the message to be replied; pass null if none.
+     * @param replyTo Information about the message to be replied to; pass null if none.
      * @param disableNotification Pass true to disable notification for the message.
      * @param protectContent Pass true if the content of the message must be protected from forwarding and saving.
      * @param effectId Identifier of the effect to apply to the message.
@@ -9439,11 +9560,11 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<BusinessMessage>
 
     /**
-     * Sends 2-10 messages grouped together into an album on behalf of a business account; for bots only. Currently, only audio, document, photo and video messages can be grouped into an album. Documents and audio files can be only grouped in an album with messages of the same type. Returns sent messages.
+     * Sends 2-10 messages grouped together into an album on behalf of a business account; for bots only. Currently, only audio, document, photo, and video messages can be grouped into an album. Documents and audio files can only be grouped in an album with messages of the same type. Returns the sent messages.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which to send the request.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which to send the request.
      * @param chatId Target chat.
-     * @param replyTo Information about the message to be replied; pass null if none.
+     * @param replyTo Information about the message to be replied to; pass null if none.
      * @param disableNotification Pass true to disable notification for the message.
      * @param protectContent Pass true if the content of the message must be protected from forwarding and saving.
      * @param effectId Identifier of the effect to apply to the message.
@@ -9468,7 +9589,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun sendCallDebugInformation(callId: InputCall, debugInformation: String): TdlResult<Ok>
 
     /**
-     * Sends log file for a call to Telegram servers.
+     * Sends a log file for a call to Telegram servers.
      *
      * @param callId Call identifier.
      * @param logFile Call log file. Only inputFileLocal and inputFileGenerated are supported.
@@ -9503,7 +9624,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Chat identifier.
      * @param topicId Identifier of the topic in which the action is performed; pass null if none.
-     * @param businessConnectionId Unique identifier of business connection on behalf of which to send the request; for bots only.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which to send the request; for bots only.
      * @param action The action description; pass null to cancel the currently active action.
      */
     public abstract suspend fun sendChatAction(
@@ -9529,19 +9650,19 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun sendEmailAddressVerificationCode(emailAddress: String): TdlResult<EmailAddressAuthenticationCodeInfo>
 
     /**
-     * Sends an ephemeral message which will be received only by one bot in a chat. Currently, only ephemeral bot commands and replies to bot ephemeral messages can be sent using the method. The message is persistent across application restarts only if the message database is used. Returns the sent message.
+     * Sends an ephemeral message that will be received only by one bot in a chat. Currently, only ephemeral bot commands and replies to bot ephemeral messages can be sent using the method. The message is persistent across application restarts only if the message database is used. Returns the sent message.
      *
      * @param chatId Target chat.
      * @param topicId Topic in which the message will be sent; pass null if none.
      * @param receiverUserId Identifier of the user who will receive the message.
-     * @param callbackQueryId Identifier of the callback query which triggered the message; for bots only.
+     * @param callbackQueryId Identifier of the callback query that triggered the message; for bots only.
      * @param replaceCallbackQueryMessage Pass true if the ephemeral message must replace the message from which the callback query originated; for bots only.
-     * @param replyTo Information about the message to be replied; pass null if none. The message can be an incoming ephemeral message.
+     * @param replyTo Information about the message to be replied to; pass null if none. The message can be an incoming ephemeral message.
      * @param protectContent Pass true if the content of the message must be protected from forwarding and saving; for bots only.
-     * @param sendingId Non-persistent identifier, which will be returned back in messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates.
+     * @param sendingId Non-persistent identifier, which will be returned in the messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates.
      * @param onlyPreview Pass true to get a fake message instead of actually sending it.
      * @param replyMarkup Markup for replying to the message; pass null if none; for bots only.
-     * @param inputMessageContent The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation, inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote, inputMessageLocation, inputMessageVenue, inputMessageContact.
+     * @param inputMessageContent The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageAnimation, inputMessageAudio, inputMessageDocument, inputMessagePhoto, inputMessageRichMessage, inputMessageSticker, inputMessageVideo, inputMessageVideoNote, inputMessageVoiceNote, inputMessageLocation, inputMessageVenue, or inputMessageContact.
      */
     public abstract suspend fun sendEphemeralMessage(
         chatId: Long,
@@ -9563,7 +9684,7 @@ public abstract class TdlClient internal constructor() {
      * @param giftId Identifier of the gift to send.
      * @param ownerId Identifier of the user or the channel chat that will receive the gift; limited gifts can't be sent to channel chats.
      * @param text Text to show along with the gift; 0-getOption(&quot;gift&#95;text&#95;length&#95;max&quot;) characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed. Must be empty if the receiver enabled paid messages.
-     * @param isPrivate Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
+     * @param isPrivate Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
      * @param payForUpgrade Pass true to additionally pay for the gift upgrade and allow the receiver to upgrade it for free.
      */
     public abstract suspend fun sendGift(
@@ -9575,13 +9696,26 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
+     * Sends an on-chain offer to purchase an upgraded gift for TON Grams; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;). Returns the transaction that must be sent from the TON wallet of the current user to create the offer. The offer is created only after the transaction is executed on the TON blockchain.
+     *
+     * @param giftName Name of the upgraded gift.
+     * @param gramAmount The price offered for the gift, in the smallest units of TON Grams; must be at least upgradedGift.minOnChainPurchaseOfferGramAmount.
+     * @param duration Duration of the offer, in seconds; must be one of 21600, 43200, 86400, 129600, 172800, or 259200.
+     */
+    public abstract suspend fun sendGiftOnChainPurchaseOffer(
+        giftName: String,
+        gramAmount: Long,
+        duration: Int,
+    ): TdlResult<GiftOnChainPurchaseOfferTransaction>
+
+    /**
      * Sends an offer to purchase an upgraded gift.
      *
      * @param ownerId Identifier of the user or the channel chat that currently owns the gift and will receive the offer.
      * @param giftName Name of the upgraded gift.
      * @param price The price that the user agreed to pay for the gift.
-     * @param duration Duration of the offer, in seconds; must be one of 21600, 43200, 86400, 129600, 172800, or 259200. Can also be 120 if Telegram test environment is used.
-     * @param paidMessageStarCount The number of Telegram Stars the user agreed to pay additionally for sending of the offer message to the current gift owner; pass userFullInfo.outgoingPaidMessageStarCount for users and 0 otherwise.
+     * @param duration Duration of the offer, in seconds; must be one of 21600, 43200, 86400, 129600, 172800, or 259200. Can also be 120 if the Telegram test environment is used.
+     * @param paidMessageStarCount The number of Telegram Stars the user agreed to pay additionally for sending the offer message to the current gift owner; pass userFullInfo.outgoingPaidMessageStarCount for users and 0 otherwise.
      */
     public abstract suspend fun sendGiftPurchaseOffer(
         ownerId: MessageSender,
@@ -9595,7 +9729,7 @@ public abstract class TdlClient internal constructor() {
      * Sends a message to other participants of a group call. Requires groupCall.canSendMessages right.
      *
      * @param groupCallId Group call identifier.
-     * @param text Text of the message to send; 1-getOption(&quot;group&#95;call&#95;message&#95;text&#95;length&#95;max&quot;) characters for non-live-stories; see updateGroupCallMessageLevels for live story restrictions, which depends on paidMessageStarCount. Can't contain line feeds for live stories. Can contain only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities for live stories.
+     * @param text Text of the message to send; 1-getOption(&quot;group&#95;call&#95;message&#95;text&#95;length&#95;max&quot;) characters for non-live-stories; see updateGroupCallMessageLevels for live story restrictions, which depend on paidMessageStarCount. Can't contain line feeds for live stories. Can contain only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities for live stories.
      * @param paidMessageStarCount The number of Telegram Stars the user agreed to pay to send the message; for live stories only; 0-getOption(&quot;paid&#95;group&#95;call&#95;message&#95;star&#95;count&#95;max&quot;). Must be 0 for messages sent to live stories posted by the current user.
      */
     public abstract suspend fun sendGroupCallMessage(
@@ -9609,11 +9743,11 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Target chat.
      * @param topicId Topic in which the message will be sent; pass null if none.
-     * @param replyTo Information about the message or story to be replied; pass null if none.
+     * @param replyTo Information about the message or story to be replied to; pass null if none.
      * @param options Options to be used to send the message; pass null to use default options.
      * @param queryId Identifier of the inline query.
      * @param resultId Identifier of the inline query result.
-     * @param hideViaBot Pass true to hide the bot, via which the message is sent. Can be used only for bots getOption(&quot;animation&#95;search&#95;bot&#95;username&quot;) and getOption(&quot;photo&#95;search&#95;bot&#95;username&quot;).
+     * @param hideViaBot Pass true to hide the bot via which the message is sent. Can be used only for bots getOption(&quot;animation&#95;search&#95;bot&#95;username&quot;) and getOption(&quot;photo&#95;search&#95;bot&#95;username&quot;).
      */
     public abstract suspend fun sendInlineQueryResultMessage(
         chatId: Long,
@@ -9630,7 +9764,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Target chat.
      * @param topicId Topic in which the message will be sent; pass null if none.
-     * @param replyTo Information about the message or story to be replied; pass null if none.
+     * @param replyTo Information about the message or story to be replied to; pass null if none.
      * @param options Options to be used to send the message; pass null to use default options.
      * @param replyMarkup Markup for replying to the message; pass null if none; for bots only.
      * @param inputMessageContent The content of the message to be sent.
@@ -9645,11 +9779,11 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Message>
 
     /**
-     * Sends 2-10 messages grouped together into an album. Currently, only audio, document, photo and video messages can be grouped into an album. Documents and audio files can be only grouped in an album with messages of the same type. Returns sent messages.
+     * Sends 2-10 messages grouped together into an album. Currently, only audio, document, photo, and video messages can be grouped into an album. Documents and audio files can only be grouped in an album with messages of the same type. Returns the sent messages.
      *
      * @param chatId Target chat.
      * @param topicId Topic in which the messages will be sent; pass null if none.
-     * @param replyTo Information about the message or story to be replied; pass null if none.
+     * @param replyTo Information about the message or story to be replied to; pass null if none.
      * @param options Options to be used to send the messages; pass null to use default options.
      * @param inputMessageContents Contents of messages to be sent. At most 10 messages can be added to an album. All messages must have the same value of showCaptionAboveMedia.
      */
@@ -9662,12 +9796,12 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Messages>
 
     /**
-     * Informs TDLib about details of a message view by the user from a chat, a message thread or a forum topic history. The method must be called if the message wasn't seen for more than 300 milliseconds, the viewport was destroyed, or the total view duration exceeded 5 minutes.
+     * Informs TDLib about details of a message view by the user from a chat, a message thread, or a forum topic history. The method must be called if the message wasn't seen for more than 300 milliseconds, the viewport was destroyed, or the total view duration exceeded 5 minutes.
      *
      * @param chatId Chat identifier.
      * @param messageId The identifier of the message being viewed.
-     * @param timeInViewMs The amount of time the message was seen by at least 1 pixel; in milliseconds.
-     * @param activeTimeInViewMs The amount of time the message was seen by at least 1 pixel within 15 seconds after any action from the user; in milliseconds.
+     * @param timeInViewMs The amount of time the message was seen by at least 1 pixel, in milliseconds.
+     * @param activeTimeInViewMs The amount of time the message was seen by at least 1 pixel within 15 seconds after any action from the user, in milliseconds.
      * @param heightToViewportRatioPerMille The ratio of the post height to the viewport height in 1/1000 fractions.
      * @param seenRangeRatioPerMille The ratio of the viewed post height to the full post height in 1/1000 fractions; 0-1000.
      */
@@ -9684,7 +9818,7 @@ public abstract class TdlClient internal constructor() {
      * Sends a Telegram Passport authorization form, effectively sharing data with the service. This method must be called after getPassportAuthorizationFormAvailableElements if some previously available elements are going to be reused.
      *
      * @param authorizationFormId Authorization form identifier.
-     * @param types Types of Telegram Passport elements chosen by user to complete the authorization form.
+     * @param types Types of Telegram Passport elements chosen by the user to complete the authorization form.
      */
     public abstract suspend fun sendPassportAuthorizationForm(authorizationFormId: Int, types: Array<PassportElementType>): TdlResult<Ok>
 
@@ -9695,8 +9829,8 @@ public abstract class TdlClient internal constructor() {
      * @param paymentFormId Payment form identifier returned by getPaymentForm.
      * @param orderInfoId Identifier returned by validateOrderInfo, or an empty string.
      * @param shippingOptionId Identifier of a chosen shipping option, if applicable.
-     * @param credentials The credentials chosen by user for payment; pass null for a payment in Telegram Stars.
-     * @param tipAmount Chosen by the user amount of tip in the smallest units of the currency.
+     * @param credentials The credentials chosen by the user for payment; pass null for a payment in Telegram Stars.
+     * @param tipAmount Amount of the tip chosen by the user, in the smallest units of the currency.
      */
     public abstract suspend fun sendPaymentForm(
         inputInvoice: InputInvoice,
@@ -9708,7 +9842,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<PaymentResult>
 
     /**
-     * Sends a code to the specified phone number. Aborts previous phone number verification if there was one. On success, returns information about the sent code.
+     * Sends a code to the specified phone number. Aborts the previous phone number verification if there was one. On success, returns information about the sent code.
      *
      * @param phoneNumber The phone number, in international format.
      * @param settings Settings for the authentication of the user's phone number; pass null to use default settings.
@@ -9721,18 +9855,18 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<AuthenticationCodeInfo>
 
     /**
-     * Sends Firebase Authentication SMS to the specified phone number. Works only when received a code of the type authenticationCodeTypeFirebaseAndroid or authenticationCodeTypeFirebaseIos.
+     * Sends a Firebase Authentication SMS to the specified phone number. Works only after receiving a code of the type authenticationCodeTypeFirebaseAndroid or authenticationCodeTypeFirebaseIos.
      *
-     * @param token Play Integrity API or SafetyNet Attestation API token for the Android application, or secret from push notification for the iOS application.
+     * @param token Play Integrity API or SafetyNet Attestation API token for the Android application, or secret from a push notification for the iOS application.
      */
     public abstract suspend fun sendPhoneNumberFirebaseSms(token: String): TdlResult<Ok>
 
     /**
-     * Sends messages from a quick reply shortcut. Requires Telegram Business subscription. Can't be used to send paid messages.
+     * Sends messages from a quick reply shortcut. Requires a Telegram Business subscription. Can't be used to send paid messages.
      *
      * @param chatId Identifier of the chat to which to send messages. The chat must be a private chat with a regular user.
      * @param shortcutId Unique identifier of the quick reply shortcut.
-     * @param sendingId Non-persistent identifier, which will be returned back in messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates.
+     * @param sendingId Non-persistent identifier, which will be returned in the messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates.
      */
     public abstract suspend fun sendQuickReplyShortcutMessages(
         chatId: Long,
@@ -9741,13 +9875,13 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Messages>
 
     /**
-     * Sends an upgraded gift that is available for resale to another user or channel chat; gifts already owned by the current user must be transferred using transferGift and can't be passed to the method.
+     * Sends an upgraded gift that is available for resale to another user or channel chat; gifts already owned by the current user must be transferred using transferGift and can't be passed to the method. Gifts for which upgradedGift.usesOnChainResale is true must be bought using getGiftOnChainPurchaseTransaction.
      *
      * @param giftName Name of the upgraded gift to send.
      * @param ownerId Identifier of the user or the channel chat that will receive the gift.
      * @param price The price that the user agreed to pay for the gift.
      * @param text Text to show along with the gift; 0-getOption(&quot;gift&#95;text&#95;length&#95;max&quot;) characters. Only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities are allowed. Must be empty if the receiver enabled paid messages and the price of the gift is less than the price of a paid message to the user.
-     * @param isPrivate Pass true to show gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
+     * @param isPrivate Pass true to show the gift text and sender only to the gift receiver; otherwise, everyone will be able to see them.
      */
     public abstract suspend fun sendResoldGift(
         giftName: String,
@@ -9758,10 +9892,10 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<GiftResaleResult>
 
     /**
-     * Sends a draft for a being generated rich message; for bots only.
+     * Sends a draft for a rich message being generated; for bots only.
      *
      * @param chatId Chat identifier.
-     * @param forumTopicId The forum topic identifier in which the message will be sent; pass 0 if none.
+     * @param forumTopicId The identifier of the forum topic in which the message will be sent; pass 0 if none.
      * @param draftId Unique identifier of the draft.
      * @param canStop Pass true to show the user a button to stop further drafts.
      * @param keepOnStop Pass true to keep the current draft when the user stops further generation.
@@ -9777,10 +9911,10 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Sends a draft for a being generated text message; for bots only.
+     * Sends a draft for a text message being generated; for bots only.
      *
      * @param chatId Chat identifier.
-     * @param forumTopicId The forum topic identifier in which the message will be sent; pass 0 if none.
+     * @param forumTopicId The identifier of the forum topic in which the message will be sent; pass 0 if none.
      * @param draftId Unique identifier of the draft.
      * @param canStop Pass true to show the user a button to stop further drafts.
      * @param keepOnStop Pass true to keep the current draft when the user stops further generation.
@@ -9796,7 +9930,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Sends a request to TON Center API and returns its response in JSON format.
+     * Sends a request to the TON Center API and returns its response in JSON format.
      *
      * @param endpoint The path of the requested endpoint. See https://toncenter.com/api/v3/index.html for the list of supported endpoints.
      * @param type Type of the request.
@@ -9821,16 +9955,24 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Sends a cryptocurrency from the user's TON wallet; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;).
+     * Sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;). Use the method to send transactions described by upgradedGiftDepositInfo, giftOnChainPurchaseOfferTransaction, and GiftOnChainSaleTransaction objects.
+     *
+     * @param regularTransactionData Serialized signed data for a regular transaction.
+     * @param gaslessTransactionData Serialized signed data for a gasless transaction; pass an empty string to force a regular transaction.
+     */
+    public abstract suspend fun sendTonWalletTransaction(regularTransactionData: ByteArray, gaslessTransactionData: ByteArray): TdlResult<TonWalletTransferResult>
+
+    /**
+     * Sends TON Grams from the user's TON wallet; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;).
      *
      * @param userId Identifier of the user who will receive the transfer; pass 0 if unknown.
-     * @param address Address in the TON blockchain of the transaction peer.
-     * @param amount The amount of the sent cryptocurrency, in the smallest units of the cryptocurrency.
+     * @param address Address on the TON blockchain of the transaction peer.
+     * @param amount The sent amount, in the smallest units of TON Grams.
      * @param comment Comment added to the transaction.
      * @param isCommentEncrypted Pass true if the comment is encrypted and must be decrypted using the receiver's or sender's private key.
-     * @param sendingId Non-persistent identifier, which will be returned back in messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates.
-     * @param regularTransferData Serialized data for regular cryptocurrency transfer request. The minimum allowed transfer amount is getOption(&quot;ton&#95;wallet&#95;transfer&#95;amount&#95;min&quot;).
-     * @param gaslessTransferData Serialized data for gasless cryptocurrency transfer request; pass an empty string to force a regular request. The minimum allowed transfer amount for a gasless transfer is getOption(&quot;ton&#95;wallet&#95;gasless&#95;transfer&#95;amount&#95;min&quot;).
+     * @param sendingId Non-persistent identifier, which will be returned in the messageSendingStatePending object and can be used to match sent messages and corresponding updateNewMessage updates.
+     * @param regularTransferData Serialized data for a regular transfer request. The minimum allowed transfer amount is getOption(&quot;ton&#95;wallet&#95;transfer&#95;amount&#95;min&quot;).
+     * @param gaslessTransferData Serialized data for a gasless transfer request; pass an empty string to force a regular request. The minimum allowed transfer amount for a gasless transfer is getOption(&quot;ton&#95;wallet&#95;gasless&#95;transfer&#95;amount&#95;min&quot;).
      */
     public abstract suspend fun sendTonWalletTransfer(
         userId: Long,
@@ -9860,7 +10002,7 @@ public abstract class TdlClient internal constructor() {
      * Sends data received from a keyboardButtonTypeWebApp Web App to a bot.
      *
      * @param botUserId Identifier of the target bot.
-     * @param buttonText Text of the keyboardButtonTypeWebApp button, which opened the Web App.
+     * @param buttonText Text of the keyboardButtonTypeWebApp button that opened the Web App.
      * @param data The data.
      */
     public abstract suspend fun sendWebAppData(
@@ -9870,7 +10012,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Changes accent color and background custom emoji for the current user; for Telegram Premium users only.
+     * Changes the accent color and background custom emoji for the current user; for Telegram Premium users only.
      *
      * @param accentColorId Identifier of the accent color to use.
      * @param backgroundCustomEmojiId Identifier of a custom emoji to be shown on the reply header and link preview background; 0 if none.
@@ -9895,12 +10037,12 @@ public abstract class TdlClient internal constructor() {
      * Informs TDLib that application or reCAPTCHA verification has been completed. Can be called before authorization.
      *
      * @param verificationId Unique identifier for the verification process as received from updateApplicationVerificationRequired or updateApplicationRecaptchaVerificationRequired.
-     * @param token Play Integrity API token for the Android application, or secret from push notification for the iOS application for application verification, or reCAPTCHA token for reCAPTCHA verifications; pass an empty string to abort verification and receive the error &quot;VERIFICATION&#95;FAILED&quot; for the request.
+     * @param token Play Integrity API token for the Android application, or secret from a push notification for the iOS application for application verification, or reCAPTCHA token for reCAPTCHA verifications; pass an empty string to abort verification and receive the error &quot;VERIFICATION&#95;FAILED&quot; for the request.
      */
     public abstract suspend fun setApplicationVerificationToken(verificationId: Long, token: String): TdlResult<Ok>
 
     /**
-     * Changes settings for automatic moving of chats to and from the Archive chat lists.
+     * Changes settings for automatic moving of chats to and from the Archive chat list.
      *
      * @param settings New settings.
      */
@@ -9922,10 +10064,10 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setAuthenticationPhoneNumber(phoneNumber: String, settings: PhoneNumberAuthenticationSettings? = null): TdlResult<Ok>
 
     /**
-     * Informs server about an in-store purchase of Telegram Premium before authorization. Works only when the current authorization state is authorizationStateWaitPremiumPurchase.
+     * Informs the server about an in-store purchase of Telegram Premium before authorization. Works only when the current authorization state is authorizationStateWaitPremiumPurchase.
      *
      * @param transaction Information about the transaction.
-     * @param isRestore Pass true if this is a restore of a Telegram Premium purchase; only for App Store.
+     * @param isRestore Pass true if this is a restore of a Telegram Premium purchase; only for the App Store.
      * @param premiumDayCount The number of days for which the Telegram Premium subscription will be granted.
      * @param currency ISO 4217 currency code of the payment currency.
      * @param amount Paid amount, in the smallest units of the currency.
@@ -9973,7 +10115,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param botUserId Identifier of the target bot.
      * @param languageCode A two-letter ISO 639-1 language code. If empty, the description will be shown to all users for whose languages there is no dedicated description.
-     * @param description New bot's description on the specified language.
+     * @param description New bot's description in the specified language.
      */
     public abstract suspend fun setBotInfoDescription(
         botUserId: Long,
@@ -9986,7 +10128,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param botUserId Identifier of the target bot.
      * @param languageCode A two-letter ISO 639-1 language code. If empty, the short description will be shown to all users for whose languages there is no dedicated description.
-     * @param shortDescription New bot's short description on the specified language.
+     * @param shortDescription New bot's short description in the specified language.
      */
     public abstract suspend fun setBotInfoShortDescription(
         botUserId: Long,
@@ -9999,7 +10141,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param botUserId Identifier of the target bot.
      * @param languageCode A two-letter ISO 639-1 language code. If empty, the name will be shown to all users for whose languages there is no dedicated name.
-     * @param name New bot's name on the specified language; 0-64 characters; must be non-empty if language code is empty.
+     * @param name New bot's name in the specified language; 0-64 characters; must be non-empty if the language code is empty.
      */
     public abstract suspend fun setBotName(
         botUserId: Long,
@@ -10016,6 +10158,14 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setBotProfilePhoto(botUserId: Long, photo: InputChatPhoto? = null): TdlResult<Ok>
 
     /**
+     * Changes settings of a bot. Can be called only if userTypeBot.canBeEdited == true.
+     *
+     * @param botUserId Identifier of the target bot.
+     * @param settings The new settings of the bot; settings that aren't specified remain unchanged.
+     */
+    public abstract suspend fun setBotSettings(botUserId: Long, settings: Array<BotSetting>): TdlResult<Ok>
+
+    /**
      * Informs the server about the number of pending bot updates if they haven't been processed for a long time; for bots only.
      *
      * @param pendingUpdateCount The number of pending updates.
@@ -10026,7 +10176,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Changes the bio of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection.
+     * @param businessConnectionId Unique identifier of the business connection.
      * @param bio The new value of the bio; 0-getOption(&quot;bio&#95;length&#95;max&quot;) characters without line feeds.
      */
     public abstract suspend fun setBusinessAccountBio(businessConnectionId: String, bio: String): TdlResult<Ok>
@@ -10034,7 +10184,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Changes settings for gift receiving of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection.
+     * @param businessConnectionId Unique identifier of the business connection.
      * @param settings The new settings.
      */
     public abstract suspend fun setBusinessAccountGiftSettings(businessConnectionId: String, settings: GiftSettings): TdlResult<Ok>
@@ -10042,7 +10192,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Changes the first and last name of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection.
+     * @param businessConnectionId Unique identifier of the business connection.
      * @param firstName The new value of the first name for the business account; 1-64 characters.
      * @param lastName The new value of the optional last name for the business account; 0-64 characters.
      */
@@ -10055,7 +10205,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Changes a profile photo of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection.
+     * @param businessConnectionId Unique identifier of the business connection.
      * @param photo Profile photo to set; pass null to remove the photo.
      * @param isPublic Pass true to set the public photo, which will be visible even if the main photo is hidden by privacy settings.
      */
@@ -10068,34 +10218,34 @@ public abstract class TdlClient internal constructor() {
     /**
      * Changes the editable username of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection.
+     * @param businessConnectionId Unique identifier of the business connection.
      * @param username The new value of the username.
      */
     public abstract suspend fun setBusinessAccountUsername(businessConnectionId: String, username: String): TdlResult<Ok>
 
     /**
-     * Changes the business away message settings of the current user. Requires Telegram Business subscription.
+     * Changes the business away message settings of the current user. Requires a Telegram Business subscription.
      *
      * @param awayMessageSettings The new settings for the away message of the business; pass null to disable the away message.
      */
     public abstract suspend fun setBusinessAwayMessageSettings(awayMessageSettings: BusinessAwayMessageSettings? = null): TdlResult<Ok>
 
     /**
-     * Adds or changes business bot that is connected to the current user account.
+     * Adds or changes the business bot that is connected to the current user account.
      *
      * @param bot Connection settings for the bot.
      */
     public abstract suspend fun setBusinessConnectedBot(bot: BusinessConnectedBot): TdlResult<Ok>
 
     /**
-     * Changes the business greeting message settings of the current user. Requires Telegram Business subscription.
+     * Changes the business greeting message settings of the current user. Requires a Telegram Business subscription.
      *
      * @param greetingMessageSettings The new settings for the greeting message of the business; pass null to disable the greeting message.
      */
     public abstract suspend fun setBusinessGreetingMessageSettings(greetingMessageSettings: BusinessGreetingMessageSettings? = null): TdlResult<Ok>
 
     /**
-     * Changes the business location of the current user. Requires Telegram Business subscription.
+     * Changes the business location of the current user. Requires a Telegram Business subscription.
      *
      * @param location The new location of the business; pass null to remove the location.
      */
@@ -10104,10 +10254,10 @@ public abstract class TdlClient internal constructor() {
     /**
      * Pins or unpins a message sent on behalf of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which the message was sent.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which the message was sent.
      * @param chatId The chat the message belongs to.
      * @param messageId Identifier of the message.
-     * @param isPinned Pass true to pin the message, pass false to unpin it.
+     * @param isPinned Pass true to pin the message; pass false to unpin it.
      */
     public abstract suspend fun setBusinessMessageIsPinned(
         businessConnectionId: String,
@@ -10117,21 +10267,21 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Changes the business opening hours of the current user. Requires Telegram Business subscription.
+     * Changes the business opening hours of the current user. Requires a Telegram Business subscription.
      *
      * @param openingHours The new opening hours of the business; pass null to remove the opening hours; up to 28 time intervals can be specified.
      */
     public abstract suspend fun setBusinessOpeningHours(openingHours: BusinessOpeningHours? = null): TdlResult<Ok>
 
     /**
-     * Changes the business start page of the current user. Requires Telegram Business subscription.
+     * Changes the business start page of the current user. Requires a Telegram Business subscription.
      *
-     * @param startPage The new start page of the business; pass null to remove custom start page.
+     * @param startPage The new start page of the business; pass null to remove the custom start page.
      */
     public abstract suspend fun setBusinessStartPage(startPage: InputBusinessStartPage? = null): TdlResult<Ok>
 
     /**
-     * Changes accent color and background custom emoji of a channel chat. Requires canChangeInfo administrator right.
+     * Changes the accent color and background custom emoji of a channel chat. Requires canChangeInfo administrator right.
      *
      * @param chatId Chat identifier.
      * @param accentColorId Identifier of the accent color to use. The chat must have at least accentColor.minChannelChatBoostLevel boost level to pass the corresponding color.
@@ -10144,7 +10294,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Changes story list in which stories from the chat are shown.
+     * Changes the story list in which stories from the chat are shown.
      *
      * @param chatId Identifier of the chat that posted stories.
      * @param storyList New list for active stories posted by the chat.
@@ -10152,29 +10302,29 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setChatActiveStoriesList(chatId: Long, storyList: StoryList): TdlResult<Ok>
 
     /**
-     * Changes affiliate program for a bot.
+     * Changes the affiliate program for a bot.
      *
-     * @param chatId Identifier of the chat with an owned bot for which affiliate program is changed.
+     * @param chatId Identifier of the chat with an owned bot for which the affiliate program is changed.
      * @param parameters Parameters of the affiliate program; pass null to close the currently active program. If there is an active program, then commission and program duration can only be increased. If the active program is scheduled to be closed, then it can't be changed anymore.
      */
     public abstract suspend fun setChatAffiliateProgram(chatId: Long, parameters: AffiliateProgramParameters? = null): TdlResult<Ok>
 
     /**
-     * Changes reactions, available in a chat. Available for basic groups, supergroups, and channels. Requires canChangeInfo member right.
+     * Changes reactions available in a chat. Available in basic groups, supergroups, and channels. Requires canChangeInfo member right.
      *
      * @param chatId Identifier of the chat.
-     * @param availableReactions Reactions available in the chat. All explicitly specified emoji reactions must be active. In channel chats up to the chat's boost level custom emoji reactions can be explicitly specified.
+     * @param availableReactions Reactions available in the chat. All explicitly specified emoji reactions must be active. In channel chats, up to the chat's boost level custom emoji reactions can be explicitly specified.
      */
     public abstract suspend fun setChatAvailableReactions(chatId: Long, availableReactions: ChatAvailableReactions): TdlResult<Ok>
 
     /**
-     * Sets the background in a specific chat. Supported only in private and secret chats with non-deleted users, and in chats with sufficient boost level and canChangeInfo administrator right.
+     * Sets the background in a specific chat. Supported only in private and secret chats with non-deleted users, and in chats with a sufficient boost level and canChangeInfo administrator right.
      *
      * @param chatId Chat identifier.
      * @param background The input background to use; pass null to create a new filled or chat theme background.
-     * @param type Background type; pass null to use default background type for the chosen background; backgroundTypeChatTheme isn't supported for private and secret chats. Use chatBoostLevelFeatures.chatThemeBackgroundCount and chatBoostLevelFeatures.canSetCustomBackground to check whether the background type can be set in the boosted chat.
+     * @param type Background type; pass null to use the default background type for the chosen background; backgroundTypeChatTheme isn't supported for private and secret chats. Use chatBoostLevelFeatures.chatThemeBackgroundCount and chatBoostLevelFeatures.canSetCustomBackground to check whether the background type can be set in the boosted chat.
      * @param darkThemeDimming Dimming of the background in dark themes, as a percentage; 0-100. Applied only to Wallpaper and Fill types of background.
-     * @param onlyForSelf Pass true to set background only for self; pass false to set background for all chat users. Always false for backgrounds set in boosted chats. Background can be set for both users only by Telegram Premium users and if set background isn't of the type inputBackgroundPrevious.
+     * @param onlyForSelf Pass true to set the background only for self; pass false to set the background for all chat users. Always false for backgrounds set in boosted chats. The background can be set for both users only by Telegram Premium users and if the set background isn't of the type inputBackgroundPrevious.
      */
     public abstract suspend fun setChatBackground(
         chatId: Long,
@@ -10193,7 +10343,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setChatClientData(chatId: Long, clientData: String): TdlResult<Ok>
 
     /**
-     * Changes information about a chat. Available for basic groups, supergroups, and channels. Requires canChangeInfo member right.
+     * Changes information about a chat. Available in basic groups, supergroups, and channels. Requires canChangeInfo member right.
      *
      * @param chatId Identifier of the chat.
      * @param description New chat description; 0-255 characters.
@@ -10217,7 +10367,7 @@ public abstract class TdlClient internal constructor() {
      * Changes the discussion group of a channel chat; requires canChangeInfo administrator right in the channel if it is specified.
      *
      * @param chatId Identifier of the channel chat. Pass 0 to remove a link from the supergroup passed in the second argument to a linked channel chat (requires canPinMessages member right in the supergroup).
-     * @param discussionChatId Identifier of a new channel's discussion group. Use 0 to remove the discussion group. Use the method getSuitableDiscussionChats to find all suitable groups. Basic group chats must be first upgraded to supergroup chats. If new chat members don't have access to old messages in the supergroup, then toggleSupergroupIsAllHistoryAvailable must be used first to change that.
+     * @param discussionChatId Identifier of a new channel's discussion group. Use 0 to remove the discussion group. Use the method getSuitableDiscussionChats to find all suitable groups. Basic group chats must first be upgraded to supergroup chats. If new chat members don't have access to old messages in the supergroup, then toggleSupergroupIsAllHistoryAvailable must be used first to change that.
      */
     public abstract suspend fun setChatDiscussionGroup(chatId: Long, discussionChatId: Long): TdlResult<Ok>
 
@@ -10238,12 +10388,12 @@ public abstract class TdlClient internal constructor() {
      * Changes the emoji status of a chat. Use chatBoostLevelFeatures.canSetEmojiStatus to check whether an emoji status can be set. Requires canChangeInfo administrator right.
      *
      * @param chatId Chat identifier.
-     * @param emojiStatus New emoji status; pass null to remove emoji status.
+     * @param emojiStatus New emoji status; pass null to remove the emoji status.
      */
     public abstract suspend fun setChatEmojiStatus(chatId: Long, emojiStatus: EmojiStatus? = null): TdlResult<Ok>
 
     /**
-     * Changes the location of a chat. Available only for some location-based supergroups, use supergroupFullInfo.canSetLocation to check whether the method is allowed to use.
+     * Changes the location of a chat. Use supergroupFullInfo.canSetLocation to check whether the method can be used.
      *
      * @param chatId Chat identifier.
      * @param location New location for the chat; must be valid and not null.
@@ -10254,7 +10404,7 @@ public abstract class TdlClient internal constructor() {
      * Changes the status of a chat member; requires canInviteUsers member right to add a chat member, canPromoteMembers administrator right to change administrator rights of the member, and canRestrictMembers administrator right to change restrictions of a user. This function is currently not suitable for transferring chat ownership; use transferChatOwnership instead. Use addChatMember or banChatMember if some additional parameters need to be passed.
      *
      * @param chatId Chat identifier.
-     * @param memberId Member identifier. Chats can be only banned and unbanned in supergroups and channels.
+     * @param memberId Member identifier. Chats can only be banned and unbanned in supergroups and channels.
      * @param status The new status of the member in the chat.
      */
     public abstract suspend fun setChatMemberStatus(
@@ -10264,7 +10414,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Changes the tag or custom title of a chat member; requires canManageTags administrator right to change tag of other users; for basic groups and supergroups only.
+     * Changes the tag or custom title of a chat member; requires canManageTags administrator right to change the tag of other users; for basic groups and supergroups only.
      *
      * @param chatId Chat identifier.
      * @param userId Identifier of the user whose tag is changed. Chats can't have member tags.
@@ -10277,7 +10427,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Changes the message auto-delete or self-destruct (for secret chats) time in a chat. Requires canChangeInfo administrator right in basic groups, supergroups and channels. Message auto-delete time can't be changed in a chat with the current user (Saved Messages) and the chat 777000 (Telegram).
+     * Changes the message auto-delete or self-destruct (for secret chats) time in a chat. Requires canChangeInfo administrator right in basic groups, supergroups, and channels. Message auto-delete time can't be changed in a chat with the current user (Saved Messages) and the chat 777000 (Telegram).
      *
      * @param chatId Chat identifier.
      * @param messageAutoDeleteTime New time value, in seconds; unless the chat is secret, it must be from 0 up to 365 &#42; 86400 and be divisible by 86400. If 0, then messages aren't deleted automatically.
@@ -10309,15 +10459,15 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setChatPaidMessageStarCount(chatId: Long, paidMessageStarCount: Long): TdlResult<Ok>
 
     /**
-     * Changes the chat members permissions. Supported only for basic groups and supergroups. Requires canRestrictMembers administrator right.
+     * Changes the chat members' permissions. Supported only for basic groups and supergroups. Requires canRestrictMembers administrator right.
      *
      * @param chatId Chat identifier.
-     * @param permissions New non-administrator members permissions in the chat.
+     * @param permissions New non-administrator members' permissions in the chat.
      */
     public abstract suspend fun setChatPermissions(chatId: Long, permissions: ChatPermissions): TdlResult<Ok>
 
     /**
-     * Changes the photo of a chat. Supported only for basic groups, supergroups and channels. Requires canChangeInfo member right.
+     * Changes the photo of a chat. Supported only for basic groups, supergroups, and channels. Requires canChangeInfo member right.
      *
      * @param chatId Chat identifier.
      * @param photo New chat photo; pass null to delete the chat photo.
@@ -10333,10 +10483,10 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setChatPinnedStories(chatId: Long, storyIds: IntArray): TdlResult<Ok>
 
     /**
-     * Changes accent color and background custom emoji for profile of a supergroup or channel chat. Requires canChangeInfo administrator right.
+     * Changes the accent color and background custom emoji for the profile of a supergroup or channel chat. Requires canChangeInfo administrator right.
      *
      * @param chatId Chat identifier.
-     * @param profileAccentColorId Identifier of the accent color to use for profile; pass -1 if none. The chat must have at least profileAccentColor.minSupergroupChatBoostLevel for supergroups or profileAccentColor.minChannelChatBoostLevel for channels boost level to pass the corresponding color.
+     * @param profileAccentColorId Identifier of the accent color to use for the profile; pass -1 if none. The chat must have at least profileAccentColor.minSupergroupChatBoostLevel for supergroups or profileAccentColor.minChannelChatBoostLevel for channels boost level to pass the corresponding color.
      * @param profileBackgroundCustomEmojiId Identifier of a custom emoji to be shown on the chat's profile photo background; 0 if none. Use chatBoostLevelFeatures.canSetProfileBackgroundCustomEmoji to check whether a custom emoji can be set.
      */
     public abstract suspend fun setChatProfileAccentColor(
@@ -10346,12 +10496,20 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Changes the slow mode delay of a chat. Available only for supergroups; requires canRestrictMembers administrator right.
+     * Changes the slow mode delay of a chat. Available only in supergroups; requires canRestrictMembers administrator right.
      *
      * @param chatId Chat identifier.
-     * @param slowModeDelay New slow mode delay for the chat, in seconds; must be one of 0, 5, 10, 30, 60, 300, 900, 3600.
+     * @param slowModeDelay New slow mode delay for the chat, in seconds; must be one of 0, 5, 10, 30, 60, 300, 900, or 3600.
      */
     public abstract suspend fun setChatSlowModeDelay(chatId: Long, slowModeDelay: Int): TdlResult<Ok>
+
+    /**
+     * Changes default parameters for text composition with AI in a chat; not supported in secret chats.
+     *
+     * @param chatId Chat identifier.
+     * @param textCompositionParameters New default parameters; pass null to reset them.
+     */
+    public abstract suspend fun setChatTextCompositionParameters(chatId: Long, textCompositionParameters: TextCompositionParameters? = null): TdlResult<Ok>
 
     /**
      * Changes the chat theme. Supported only in private and secret chats.
@@ -10362,7 +10520,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setChatTheme(chatId: Long, theme: InputChatTheme? = null): TdlResult<Ok>
 
     /**
-     * Changes the chat title. Supported only for basic groups, supergroups and channels. Requires canChangeInfo member right.
+     * Changes the chat title. Supported only for basic groups, supergroups, and channels. Requires canChangeInfo member right.
      *
      * @param chatId Chat identifier.
      * @param title New title of the chat; 1-128 characters.
@@ -10380,7 +10538,7 @@ public abstract class TdlClient internal constructor() {
      * Sets the list of commands supported by the bot for the given user scope and language; for bots only.
      *
      * @param scope The scope to which the commands are relevant; pass null to change commands in the default bot command scope.
-     * @param languageCode A two-letter ISO 639-1 language code. If empty, the commands will be applied to all users from the given scope, for which language there are no dedicated commands.
+     * @param languageCode A two-letter ISO 639-1 language code. If empty, the commands will be applied to all users from the given scope for whose language there are no dedicated commands.
      * @param commands List of the bot's commands.
      */
     public abstract suspend fun setCommands(
@@ -10390,7 +10548,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Changes name of the given community; requires canChangeInfo administrator right in the community.
+     * Changes the name of the given community; requires canChangeInfo administrator right in the community.
      *
      * @param communityId Identifier of the community.
      * @param name New name of the community.
@@ -10425,14 +10583,14 @@ public abstract class TdlClient internal constructor() {
      * Sets a custom emoji sticker set thumbnail.
      *
      * @param name Sticker set name. The sticker set must be owned by the current user.
-     * @param customEmojiId Identifier of the custom emoji from the sticker set, which will be set as sticker set thumbnail; pass 0 to remove the sticker set thumbnail.
+     * @param customEmojiId Identifier of the custom emoji from the sticker set that will be set as sticker set thumbnail; pass 0 to remove the sticker set thumbnail.
      */
     public abstract suspend fun setCustomEmojiStickerSetThumbnail(name: String, customEmojiId: Long): TdlResult<Ok>
 
     /**
      * Adds or changes a custom local language pack to the current localization target.
      *
-     * @param info Information about the language pack. Language pack identifier must start with 'X', consist only of English letters, digits and hyphens, and must not exceed 64 characters. Can be called before authorization.
+     * @param info Information about the language pack. The language pack identifier must start with 'X', consist only of English letters, digits, and hyphens, and must not exceed 64 characters. Can be called before authorization.
      * @param strings Strings of the new language pack.
      */
     public abstract suspend fun setCustomLanguagePack(info: LanguagePackInfo, strings: Array<LanguagePackString>): TdlResult<Ok>
@@ -10446,14 +10604,14 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setCustomLanguagePackString(languagePackId: String, newString: LanguagePackString): TdlResult<Ok>
 
     /**
-     * Changes the database encryption key. Usually the encryption key is never changed and is stored in some OS keychain.
+     * Changes the database encryption key. Usually, the encryption key is never changed and is stored in some OS keychain.
      *
      * @param newEncryptionKey New encryption key.
      */
     public abstract suspend fun setDatabaseEncryptionKey(newEncryptionKey: ByteArray): TdlResult<Ok>
 
     /**
-     * Sets default background for chats; adds the background to the list of installed backgrounds.
+     * Sets the default background for chats; adds the background to the list of installed backgrounds.
      *
      * @param background The input background to use; pass null to create a new filled background.
      * @param type Background type; pass null to use the default type of the remote background; backgroundTypeChatTheme isn't supported.
@@ -10487,7 +10645,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setDefaultMessageAutoDeleteTime(messageAutoDeleteTime: MessageAutoDeleteTime): TdlResult<Ok>
 
     /**
-     * Changes type of default reaction for the current user.
+     * Changes the type of the default reaction for the current user.
      *
      * @param reactionType New type of the default reaction. The paid reaction can't be set as default.
      */
@@ -10514,7 +10672,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setEmojiStatus(emojiStatus: EmojiStatus? = null): TdlResult<Ok>
 
     /**
-     * Informs TDLib on a file generation progress.
+     * Informs TDLib about file generation progress.
      *
      * @param generationId The identifier of the generation process.
      * @param expectedSize Expected size of the generated file, in bytes; 0 if unknown.
@@ -10559,7 +10717,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Message>
 
     /**
-     * Changes name of a gift collection. If the collection is owned by a channel chat, then requires canPostMessages administrator right in the channel chat. Returns the changed collection.
+     * Changes the name of a gift collection. If the collection is owned by a channel chat, then requires canPostMessages administrator right in the channel chat. Returns the changed collection.
      *
      * @param ownerId Identifier of the user or the channel chat that owns the collection.
      * @param collectionId Identifier of the gift collection.
@@ -10572,7 +10730,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<GiftCollection>
 
     /**
-     * Changes resale price of a unique gift owned by the current user.
+     * Changes the resale price of a unique gift owned by the current user; can be used only for gifts for which upgradedGift.usesOnChainResale is false.
      *
      * @param receivedGiftId Identifier of the unique gift.
      * @param price The new price for the unique gift; pass null to disallow gift resale. The current user will receive getOption(&quot;gift&#95;resale&#95;star&#95;earnings&#95;per&#95;mille&quot;) Telegram Stars for each 1000 Telegram Stars paid for the gift if the gift price is in Telegram Stars or getOption(&quot;gift&#95;resale&#95;gram&#95;earnings&#95;per&#95;mille&quot;) TON Grams for each 1000 Grams paid for the gift if the gift price is in Grams.
@@ -10587,7 +10745,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setGiftSettings(settings: GiftSettings): TdlResult<Ok>
 
     /**
-     * Changes the minimum number of Telegram Stars that must be paid by general participant for each sent message to a live story call. Requires groupCall.canBeManaged right.
+     * Changes the minimum number of Telegram Stars that must be paid by a general participant for each sent message to a live story call. Requires groupCall.canBeManaged right.
      *
      * @param groupCallId Group call identifier; must be an identifier of a live story call.
      * @param paidMessageStarCount The new minimum number of Telegram Stars; 0-getOption(&quot;paid&#95;group&#95;call&#95;message&#95;star&#95;count&#95;max&quot;).
@@ -10595,7 +10753,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setGroupCallPaidMessageStarCount(groupCallId: Int, paidMessageStarCount: Long): TdlResult<Ok>
 
     /**
-     * Informs TDLib that speaking state of a participant of an active group call has changed. Returns identifier of the participant if it is found.
+     * Informs TDLib that the speaking state of a participant of an active group call has changed. Returns the identifier of the participant if it is found.
      *
      * @param groupCallId Group call identifier.
      * @param audioSource Group call participant's synchronization audio source identifier, or 0 for the current user.
@@ -10608,11 +10766,11 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<MessageSender>
 
     /**
-     * Changes volume level of a participant of an active group call; not supported for live stories. If the current user can manage the group call or is the owner of the group call, then the participant's volume level will be changed for all users with the default volume level.
+     * Changes the volume level of a participant of an active group call; not supported for live stories. If the current user can manage the group call or is the owner of the group call, then the participant's volume level will be changed for all users with the default volume level.
      *
      * @param groupCallId Group call identifier.
      * @param participantId Participant identifier.
-     * @param volumeLevel New participant's volume level; 1-20000 in hundreds of percents.
+     * @param volumeLevel New participant's volume level; 1-20000 in hundredths of a percent.
      */
     public abstract suspend fun setGroupCallParticipantVolumeLevel(
         groupCallId: Int,
@@ -10653,7 +10811,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setLiveStoryMessageSender(groupCallId: Int, messageSenderId: MessageSender): TdlResult<Ok>
 
     /**
-     * Sets new log stream for internal logging of TDLib. Can be called synchronously.
+     * Sets a new log stream for internal logging of TDLib. Can be called synchronously.
      *
      * @param logStream New log stream.
      */
@@ -10662,7 +10820,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Sets the verbosity level for a specified TDLib internal log tag. Can be called synchronously.
      *
-     * @param tag Logging tag to change verbosity level.
+     * @param tag Logging tag for which to change the verbosity level.
      * @param newVerbosityLevel New verbosity level; 1-1024.
      */
     public abstract suspend fun setLogTagVerbosityLevel(tag: String, newVerbosityLevel: Int): TdlResult<Ok>
@@ -10670,12 +10828,12 @@ public abstract class TdlClient internal constructor() {
     /**
      * Sets the verbosity level of the internal logging of TDLib. Can be called synchronously.
      *
-     * @param newVerbosityLevel New value of the verbosity level for logging. Value 0 corresponds to fatal errors, value 1 corresponds to errors, value 2 corresponds to warnings and debug warnings, value 3 corresponds to informational, value 4 corresponds to debug, value 5 corresponds to verbose debug, value greater than 5 and up to 1023 can be used to enable even more logging.
+     * @param newVerbosityLevel New value of the verbosity level for logging. Value 0 corresponds to fatal errors, value 1 corresponds to errors, value 2 corresponds to warnings and debug warnings, value 3 corresponds to informational, value 4 corresponds to debug, value 5 corresponds to verbose debug, a value greater than 5 and up to 1023 can be used to enable even more logging.
      */
     public abstract suspend fun setLogVerbosityLevel(newVerbosityLevel: Int): TdlResult<Ok>
 
     /**
-     * Changes the login email address of the user. The email address can be changed only if the current user already has login email and passwordState.loginEmailAddressPattern is non-empty, or the user received suggestedActionSetLoginEmailAddress and isLoginEmailAddressRequired succeeds. The change will not be applied until the new login email address is confirmed with checkLoginEmailAddressCode. To use Apple ID/Google ID instead of an email address, call checkLoginEmailAddressCode directly.
+     * Changes the login email address of the user. The email address can be changed only if the current user already has a login email and passwordState.loginEmailAddressPattern is non-empty, or the user received suggestedActionSetLoginEmailAddress and isLoginEmailAddressRequired succeeds. The change will not be applied until the new login email address is confirmed with checkLoginEmailAddressCode. To use Apple ID/Google ID instead of an email address, call checkLoginEmailAddressCode directly.
      *
      * @param newLoginEmailAddress New login email address.
      */
@@ -10689,7 +10847,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setMainProfileTab(mainProfileTab: ProfileTab): TdlResult<Ok>
 
     /**
-     * Sets access settings of a managed bot; for bots only.
+     * Sets the access settings of a managed bot; for bots only.
      *
      * @param botUserId Identifier of the managed bot.
      * @param settings New access settings.
@@ -10697,15 +10855,15 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setManagedBotAccessSettings(botUserId: Long, settings: BotAccessSettings): TdlResult<Ok>
 
     /**
-     * Sets menu button for the given user or for all users; for bots only.
+     * Sets the menu button for the given user or for all users; for bots only.
      *
-     * @param userId Identifier of the user or 0 to set menu button for all users.
+     * @param userId Identifier of the user or 0 to set the menu button for all users.
      * @param menuButton New menu button.
      */
     public abstract suspend fun setMenuButton(userId: Long, menuButton: BotMenuButton): TdlResult<Ok>
 
     /**
-     * Changes the fact-check of a message. Can be only used if messageProperties.canSetFactCheck == true.
+     * Changes the fact-check of a message. Can only be used if messageProperties.canSetFactCheck == true.
      *
      * @param chatId The channel chat the message belongs to.
      * @param messageId Identifier of the message.
@@ -10743,9 +10901,9 @@ public abstract class TdlClient internal constructor() {
     /**
      * Changes the verification status of a user or a chat by an owned bot.
      *
-     * @param botUserId Identifier of the owned bot, which will verify the user or the chat.
-     * @param verifiedId Identifier of the user or the supergroup or channel chat, which will be verified by the bot.
-     * @param customDescription Custom description of verification reason; 0-getOption(&quot;bot&#95;verification&#95;custom&#95;description&#95;length&#95;max&quot;) characters. Only TextUrl entities are supported. If empty, then &quot;was verified by organization &quot;organization&#95;name&quot;&quot; will be used as description. Can be specified only if the bot is allowed to provide custom description.
+     * @param botUserId Identifier of the owned bot that will verify the user or the chat.
+     * @param verifiedId Identifier of the user or the supergroup or channel chat that will be verified by the bot.
+     * @param customDescription Custom description of the verification reason; 0-getOption(&quot;bot&#95;verification&#95;custom&#95;description&#95;length&#95;max&quot;) characters. Only TextUrl entities are supported. If empty, then &quot;was verified by organization &quot;organization&#95;name&quot;&quot; will be used as the description. Can be specified only if the bot is allowed to provide a custom description.
      */
     public abstract suspend fun setMessageSenderBotVerification(
         botUserId: Long,
@@ -10762,9 +10920,9 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setName(firstName: String, lastName: String): TdlResult<Ok>
 
     /**
-     * Sets the current network type. Can be called before authorization. Calling this method forces all network connections to reopen, mitigating the delay in switching between different networks, so it must be called whenever the network is changed, even if the network type remains the same. Network type is used to check whether the library can use the network at all and also for collecting detailed network data usage statistics.
+     * Sets the current network type. Can be called before authorization. Calling this method forces all network connections to reopen, mitigating the delay in switching between different networks, so it must be called whenever the network is changed, even if the network type remains the same. The network type is used to check whether the library can use the network at all and also for collecting detailed network data usage statistics.
      *
-     * @param type The new network type; pass null to set network type to networkTypeOther.
+     * @param type The new network type; pass null to set the network type to networkTypeOther.
      */
     public abstract suspend fun setNetworkType(type: NetworkType? = null): TdlResult<Ok>
 
@@ -10779,12 +10937,12 @@ public abstract class TdlClient internal constructor() {
      * Sets the value of an option. (Check the list of available options on https://core.telegram.org/tdlib/options.) Only writable options can be set. Can be called before authorization.
      *
      * @param name The name of the option.
-     * @param value The new value of the option; pass null to reset option value to a default value.
+     * @param value The new value of the option; pass null to reset the option value to the default value.
      */
     public abstract suspend fun setOption(name: String, value: OptionValue? = null): TdlResult<Ok>
 
     /**
-     * Changes type of paid message reaction of the current user on a message. The message must have paid reaction added by the current user.
+     * Changes the type of the paid message reaction of the current user on a message. The message must have a paid reaction added by the current user.
      *
      * @param chatId Identifier of the chat to which the message belongs.
      * @param messageId Identifier of the message.
@@ -10805,7 +10963,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setPassportElement(element: InputPassportElement, password: String): TdlResult<PassportElement>
 
     /**
-     * Informs the user that some of the elements in their Telegram Passport contain errors; for bots only. The user will not be able to resend the elements, until the errors are fixed.
+     * Informs the user that some of the elements in their Telegram Passport contain errors; for bots only. The user will not be able to resend the elements until the errors are fixed.
      *
      * @param userId User identifier.
      * @param errors The errors.
@@ -10818,7 +10976,7 @@ public abstract class TdlClient internal constructor() {
      * @param oldPassword Previous 2-step verification password of the user.
      * @param newPassword New 2-step verification password of the user; may be empty to remove the password.
      * @param newHint New password hint; may be empty.
-     * @param setRecoveryEmailAddress Pass true to change also the recovery email address.
+     * @param setRecoveryEmailAddress Pass true to also change the recovery email address.
      * @param newRecoveryEmailAddress New recovery email address; may be empty.
      */
     public abstract suspend fun setPassword(
@@ -10872,7 +11030,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Identifier of the chat to which the poll belongs.
      * @param messageId Identifier of the message containing the poll.
-     * @param optionIds 0-based identifiers of answer options, chosen by the user. User can choose more than 1 answer option only if the poll allows multiple answers.
+     * @param optionIds 0-based identifiers of answer options chosen by the user. The user can choose more than 1 answer option only if the poll allows multiple answers.
      */
     public abstract suspend fun setPollAnswer(
         chatId: Long,
@@ -10881,17 +11039,17 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Changes accent color and background custom emoji for profile of the current user; for Telegram Premium users only.
+     * Changes the accent color and background custom emoji for the profile of the current user; for Telegram Premium users only.
      *
-     * @param profileAccentColorId Identifier of the accent color to use for profile; pass -1 if none.
+     * @param profileAccentColorId Identifier of the accent color to use for the profile; pass -1 if none.
      * @param profileBackgroundCustomEmojiId Identifier of a custom emoji to be shown on the user's profile photo background; 0 if none.
      */
     public abstract suspend fun setProfileAccentColor(profileAccentColorId: Int, profileBackgroundCustomEmojiId: Long): TdlResult<Ok>
 
     /**
-     * Changes position of an audio file in the profile audio files of the current user.
+     * Changes the position of an audio file in the profile audio files of the current user.
      *
-     * @param fileId Identifier of the file from profile audio files, which position will be changed.
+     * @param fileId Identifier of the file from profile audio files whose position will be changed.
      * @param afterFileId Identifier of the file from profile audio files after which the file will be positioned; pass 0 to move the file to the beginning of the list.
      */
     public abstract suspend fun setProfileAudioPosition(fileId: Int, afterFileId: Int): TdlResult<Ok>
@@ -10907,16 +11065,16 @@ public abstract class TdlClient internal constructor() {
     /**
      * Changes the theme of the screen for sharing a link to the current user or a chat. The chat must have a username. Requires canChangeInfo administrator right in supergroups and channels.
      *
-     * @param chatId Identifier of the chat with the current user, or identifier of a supergroup or a channel chat.
+     * @param chatId Identifier of the chat with the current user, or an identifier of a supergroup or a channel chat.
      * @param theme The new theme; pass null to use the default theme.
      */
     public abstract suspend fun setProfileShareTheme(chatId: Long, theme: InputProfileShareTheme? = null): TdlResult<Ok>
 
     /**
-     * Changes name of a quick reply shortcut.
+     * Changes the name of a quick reply shortcut.
      *
      * @param shortcutId Unique identifier of the quick reply shortcut.
-     * @param name New name for the shortcut. Use checkQuickReplyShortcutName to check its validness.
+     * @param name New name for the shortcut. Use checkQuickReplyShortcutName to check its validity.
      */
     public abstract suspend fun setQuickReplyShortcutName(shortcutId: Int, name: String): TdlResult<Ok>
 
@@ -10943,9 +11101,9 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setRecoveryEmailAddress(password: String, newRecoveryEmailAddress: String): TdlResult<PasswordState>
 
     /**
-     * Changes label of a Saved Messages tag; for Telegram Premium users only.
+     * Changes the label of a Saved Messages tag; for Telegram Premium users only.
      *
-     * @param tag The tag which label will be changed.
+     * @param tag The tag whose label will be changed.
      * @param label New label for the tag; 0-12 characters.
      */
     public abstract suspend fun setSavedMessagesTagLabel(tag: ReactionType, label: String): TdlResult<Ok>
@@ -10970,7 +11128,7 @@ public abstract class TdlClient internal constructor() {
      * Changes the list of keywords of a sticker. The sticker must belong to a regular or custom emoji sticker set that is owned by the current user.
      *
      * @param sticker Sticker.
-     * @param keywords List of up to 20 keywords with total length up to 64 characters, which can be used to find the sticker.
+     * @param keywords List of up to 20 keywords with a total length of up to 64 characters, which can be used to find the sticker.
      */
     public abstract suspend fun setStickerKeywords(sticker: InputFile, keywords: Array<String>): TdlResult<Ok>
 
@@ -10978,7 +11136,7 @@ public abstract class TdlClient internal constructor() {
      * Changes the mask position of a mask sticker. The sticker must belong to a mask sticker set that is owned by the current user.
      *
      * @param sticker Sticker.
-     * @param maskPosition Position where the mask is placed; pass null to remove mask position.
+     * @param maskPosition Position where the mask is placed; pass null to remove the mask position.
      */
     public abstract suspend fun setStickerMaskPosition(sticker: InputFile, maskPosition: MaskPosition? = null): TdlResult<Ok>
 
@@ -10986,7 +11144,7 @@ public abstract class TdlClient internal constructor() {
      * Changes the position of a sticker in the set to which it belongs. The sticker set must be owned by the current user.
      *
      * @param sticker Sticker.
-     * @param position New position of the sticker in the set, 0-based.
+     * @param position New position of the sticker in the set; 0-based.
      */
     public abstract suspend fun setStickerPositionInSet(sticker: InputFile, position: Int): TdlResult<Ok>
 
@@ -10996,7 +11154,7 @@ public abstract class TdlClient internal constructor() {
      * @param userId Sticker set owner; ignored for regular users.
      * @param name Sticker set name. The sticker set must be owned by the current user.
      * @param thumbnail Thumbnail to set; pass null to remove the sticker set thumbnail.
-     * @param format Format of the thumbnail; pass null if thumbnail is removed.
+     * @param format Format of the thumbnail; pass null if the thumbnail is removed.
      */
     public abstract suspend fun setStickerSetThumbnail(
         userId: Long,
@@ -11014,7 +11172,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setStickerSetTitle(name: String, title: String): TdlResult<Ok>
 
     /**
-     * Changes name of an album of stories. If the album is owned by a supergroup or a channel chat, then requires canEditStories administrator right in the chat. Returns the changed album.
+     * Changes the name of an album of stories. If the album is owned by a supergroup or a channel chat, then requires canEditStories administrator right in the chat. Returns the changed album.
      *
      * @param chatId Identifier of the chat that owns the stories.
      * @param storyAlbumId Identifier of the story album.
@@ -11027,7 +11185,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<StoryAlbum>
 
     /**
-     * Changes privacy settings of a story. The method can be called only for stories posted on behalf of the current user and if story.canSetPrivacySettings == true.
+     * Changes the privacy settings of a story. The method can be called only for stories posted on behalf of the current user and if story.canSetPrivacySettings == true.
      *
      * @param storyId Identifier of the story.
      * @param privacySettings The new privacy settings for the story.
@@ -11035,7 +11193,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setStoryPrivacySettings(storyId: Int, privacySettings: StoryPrivacySettings): TdlResult<Ok>
 
     /**
-     * Changes chosen reaction on a story that has already been sent; not supported for live stories.
+     * Changes the chosen reaction on a story that has already been sent; not supported for live stories.
      *
      * @param storyPosterChatId The identifier of the poster of the story.
      * @param storyId The identifier of the story.
@@ -11082,7 +11240,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setSupergroupUnrestrictBoostCount(supergroupId: Long, unrestrictBoostCount: Int): TdlResult<Ok>
 
     /**
-     * Changes the editable username of a supergroup or channel, requires owner privileges in the supergroup or channel.
+     * Changes the editable username of a supergroup or channel; requires owner privileges in the supergroup or channel.
      *
      * @param supergroupId Identifier of the supergroup or channel.
      * @param username New value of the username. Use an empty string to remove the username. The username can't be completely removed if there is another active or disabled username.
@@ -11092,12 +11250,12 @@ public abstract class TdlClient internal constructor() {
     /**
      * Sets the parameters for TDLib initialization. Works only when the current authorization state is authorizationStateWaitTdlibParameters.
      *
-     * @param useTestDc Pass true to use Telegram test environment instead of the production environment.
+     * @param useTestDc Pass true to use the Telegram test environment instead of the production environment.
      * @param databaseDirectory The path to the directory for the persistent database; if empty, the current working directory will be used.
      * @param filesDirectory The path to the directory for storing files; if empty, databaseDirectory will be used.
      * @param databaseEncryptionKey Encryption key for the database. If the encryption key is invalid, then an error with code 401 will be returned.
      * @param useFileDatabase Pass true to keep information about downloaded and uploaded files between application restarts.
-     * @param useChatInfoDatabase Pass true to keep cache of users, basic groups, supergroups, channels and secret chats between restarts. Implies useFileDatabase.
+     * @param useChatInfoDatabase Pass true to keep cache of users, basic groups, supergroups, channels, and secret chats between restarts. Implies useFileDatabase.
      * @param useMessageDatabase Pass true to keep cache of chats and messages between restarts. Implies useChatInfoDatabase.
      * @param useSecretChats Pass true to enable support for secret chats.
      * @param apiId Application identifier for Telegram API access, which can be obtained at https://my.telegram.org.
@@ -11133,7 +11291,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setTonConnectSessionWalletClientId(sessionId: Long, walletClientId: String): TdlResult<TonConnectChallenge>
 
     /**
-     * Changes the list of stickers on the TON wallet card of the current user; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;). The whole list of stickers is replaced. The request can take up to 20 seconds to complete, so it must be called only on explicit user action. Stickers are removed automatically if the corresponding NFT leaves the wallet or the wallet is replaced. Returns the updated card.
+     * Changes the list of stickers on the TON wallet card of the current user; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;). The whole list of stickers is replaced. The request can take up to 20 seconds to complete, so it must be called only on an explicit user action. Stickers are removed automatically if the corresponding NFT leaves the wallet or the wallet is replaced. Returns the updated card.
      *
      * @param stickers The new list of stickers; pass an empty list to remove all stickers. Up to 10 stickers can be added. Each NFT can be used only once.
      * @param backgroundNftAddress Address of the NFT from the new list of stickers, whose colors will be used for the card background; pass an empty string to use the default background. The NFT must correspond to an upgraded gift with canBeTonWalletCardBackground == true.
@@ -11141,7 +11299,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setTonWalletCardStickers(stickers: Array<InputTonWalletCardSticker>, backgroundNftAddress: String): TdlResult<TonWalletCard>
 
     /**
-     * Changes color scheme for the current user based on an owned or a hosted upgraded gift; for Telegram Premium users only.
+     * Changes the color scheme for the current user based on an owned or a hosted upgraded gift; for Telegram Premium users only.
      *
      * @param upgradedGiftColorsId Identifier of the upgradedGiftColors scheme to use.
      */
@@ -11195,7 +11353,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setUsername(username: String): TdlResult<Ok>
 
     /**
-     * Changes default participant identifier, on whose behalf a video chat in the chat will be joined.
+     * Changes the default participant identifier on whose behalf a video chat in the chat will be joined.
      *
      * @param chatId Chat identifier.
      * @param defaultParticipantId Default group call participant identifier to join the video chats in the chat.
@@ -11203,7 +11361,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setVideoChatDefaultParticipant(chatId: Long, defaultParticipantId: MessageSender): TdlResult<Ok>
 
     /**
-     * Sets title of a video chat; requires groupCall.canBeManaged right.
+     * Sets the title of a video chat; requires groupCall.canBeManaged right.
      *
      * @param groupCallId Group call identifier.
      * @param title New group call title; 1-64 characters.
@@ -11216,7 +11374,7 @@ public abstract class TdlClient internal constructor() {
      * @param source Source of the button.
      * @param buttonId Identifier of the button.
      * @param sharedChatId Identifier of the shared chat.
-     * @param onlyCheck Pass true to check that the chat can be shared by the button instead of actually sharing it. Doesn't check botIsMember and botAdministratorRights restrictions. If the bot must be a member, then all chats from getGroupsInCommon and all chats, where the user can add the bot, are suitable. In the latter case the bot will be automatically added to the chat. If the bot must be an administrator, then all chats, where the bot already has requested rights or can be added to administrators by the user, are suitable. In the latter case the bot will be automatically granted requested rights.
+     * @param onlyCheck Pass true to check that the chat can be shared by the button instead of actually sharing it. Doesn't check botIsMember and botAdministratorRights restrictions. If the bot must be a member, then all chats from getGroupsInCommon and all chats where the user can add the bot are suitable. In the latter case, the bot will be automatically added to the chat. If the bot must be an administrator, then all chats where the bot already has the requested rights or can be added to administrators by the user are suitable. In the latter case, the bot will be automatically granted the requested rights.
      */
     public abstract suspend fun shareChatWithBot(
         source: KeyboardButtonSource,
@@ -11253,7 +11411,7 @@ public abstract class TdlClient internal constructor() {
      * @param groupCallId Group call identifier.
      * @param title Group call recording title; 0-64 characters.
      * @param recordVideo Pass true to record a video file instead of an audio file.
-     * @param usePortraitOrientation Pass true to use portrait orientation for video instead of landscape one.
+     * @param usePortraitOrientation Pass true to use portrait orientation for video instead of the landscape one.
      */
     public abstract suspend fun startGroupCallRecording(
         groupCallId: Int,
@@ -11263,7 +11421,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Starts screen sharing in a joined group call; not supported in live stories. Returns join response payload for tgcalls.
+     * Starts screen sharing in a joined group call; not supported in live stories. Returns the join response payload for tgcalls.
      *
      * @param groupCallId Group call identifier.
      * @param audioSourceId Screen sharing audio channel synchronization source identifier; received from tgcalls.
@@ -11278,7 +11436,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Starts a new live story on behalf of a chat; requires canPostStories administrator right for channel chats.
      *
-     * @param chatId Identifier of the chat that will start the live story. Pass Saved Messages chat identifier when starting a live story on behalf of the current user, or a channel chat identifier.
+     * @param chatId Identifier of the chat that will start the live story. Pass the Saved Messages chat identifier when starting a live story on behalf of the current user, or a channel chat identifier.
      * @param privacySettings The privacy settings for the story; ignored for stories posted on behalf of channel chats.
      * @param protectContent Pass true if the content of the story must be protected from screenshotting.
      * @param isRtmpStream Pass true to create an RTMP stream instead of an ordinary group call.
@@ -11304,7 +11462,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Stops a poll sent on behalf of a business account; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which the message with the poll was sent.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which the message with the poll was sent.
      * @param chatId The chat the message belongs to.
      * @param messageId Identifier of the message containing the poll.
      * @param replyMarkup The new message reply markup; pass null if none.
@@ -11359,7 +11517,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun suggestUserProfilePhoto(userId: Long, photo: InputChatPhoto): TdlResult<Ok>
 
     /**
-     * Summarizes content of the message with non-empty summaryLanguageCode.
+     * Summarizes the content of the message with a non-empty summaryLanguageCode.
      *
      * @param chatId Identifier of the chat to which the message belongs.
      * @param messageId Identifier of the message.
@@ -11374,14 +11532,14 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<FormattedText>
 
     /**
-     * Fetches the latest versions of all strings from a language pack in the current localization target from the server. This method doesn't need to be called explicitly for the current used/base language packs. Can be called before authorization.
+     * Fetches the latest versions of all strings from a language pack in the current localization target from the server. This method doesn't need to be called explicitly for the currently used/base language packs. Can be called before authorization.
      *
      * @param languagePackId Language pack identifier.
      */
     public abstract suspend fun synchronizeLanguagePack(languagePackId: String): TdlResult<Ok>
 
     /**
-     * Terminates all other sessions of the current user. Additionally, the user must be suggested to delete the connected business bot using deleteBusinessConnectedBot if there is any.
+     * Terminates all other sessions of the current user. Additionally, the application must suggest deleting the connected business bot using deleteBusinessConnectedBot if there is any.
      */
     public abstract suspend fun terminateAllOtherSessions(): TdlResult<Ok>
 
@@ -11450,10 +11608,10 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun testNetwork(): TdlResult<Ok>
 
     /**
-     * Sends a simple network request to the Telegram servers via proxy; for testing only. Can be called before authorization.
+     * Sends a simple network request to the Telegram servers via a proxy; for testing only. Can be called before authorization.
      *
      * @param proxy The proxy to test.
-     * @param dcId Identifier of a datacenter with which to test connection.
+     * @param dcId Identifier of a datacenter with which to test the connection.
      * @param timeout The maximum overall timeout for the request.
      */
     public abstract suspend fun testProxy(
@@ -11482,25 +11640,25 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun testUseUpdate(): TdlResult<Update>
 
     /**
-     * Changes pause state of all files in the file download list.
+     * Changes the pause state of all files in the file download list.
      *
      * @param arePaused Pass true to pause all downloads; pass false to unpause them.
      */
     public abstract suspend fun toggleAllDownloadsArePaused(arePaused: Boolean): TdlResult<Ok>
 
     /**
-     * Toggles whether the bot can manage emoji status of the current user.
+     * Toggles whether the bot can manage the emoji status of the current user.
      *
      * @param botUserId User identifier of the bot.
-     * @param canManageEmojiStatus Pass true if the bot is allowed to change emoji status of the user; pass false otherwise.
+     * @param canManageEmojiStatus Pass true if the bot is allowed to change the emoji status of the user; pass false otherwise.
      */
     public abstract suspend fun toggleBotCanManageEmojiStatus(botUserId: Long, canManageEmojiStatus: Boolean): TdlResult<Ok>
 
     /**
-     * Adds or removes a bot to attachment and side menu. Bot can be added to the menu, only if userTypeBot.canBeAddedToAttachmentMenu == true.
+     * Adds a bot to or removes it from the attachment and side menus. The bot can be added to the menus only if userTypeBot.canBeAddedToAttachmentMenu == true.
      *
      * @param botUserId Bot's user identifier.
-     * @param isAdded Pass true to add the bot to attachment menu; pass false to remove the bot from attachment menu.
+     * @param isAdded Pass true to add the bot to the attachment menu; pass false to remove the bot from the attachment menu.
      * @param allowWriteAccess Pass true if the current user allowed the bot to send them messages. Ignored if isAdded is false.
      */
     public abstract suspend fun toggleBotIsAddedToAttachmentMenu(
@@ -11510,7 +11668,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Changes active state for a username of a bot. The editable username can be disabled only if there are other active usernames. May return an error with a message &quot;USERNAMES&#95;ACTIVE&#95;TOO&#95;MUCH&quot; if the maximum number of active usernames has been reached. Can be called only if userTypeBot.canBeEdited == true.
+     * Changes the active state for a username of a bot. The editable username can be disabled only if there are other active usernames. May return an error with a message &quot;USERNAMES&#95;ACTIVE&#95;TOO&#95;MUCH&quot; if the maximum number of active usernames has been reached. Can be called only if userTypeBot.canBeEdited == true.
      *
      * @param botUserId Identifier of the target bot.
      * @param username The username to change.
@@ -11554,7 +11712,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun toggleChatGiftNotifications(chatId: Long, areEnabled: Boolean): TdlResult<Ok>
 
     /**
-     * Changes the ability of users to save, forward, or copy chat content. Requires owner privileges in basic groups, supergroups and channels. Requires Telegram Premium to enable protected content in private chats. Not available in Saved Messages and private chats with bots or support accounts.
+     * Changes the ability of users to save, forward, or copy chat content. Requires owner privileges in basic groups, supergroups, and channels. Requires Telegram Premium to enable protected content in private chats. Not available in Saved Messages and private chats with bots or support accounts.
      *
      * @param chatId Chat identifier.
      * @param hasProtectedContent New value of hasProtectedContent.
@@ -11607,7 +11765,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun toggleCommunityAreChatsCollapsed(communityId: Long, areChatsCollapsed: Boolean): TdlResult<Ok>
 
     /**
-     * Bans or unbans a member of a community; requires canBanMembers administrator right in the community. A banned member is banned in all chats of the community. Administrators of the community can be banned only by the owner of the community and administrators, which can edit administrator rights of the member. If an owner of a chat in the community is banned, then the chat is removed from the community; in this case, canEditChatList administrator right is also required.
+     * Bans or unbans a member of a community; requires canBanMembers administrator right in the community. A banned member is banned in all chats of the community. Administrators of the community can be banned only by the owner of the community and administrators who can edit administrator rights of the member. If an owner of a chat in the community is banned, then the chat is removed from the community; in this case, canEditChatList administrator right is also required.
      *
      * @param communityId Identifier of the community.
      * @param memberId Identifier of the member to ban or unban.
@@ -11620,7 +11778,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Allows to send unpaid messages to the given topic of the channel direct messages chat administered by the current user.
+     * Allows sending unpaid messages to the given topic of the channel direct messages chat administered by the current user.
      *
      * @param chatId Chat identifier.
      * @param topicId Identifier of the topic.
@@ -11635,7 +11793,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Changes pause state of a file in the file download list.
+     * Changes the pause state of a file in the file download list.
      *
      * @param fileId Identifier of the downloaded file.
      * @param isPaused Pass true if the download is paused.
@@ -11643,7 +11801,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun toggleDownloadIsPaused(fileId: Int, isPaused: Boolean): TdlResult<Ok>
 
     /**
-     * Toggles whether a topic is closed in a forum supergroup chat; requires canManageTopics administrator right in the supergroup unless the user is creator of the topic.
+     * Toggles whether a topic is closed in a forum supergroup chat; requires canManageTopics administrator right in the supergroup unless the user is the creator of the topic.
      *
      * @param chatId Identifier of the chat.
      * @param forumTopicId Forum topic identifier.
@@ -11669,7 +11827,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Toggles whether a General topic is hidden in a forum supergroup chat; requires canManageTopics administrator right in the supergroup.
+     * Toggles whether the General topic is hidden in a forum supergroup chat; requires canManageTopics administrator right in the supergroup.
      *
      * @param chatId Identifier of the chat.
      * @param isHidden Pass true to hide and close the General topic; pass false to unhide it.
@@ -11693,7 +11851,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun toggleGroupCallAreMessagesAllowed(groupCallId: Int, areMessagesAllowed: Boolean): TdlResult<Ok>
 
     /**
-     * Toggles whether current user's video is enabled.
+     * Toggles whether the current user's video is enabled.
      *
      * @param groupCallId Group call identifier.
      * @param isMyVideoEnabled Pass true if the current user's video is enabled.
@@ -11701,7 +11859,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun toggleGroupCallIsMyVideoEnabled(groupCallId: Int, isMyVideoEnabled: Boolean): TdlResult<Ok>
 
     /**
-     * Toggles whether current user's video is paused.
+     * Toggles whether the current user's video is paused.
      *
      * @param groupCallId Group call identifier.
      * @param isMyVideoPaused Pass true if the current user's video is paused.
@@ -11709,11 +11867,11 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun toggleGroupCallIsMyVideoPaused(groupCallId: Int, isMyVideoPaused: Boolean): TdlResult<Ok>
 
     /**
-     * Toggles whether a group call participant hand is raised; for video chats only.
+     * Toggles whether a group call participant's hand is raised; for video chats only.
      *
      * @param groupCallId Group call identifier.
      * @param participantId Participant identifier.
-     * @param isHandRaised Pass true if the user's hand needs to be raised. Only self hand can be raised. Requires groupCall.canBeManaged right to lower other's hand.
+     * @param isHandRaised Pass true if the user's hand needs to be raised. Only the user's own hand can be raised. Requires groupCall.canBeManaged right to lower other users' hands.
      */
     public abstract suspend fun toggleGroupCallParticipantIsHandRaised(
         groupCallId: Int,
@@ -11743,7 +11901,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun toggleGroupCallScreenSharingIsPaused(groupCallId: Int, isPaused: Boolean): TdlResult<Ok>
 
     /**
-     * Toggles whether the current user has sponsored messages enabled. The setting has no effect for users without Telegram Premium for which sponsored messages are always enabled.
+     * Toggles whether the current user has sponsored messages enabled. The setting has no effect for users without Telegram Premium for whom sponsored messages are always enabled.
      *
      * @param hasSponsoredMessagesEnabled Pass true to enable sponsored messages for the current user; false to disable them.
      */
@@ -11752,7 +11910,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Changes the pinned state of a Saved Messages topic. There can be up to getOption(&quot;pinned&#95;saved&#95;messages&#95;topic&#95;count&#95;max&quot;) pinned topics. The limit can be increased with Telegram Premium.
      *
-     * @param savedMessagesTopicId Identifier of Saved Messages topic to pin or unpin.
+     * @param savedMessagesTopicId Identifier of the Saved Messages topic to pin or unpin.
      * @param isPinned Pass true to pin the topic; pass false to unpin it.
      */
     public abstract suspend fun toggleSavedMessagesTopicIsPinned(savedMessagesTopicId: Long, isPinned: Boolean): TdlResult<Ok>
@@ -11827,7 +11985,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun toggleSupergroupIsAllHistoryAvailable(supergroupId: Long, isAllHistoryAvailable: Boolean): TdlResult<Ok>
 
     /**
-     * Upgrades supergroup to a broadcast group; requires owner privileges in the supergroup.
+     * Upgrades a supergroup to a broadcast group; requires owner privileges in the supergroup.
      *
      * @param supergroupId Identifier of the supergroup.
      */
@@ -11851,9 +12009,9 @@ public abstract class TdlClient internal constructor() {
     /**
      * Toggles whether all users directly joining the supergroup need to be approved by supergroup administrators; requires canRestrictMembers administrator right.
      *
-     * @param supergroupId Identifier of the supergroup that isn't a broadcast group and isn't a channel direct message group.
+     * @param supergroupId Identifier of the supergroup that isn't a broadcast group and isn't a channel direct messages group.
      * @param joinByRequest New value of joinByRequest.
-     * @param guardBotUserId Identifier of the bot which will be the guard bot in the group; pass 0 if none; ignored if joinByRequest == false. The bot must have administrator privileges and canInviteUsers right in the supergroup chat, and must have userTypeBot.isGuard == true.
+     * @param guardBotUserId Identifier of the bot that will be the guard bot in the group; pass 0 if none; ignored if joinByRequest == false. The bot must have administrator privileges and canInviteUsers right in the supergroup chat, and must have userTypeBot.isGuard == true.
      * @param applyToInviteLinks Pass true to apply the change to the existing invite links, including primary links.
      */
     public abstract suspend fun toggleSupergroupJoinByRequest(
@@ -11872,7 +12030,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun toggleSupergroupJoinToSendMessages(supergroupId: Long, joinToSendMessages: Boolean): TdlResult<Ok>
 
     /**
-     * Toggles whether sender signature or link to the account is added to sent messages in a channel; requires canChangeInfo member right.
+     * Toggles whether the sender signature or a link to the account is added to sent messages in a channel; requires canChangeInfo member right.
      *
      * @param supergroupId Identifier of the channel.
      * @param signMessages New value of signMessages.
@@ -11885,7 +12043,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Changes active state for a username of a supergroup or channel, requires owner privileges in the supergroup or channel. The editable username can't be disabled. May return an error with a message &quot;USERNAMES&#95;ACTIVE&#95;TOO&#95;MUCH&quot; if the maximum number of active usernames has been reached.
+     * Changes the active state for a username of a supergroup or channel; requires owner privileges in the supergroup or channel. The editable username can't be disabled. May return an error with a message &quot;USERNAMES&#95;ACTIVE&#95;TOO&#95;MUCH&quot; if the maximum number of active usernames has been reached.
      *
      * @param supergroupId Identifier of the supergroup or channel.
      * @param username The username to change.
@@ -11898,7 +12056,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Changes active state for a username of the current user. The editable username can't be disabled. May return an error with a message &quot;USERNAMES&#95;ACTIVE&#95;TOO&#95;MUCH&quot; if the maximum number of active usernames has been reached.
+     * Changes the active state for a username of the current user. The editable username can't be disabled. May return an error with a message &quot;USERNAMES&#95;ACTIVE&#95;TOO&#95;MUCH&quot; if the maximum number of active usernames has been reached.
      *
      * @param username The username to change.
      * @param isActive Pass true to activate the username; pass false to disable it.
@@ -11924,16 +12082,16 @@ public abstract class TdlClient internal constructor() {
     /**
      * Transfers Telegram Stars from the business account to the business bot; for bots only.
      *
-     * @param businessConnectionId Unique identifier of business connection.
+     * @param businessConnectionId Unique identifier of the business connection.
      * @param starCount Number of Telegram Stars to transfer.
      */
     public abstract suspend fun transferBusinessAccountStars(businessConnectionId: String, starCount: Long): TdlResult<Ok>
 
     /**
-     * Changes the owner of a chat; for basic groups, supergroups and channel chats only; requires owner privileges in the chat. Use the method canTransferOwnership to check whether the ownership can be transferred from the current session.
+     * Changes the owner of a chat; for basic groups, supergroups, and channel chats only; requires owner privileges in the chat. Use the method canTransferOwnership to check whether the ownership can be transferred from the current session.
      *
      * @param chatId Chat identifier.
-     * @param userId Identifier of the user to which transfer the ownership. The ownership can't be transferred to a bot or to a deleted user.
+     * @param userId Identifier of the user to whom to transfer the ownership. The ownership can't be transferred to a bot or to a deleted user.
      * @param password The 2-step verification password of the current user.
      */
     public abstract suspend fun transferChatOwnership(
@@ -11945,10 +12103,10 @@ public abstract class TdlClient internal constructor() {
     /**
      * Sends an upgraded gift to another user or channel chat.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which to send the request; for bots only.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which to send the request; for bots only.
      * @param receivedGiftId Identifier of the gift.
      * @param newOwnerId Identifier of the user or the channel chat that will receive the gift.
-     * @param starCount The Telegram Star amount required to pay for the transfer.
+     * @param starCount The Telegram Star amount that must be paid for the transfer.
      */
     public abstract suspend fun transferGift(
         businessConnectionId: String,
@@ -11958,7 +12116,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Extracts rich message of the given message and translates it to the given language.
+     * Extracts the rich message of the given message and translates it to the given language.
      *
      * @param chatId Identifier of the chat to which the message belongs.
      * @param messageId Identifier of the message.
@@ -11973,7 +12131,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<RichMessage>
 
     /**
-     * Extracts text or caption of the given message and translates it to the given language; must not be used in secret chats. If the current user is a Telegram Premium user, then text formatting is preserved.
+     * Extracts the text or caption of the given message and translates it to the given language; must not be used in secret chats. If the current user is a Telegram Premium user, then text formatting is preserved.
      *
      * @param chatId Identifier of the chat to which the message belongs.
      * @param messageId Identifier of the message.
@@ -12005,7 +12163,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param text Text to translate.
      * @param toLanguageCode Language code of the language to which the message is translated. Must be one of &quot;af&quot;, &quot;sq&quot;, &quot;am&quot;, &quot;ar&quot;, &quot;hy&quot;, &quot;az&quot;, &quot;eu&quot;, &quot;be&quot;, &quot;bn&quot;, &quot;bs&quot;, &quot;bg&quot;, &quot;ca&quot;, &quot;ceb&quot;, &quot;zh-CN&quot;, &quot;zh&quot;, &quot;zh-Hans&quot;, &quot;zh-TW&quot;, &quot;zh-Hant&quot;, &quot;co&quot;, &quot;hr&quot;, &quot;cs&quot;, &quot;da&quot;, &quot;nl&quot;, &quot;en&quot;, &quot;eo&quot;, &quot;et&quot;, &quot;fi&quot;, &quot;fr&quot;, &quot;fy&quot;, &quot;gl&quot;, &quot;ka&quot;, &quot;de&quot;, &quot;el&quot;, &quot;gu&quot;, &quot;ht&quot;, &quot;ha&quot;, &quot;haw&quot;, &quot;he&quot;, &quot;iw&quot;, &quot;hi&quot;, &quot;hmn&quot;, &quot;hu&quot;, &quot;is&quot;, &quot;ig&quot;, &quot;id&quot;, &quot;in&quot;, &quot;ga&quot;, &quot;it&quot;, &quot;ja&quot;, &quot;jv&quot;, &quot;kn&quot;, &quot;kk&quot;, &quot;km&quot;, &quot;rw&quot;, &quot;ko&quot;, &quot;ku&quot;, &quot;ky&quot;, &quot;lo&quot;, &quot;la&quot;, &quot;lv&quot;, &quot;lt&quot;, &quot;lb&quot;, &quot;mk&quot;, &quot;mg&quot;, &quot;ms&quot;, &quot;ml&quot;, &quot;mt&quot;, &quot;mi&quot;, &quot;mr&quot;, &quot;mn&quot;, &quot;my&quot;, &quot;ne&quot;, &quot;no&quot;, &quot;ny&quot;, &quot;or&quot;, &quot;ps&quot;, &quot;fa&quot;, &quot;pl&quot;, &quot;pt&quot;, &quot;pt-BR&quot;, &quot;pa&quot;, &quot;ro&quot;, &quot;ru&quot;, &quot;sm&quot;, &quot;gd&quot;, &quot;sr&quot;, &quot;st&quot;, &quot;sn&quot;, &quot;sd&quot;, &quot;si&quot;, &quot;sk&quot;, &quot;sl&quot;, &quot;so&quot;, &quot;es&quot;, &quot;su&quot;, &quot;sw&quot;, &quot;sv&quot;, &quot;tl&quot;, &quot;tg&quot;, &quot;ta&quot;, &quot;tt&quot;, &quot;te&quot;, &quot;th&quot;, &quot;tr&quot;, &quot;tk&quot;, &quot;uk&quot;, &quot;ur&quot;, &quot;ug&quot;, &quot;uz&quot;, &quot;vi&quot;, &quot;cy&quot;, &quot;xh&quot;, &quot;yi&quot;, &quot;ji&quot;, &quot;yo&quot;, &quot;zu&quot;.
-     * @param tone Tone of the translation; must be one of &quot;&quot;, &quot;formal&quot;, &quot;neutral&quot;, &quot;casual&quot;; defaults to &quot;neutral&quot;.
+     * @param tone Tone of the translation; must be one of &quot;&quot;, &quot;formal&quot;, &quot;neutral&quot;, or &quot;casual&quot;; defaults to &quot;neutral&quot;.
      */
     public abstract suspend fun translateText(
         text: FormattedText,
@@ -12032,7 +12190,7 @@ public abstract class TdlClient internal constructor() {
      * Removes all pinned messages from a topic in a forum supergroup chat or a chat with a bot with topics; requires canPinMessages member right in the supergroup.
      *
      * @param chatId Identifier of the chat.
-     * @param forumTopicId Forum topic identifier in which messages will be unpinned.
+     * @param forumTopicId Identifier of the forum topic in which messages will be unpinned.
      */
     public abstract suspend fun unpinAllForumTopicMessages(chatId: Long, forumTopicId: Int): TdlResult<Ok>
 
@@ -12054,10 +12212,10 @@ public abstract class TdlClient internal constructor() {
     /**
      * Upgrades a regular gift.
      *
-     * @param businessConnectionId Unique identifier of business connection on behalf of which to send the request; for bots only.
+     * @param businessConnectionId Unique identifier of the business connection on behalf of which to send the request; for bots only.
      * @param receivedGiftId Identifier of the gift.
-     * @param keepOriginalDetails Pass true to keep the original gift text, sender and receiver in the upgraded gift.
-     * @param starCount The Telegram Star amount required to pay for the upgrade. If the gift has prepaidUpgradeStarCount > 0, then pass 0, otherwise, pass gift.upgradeStarCount.
+     * @param keepOriginalDetails Pass true to keep the original gift text, sender, and receiver in the upgraded gift.
+     * @param starCount The Telegram Star amount that must be paid for the upgrade. If the gift has prepaidUpgradeStarCount > 0, then pass 0; otherwise, pass gift.upgradeStarCount.
      */
     public abstract suspend fun upgradeGift(
         businessConnectionId: String,
@@ -12071,7 +12229,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param userId Sticker file owner; ignored for regular users.
      * @param stickerFormat Sticker format.
-     * @param sticker File to upload; must fit in a 512x512 square. For WEBP stickers the file must be in WEBP or PNG format, which will be converted to WEBP server-side. See https://core.telegram.org/animated&#95;stickers#technical-requirements for technical requirements.
+     * @param sticker File to upload; must fit in a 512x512 square. For WEBP stickers, the file must be in WEBP or PNG format, which will be converted to WEBP server-side. See https://core.telegram.org/animated&#95;stickers#technical-requirements for technical requirements.
      */
     public abstract suspend fun uploadStickerFile(
         userId: Long,
@@ -12083,7 +12241,7 @@ public abstract class TdlClient internal constructor() {
      * Validates the order information provided by a user and returns the available shipping options for a flexible invoice.
      *
      * @param inputInvoice The invoice.
-     * @param orderInfo The order information, provided by the user; pass null if empty.
+     * @param orderInfo The order information provided by the user; pass null if empty.
      * @param allowSave Pass true to save the order information.
      */
     public abstract suspend fun validateOrderInfo(
@@ -12097,7 +12255,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param chatId Chat identifier.
      * @param messageIds The identifiers of the messages being viewed.
-     * @param source Source of the message view; pass null to guess the source based on chat open state.
+     * @param source Source of the message view; pass null to guess the source based on the chat open state.
      * @param forceRead Pass true to mark as read the specified messages even if the chat is closed.
      */
     public abstract suspend fun viewMessages(
@@ -12136,12 +12294,9 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun viewVideoMessageAdvertisement(advertisementUniqueId: Long): TdlResult<Ok>
 
     /**
-     * Withdraws an upgraded gift to the TON blockchain as an NFT directly to the TON wallet of the current user, which is created automatically if the user has no wallet yet; requires owner privileges for gifts owned by a chat. The user must have a valid temporary password; see createTemporaryPassword. The gift will be received by the wallet in a few seconds after the request succeeds.
-     *
-     * @param receivedGiftId Identifier of the gift.
-     * @param keepOnProfile Pass true to keep the gift displayed on the user's or the chat's profile page after withdrawal.
+     * Withdraws all available TON Grams of the current user directly to the TON wallet of the current user, which is created automatically if the user has no wallet yet. The user must have a valid temporary password; see createTemporaryPassword. If the wallet is being created, then the request fails with the error &quot;WALLET&#95;CREATING&quot; and must be repeated later. The withdrawal is completed only after the transaction is confirmed on the TON blockchain.
      */
-    public abstract suspend fun withdrawUpgradedGift(receivedGiftId: String, keepOnProfile: Boolean): TdlResult<Ok>
+    public abstract suspend fun withdrawGrams(): TdlResult<Ok>
 
     /**
      * Writes a part of a generated file. This method is intended to be used only if the application has no direct access to TDLib's file system, because it is usually slower than a direct write to the destination file.
@@ -12160,12 +12315,12 @@ public abstract class TdlClient internal constructor() {
         /**
          * The Git commit hash of the TDLib.
          */
-        public const val TDL_GIT_COMMIT_HASH: String = "23383aef218a3123f02b744bfa91bde21056a814"
+        public const val TDL_GIT_COMMIT_HASH: String = "f10611ee1f03f91ddae8185483a1ccfd3d664668"
 
         /**
          * The version of the TDLib.
          */
-        public const val TDL_VERSION: String = "1.8.70"
+        public const val TDL_VERSION: String = "1.8.71"
 
         /**
          * Creates a new instance of the [TdlClient].

@@ -26,7 +26,7 @@ import kotlin.String
  * Represents a proof of TON wallet ownership.
  *
  * @property publicKey Public key of the wallet.
- * @property timestamp The current UNIX timestamp which was used to create the proof.
+ * @property timestamp The current Unix timestamp that was used to create the proof.
  * @property signature The signature proving the ownership.
  */
 public class TonWalletOwnershipProof public constructor(

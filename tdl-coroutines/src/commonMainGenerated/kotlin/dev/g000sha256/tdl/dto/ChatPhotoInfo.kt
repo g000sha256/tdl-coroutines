@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,8 +27,8 @@ import kotlin.String
  * @property small A small (160x160) chat photo variant in JPEG format. The file can be downloaded only before the photo is changed.
  * @property big A big (640x640) chat photo variant in JPEG format. The file can be downloaded only before the photo is changed.
  * @property minithumbnail Chat photo minithumbnail; may be null.
- * @property hasAnimation True, if the photo has animated variant.
- * @property isPersonal True, if the photo is visible only for the current user.
+ * @property hasAnimation True, if the photo has an animated variant.
+ * @property isPersonal True, if the photo is visible only to the current user.
  */
 public class ChatPhotoInfo public constructor(
     public val small: File,

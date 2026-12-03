@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * The transaction is a receiving of a commission from an affiliate program; relevant for regular users, bots and channel chats only.
+ * The transaction is the receiving of a commission from an affiliate program; relevant for regular users, bots, and channel chats only.
  *
  * @property chatId Identifier of the chat that created the affiliate program.
  * @property commissionPerMille The number of Telegram Stars received by the affiliate for each 1000 Telegram Stars received by the program owner.

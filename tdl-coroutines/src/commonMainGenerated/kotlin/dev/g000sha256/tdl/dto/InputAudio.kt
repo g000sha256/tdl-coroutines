@@ -28,7 +28,7 @@ import kotlin.String
  * @property albumCoverThumbnail Thumbnail of the cover for the album; pass null to skip thumbnail uploading.
  * @property duration Duration of the audio, in seconds; may be replaced by the server.
  * @property title Title of the audio; 0-64 characters; may be replaced by the server.
- * @property performer Performer of the audio; 0-64 characters, may be replaced by the server.
+ * @property performer Performer of the audio; 0-64 characters; may be replaced by the server.
  */
 public class InputAudio public constructor(
     public val audio: InputFile,

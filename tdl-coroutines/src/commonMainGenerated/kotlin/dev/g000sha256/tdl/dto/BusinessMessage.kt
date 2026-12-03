@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
  * Describes a message from a business account as received by a bot.
  *
  * @property message The message.
- * @property replyToMessage Message that is replied by the message in the same chat; may be null if none.
+ * @property replyToMessage Message that is replied to by the message in the same chat; may be null if none.
  */
 public class BusinessMessage public constructor(
     public val message: Message,

@@ -22,10 +22,10 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Describes an ephemeral content of a regular message, which must be shown instead of the regular content.
+ * Describes ephemeral content of a regular message, which must be shown instead of the regular content.
  *
- * @property canBeSaved True, if content of the message can be saved locally.
- * @property hasTimestampedMedia True, if media timestamp entities refers to a media in this message as opposed to a media in the replied message.
+ * @property canBeSaved True, if the content of the message can be saved locally.
+ * @property hasTimestampedMedia True, if media timestamp entities refer to media in this message as opposed to media in the replied-to message.
  * @property content Content of the message.
  * @property replyMarkup Reply markup for the message; may be null if none.
  */

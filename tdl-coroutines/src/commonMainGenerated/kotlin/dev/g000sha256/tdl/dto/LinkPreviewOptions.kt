@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,11 +24,11 @@ import kotlin.String
 /**
  * Options to be used for generation of a link preview.
  *
- * @property isDisabled True, if link preview must be disabled.
- * @property url URL to use for link preview. If empty, then the first URL found in the message text will be used.
- * @property forceSmallMedia True, if shown media preview must be small; ignored in secret chats or if the URL isn't explicitly specified.
- * @property forceLargeMedia True, if shown media preview must be large; ignored in secret chats or if the URL isn't explicitly specified.
- * @property showAboveText True, if link preview must be shown above message text; otherwise, the link preview will be shown below the message text; ignored in secret chats.
+ * @property isDisabled True, if the link preview must be disabled.
+ * @property url URL to use for the link preview. If empty, then the first URL found in the message text will be used.
+ * @property forceSmallMedia True, if the shown media preview must be small; ignored in secret chats or if the URL isn't explicitly specified.
+ * @property forceLargeMedia True, if the shown media preview must be large; ignored in secret chats or if the URL isn't explicitly specified.
+ * @property showAboveText True, if the link preview must be shown above the message text; otherwise, the link preview will be shown below the message text; ignored in secret chats.
  */
 public class LinkPreviewOptions public constructor(
     public val isDisabled: Boolean,

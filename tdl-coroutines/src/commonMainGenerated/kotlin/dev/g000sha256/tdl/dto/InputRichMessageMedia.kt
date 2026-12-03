@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Describes a media to be used in a sent rich message.
+ * Describes media to be used in a sent rich message.
  *
  * @property id Unique identifier of the media; 1-64 base64url characters.
  * @property media The media to send. Must be one of the following types: inputMessageAnimation, inputMessageAudio, inputMessagePhoto, inputMessageVideo, or inputMessageVoiceNote.

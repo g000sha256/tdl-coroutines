@@ -32,8 +32,8 @@ import kotlin.String
  * @property isAnonymous True, if the poll voters are anonymous. Non-anonymous polls can't be sent or forwarded to channels.
  * @property allowsMultipleAnswers True, if multiple answer options can be chosen simultaneously.
  * @property allowsRevoting True, if the poll can be answered multiple times.
- * @property membersOnly True, if only the users that are members of the chat for more than a day will be able to vote; for channel chats only.
- * @property countryCodes The list of two-letter ISO 3166-1 alpha-2 codes of countries, users from which will be able to vote; for channel chats only. If empty, then all users can participate in the poll. There can be up to getOption(&quot;poll&#95;country&#95;count&#95;max&quot;) chosen countries.
+ * @property membersOnly True, if only the users who have been members of the chat for more than a day will be able to vote; for channel chats only.
+ * @property countryCodes The list of two-letter ISO 3166-1 alpha-2 codes of countries whose users will be able to vote; for channel chats only. If empty, then all users can participate in the poll. There can be up to getOption(&quot;poll&#95;country&#95;count&#95;max&quot;) chosen countries.
  * @property shuffleOptions True, if poll options must be shown in a fixed random order.
  * @property hideResultsUntilCloses True, if the poll results will appear only after the poll closes.
  * @property type Type of the poll.

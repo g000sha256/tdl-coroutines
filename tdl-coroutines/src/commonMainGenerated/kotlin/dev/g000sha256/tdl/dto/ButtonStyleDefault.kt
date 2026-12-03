@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The button has default style.
+ * The button has the default style.
  */
 public class ButtonStyleDefault public constructor() : ButtonStyle() {
     override fun equals(other: Any?): Boolean {

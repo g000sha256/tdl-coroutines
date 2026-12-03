@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A category containing frequently used chats with bots, which were used as guest bots.
+ * A category containing frequently used chats with bots that were used as guest bots.
  */
 public class TopChatCategoryGuestBots public constructor() : TopChatCategory() {
     override fun equals(other: Any?): Boolean {

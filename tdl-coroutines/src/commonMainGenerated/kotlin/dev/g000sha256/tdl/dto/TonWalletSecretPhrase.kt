@@ -24,7 +24,7 @@ import kotlin.String
 /**
  * Contains the secret phrase of a TON wallet.
  *
- * @property secretPhrase The secret phrase as a space separated list of words.
+ * @property secretPhrase The secret phrase as a space-separated list of words.
  */
 public class TonWalletSecretPhrase public constructor(
     public val secretPhrase: String,

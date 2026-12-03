@@ -26,7 +26,7 @@ import kotlin.String
  *
  * @property text Text.
  * @property url URL.
- * @property isCached True, if the URL has cached instant view server-side; instant view only.
+ * @property isCached True, if the URL has a cached instant view server-side; instant view only.
  */
 public class RichTextUrl public constructor(
     public val text: RichText,

@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The poll can't be voted by the user due to some other reason.
+ * The user can't vote in the poll due to some other reason.
  */
 public class PollVoteRestrictionReasonOther public constructor() : PollVoteRestrictionReason() {
     override fun equals(other: Any?): Boolean {

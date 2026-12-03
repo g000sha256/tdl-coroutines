@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The sender of the message used a link of the other user, which allows sending unpaid messages to the user.
+ * The sender of the message used the other user's link that allows sending unpaid messages to them.
  */
 public class MessageUnpaidMessagesAllowedByLink public constructor() : MessageContent() {
     override fun equals(other: Any?): Boolean {

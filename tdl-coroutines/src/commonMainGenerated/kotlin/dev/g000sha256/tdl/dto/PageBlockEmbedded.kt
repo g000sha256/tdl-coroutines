@@ -25,7 +25,7 @@ import kotlin.String
  * An embedded web page; instant view only.
  *
  * @property url URL of the embedded page, if available.
- * @property html HTML-markup of the embedded page.
+ * @property html HTML markup of the embedded page.
  * @property posterPhoto Poster photo, if available; may be null.
  * @property width Block width; 0 if unknown.
  * @property height Block height; 0 if unknown.

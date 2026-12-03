@@ -32,8 +32,8 @@ import kotlin.String
  * @property isAnimation True, if the video has no sound.
  * @property minithumbnail Video minithumbnail; may be null.
  * @property thumbnail Video thumbnail in JPEG or MPEG4 format; may be null.
- * @property preloadPrefixSize Size of file prefix, which is expected to be preloaded, in bytes.
- * @property coverFrameTimestamp Timestamp of the frame used as video thumbnail.
+ * @property preloadPrefixSize Size of the file prefix, which is expected to be preloaded, in bytes.
+ * @property coverFrameTimestamp Timestamp of the frame used as the video thumbnail.
  * @property video File containing the video.
  */
 public class StoryVideo public constructor(

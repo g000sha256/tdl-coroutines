@@ -22,10 +22,10 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Contains an HTTPS URL, which can be used to get information about a user.
+ * Contains an HTTPS URL that can be used to get information about a user.
  *
  * @property url The URL.
- * @property expiresIn Left time for which the link is valid, in seconds; 0 if the link is permanent.
+ * @property expiresIn Remaining time for which the link is valid, in seconds; 0 if the link is permanent.
  * @property canGetPermanentLink True, if a permanent link to the current user can be received; false if all links to the current user expire.
  */
 public class UserLink public constructor(

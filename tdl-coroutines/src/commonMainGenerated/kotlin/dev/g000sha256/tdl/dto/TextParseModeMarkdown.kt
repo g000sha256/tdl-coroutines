@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,7 +24,7 @@ import kotlin.String
 /**
  * The text uses Markdown-style formatting.
  *
- * @property version Version of the parser: 0 or 1 - Telegram Bot API &quot;Markdown&quot; parse mode, 2 - Telegram Bot API &quot;MarkdownV2&quot; parse mode.
+ * @property version Version of the parser: 0 or 1 for the Telegram Bot API &quot;Markdown&quot; parse mode; 2 for the Telegram Bot API &quot;MarkdownV2&quot; parse mode.
  */
 public class TextParseModeMarkdown public constructor(
     public val version: Int,

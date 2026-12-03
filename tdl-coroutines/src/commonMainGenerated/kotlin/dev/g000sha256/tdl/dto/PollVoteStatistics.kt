@@ -22,9 +22,9 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A detailed statistics about poll votes.
+ * Detailed statistics about poll votes.
  *
- * @property voteGraph A graph containing distribution of votes in the poll.
+ * @property voteGraph A graph containing the distribution of votes in the poll.
  */
 public class PollVoteStatistics public constructor(
     public val voteGraph: StatisticalGraph,

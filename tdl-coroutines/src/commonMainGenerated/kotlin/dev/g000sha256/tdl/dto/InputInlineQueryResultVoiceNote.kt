@@ -22,13 +22,13 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Represents a link to an opus-encoded audio file within an OGG container, single channel audio.
+ * Represents a link to an Opus-encoded audio file within an OGG container, single-channel audio.
  *
  * @property id Unique identifier of the query result.
  * @property title Title of the voice note.
  * @property voiceNoteUrl The URL of the voice note file.
  * @property voiceNoteDuration Duration of the voice note, in seconds.
- * @property replyMarkup The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null.
+ * @property replyMarkup The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null.
  * @property inputMessageContent The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageVoiceNote, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
  */
 public class InputInlineQueryResultVoiceNote public constructor(

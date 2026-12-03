@@ -30,7 +30,7 @@ import kotlin.String
  * @property resizeKeyboard True, if the application needs to resize the keyboard vertically.
  * @property oneTime True, if the application needs to hide the keyboard after use.
  * @property isPersonal True, if the keyboard must automatically be shown to the current user. For outgoing messages, specify true to show the keyboard only for the mentioned users and for the target user of a reply.
- * @property forceReply True, if the keyboard must force reply to the message with the keyboard.
+ * @property forceReply True, if the keyboard must force a reply to the message with the keyboard.
  * @property inputFieldPlaceholder If non-empty, the placeholder to be shown in the input field when the keyboard is active; 0-64 characters.
  */
 public class ReplyMarkupShowKeyboard public constructor(

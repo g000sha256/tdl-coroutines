@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,7 +28,7 @@ import kotlin.String
  *
  * @property starAmount The amount of owned Telegram Stars.
  * @property subscriptions List of subscriptions for Telegram Stars.
- * @property requiredStarCount The number of Telegram Stars required to buy to extend subscriptions expiring soon.
+ * @property requiredStarCount The number of Telegram Stars that must be bought to extend subscriptions expiring soon.
  * @property nextOffset The offset for the next request. If empty, then there are no more results.
  */
 public class StarSubscriptions public constructor(

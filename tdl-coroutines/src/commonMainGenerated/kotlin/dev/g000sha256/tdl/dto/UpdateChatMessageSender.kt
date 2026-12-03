@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,7 +26,7 @@ import kotlin.String
  * The message sender that is selected to send messages in a chat has changed.
  *
  * @property chatId Chat identifier.
- * @property messageSenderId New value of messageSenderId; may be null if the user can't change message sender.
+ * @property messageSenderId New value of messageSenderId; may be null if the user can't change the message sender.
  */
 public class UpdateChatMessageSender public constructor(
     public val chatId: Long,

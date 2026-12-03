@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,24 +23,24 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A detailed statistics about a supergroup chat.
+ * Detailed statistics about a supergroup chat.
  *
- * @property period A period to which the statistics applies.
+ * @property period A period to which the statistics apply.
  * @property memberCount Number of members in the chat.
  * @property messageCount Number of messages sent to the chat.
  * @property viewerCount Number of users who viewed messages in the chat.
  * @property senderCount Number of users who sent messages to the chat.
- * @property memberCountGraph A graph containing number of members in the chat.
- * @property joinGraph A graph containing number of members joined and left the chat.
- * @property joinBySourceGraph A graph containing number of new member joins per source.
- * @property languageGraph A graph containing distribution of active users per language.
- * @property messageContentGraph A graph containing distribution of sent messages by content type.
- * @property actionGraph A graph containing number of different actions in the chat.
- * @property dayGraph A graph containing distribution of message views per hour.
- * @property weekGraph A graph containing distribution of message views per day of week.
- * @property topSenders List of users sent most messages in the last week.
- * @property topAdministrators List of most active administrators in the last week.
- * @property topInviters List of most active inviters of new members in the last week.
+ * @property memberCountGraph A graph containing the number of members in the chat.
+ * @property joinGraph A graph containing the number of members who joined and left the chat.
+ * @property joinBySourceGraph A graph containing the number of new member joins per source.
+ * @property languageGraph A graph containing the distribution of active users per language.
+ * @property messageContentGraph A graph containing the distribution of sent messages by content type.
+ * @property actionGraph A graph containing the number of different actions in the chat.
+ * @property dayGraph A graph containing the distribution of message views per hour.
+ * @property weekGraph A graph containing the distribution of message views per day of the week.
+ * @property topSenders List of users who sent the most messages in the last week.
+ * @property topAdministrators List of the most active administrators in the last week.
+ * @property topInviters List of the most active inviters of new members in the last week.
  */
 public class ChatStatisticsSupergroup public constructor(
     public val period: DateRange,

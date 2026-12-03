@@ -24,7 +24,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * A chat. (Can be a private chat, basic group, supergroup, or secret chat.)
+ * A chat; can be a private chat, basic group, supergroup, or secret chat.
  *
  * @property id Chat unique identifier.
  * @property type Type of the chat.
@@ -39,12 +39,12 @@ import kotlin.String
  * @property lastMessage Last message in the chat; may be null if none or unknown.
  * @property positions Positions of the chat in chat lists.
  * @property chatLists Chat lists to which the chat belongs. A chat can have a non-zero position in a chat list even if it doesn't belong to the chat list and have no position in a chat list even if it belongs to the chat list.
- * @property messageSenderId Identifier of a user or chat that is selected to send messages in the chat; may be null if the user can't change message sender.
+ * @property messageSenderId Identifier of a user or chat that is selected to send messages in the chat; may be null if the user can't change the message sender.
  * @property blockList Block list to which the chat is added; may be null if none.
  * @property hasProtectedContent True, if chat content can't be saved locally, forwarded, or copied.
  * @property isTranslatable True, if translation of all messages in the chat must be suggested to the user.
  * @property isMarkedAsUnread True, if the chat is marked as unread.
- * @property viewAsTopics True, if the chat is a forum supergroup that must be shown in the &quot;View as topics&quot; mode, or Saved Messages chat that must be shown in the &quot;View as chats&quot;.
+ * @property viewAsTopics True, if the chat is a forum supergroup that must be shown in the &quot;View as topics&quot; mode, or the Saved Messages chat that must be shown in the &quot;View as chats&quot; mode.
  * @property hasScheduledMessages True, if the chat has scheduled messages.
  * @property hasWelcomeMessages True, if the chat has welcome messages; for chat administrators with canChangeInfo administrator right only.
  * @property canBeDeletedOnlyForSelf True, if the chat messages can be deleted only for the current user while other users will continue to see the messages.
@@ -58,18 +58,19 @@ import kotlin.String
  * @property unreadReactionCount Number of messages with unread reactions in the chat.
  * @property unreadPollVoteCount Number of messages with unread poll votes in the chat.
  * @property notificationSettings Notification settings for the chat.
- * @property availableReactions Types of reaction, available in the chat.
- * @property messageAutoDeleteTime Current message auto-delete or self-destruct timer setting for the chat, in seconds; 0 if disabled. Self-destruct timer in secret chats starts after the message or its content is viewed. Auto-delete timer in other chats starts from the send date.
- * @property emojiStatus Emoji status to be shown along with chat title; may be null.
+ * @property availableReactions Types of reaction available in the chat.
+ * @property messageAutoDeleteTime Current message auto-delete or self-destruct timer setting for the chat, in seconds; 0 if disabled. The self-destruct timer in secret chats starts after the message or its content is viewed. The auto-delete timer in other chats starts from the send date.
+ * @property emojiStatus Emoji status to be shown along with the chat title; may be null.
  * @property background Background set for the chat; may be null if none.
  * @property theme Theme set for the chat; may be null if none.
- * @property actionBar Information about actions which must be possible to do through the chat action bar; may be null if none.
- * @property businessBotManageBar Information about bar for managing a business bot in the chat; may be null if none.
- * @property videoChat Information about video chat of the chat.
+ * @property actionBar Information about actions that must be possible to do through the chat action bar; may be null if none.
+ * @property businessBotManageBar Information about the bar for managing a business bot in the chat; may be null if none.
+ * @property videoChat Information about the video chat of the chat.
  * @property pendingJoinRequests Information about pending join requests; may be null if none.
- * @property replyMarkupMessageId Identifier of the message from which reply markup needs to be used; 0 if there is no reply markup in the chat.
+ * @property replyMarkupMessageId Identifier of the message from which the reply markup needs to be used; 0 if there is no reply markup in the chat.
  * @property draftMessage A draft of a message in the chat; may be null if none.
- * @property clientData Application-specific data associated with the chat. (For example, the chat scroll position or local chat notification settings can be stored here.) Persistent if the message database is used.
+ * @property textCompositionParameters Default parameters for text composition with AI in the chat; may be null if none.
+ * @property clientData Application-specific data associated with the chat, for example, the chat scroll position or local chat notification settings. Persistent if the message database is used.
  */
 public class Chat public constructor(
     public val id: Long,
@@ -115,6 +116,7 @@ public class Chat public constructor(
     public val pendingJoinRequests: ChatJoinRequestsInfo?,
     public val replyMarkupMessageId: Long,
     public val draftMessage: DraftMessage?,
+    public val textCompositionParameters: TextCompositionParameters?,
     public val clientData: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -259,6 +261,9 @@ public class Chat public constructor(
         if (other.draftMessage != draftMessage) {
             return false
         }
+        if (other.textCompositionParameters != textCompositionParameters) {
+            return false
+        }
         return other.clientData == clientData
     }
 
@@ -307,6 +312,7 @@ public class Chat public constructor(
         hashCode = 31 * hashCode + pendingJoinRequests.hashCode()
         hashCode = 31 * hashCode + replyMarkupMessageId.hashCode()
         hashCode = 31 * hashCode + draftMessage.hashCode()
+        hashCode = 31 * hashCode + textCompositionParameters.hashCode()
         hashCode = 31 * hashCode + clientData.hashCode()
         return hashCode
     }
@@ -447,6 +453,9 @@ public class Chat public constructor(
             append(", ")
             append("draftMessage=")
             append(draftMessage)
+            append(", ")
+            append("textCompositionParameters=")
+            append(textCompositionParameters)
             append(", ")
             append("clientData=")
             append(clientData)

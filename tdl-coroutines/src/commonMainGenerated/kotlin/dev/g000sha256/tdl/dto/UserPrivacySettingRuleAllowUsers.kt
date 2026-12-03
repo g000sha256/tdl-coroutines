@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * A rule to allow certain specified users to do something.
  *
- * @property userIds The user identifiers, total number of users in all rules must not exceed 1000.
+ * @property userIds The user identifiers; the total number of users in all rules must not exceed 1000.
  */
 public class UserPrivacySettingRuleAllowUsers public constructor(
     public val userIds: LongArray,

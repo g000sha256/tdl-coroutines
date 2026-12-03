@@ -25,8 +25,8 @@ import kotlin.String
  * A thumbnail to be sent along with a file; must be in JPEG or WEBP format for stickers, and less than 200 KB in size.
  *
  * @property thumbnail Thumbnail file to send. Sending thumbnails by inputFileId or inputFileRemote is currently not supported.
- * @property width Thumbnail width, usually shouldn't exceed 320. Use 0 if unknown.
- * @property height Thumbnail height, usually shouldn't exceed 320. Use 0 if unknown.
+ * @property width Thumbnail width; usually shouldn't exceed 320. Use 0 if unknown.
+ * @property height Thumbnail height; usually shouldn't exceed 320. Use 0 if unknown.
  */
 public class InputThumbnail public constructor(
     public val thumbnail: InputFile,

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,7 +26,7 @@ import kotlin.String
  *
  * @property tag The tag.
  * @property label Label of the tag; 0-12 characters. Always empty if the tag is returned for a Saved Messages topic.
- * @property count Number of times the tag was used; may be 0 if the tag has non-empty label.
+ * @property count Number of times the tag was used; may be 0 if the tag has a non-empty label.
  */
 public class SavedMessagesTag public constructor(
     public val tag: ReactionType,

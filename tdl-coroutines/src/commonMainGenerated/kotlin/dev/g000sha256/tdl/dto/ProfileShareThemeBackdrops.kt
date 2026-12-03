@@ -23,7 +23,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Contains a list of backdrops, which can be used as a background of a theme of the screen for sharing a link to a user or a chat.
+ * Contains a list of backdrops that can be used as a background of a theme of the screen for sharing a link to a user or a chat.
  *
  * @property backdrops The list of backdrops.
  */

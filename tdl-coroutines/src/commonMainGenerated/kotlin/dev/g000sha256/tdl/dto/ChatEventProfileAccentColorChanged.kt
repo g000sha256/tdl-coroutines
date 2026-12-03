@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,9 +25,9 @@ import kotlin.String
 /**
  * The chat's profile accent color or profile background custom emoji were changed.
  *
- * @property oldProfileAccentColorId Previous identifier of chat's profile accent color; -1 if none.
+ * @property oldProfileAccentColorId Previous identifier of the chat's profile accent color; -1 if none.
  * @property oldProfileBackgroundCustomEmojiId Previous identifier of the custom emoji; 0 if none.
- * @property newProfileAccentColorId New identifier of chat's profile accent color; -1 if none.
+ * @property newProfileAccentColorId New identifier of the chat's profile accent color; -1 if none.
  * @property newProfileBackgroundCustomEmojiId New identifier of the custom emoji; 0 if none.
  */
 public class ChatEventProfileAccentColorChanged public constructor(

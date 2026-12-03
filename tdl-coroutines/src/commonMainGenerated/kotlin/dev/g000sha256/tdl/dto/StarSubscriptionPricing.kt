@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * Describes subscription plan paid in Telegram Stars.
  *
- * @property period The number of seconds between consecutive Telegram Star debiting.
+ * @property period The number of seconds between consecutive Telegram Star debits.
  * @property starCount The Telegram Star amount that must be paid for each period.
  */
 public class StarSubscriptionPricing public constructor(

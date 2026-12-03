@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,12 +22,12 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A file download was changed. This update is sent only after file download list is loaded for the first time.
+ * A file download was changed. This update is sent only after the file download list is loaded for the first time.
  *
  * @property fileId File identifier.
  * @property completeDate Point in time (Unix timestamp) when the file downloading was completed; 0 if the file downloading isn't completed.
  * @property isPaused True, if downloading of the file is paused.
- * @property counts New number of being downloaded and recently downloaded files found.
+ * @property counts New number of files being downloaded and recently downloaded files found.
  */
 public class UpdateFileDownload public constructor(
     public val fileId: Int,

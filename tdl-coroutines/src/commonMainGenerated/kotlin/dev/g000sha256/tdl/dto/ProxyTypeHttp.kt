@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,11 +22,11 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A HTTP transparent proxy server.
+ * An HTTP transparent proxy server.
  *
  * @property username Username for logging in; may be empty.
  * @property password Password for logging in; may be empty.
- * @property httpOnly Pass true if the proxy supports only HTTP requests and doesn't support transparent TCP connections via HTTP CONNECT method.
+ * @property httpOnly Pass true if the proxy supports only HTTP requests and doesn't support transparent TCP connections via the HTTP CONNECT method.
  */
 public class ProxyTypeHttp public constructor(
     public val username: String,

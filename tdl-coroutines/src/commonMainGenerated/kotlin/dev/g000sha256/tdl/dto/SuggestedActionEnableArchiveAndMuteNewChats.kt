@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Suggests the user to enable archiveAndMuteNewChatsFromUnknownUsers setting in archiveChatListSettings.
+ * Suggests that the user enable the archiveAndMuteNewChatsFromUnknownUsers setting in archiveChatListSettings.
  */
 public class SuggestedActionEnableArchiveAndMuteNewChats public constructor() : SuggestedAction() {
     override fun equals(other: Any?): Boolean {

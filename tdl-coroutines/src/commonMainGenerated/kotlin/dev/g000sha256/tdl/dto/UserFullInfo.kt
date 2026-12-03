@@ -28,7 +28,7 @@ import kotlin.String
  * @property personalPhoto User profile photo set by the current user for the contact; may be null. If null and user.profilePhoto is null, then the photo is empty; otherwise, it is unknown. If non-null, then it is the same photo as in user.profilePhoto and chat.photo. This photo isn't returned in the list of user photos.
  * @property photo User profile photo; may be null. If null and user.profilePhoto is null, then the photo is empty; otherwise, it is unknown. If non-null and personalPhoto is null, then it is the same photo as in user.profilePhoto and chat.photo.
  * @property publicPhoto User profile photo visible if the main photo is hidden by privacy settings; may be null. If null and user.profilePhoto is null, then the photo is empty; otherwise, it is unknown. If non-null and both photo and personalPhoto are null, then it is the same photo as in user.profilePhoto and chat.photo. This photo isn't returned in the list of user photos.
- * @property communityId Identifier of the community to which chat with the bot was added; for bots only.
+ * @property communityId Identifier of the community to which the chat with the bot was added; for bots only.
  * @property blockList Block list to which the user is added; may be null if none.
  * @property canBeCalled True, if the user can be called.
  * @property supportsVideoCalls True, if a video call can be created with the user.
@@ -37,23 +37,23 @@ import kotlin.String
  * @property hasRestrictedVoiceAndVideoNoteMessages True, if voice and video notes can't be sent or forwarded to the user.
  * @property hasPostedToProfileStories True, if the user has posted to profile stories.
  * @property hasSponsoredMessagesEnabled True, if the user always enabled sponsored messages; known only for the current user.
- * @property needPhoneNumberPrivacyException True, if the current user needs to explicitly allow to share their phone number with the user when the method addContact is used.
- * @property setChatBackground True, if the user set chat background for both chat users and it wasn't reverted yet.
+ * @property needPhoneNumberPrivacyException True, if the current user needs to explicitly allow sharing their phone number with the user when the method addContact is used.
+ * @property setChatBackground True, if the user set the chat background for both chat users and it hasn't been reverted yet.
  * @property usesUnofficialApp True, if the user uses an unofficial application that poses a security risk.
  * @property bio A short user bio; may be null for bots.
  * @property birthdate Birthdate of the user; may be null if unknown.
  * @property personalChatId Identifier of the personal chat of the user; 0 if none.
- * @property giftCount Number of saved to profile gifts for other users or the total number of received gifts for the current user.
- * @property groupInCommonCount Number of group chats where both the other user and the current user are a member; 0 for the current user.
+ * @property giftCount Number of gifts saved to the profile for other users or the total number of received gifts for the current user.
+ * @property groupInCommonCount Number of group chats where both the other user and the current user are members; 0 for the current user.
  * @property incomingPaidMessageStarCount Number of Telegram Stars that must be paid by the user for each sent message to the current user.
  * @property outgoingPaidMessageStarCount Number of Telegram Stars that must be paid by the current user for each sent message to the user.
  * @property giftSettings Settings for gift receiving for the user.
- * @property botVerification Information about verification status of the user provided by a bot; may be null if none or unknown.
+ * @property botVerification Information about the verification status of the user provided by a bot; may be null if none or unknown.
  * @property mainProfileTab The main tab chosen by the user; may be null if not chosen manually.
  * @property firstProfileAudio The first audio file added to the user's profile; may be null if none.
  * @property rating The current rating of the user; may be null if none.
  * @property pendingRating The rating of the user after the next change; may be null if the user isn't the current user or there are no pending rating changes.
- * @property pendingRatingDate Unix timestamp when rating of the user will change to pendingRating; 0 if the user isn't the current user or there are no pending rating changes.
+ * @property pendingRatingDate Unix timestamp when the rating of the user will change to pendingRating; 0 if the user isn't the current user or there are no pending rating changes.
  * @property note Note added to the user's contact; may be null if none.
  * @property tonWalletCard TON wallet card of the user; may be null if none.
  * @property shareTheme Theme of the screen for sharing a link to the user; may be null if the default theme is used.

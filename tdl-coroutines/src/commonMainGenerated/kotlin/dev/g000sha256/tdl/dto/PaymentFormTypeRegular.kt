@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,7 +33,7 @@ import kotlin.String
  * @property savedOrderInfo Saved server-side order information; may be null.
  * @property savedCredentials The list of saved payment credentials.
  * @property canSaveCredentials True, if the user can choose to save credentials.
- * @property needPassword True, if the user will be able to save credentials, if sets up a 2-step verification password.
+ * @property needPassword True, if the user will be able to save credentials if they set up a 2-step verification password.
  */
 public class PaymentFormTypeRegular public constructor(
     public val invoice: Invoice,

@@ -26,13 +26,19 @@ import kotlin.String
  * Describes parameters of a unique gift available for resale.
  *
  * @property starCount Resale price of the gift in Telegram Stars.
- * @property gramCentCount Resale price of the gift in 1/100 of TON Gram.
+ * @property gramCentCount Resale price of the gift in 1/100 of a TON Gram.
+ * @property gramAmount Exact resale price of the gift, in the smallest units of TON Grams; must be passed to getGiftOnChainPurchaseTransaction if upgradedGift.usesOnChainResale is true.
  * @property gramOnly True, if the gift can be bought only using Grams.
+ * @property isFixedOnChain True, if the gift is sold on-chain using a fixed-price sale contract.
+ * @property canBeManaged True, if the sale of the gift is managed by the current user. If upgradedGift.usesOnChainResale is true, then the sale can be canceled using getGiftOnChainDelistingTransaction, and the price can be changed using getGiftOnChainListingTransaction if isFixedOnChain is true. Otherwise, the price can be changed and the sale can be canceled using setGiftResalePrice.
  */
 public class GiftResaleParameters public constructor(
     public val starCount: Long,
     public val gramCentCount: Long,
+    public val gramAmount: Long,
     public val gramOnly: Boolean,
+    public val isFixedOnChain: Boolean,
+    public val canBeManaged: Boolean,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -51,14 +57,26 @@ public class GiftResaleParameters public constructor(
         if (other.gramCentCount != gramCentCount) {
             return false
         }
-        return other.gramOnly == gramOnly
+        if (other.gramAmount != gramAmount) {
+            return false
+        }
+        if (other.gramOnly != gramOnly) {
+            return false
+        }
+        if (other.isFixedOnChain != isFixedOnChain) {
+            return false
+        }
+        return other.canBeManaged == canBeManaged
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + starCount.hashCode()
         hashCode = 31 * hashCode + gramCentCount.hashCode()
+        hashCode = 31 * hashCode + gramAmount.hashCode()
         hashCode = 31 * hashCode + gramOnly.hashCode()
+        hashCode = 31 * hashCode + isFixedOnChain.hashCode()
+        hashCode = 31 * hashCode + canBeManaged.hashCode()
         return hashCode
     }
 
@@ -72,8 +90,17 @@ public class GiftResaleParameters public constructor(
             append("gramCentCount=")
             append(gramCentCount)
             append(", ")
+            append("gramAmount=")
+            append(gramAmount)
+            append(", ")
             append("gramOnly=")
             append(gramOnly)
+            append(", ")
+            append("isFixedOnChain=")
+            append(isFixedOnChain)
+            append(", ")
+            append("canBeManaged=")
+            append(canBeManaged)
             append(")")
         }
     }

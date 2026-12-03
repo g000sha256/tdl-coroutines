@@ -24,11 +24,11 @@ import kotlin.String
 /**
  * Describes an animated or custom representation of an emoji.
  *
- * @property sticker Sticker for the emoji; may be null if yet unknown for a custom emoji. If the sticker is a custom emoji, then it can have arbitrary format.
+ * @property sticker Sticker for the emoji; may be null if yet unknown for a custom emoji. If the sticker is a custom emoji, then it can have an arbitrary format.
  * @property stickerWidth Expected width of the sticker, which can be used if the sticker is null.
  * @property stickerHeight Expected height of the sticker, which can be used if the sticker is null.
- * @property fitzpatrickType Emoji modifier fitzpatrick type; 0-6; 0 if none.
- * @property sound File containing the sound to be played when the sticker is clicked; may be null. The sound is encoded with the Opus codec, and stored inside an OGG container.
+ * @property fitzpatrickType Emoji modifier Fitzpatrick type; 0-6; 0 if none.
+ * @property sound File containing the sound to be played when the sticker is clicked; may be null. The sound is encoded with the Opus codec and stored inside an OGG container.
  * @property isRegularEmoji True, if the emoji is a regular emoji.
  */
 public class AnimatedEmoji public constructor(

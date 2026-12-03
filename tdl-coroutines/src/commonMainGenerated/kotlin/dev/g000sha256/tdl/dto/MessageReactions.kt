@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,7 +27,7 @@ import kotlin.String
  *
  * @property reactions List of added reactions.
  * @property areTags True, if the reactions are tags and Telegram Premium users can filter messages by them.
- * @property paidReactors Information about top users that added the paid reaction.
+ * @property paidReactors Information about top users who added the paid reaction.
  * @property canGetAddedReactions True, if the list of added reactions is available using getMessageAddedReactions.
  */
 public class MessageReactions public constructor(

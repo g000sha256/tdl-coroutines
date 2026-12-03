@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The request must be accepted or rejected if it isn't expired yet.
+ * The request must be accepted or rejected if it hasn't expired yet.
  *
  * @property expirationDate Point in time (Unix timestamp) when the request will expire or has expired.
  */

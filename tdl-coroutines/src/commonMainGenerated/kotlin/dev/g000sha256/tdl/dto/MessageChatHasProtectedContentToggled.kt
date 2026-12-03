@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Chat hasProtectedContent setting was changed or request to change it was rejected.
+ * The chat hasProtectedContent setting was changed or a request to change it was rejected.
  *
  * @property requestMessageId Identifier of the message with the request to change the setting; can be an identifier of a deleted message or 0.
  * @property oldHasProtectedContent Previous value of the setting.

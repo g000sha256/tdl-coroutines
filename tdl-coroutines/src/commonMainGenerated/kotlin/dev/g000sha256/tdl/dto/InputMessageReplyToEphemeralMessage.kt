@@ -22,9 +22,9 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Describes an ephemeral message to be replied; for bots only.
+ * Describes an ephemeral message to be replied to; for bots only.
  *
- * @property ephemeralMessageId The identifier of the ephemeral message to be replied.
+ * @property ephemeralMessageId The identifier of the ephemeral message to be replied to.
  */
 public class InputMessageReplyToEphemeralMessage public constructor(
     public val ephemeralMessageId: Int,

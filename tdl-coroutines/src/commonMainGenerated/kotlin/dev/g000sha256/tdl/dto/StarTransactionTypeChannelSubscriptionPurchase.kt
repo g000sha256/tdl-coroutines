@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,7 +26,7 @@ import kotlin.String
  * The transaction is a purchase of a subscription to a channel chat by the current user; relevant for regular users only.
  *
  * @property chatId Identifier of the channel chat that created the subscription.
- * @property subscriptionPeriod The number of seconds between consecutive Telegram Star debitings.
+ * @property subscriptionPeriod The number of seconds between consecutive Telegram Star debits.
  */
 public class StarTransactionTypeChannelSubscriptionPurchase public constructor(
     public val chatId: Long,

@@ -1,7 +1,7 @@
 # TDL Coroutines
 
 [![Maven Central](https://img.shields.io/maven-central/v/dev.g000sha256/tdl-coroutines?label=Maven%20Central&labelColor=171C35&color=E38E33)](https://central.sonatype.com/artifact/dev.g000sha256/tdl-coroutines)
-[![TDLib](https://img.shields.io/badge/TDLib-v1.8.70-blue?labelColor=000000&color=24A1DE)](https://github.com/tdlib/td/tree/23383aef218a3123f02b744bfa91bde21056a814)
+[![TDLib](https://img.shields.io/badge/TDLib-v1.8.71-blue?labelColor=000000&color=24A1DE)](https://github.com/tdlib/td/tree/f10611ee1f03f91ddae8185483a1ccfd3d664668)
 [![KLibs](https://img.shields.io/static/v1?label=KLibs&labelColor=000000&message=tdl-coroutines&color=E627F8)](https://klibs.io/project/g000sha256/tdl-coroutines)
 
 TDL Coroutines is a Kotlin Multiplatform library that provides a coroutine-based client for the
@@ -57,7 +57,7 @@ val client = TdlClient.create()
 
 ### Subscribe to updates
 
-`TdlClient` provides 201 update flows and the `allUpdates` flow, which emits updates of every type for that client.
+`TdlClient` provides 202 update flows and the `allUpdates` flow, which emits updates of every type for that client.
 
 ```kotlin
 coroutineScope.launch(start = CoroutineStart.UNDISPATCHED) {
@@ -92,7 +92,7 @@ coroutineScope.launch(start = CoroutineStart.UNDISPATCHED) {
 
 ### Send a request
 
-`TdlClient` provides 1099 request methods.
+`TdlClient` provides 1114 request methods.
 
 > [!TIP]
 > Request methods suspend while waiting for a response without blocking the calling thread.

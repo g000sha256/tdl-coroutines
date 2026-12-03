@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * The file contains an error. The error is considered resolved when the file changes.
  *
- * @property fileHash Current hash of the file which has the error.
+ * @property fileHash Current hash of the file that has the error.
  */
 public class InputPassportElementErrorSourceFile public constructor(
     public val fileHash: ByteArray,

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property messages List of found public posts.
  * @property nextOffset The offset for the next request. If empty, then there are no more results.
  * @property searchLimits Updated public post search limits after the query; repeated requests with the same query will be free; may be null if they didn't change.
- * @property areLimitsExceeded True, if the query has failed because search limits are exceeded. In this case searchLimits.dailyFreeQueryCount will be equal to 0.
+ * @property areLimitsExceeded True, if the query has failed because search limits are exceeded. In this case, searchLimits.dailyFreeQueryCount will be equal to 0.
  */
 public class FoundPublicPosts public constructor(
     public val messages: Array<Message>,

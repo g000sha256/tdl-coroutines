@@ -23,22 +23,22 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Contains information about value of an upgraded gift.
+ * Contains information about the value of an upgraded gift.
  *
  * @property currency ISO 4217 currency code of the currency in which the prices are represented.
- * @property value Estimated value of the gift; in the smallest units of the currency.
- * @property isValueAverage True, if the value is calculated as average value of similar sold gifts. Otherwise, it is based on the sale price of the gift.
+ * @property value Estimated value of the gift, in the smallest units of the currency.
+ * @property isValueAverage True, if the value is calculated as the average value of similar sold gifts. Otherwise, it is based on the sale price of the gift.
  * @property initialSaleDate Point in time (Unix timestamp) when the corresponding regular gift was originally purchased.
  * @property initialSaleStarCount The Telegram Star amount that was paid for the gift.
- * @property initialSalePrice Initial price of the gift; in the smallest units of the currency.
- * @property lastSaleDate Point in time (Unix timestamp) when the upgraded gift was purchased last time; 0 if never.
- * @property lastSalePrice Last purchase price of the gift; in the smallest units of the currency; 0 if the gift has never been resold.
+ * @property initialSalePrice Initial price of the gift, in the smallest units of the currency.
+ * @property lastSaleDate Point in time (Unix timestamp) when the upgraded gift was last purchased; 0 if never.
+ * @property lastSalePrice Last purchase price of the gift, in the smallest units of the currency; 0 if the gift has never been resold.
  * @property isLastSaleOnFragment True, if the last sale was completed on Fragment.
- * @property minimumPrice The current minimum price of gifts upgraded from the same gift; in the smallest units of the currency; 0 if there are no such gifts.
- * @property averageSalePrice The average sale price in the last month of gifts upgraded from the same gift; in the smallest units of the currency; 0 if there were no such sales.
+ * @property minPrice The current minimum price of gifts upgraded from the same gift, in the smallest units of the currency; 0 if there are no such gifts.
+ * @property averageSalePrice The average sale price in the last month of gifts upgraded from the same gift, in the smallest units of the currency; 0 if there were no such sales.
  * @property telegramListedGiftCount Number of gifts upgraded from the same gift being resold on Telegram.
  * @property fragmentListedGiftCount Number of gifts upgraded from the same gift being resold on Fragment.
- * @property fragmentUrl The HTTPS link to the Fragment for the gift; may be empty if there are no such gifts being sold on Fragment.
+ * @property fragmentUrl The HTTPS link to Fragment for the gift; may be empty if there are no such gifts being sold on Fragment.
  */
 public class UpgradedGiftValueInfo public constructor(
     public val currency: String,
@@ -50,7 +50,7 @@ public class UpgradedGiftValueInfo public constructor(
     public val lastSaleDate: Int,
     public val lastSalePrice: Long,
     public val isLastSaleOnFragment: Boolean,
-    public val minimumPrice: Long,
+    public val minPrice: Long,
     public val averageSalePrice: Long,
     public val telegramListedGiftCount: Int,
     public val fragmentListedGiftCount: Int,
@@ -94,7 +94,7 @@ public class UpgradedGiftValueInfo public constructor(
         if (other.isLastSaleOnFragment != isLastSaleOnFragment) {
             return false
         }
-        if (other.minimumPrice != minimumPrice) {
+        if (other.minPrice != minPrice) {
             return false
         }
         if (other.averageSalePrice != averageSalePrice) {
@@ -120,7 +120,7 @@ public class UpgradedGiftValueInfo public constructor(
         hashCode = 31 * hashCode + lastSaleDate.hashCode()
         hashCode = 31 * hashCode + lastSalePrice.hashCode()
         hashCode = 31 * hashCode + isLastSaleOnFragment.hashCode()
-        hashCode = 31 * hashCode + minimumPrice.hashCode()
+        hashCode = 31 * hashCode + minPrice.hashCode()
         hashCode = 31 * hashCode + averageSalePrice.hashCode()
         hashCode = 31 * hashCode + telegramListedGiftCount.hashCode()
         hashCode = 31 * hashCode + fragmentListedGiftCount.hashCode()
@@ -159,8 +159,8 @@ public class UpgradedGiftValueInfo public constructor(
             append("isLastSaleOnFragment=")
             append(isLastSaleOnFragment)
             append(", ")
-            append("minimumPrice=")
-            append(minimumPrice)
+            append("minPrice=")
+            append(minPrice)
             append(", ")
             append("averageSalePrice=")
             append(averageSalePrice)

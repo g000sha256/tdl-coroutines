@@ -27,13 +27,13 @@ import kotlin.String
  *
  * @property id Unique identifier of the option in the poll; may be empty if yet unassigned.
  * @property text Option text; 1-100 characters; may contain only custom emoji entities.
- * @property media Option media; may be null if none. If present, currently, can be only of the types pollMediaAnimation, pollMediaLink, pollMediaLocation, pollMediaPhoto, pollMediaSticker, pollMediaVenue, or pollMediaVideo.
- * @property voterCount Number of voters for this option, available only for closed or voted polls, or if the current user is the creator of the poll.
+ * @property media Option media; may be null if none. If present, currently, can only be of the types pollMediaAnimation, pollMediaLink, pollMediaLocation, pollMediaPhoto, pollMediaSticker, pollMediaVenue, or pollMediaVideo.
+ * @property voterCount Number of voters for this option; available only for closed or voted polls, or if the current user is the creator of the poll.
  * @property votePercentage The percentage of votes for this option; 0-100.
  * @property recentVoterIds Identifiers of recent voters for the option, if the poll is non-anonymous and poll results are available.
  * @property isChosen True, if the option was chosen by the user.
  * @property isBeingChosen True, if the option is being chosen by a pending setPollAnswer request.
- * @property author Identifier of the user or chat who added the option; may be null if the option existed from creation of the poll.
+ * @property author Identifier of the user or chat that added the option; may be null if the option existed from creation of the poll.
  * @property additionDate Point in time (Unix timestamp) when the option was added; 0 if the option existed from creation of the poll.
  */
 public class PollOption public constructor(

@@ -28,10 +28,10 @@ import kotlin.String
  * Describes state of the stake dice.
  *
  * @property stateHash Hash of the state to use for sending the next dice; may be empty if the stake dice can't be sent by the current user.
- * @property stakeGramAmount The amount of TON Grams staked in the previous roll; in the smallest units of the currency.
- * @property suggestedStakeGramAmounts The amounts of Grams that are suggested to be staked; in the smallest units of the currency.
+ * @property stakeGramAmount The amount of TON Grams staked in the previous roll, in the smallest units of the currency.
+ * @property suggestedStakeGramAmounts The amounts of Grams that are suggested to be staked, in the smallest units of the currency.
  * @property currentStreak The number of rolled sixes towards the streak; 0-2.
- * @property prizePerMille The number of Grams received by the user for each 1000 Grams staked if the dice outcome is 1-6 correspondingly; may be empty if the stake dice can't be sent by the current user.
+ * @property prizePerMille The number of Grams received by the user for each 1000 Grams staked if the dice outcome is 1-6 respectively; may be empty if the stake dice can't be sent by the current user.
  * @property streakPrizePerMille The number of Grams received by the user for each 1000 Grams staked if the dice outcome is 6 three times in a row with the same stake.
  */
 public class StakeDiceState public constructor(

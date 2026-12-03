@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * Describes a group of video synchronization source identifiers.
  *
- * @property semantics The semantics of sources, one of &quot;SIM&quot; or &quot;FID&quot;.
+ * @property semantics The semantics of sources; one of &quot;SIM&quot; or &quot;FID&quot;.
  * @property sourceIds The list of synchronization source identifiers.
  */
 public class GroupCallVideoSourceGroup public constructor(

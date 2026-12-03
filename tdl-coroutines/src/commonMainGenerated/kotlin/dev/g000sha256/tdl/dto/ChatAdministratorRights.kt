@@ -24,7 +24,7 @@ import kotlin.String
 /**
  * Describes rights of the administrator.
  *
- * @property canManageChat True, if the administrator can access the chat event log, get boost list, see hidden supergroup and channel members, report supergroup spam messages, ignore slow mode, and send messages to the chat without paying Telegram Stars. Implied by any other privilege; applicable to supergroups and channels only.
+ * @property canManageChat True, if the administrator can access the chat event log, get the boost list, see hidden supergroup and channel members, report supergroup spam messages, ignore slow mode, and send messages to the chat without paying Telegram Stars. Implied by any other privilege; applicable to supergroups and channels only.
  * @property canChangeInfo True, if the administrator can change the chat title, photo, and other settings.
  * @property canPostMessages True, if the administrator can create channel posts, approve suggested channel posts, or view channel statistics; applicable to channels only.
  * @property canEditMessages True, if the administrator can edit messages of other users and pin messages; applicable to channels only.
@@ -33,12 +33,12 @@ import kotlin.String
  * @property canRestrictMembers True, if the administrator can restrict, ban, or unban chat members or view supergroup statistics.
  * @property canPinMessages True, if the administrator can pin messages; applicable to basic groups and supergroups only.
  * @property canManageTopics True, if the administrator can create, rename, close, reopen, hide, and unhide forum topics; applicable to forum supergroups only.
- * @property canPromoteMembers True, if the administrator can add new administrators with a subset of their own privileges or demote administrators that were directly or indirectly promoted by them; applicable to supergroups and channels only.
+ * @property canPromoteMembers True, if the administrator can add new administrators with a subset of their own privileges or demote administrators who were directly or indirectly promoted by them; applicable to supergroups and channels only.
  * @property canManageVideoChats True, if the administrator can manage video chats.
  * @property canPostStories True, if the administrator can create new chat stories, or edit and delete posted stories; applicable to supergroups and channels only.
- * @property canEditStories True, if the administrator can edit stories posted by other users, post stories to the chat page, pin chat stories, and access story archive; applicable to supergroups and channels only.
+ * @property canEditStories True, if the administrator can edit stories posted by other users, post stories to the chat page, pin chat stories, and access the story archive; applicable to supergroups and channels only.
  * @property canDeleteStories True, if the administrator can delete stories posted by other users; applicable to supergroups and channels only.
- * @property canManageDirectMessages True, if the administrator can answer to channel direct messages; applicable to channels only.
+ * @property canManageDirectMessages True, if the administrator can answer channel direct messages; applicable to channels only.
  * @property canManageTags True, if the administrator can change tags of other users; applicable to basic groups and supergroups only.
  * @property canSendWelcomeMessages True, if the administrator can manage and send welcome messages.
  * @property isAnonymous True, if the administrator isn't shown in the chat member list and sends messages anonymously; applicable to supergroups only.

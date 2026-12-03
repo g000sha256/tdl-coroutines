@@ -25,7 +25,7 @@ import kotlin.String
  * A dice message.
  *
  * @property emoji Emoji on which the dice throw animation is based.
- * @property clearDraft Pass true to delete message draft in the chat.
+ * @property clearDraft Pass true to delete the message draft in the chat.
  */
 public class InputMessageDice public constructor(
     public val emoji: String,

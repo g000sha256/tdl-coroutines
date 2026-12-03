@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Operation was successfully completed.
+ * The operation was successfully completed.
  *
  * @property receivedGiftId Unique identifier of the received gift; only for the gifts sent to the current user.
  */

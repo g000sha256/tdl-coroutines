@@ -27,8 +27,8 @@ import kotlin.String
  *
  * @property gifterUserId The identifier of a user who gifted Grams; 0 if the gift was anonymous or is outgoing.
  * @property receiverUserId The identifier of a user who received Grams; 0 if the gift is incoming.
- * @property gramAmount The received Gram amount, in the smallest units of the cryptocurrency.
- * @property transactionId Identifier of the transaction for Gram credit; for receiver only.
+ * @property gramAmount The received amount, in the smallest units of TON Grams.
+ * @property transactionId Identifier of the transaction for Gram credit; for the receiver only.
  * @property sticker A sticker to be shown in the message; may be null if unknown.
  */
 public class MessageGiftedGrams public constructor(

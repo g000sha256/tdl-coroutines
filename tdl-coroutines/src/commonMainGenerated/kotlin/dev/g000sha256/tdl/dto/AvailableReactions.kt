@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,7 +30,7 @@ import kotlin.String
  * @property popularReactions List of popular reactions.
  * @property allowCustomEmoji True, if any custom emoji reaction can be added by Telegram Premium subscribers.
  * @property areTags True, if the reactions will be tags and the message can be found by them.
- * @property unavailabilityReason The reason why the current user can't add reactions to the message, despite some other users can; may be null if none.
+ * @property unavailabilityReason The reason why the current user can't add reactions to the message, even though some other users can; may be null if none.
  */
 public class AvailableReactions public constructor(
     public val topReactions: Array<AvailableReaction>,

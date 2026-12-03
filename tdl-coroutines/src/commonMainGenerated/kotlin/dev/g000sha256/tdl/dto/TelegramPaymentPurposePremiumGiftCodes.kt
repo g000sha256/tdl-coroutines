@@ -26,7 +26,7 @@ import kotlin.String
 /**
  * The user boosting a chat by creating Telegram Premium gift codes for other users.
  *
- * @property boostedChatId Identifier of the supergroup or channel chat, which will be automatically boosted by the users for duration of the Premium subscription and which is administered by the user.
+ * @property boostedChatId Identifier of the supergroup or channel chat that will be automatically boosted by the users for the duration of the Premium subscription and that is administered by the user.
  * @property currency ISO 4217 currency code of the payment currency.
  * @property amount Paid amount, in the smallest units of the currency.
  * @property userIds Identifiers of the users who can activate the gift codes.

@@ -26,7 +26,7 @@ import kotlin.String
 /**
  * Represents a list of TON Gram transactions.
  *
- * @property gramAmount The total amount of owned TON Grams, in the smallest units of the cryptocurrency.
+ * @property gramAmount The total owned amount, in the smallest units of TON Grams.
  * @property transactions List of transactions.
  * @property nextOffset The offset for the next request. If empty, then there are no more results.
  */

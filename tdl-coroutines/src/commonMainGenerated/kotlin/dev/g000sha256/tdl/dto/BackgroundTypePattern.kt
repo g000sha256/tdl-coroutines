@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,7 +27,7 @@ import kotlin.String
  * @property fill Fill of the background.
  * @property intensity Intensity of the pattern when it is shown above the filled background; 0-100.
  * @property isInverted True, if the background fill must be applied only to the pattern itself. All other pixels are black in this case. For dark themes only.
- * @property isMoving True, if the background needs to be slightly moved when device is tilted.
+ * @property isMoving True, if the background needs to be slightly moved when the device is tilted.
  */
 public class BackgroundTypePattern public constructor(
     public val fill: BackgroundFill,

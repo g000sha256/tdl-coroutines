@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,8 +25,8 @@ import kotlin.String
 /**
  * The auto-delete or self-destruct timer for messages in the chat has been changed.
  *
- * @property messageAutoDeleteTime New value auto-delete or self-destruct time, in seconds; 0 if disabled.
- * @property fromUserId If not 0, a user identifier, which default setting was automatically applied.
+ * @property messageAutoDeleteTime New value of the auto-delete or self-destruct time, in seconds; 0 if disabled.
+ * @property fromUserId If not 0, the identifier of the user whose default setting was automatically applied.
  */
 public class MessageChatSetMessageAutoDeleteTime public constructor(
     public val messageAutoDeleteTime: Int,

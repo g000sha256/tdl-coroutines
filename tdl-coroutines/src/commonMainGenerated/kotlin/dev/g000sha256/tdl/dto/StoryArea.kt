@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Describes a clickable rectangle area on a story media.
+ * Describes a clickable rectangular area on story media.
  *
  * @property position Position of the area.
  * @property type Type of the area.

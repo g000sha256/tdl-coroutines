@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The post was refunded, because it was deleted by channel administrators in less than getOption(&quot;suggested&#95;post&#95;lifetime&#95;min&quot;) seconds.
+ * The post was refunded because it was deleted by channel administrators in less than getOption(&quot;suggested&#95;post&#95;lifetime&#95;min&quot;) seconds.
  */
 public class SuggestedPostRefundReasonPostDeleted public constructor() : SuggestedPostRefundReason() {
     override fun equals(other: Any?): Boolean {
