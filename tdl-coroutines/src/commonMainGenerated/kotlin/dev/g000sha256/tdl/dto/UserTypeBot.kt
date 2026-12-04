@@ -33,12 +33,12 @@ import kotlin.String
  * @property allowsUsersToCreateTopics True, if users can create and delete topics in the chat with the bot.
  * @property canManageBots True, if the bot can manage other bots.
  * @property isInline True, if the bot supports inline queries.
- * @property inlineQueryPlaceholder Placeholder for inline queries (displayed on the application input field).
+ * @property inlineQueryPlaceholder Placeholder for inline queries (displayed in the application input field).
  * @property supportsGuestQueries True, if the bot can be queried by username from any non-secret chat.
  * @property isGuard True, if the bot can be set as a guard bot in supergroup chats.
  * @property needLocation True, if the location of the user is expected to be sent with every inline query to this bot.
  * @property canConnectToBusiness True, if the bot supports connection to user accounts for chat automation.
- * @property canBeAddedToAttachmentMenu True, if the bot can be added to attachment or side menu.
+ * @property canBeAddedToAttachmentMenu True, if the bot can be added to the attachment or side menu.
  * @property activeUserCount The number of recently active users of the bot.
  */
 public class UserTypeBot public constructor(

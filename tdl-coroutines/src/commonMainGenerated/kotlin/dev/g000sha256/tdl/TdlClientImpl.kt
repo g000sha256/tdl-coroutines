@@ -53,6 +53,7 @@ import dev.g000sha256.tdl.dto.BotMediaPreview
 import dev.g000sha256.tdl.dto.BotMediaPreviewInfo
 import dev.g000sha256.tdl.dto.BotMediaPreviews
 import dev.g000sha256.tdl.dto.BotMenuButton
+import dev.g000sha256.tdl.dto.BotSetting
 import dev.g000sha256.tdl.dto.BusinessAwayMessageSettings
 import dev.g000sha256.tdl.dto.BusinessChatLink
 import dev.g000sha256.tdl.dto.BusinessChatLinkInfo
@@ -113,6 +114,7 @@ import dev.g000sha256.tdl.dto.ChatMember
 import dev.g000sha256.tdl.dto.ChatMemberStatus
 import dev.g000sha256.tdl.dto.ChatMembers
 import dev.g000sha256.tdl.dto.ChatMembersFilter
+import dev.g000sha256.tdl.dto.ChatMessageCounts
 import dev.g000sha256.tdl.dto.ChatMessageSenders
 import dev.g000sha256.tdl.dto.ChatNotificationSettings
 import dev.g000sha256.tdl.dto.ChatPermissions
@@ -188,6 +190,8 @@ import dev.g000sha256.tdl.dto.GiftChatThemes
 import dev.g000sha256.tdl.dto.GiftCollection
 import dev.g000sha256.tdl.dto.GiftCollections
 import dev.g000sha256.tdl.dto.GiftForResaleOrder
+import dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferTransaction
+import dev.g000sha256.tdl.dto.GiftOnChainSaleTransaction
 import dev.g000sha256.tdl.dto.GiftResalePrice
 import dev.g000sha256.tdl.dto.GiftResaleResult
 import dev.g000sha256.tdl.dto.GiftSettings
@@ -365,6 +369,7 @@ import dev.g000sha256.tdl.dto.Session
 import dev.g000sha256.tdl.dto.Sessions
 import dev.g000sha256.tdl.dto.ShippingOption
 import dev.g000sha256.tdl.dto.SpeechRecognitionLanguages
+import dev.g000sha256.tdl.dto.SpeechRecognitionModels
 import dev.g000sha256.tdl.dto.SponsoredChats
 import dev.g000sha256.tdl.dto.SponsoredMessages
 import dev.g000sha256.tdl.dto.StakeDiceState
@@ -412,6 +417,7 @@ import dev.g000sha256.tdl.dto.TestVectorIntObject
 import dev.g000sha256.tdl.dto.TestVectorString
 import dev.g000sha256.tdl.dto.TestVectorStringObject
 import dev.g000sha256.tdl.dto.Text
+import dev.g000sha256.tdl.dto.TextCompositionParameters
 import dev.g000sha256.tdl.dto.TextCompositionStyle
 import dev.g000sha256.tdl.dto.TextCompositionStyleExample
 import dev.g000sha256.tdl.dto.TextEntities
@@ -496,6 +502,7 @@ import dev.g000sha256.tdl.dto.UpdateChatReadOutbox
 import dev.g000sha256.tdl.dto.UpdateChatRemovedFromList
 import dev.g000sha256.tdl.dto.UpdateChatReplyMarkup
 import dev.g000sha256.tdl.dto.UpdateChatRevenueAmount
+import dev.g000sha256.tdl.dto.UpdateChatTextCompositionParameters
 import dev.g000sha256.tdl.dto.UpdateChatTheme
 import dev.g000sha256.tdl.dto.UpdateChatTitle
 import dev.g000sha256.tdl.dto.UpdateChatUnreadMentionCount
@@ -671,6 +678,7 @@ import dev.g000sha256.tdl.dto.WidgetPublicData
 import dev.g000sha256.tdl.dto.WidgetQueryAnswer
 import dev.g000sha256.tdl.dto.WidgetQueryType
 import dev.g000sha256.tdl.function.AcceptCall
+import dev.g000sha256.tdl.function.AcceptGiftOnChainPurchaseOffer
 import dev.g000sha256.tdl.function.AcceptOauthRequest
 import dev.g000sha256.tdl.function.AcceptTermsOfService
 import dev.g000sha256.tdl.function.ActivateStoryStealthMode
@@ -738,6 +746,7 @@ import dev.g000sha256.tdl.function.CanSendGift
 import dev.g000sha256.tdl.function.CanSendMessageToUser
 import dev.g000sha256.tdl.function.CanTransferOwnership
 import dev.g000sha256.tdl.function.CancelDownloadFile
+import dev.g000sha256.tdl.function.CancelGiftOnChainPurchaseOffer
 import dev.g000sha256.tdl.function.CancelPasswordReset
 import dev.g000sha256.tdl.function.CancelPreliminaryUploadFile
 import dev.g000sha256.tdl.function.CancelRecoveryEmailAddressVerification
@@ -825,6 +834,7 @@ import dev.g000sha256.tdl.function.CreateTextCompositionStyle
 import dev.g000sha256.tdl.function.CreateTonConnectSession
 import dev.g000sha256.tdl.function.CreateUserTonWallet
 import dev.g000sha256.tdl.function.CreateVideoChat
+import dev.g000sha256.tdl.function.DeclineGiftOnChainPurchaseOffer
 import dev.g000sha256.tdl.function.DeclineGroupCallInvitation
 import dev.g000sha256.tdl.function.DeclineOauthRequest
 import dev.g000sha256.tdl.function.DeclineSuggestedPost
@@ -1015,6 +1025,7 @@ import dev.g000sha256.tdl.function.GetChatMember
 import dev.g000sha256.tdl.function.GetChatMessageByDate
 import dev.g000sha256.tdl.function.GetChatMessageCalendar
 import dev.g000sha256.tdl.function.GetChatMessageCount
+import dev.g000sha256.tdl.function.GetChatMessageCounts
 import dev.g000sha256.tdl.function.GetChatMessagePosition
 import dev.g000sha256.tdl.function.GetChatNotificationSettingsExceptions
 import dev.g000sha256.tdl.function.GetChatOwnerAfterLeaving
@@ -1081,6 +1092,7 @@ import dev.g000sha256.tdl.function.GetForumTopic
 import dev.g000sha256.tdl.function.GetForumTopicDefaultIcons
 import dev.g000sha256.tdl.function.GetForumTopicHistory
 import dev.g000sha256.tdl.function.GetForumTopicLink
+import dev.g000sha256.tdl.function.GetForumTopicPopularIcons
 import dev.g000sha256.tdl.function.GetForumTopics
 import dev.g000sha256.tdl.function.GetFullRichMessage
 import dev.g000sha256.tdl.function.GetGameHighScores
@@ -1088,6 +1100,10 @@ import dev.g000sha256.tdl.function.GetGiftAuctionAcquiredGifts
 import dev.g000sha256.tdl.function.GetGiftAuctionState
 import dev.g000sha256.tdl.function.GetGiftChatThemes
 import dev.g000sha256.tdl.function.GetGiftCollections
+import dev.g000sha256.tdl.function.GetGiftMintingUrl
+import dev.g000sha256.tdl.function.GetGiftOnChainDelistingTransaction
+import dev.g000sha256.tdl.function.GetGiftOnChainListingTransaction
+import dev.g000sha256.tdl.function.GetGiftOnChainPurchaseTransaction
 import dev.g000sha256.tdl.function.GetGiftUpgradePreview
 import dev.g000sha256.tdl.function.GetGiftsForCrafting
 import dev.g000sha256.tdl.function.GetGiveawayInfo
@@ -1221,6 +1237,7 @@ import dev.g000sha256.tdl.function.GetSearchSponsoredChats
 import dev.g000sha256.tdl.function.GetSearchedForTags
 import dev.g000sha256.tdl.function.GetSecretChat
 import dev.g000sha256.tdl.function.GetSpeechRecognitionLanguages
+import dev.g000sha256.tdl.function.GetSpeechRecognitionModels
 import dev.g000sha256.tdl.function.GetStakeDiceState
 import dev.g000sha256.tdl.function.GetStarAdAccountUrl
 import dev.g000sha256.tdl.function.GetStarGiftPaymentOptions
@@ -1284,7 +1301,6 @@ import dev.g000sha256.tdl.function.GetUpgradedGiftDepositInfo
 import dev.g000sha256.tdl.function.GetUpgradedGiftEmojiStatuses
 import dev.g000sha256.tdl.function.GetUpgradedGiftValueInfo
 import dev.g000sha256.tdl.function.GetUpgradedGiftVariants
-import dev.g000sha256.tdl.function.GetUpgradedGiftWithdrawalUrl
 import dev.g000sha256.tdl.function.GetUpgradedGiftsPromotionalAnimation
 import dev.g000sha256.tdl.function.GetUser
 import dev.g000sha256.tdl.function.GetUserChatBoosts
@@ -1312,6 +1328,7 @@ import dev.g000sha256.tdl.function.ImportContacts
 import dev.g000sha256.tdl.function.ImportMessages
 import dev.g000sha256.tdl.function.IncreaseGiftAuctionBid
 import dev.g000sha256.tdl.function.InviteGroupCallParticipant
+import dev.g000sha256.tdl.function.InviteUsersToBot
 import dev.g000sha256.tdl.function.InviteVideoChatParticipants
 import dev.g000sha256.tdl.function.IsLoginEmailAddressRequired
 import dev.g000sha256.tdl.function.IsProfileAudio
@@ -1336,6 +1353,7 @@ import dev.g000sha256.tdl.function.LoadTonWalletGaslessTransfersInfo
 import dev.g000sha256.tdl.function.LoadTonWalletState
 import dev.g000sha256.tdl.function.LogOut
 import dev.g000sha256.tdl.function.MarkChecklistTasksAsDone
+import dev.g000sha256.tdl.function.MintGift
 import dev.g000sha256.tdl.function.OpenBotSimilarBot
 import dev.g000sha256.tdl.function.OpenChat
 import dev.g000sha256.tdl.function.OpenChatSimilarChat
@@ -1509,6 +1527,7 @@ import dev.g000sha256.tdl.function.SendCustomRequest
 import dev.g000sha256.tdl.function.SendEmailAddressVerificationCode
 import dev.g000sha256.tdl.function.SendEphemeralMessage
 import dev.g000sha256.tdl.function.SendGift
+import dev.g000sha256.tdl.function.SendGiftOnChainPurchaseOffer
 import dev.g000sha256.tdl.function.SendGiftPurchaseOffer
 import dev.g000sha256.tdl.function.SendGroupCallMessage
 import dev.g000sha256.tdl.function.SendInlineQueryResultMessage
@@ -1525,6 +1544,7 @@ import dev.g000sha256.tdl.function.SendRichMessageDraft
 import dev.g000sha256.tdl.function.SendTextMessageDraft
 import dev.g000sha256.tdl.function.SendTonCenterApiRequest
 import dev.g000sha256.tdl.function.SendTonConnectSessionConnectResult
+import dev.g000sha256.tdl.function.SendTonWalletTransaction
 import dev.g000sha256.tdl.function.SendTonWalletTransfer
 import dev.g000sha256.tdl.function.SendWebAppCustomRequest
 import dev.g000sha256.tdl.function.SendWebAppData
@@ -1544,6 +1564,7 @@ import dev.g000sha256.tdl.function.SetBotInfoDescription
 import dev.g000sha256.tdl.function.SetBotInfoShortDescription
 import dev.g000sha256.tdl.function.SetBotName
 import dev.g000sha256.tdl.function.SetBotProfilePhoto
+import dev.g000sha256.tdl.function.SetBotSettings
 import dev.g000sha256.tdl.function.SetBotUpdatesStatus
 import dev.g000sha256.tdl.function.SetBusinessAccountBio
 import dev.g000sha256.tdl.function.SetBusinessAccountGiftSettings
@@ -1580,6 +1601,7 @@ import dev.g000sha256.tdl.function.SetChatPhoto
 import dev.g000sha256.tdl.function.SetChatPinnedStories
 import dev.g000sha256.tdl.function.SetChatProfileAccentColor
 import dev.g000sha256.tdl.function.SetChatSlowModeDelay
+import dev.g000sha256.tdl.function.SetChatTextCompositionParameters
 import dev.g000sha256.tdl.function.SetChatTheme
 import dev.g000sha256.tdl.function.SetChatTitle
 import dev.g000sha256.tdl.function.SetCloseFriends
@@ -1767,7 +1789,7 @@ import dev.g000sha256.tdl.function.ViewPremiumFeature
 import dev.g000sha256.tdl.function.ViewSponsoredChat
 import dev.g000sha256.tdl.function.ViewTrendingStickerSets
 import dev.g000sha256.tdl.function.ViewVideoMessageAdvertisement
-import dev.g000sha256.tdl.function.WithdrawUpgradedGift
+import dev.g000sha256.tdl.function.WithdrawGrams
 import dev.g000sha256.tdl.function.WriteGeneratedFilePart
 import kotlin.Array
 import kotlin.Boolean
@@ -1884,6 +1906,9 @@ internal class TdlClientImpl internal constructor(
         get() = repository.updates.filterIsInstance()
 
     override val chatDraftMessageUpdates: Flow<UpdateChatDraftMessage>
+        get() = repository.updates.filterIsInstance()
+
+    override val chatTextCompositionParametersUpdates: Flow<UpdateChatTextCompositionParameters>
         get() = repository.updates.filterIsInstance()
 
     override val chatEmojiStatusUpdates: Flow<UpdateChatEmojiStatus>
@@ -2397,6 +2422,13 @@ internal class TdlClientImpl internal constructor(
         val function = AcceptCall(
             callId = callId,
             protocol = protocol,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun acceptGiftOnChainPurchaseOffer(messageId: Long): TdlResult<GiftOnChainPurchaseOfferTransaction> {
+        val function = AcceptGiftOnChainPurchaseOffer(
+            messageId = messageId,
         )
         return repository.send(function = function)
     }
@@ -3088,6 +3120,13 @@ internal class TdlClientImpl internal constructor(
         val function = CancelDownloadFile(
             fileId = fileId,
             onlyIfPending = onlyIfPending,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun cancelGiftOnChainPurchaseOffer(messageId: Long): TdlResult<GiftOnChainPurchaseOfferTransaction> {
+        val function = CancelGiftOnChainPurchaseOffer(
+            messageId = messageId,
         )
         return repository.send(function = function)
     }
@@ -3894,6 +3933,13 @@ internal class TdlClientImpl internal constructor(
             title = title,
             startDate = startDate,
             isRtmpStream = isRtmpStream,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun declineGiftOnChainPurchaseOffer(messageId: Long): TdlResult<Ok> {
+        val function = DeclineGiftOnChainPurchaseOffer(
+            messageId = messageId,
         )
         return repository.send(function = function)
     }
@@ -5782,6 +5828,21 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
+    override suspend fun getChatMessageCounts(
+        chatId: Long,
+        topicId: MessageTopic?,
+        filters: Array<SearchMessagesFilter>,
+        returnLocal: Boolean,
+    ): TdlResult<ChatMessageCounts> {
+        val function = GetChatMessageCounts(
+            chatId = chatId,
+            topicId = topicId,
+            filters = filters,
+            returnLocal = returnLocal,
+        )
+        return repository.send(function = function)
+    }
+
     override suspend fun getChatMessagePosition(
         chatId: Long,
         topicId: MessageTopic?,
@@ -6301,9 +6362,19 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
+    override suspend fun getForumTopicPopularIcons(chatId: Long): TdlResult<Stickers> {
+        val function = GetForumTopicPopularIcons(
+            chatId = chatId,
+        )
+        return repository.send(function = function)
+    }
+
     override suspend fun getForumTopics(
         chatId: Long,
         query: String,
+        iconCustomEmojiId: Long,
+        excludeOpen: Boolean,
+        excludeClosed: Boolean,
         offsetDate: Int,
         offsetMessageId: Long,
         offsetForumTopicId: Int,
@@ -6312,6 +6383,9 @@ internal class TdlClientImpl internal constructor(
         val function = GetForumTopics(
             chatId = chatId,
             query = query,
+            iconCustomEmojiId = iconCustomEmojiId,
+            excludeOpen = excludeOpen,
+            excludeClosed = excludeClosed,
             offsetDate = offsetDate,
             offsetMessageId = offsetMessageId,
             offsetForumTopicId = offsetForumTopicId,
@@ -6366,6 +6440,45 @@ internal class TdlClientImpl internal constructor(
     override suspend fun getGiftCollections(ownerId: MessageSender): TdlResult<GiftCollections> {
         val function = GetGiftCollections(
             ownerId = ownerId,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun getGiftMintingUrl(receivedGiftId: String): TdlResult<HttpUrl> {
+        val function = GetGiftMintingUrl(
+            receivedGiftId = receivedGiftId,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun getGiftOnChainDelistingTransaction(giftName: String): TdlResult<GiftOnChainSaleTransaction> {
+        val function = GetGiftOnChainDelistingTransaction(
+            giftName = giftName,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun getGiftOnChainListingTransaction(giftName: String, gramAmount: Long): TdlResult<GiftOnChainSaleTransaction> {
+        val function = GetGiftOnChainListingTransaction(
+            giftName = giftName,
+            gramAmount = gramAmount,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun getGiftOnChainPurchaseTransaction(
+        giftName: String,
+        ownerId: MessageSender,
+        gramAmount: Long,
+        text: FormattedText,
+        isPrivate: Boolean,
+    ): TdlResult<GiftOnChainSaleTransaction> {
+        val function = GetGiftOnChainPurchaseTransaction(
+            giftName = giftName,
+            ownerId = ownerId,
+            gramAmount = gramAmount,
+            text = text,
+            isPrivate = isPrivate,
         )
         return repository.send(function = function)
     }
@@ -7508,6 +7621,13 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
+    override suspend fun getSpeechRecognitionModels(version: Int): TdlResult<SpeechRecognitionModels> {
+        val function = GetSpeechRecognitionModels(
+            version = version,
+        )
+        return repository.send(function = function)
+    }
+
     override suspend fun getStakeDiceState(): TdlResult<StakeDiceState> {
         val function = GetStakeDiceState()
         return repository.send(function = function)
@@ -8039,13 +8159,6 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun getUpgradedGiftWithdrawalUrl(receivedGiftId: String): TdlResult<HttpUrl> {
-        val function = GetUpgradedGiftWithdrawalUrl(
-            receivedGiftId = receivedGiftId,
-        )
-        return repository.send(function = function)
-    }
-
     override suspend fun getUpgradedGiftsPromotionalAnimation(): TdlResult<Animation> {
         val function = GetUpgradedGiftsPromotionalAnimation()
         return repository.send(function = function)
@@ -8301,6 +8414,14 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
+    override suspend fun inviteUsersToBot(botUserId: Long, userIds: LongArray): TdlResult<Ok> {
+        val function = InviteUsersToBot(
+            botUserId = botUserId,
+            userIds = userIds,
+        )
+        return repository.send(function = function)
+    }
+
     override suspend fun inviteVideoChatParticipants(groupCallId: Int, userIds: LongArray): TdlResult<Ok> {
         val function = InviteVideoChatParticipants(
             groupCallId = groupCallId,
@@ -8486,6 +8607,14 @@ internal class TdlClientImpl internal constructor(
             messageId = messageId,
             markedAsDoneTaskIds = markedAsDoneTaskIds,
             markedAsNotDoneTaskIds = markedAsNotDoneTaskIds,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun mintGift(receivedGiftId: String, keepOnProfile: Boolean): TdlResult<Ok> {
+        val function = MintGift(
+            receivedGiftId = receivedGiftId,
+            keepOnProfile = keepOnProfile,
         )
         return repository.send(function = function)
     }
@@ -9348,7 +9477,7 @@ internal class TdlClientImpl internal constructor(
         protectContent: Boolean,
         replyMarkup: ReplyMarkup?,
         inputMessageContent: InputMessageContent,
-    ): TdlResult<Ok> {
+    ): TdlResult<Message> {
         val function = ReplyToCallbackQueryWithEphemeralMessage(
             callbackQueryId = callbackQueryId,
             replaceCallbackQueryMessage = replaceCallbackQueryMessage,
@@ -9779,6 +9908,8 @@ internal class TdlClientImpl internal constructor(
         order: GiftForResaleOrder,
         forCrafting: Boolean,
         forStars: Boolean,
+        forGrams: Boolean,
+        forFragment: Boolean,
         attributes: Array<UpgradedGiftAttributeId>,
         offset: String,
         limit: Int,
@@ -9788,6 +9919,8 @@ internal class TdlClientImpl internal constructor(
             order = order,
             forCrafting = forCrafting,
             forStars = forStars,
+            forGrams = forGrams,
+            forFragment = forFragment,
             attributes = attributes,
             offset = offset,
             limit = limit,
@@ -10262,6 +10395,19 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
+    override suspend fun sendGiftOnChainPurchaseOffer(
+        giftName: String,
+        gramAmount: Long,
+        duration: Int,
+    ): TdlResult<GiftOnChainPurchaseOfferTransaction> {
+        val function = SendGiftOnChainPurchaseOffer(
+            giftName = giftName,
+            gramAmount = gramAmount,
+            duration = duration,
+        )
+        return repository.send(function = function)
+    }
+
     override suspend fun sendGiftPurchaseOffer(
         ownerId: MessageSender,
         giftName: String,
@@ -10508,6 +10654,14 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
+    override suspend fun sendTonWalletTransaction(regularTransactionData: ByteArray, gaslessTransactionData: ByteArray): TdlResult<TonWalletTransferResult> {
+        val function = SendTonWalletTransaction(
+            regularTransactionData = regularTransactionData,
+            gaslessTransactionData = gaslessTransactionData,
+        )
+        return repository.send(function = function)
+    }
+
     override suspend fun sendTonWalletTransfer(
         userId: Long,
         address: String,
@@ -10699,6 +10853,14 @@ internal class TdlClientImpl internal constructor(
         val function = SetBotProfilePhoto(
             botUserId = botUserId,
             photo = photo,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun setBotSettings(botUserId: Long, settings: Array<BotSetting>): TdlResult<Ok> {
+        val function = SetBotSettings(
+            botUserId = botUserId,
+            settings = settings,
         )
         return repository.send(function = function)
     }
@@ -11037,6 +11199,14 @@ internal class TdlClientImpl internal constructor(
         val function = SetChatSlowModeDelay(
             chatId = chatId,
             slowModeDelay = slowModeDelay,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun setChatTextCompositionParameters(chatId: Long, textCompositionParameters: TextCompositionParameters?): TdlResult<Ok> {
+        val function = SetChatTextCompositionParameters(
+            chatId = chatId,
+            textCompositionParameters = textCompositionParameters,
         )
         return repository.send(function = function)
     }
@@ -12823,11 +12993,8 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun withdrawUpgradedGift(receivedGiftId: String, keepOnProfile: Boolean): TdlResult<Ok> {
-        val function = WithdrawUpgradedGift(
-            receivedGiftId = receivedGiftId,
-            keepOnProfile = keepOnProfile,
-        )
+    override suspend fun withdrawGrams(): TdlResult<Ok> {
+        val function = WithdrawGrams()
         return repository.send(function = function)
     }
 

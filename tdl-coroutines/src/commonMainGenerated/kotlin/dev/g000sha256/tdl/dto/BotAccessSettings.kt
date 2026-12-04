@@ -23,10 +23,10 @@ import kotlin.LongArray
 import kotlin.String
 
 /**
- * Describes users that have access to a bot.
+ * Describes users who have access to a bot.
  *
  * @property isRestricted True, if access to the bot is restricted to its owner and selected users.
- * @property addedUserIds Identifiers of the users who can use the bot additionally to the owner of the bot.
+ * @property addedUserIds Identifiers of the users who can use the bot in addition to the owner of the bot.
  */
 public class BotAccessSettings public constructor(
     public val isRestricted: Boolean,

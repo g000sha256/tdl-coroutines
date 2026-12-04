@@ -29,7 +29,7 @@ import kotlin.String
  * @property video Video to be sent. The video size must be 720x1280. The video must be streamable and stored in MPEG4 format, after encoding with H.265 codec and key frames added each second.
  * @property addedStickerFileIds File identifiers of the stickers added to the video, if applicable.
  * @property duration Precise duration of the video, in seconds; 0-60.
- * @property coverFrameTimestamp Timestamp of the frame, which will be used as video thumbnail.
+ * @property coverFrameTimestamp Timestamp of the frame that will be used as the video thumbnail.
  * @property isAnimation True, if the video has no sound.
  */
 public class InputStoryContentVideo public constructor(

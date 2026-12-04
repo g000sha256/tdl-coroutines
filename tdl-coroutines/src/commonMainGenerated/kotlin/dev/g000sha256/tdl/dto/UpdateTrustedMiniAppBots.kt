@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.LongArray
 import kotlin.String
 
 /**
- * Lists of bots which Mini Apps must be allowed to read text from clipboard and must be opened without a warning.
+ * Lists of bots whose Mini Apps must be allowed to read text from the clipboard and must be opened without a warning.
  *
  * @property botUserIds List of user identifiers of the bots; the corresponding users may not be sent using updateUser updates and may not be accessible.
  */

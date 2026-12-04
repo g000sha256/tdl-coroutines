@@ -32,7 +32,7 @@ import kotlin.String
  * @property cryptocurrency Cryptocurrency used to pay for the gift; may be empty if none.
  * @property cryptocurrencyAmount The paid amount, in the smallest units of the cryptocurrency; 0 if none.
  * @property starCount Number of Telegram Stars that were gifted.
- * @property transactionId Identifier of the transaction for Telegram Stars purchase; for receiver only.
+ * @property transactionId Identifier of the transaction for Telegram Stars purchase; for the receiver only.
  * @property sticker A sticker to be shown in the message; may be null if unknown.
  */
 public class MessageGiftedStars public constructor(

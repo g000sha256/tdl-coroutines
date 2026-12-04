@@ -29,7 +29,7 @@ import kotlin.String
  * @property giftCode The created Telegram Premium gift code if it was used by the user or can be claimed by the current user; an empty string otherwise; for Telegram Premium giveaways only.
  * @property starCount Number of Telegram Stars distributed among winners of the giveaway.
  * @property giveawayMessageId Identifier of the corresponding giveaway message; can be an identifier of a deleted message.
- * @property isUnclaimed True, if the winner for the corresponding giveaway prize wasn't chosen, because there were not enough participants.
+ * @property isUnclaimed True, if the winner for the corresponding giveaway prize wasn't chosen because there were not enough participants.
  */
 public class ChatBoostSourceGiveaway public constructor(
     public val userId: Long,

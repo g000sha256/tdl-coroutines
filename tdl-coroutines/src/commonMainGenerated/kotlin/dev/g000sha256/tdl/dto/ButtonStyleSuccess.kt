@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The button has green color.
+ * The button has a green color.
  */
 public class ButtonStyleSuccess public constructor() : ButtonStyle() {
     override fun equals(other: Any?): Boolean {

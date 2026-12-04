@@ -25,8 +25,8 @@ import kotlin.String
 /**
  * Contains privacy settings for chats with non-contacts.
  *
- * @property allowNewChatsFromUnknownUsers True, if non-contacts users are able to write first to the current user. Telegram Premium subscribers are able to write first regardless of this setting.
- * @property incomingPaidMessageStarCount Number of Telegram Stars that must be paid for every incoming private message by non-contacts; 0-getOption(&quot;paid&#95;message&#95;star&#95;count&#95;max&quot;). If positive, then allowNewChatsFromUnknownUsers must be true. The current user will receive getOption(&quot;paid&#95;message&#95;earnings&#95;per&#95;mille&quot;) Telegram Stars for each 1000 Telegram Stars paid for message sending. Can be positive, only if getOption(&quot;can&#95;enable&#95;paid&#95;messages&quot;) is true.
+ * @property allowNewChatsFromUnknownUsers True, if non-contact users are able to write first to the current user. Telegram Premium subscribers are able to write first regardless of this setting.
+ * @property incomingPaidMessageStarCount Number of Telegram Stars that must be paid for every incoming private message by non-contacts; 0-getOption(&quot;paid&#95;message&#95;star&#95;count&#95;max&quot;). If positive, then allowNewChatsFromUnknownUsers must be true. The current user will receive getOption(&quot;paid&#95;message&#95;earnings&#95;per&#95;mille&quot;) Telegram Stars for each 1000 Telegram Stars paid for message sending. Can be positive only if getOption(&quot;can&#95;enable&#95;paid&#95;messages&quot;) is true.
  */
 public class NewChatPrivacySettings public constructor(
     public val allowNewChatsFromUnknownUsers: Boolean,

@@ -30,7 +30,7 @@ import kotlin.String
  * @property administratorCount Number of privileged users in the community; 0 if the current user isn't an administrator of the community.
  * @property bannedCount Number of users banned from the community; 0 if the current user isn't an administrator of the community.
  * @property addChatRequestCount Number of pending requests for addition of chats to the community; 0 if the current user isn't an administrator of the community.
- * @property notificationSettings Notification settings for the community. Default notification settings are chosen based on the type of a chat in the community.
+ * @property notificationSettings Notification settings for the community. Default notification settings are chosen based on the type of chat in the community.
  */
 public class CommunityFullInfo public constructor(
     public val photo: ChatPhoto,

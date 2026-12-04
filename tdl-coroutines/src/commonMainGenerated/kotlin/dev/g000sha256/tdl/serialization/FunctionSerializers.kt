@@ -17,6 +17,7 @@
 package dev.g000sha256.tdl.serialization
 
 import dev.g000sha256.tdl.function.AcceptCall
+import dev.g000sha256.tdl.function.AcceptGiftOnChainPurchaseOffer
 import dev.g000sha256.tdl.function.AcceptOauthRequest
 import dev.g000sha256.tdl.function.AcceptTermsOfService
 import dev.g000sha256.tdl.function.ActivateStoryStealthMode
@@ -84,6 +85,7 @@ import dev.g000sha256.tdl.function.CanSendGift
 import dev.g000sha256.tdl.function.CanSendMessageToUser
 import dev.g000sha256.tdl.function.CanTransferOwnership
 import dev.g000sha256.tdl.function.CancelDownloadFile
+import dev.g000sha256.tdl.function.CancelGiftOnChainPurchaseOffer
 import dev.g000sha256.tdl.function.CancelPasswordReset
 import dev.g000sha256.tdl.function.CancelPreliminaryUploadFile
 import dev.g000sha256.tdl.function.CancelRecoveryEmailAddressVerification
@@ -171,6 +173,7 @@ import dev.g000sha256.tdl.function.CreateTextCompositionStyle
 import dev.g000sha256.tdl.function.CreateTonConnectSession
 import dev.g000sha256.tdl.function.CreateUserTonWallet
 import dev.g000sha256.tdl.function.CreateVideoChat
+import dev.g000sha256.tdl.function.DeclineGiftOnChainPurchaseOffer
 import dev.g000sha256.tdl.function.DeclineGroupCallInvitation
 import dev.g000sha256.tdl.function.DeclineOauthRequest
 import dev.g000sha256.tdl.function.DeclineSuggestedPost
@@ -361,6 +364,7 @@ import dev.g000sha256.tdl.function.GetChatMember
 import dev.g000sha256.tdl.function.GetChatMessageByDate
 import dev.g000sha256.tdl.function.GetChatMessageCalendar
 import dev.g000sha256.tdl.function.GetChatMessageCount
+import dev.g000sha256.tdl.function.GetChatMessageCounts
 import dev.g000sha256.tdl.function.GetChatMessagePosition
 import dev.g000sha256.tdl.function.GetChatNotificationSettingsExceptions
 import dev.g000sha256.tdl.function.GetChatOwnerAfterLeaving
@@ -427,6 +431,7 @@ import dev.g000sha256.tdl.function.GetForumTopic
 import dev.g000sha256.tdl.function.GetForumTopicDefaultIcons
 import dev.g000sha256.tdl.function.GetForumTopicHistory
 import dev.g000sha256.tdl.function.GetForumTopicLink
+import dev.g000sha256.tdl.function.GetForumTopicPopularIcons
 import dev.g000sha256.tdl.function.GetForumTopics
 import dev.g000sha256.tdl.function.GetFullRichMessage
 import dev.g000sha256.tdl.function.GetGameHighScores
@@ -434,6 +439,10 @@ import dev.g000sha256.tdl.function.GetGiftAuctionAcquiredGifts
 import dev.g000sha256.tdl.function.GetGiftAuctionState
 import dev.g000sha256.tdl.function.GetGiftChatThemes
 import dev.g000sha256.tdl.function.GetGiftCollections
+import dev.g000sha256.tdl.function.GetGiftMintingUrl
+import dev.g000sha256.tdl.function.GetGiftOnChainDelistingTransaction
+import dev.g000sha256.tdl.function.GetGiftOnChainListingTransaction
+import dev.g000sha256.tdl.function.GetGiftOnChainPurchaseTransaction
 import dev.g000sha256.tdl.function.GetGiftUpgradePreview
 import dev.g000sha256.tdl.function.GetGiftsForCrafting
 import dev.g000sha256.tdl.function.GetGiveawayInfo
@@ -567,6 +576,7 @@ import dev.g000sha256.tdl.function.GetSearchSponsoredChats
 import dev.g000sha256.tdl.function.GetSearchedForTags
 import dev.g000sha256.tdl.function.GetSecretChat
 import dev.g000sha256.tdl.function.GetSpeechRecognitionLanguages
+import dev.g000sha256.tdl.function.GetSpeechRecognitionModels
 import dev.g000sha256.tdl.function.GetStakeDiceState
 import dev.g000sha256.tdl.function.GetStarAdAccountUrl
 import dev.g000sha256.tdl.function.GetStarGiftPaymentOptions
@@ -630,7 +640,6 @@ import dev.g000sha256.tdl.function.GetUpgradedGiftDepositInfo
 import dev.g000sha256.tdl.function.GetUpgradedGiftEmojiStatuses
 import dev.g000sha256.tdl.function.GetUpgradedGiftValueInfo
 import dev.g000sha256.tdl.function.GetUpgradedGiftVariants
-import dev.g000sha256.tdl.function.GetUpgradedGiftWithdrawalUrl
 import dev.g000sha256.tdl.function.GetUpgradedGiftsPromotionalAnimation
 import dev.g000sha256.tdl.function.GetUser
 import dev.g000sha256.tdl.function.GetUserChatBoosts
@@ -658,6 +667,7 @@ import dev.g000sha256.tdl.function.ImportContacts
 import dev.g000sha256.tdl.function.ImportMessages
 import dev.g000sha256.tdl.function.IncreaseGiftAuctionBid
 import dev.g000sha256.tdl.function.InviteGroupCallParticipant
+import dev.g000sha256.tdl.function.InviteUsersToBot
 import dev.g000sha256.tdl.function.InviteVideoChatParticipants
 import dev.g000sha256.tdl.function.IsLoginEmailAddressRequired
 import dev.g000sha256.tdl.function.IsProfileAudio
@@ -682,6 +692,7 @@ import dev.g000sha256.tdl.function.LoadTonWalletGaslessTransfersInfo
 import dev.g000sha256.tdl.function.LoadTonWalletState
 import dev.g000sha256.tdl.function.LogOut
 import dev.g000sha256.tdl.function.MarkChecklistTasksAsDone
+import dev.g000sha256.tdl.function.MintGift
 import dev.g000sha256.tdl.function.OpenBotSimilarBot
 import dev.g000sha256.tdl.function.OpenChat
 import dev.g000sha256.tdl.function.OpenChatSimilarChat
@@ -855,6 +866,7 @@ import dev.g000sha256.tdl.function.SendCustomRequest
 import dev.g000sha256.tdl.function.SendEmailAddressVerificationCode
 import dev.g000sha256.tdl.function.SendEphemeralMessage
 import dev.g000sha256.tdl.function.SendGift
+import dev.g000sha256.tdl.function.SendGiftOnChainPurchaseOffer
 import dev.g000sha256.tdl.function.SendGiftPurchaseOffer
 import dev.g000sha256.tdl.function.SendGroupCallMessage
 import dev.g000sha256.tdl.function.SendInlineQueryResultMessage
@@ -871,6 +883,7 @@ import dev.g000sha256.tdl.function.SendRichMessageDraft
 import dev.g000sha256.tdl.function.SendTextMessageDraft
 import dev.g000sha256.tdl.function.SendTonCenterApiRequest
 import dev.g000sha256.tdl.function.SendTonConnectSessionConnectResult
+import dev.g000sha256.tdl.function.SendTonWalletTransaction
 import dev.g000sha256.tdl.function.SendTonWalletTransfer
 import dev.g000sha256.tdl.function.SendWebAppCustomRequest
 import dev.g000sha256.tdl.function.SendWebAppData
@@ -890,6 +903,7 @@ import dev.g000sha256.tdl.function.SetBotInfoDescription
 import dev.g000sha256.tdl.function.SetBotInfoShortDescription
 import dev.g000sha256.tdl.function.SetBotName
 import dev.g000sha256.tdl.function.SetBotProfilePhoto
+import dev.g000sha256.tdl.function.SetBotSettings
 import dev.g000sha256.tdl.function.SetBotUpdatesStatus
 import dev.g000sha256.tdl.function.SetBusinessAccountBio
 import dev.g000sha256.tdl.function.SetBusinessAccountGiftSettings
@@ -926,6 +940,7 @@ import dev.g000sha256.tdl.function.SetChatPhoto
 import dev.g000sha256.tdl.function.SetChatPinnedStories
 import dev.g000sha256.tdl.function.SetChatProfileAccentColor
 import dev.g000sha256.tdl.function.SetChatSlowModeDelay
+import dev.g000sha256.tdl.function.SetChatTextCompositionParameters
 import dev.g000sha256.tdl.function.SetChatTheme
 import dev.g000sha256.tdl.function.SetChatTitle
 import dev.g000sha256.tdl.function.SetCloseFriends
@@ -1113,7 +1128,7 @@ import dev.g000sha256.tdl.function.ViewPremiumFeature
 import dev.g000sha256.tdl.function.ViewSponsoredChat
 import dev.g000sha256.tdl.function.ViewTrendingStickerSets
 import dev.g000sha256.tdl.function.ViewVideoMessageAdvertisement
-import dev.g000sha256.tdl.function.WithdrawUpgradedGift
+import dev.g000sha256.tdl.function.WithdrawGrams
 import dev.g000sha256.tdl.function.WriteGeneratedFilePart
 import dev.g000sha256.tdl.util.buildJsonObjectString
 import dev.g000sha256.tdl.util.put
@@ -1124,6 +1139,7 @@ import kotlin.String
 internal fun serialize(function: Any, requestId: Long): String {
     when(function) {
         is AcceptCall -> return serialize(requestId = requestId, function = function)
+        is AcceptGiftOnChainPurchaseOffer -> return serialize(requestId = requestId, function = function)
         is AcceptOauthRequest -> return serialize(requestId = requestId, function = function)
         is AcceptTermsOfService -> return serialize(requestId = requestId, function = function)
         is ActivateStoryStealthMode -> return serialize(requestId = requestId, function = function)
@@ -1191,6 +1207,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is CanSendMessageToUser -> return serialize(requestId = requestId, function = function)
         is CanTransferOwnership -> return serialize(requestId = requestId, function = function)
         is CancelDownloadFile -> return serialize(requestId = requestId, function = function)
+        is CancelGiftOnChainPurchaseOffer -> return serialize(requestId = requestId, function = function)
         is CancelPasswordReset -> return serialize(requestId = requestId, function = function)
         is CancelPreliminaryUploadFile -> return serialize(requestId = requestId, function = function)
         is CancelRecoveryEmailAddressVerification -> return serialize(requestId = requestId, function = function)
@@ -1278,6 +1295,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is CreateTonConnectSession -> return serialize(requestId = requestId, function = function)
         is CreateUserTonWallet -> return serialize(requestId = requestId, function = function)
         is CreateVideoChat -> return serialize(requestId = requestId, function = function)
+        is DeclineGiftOnChainPurchaseOffer -> return serialize(requestId = requestId, function = function)
         is DeclineGroupCallInvitation -> return serialize(requestId = requestId, function = function)
         is DeclineOauthRequest -> return serialize(requestId = requestId, function = function)
         is DeclineSuggestedPost -> return serialize(requestId = requestId, function = function)
@@ -1468,6 +1486,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is GetChatMessageByDate -> return serialize(requestId = requestId, function = function)
         is GetChatMessageCalendar -> return serialize(requestId = requestId, function = function)
         is GetChatMessageCount -> return serialize(requestId = requestId, function = function)
+        is GetChatMessageCounts -> return serialize(requestId = requestId, function = function)
         is GetChatMessagePosition -> return serialize(requestId = requestId, function = function)
         is GetChatNotificationSettingsExceptions -> return serialize(requestId = requestId, function = function)
         is GetChatOwnerAfterLeaving -> return serialize(requestId = requestId, function = function)
@@ -1534,6 +1553,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is GetForumTopicDefaultIcons -> return serialize(requestId = requestId, function = function)
         is GetForumTopicHistory -> return serialize(requestId = requestId, function = function)
         is GetForumTopicLink -> return serialize(requestId = requestId, function = function)
+        is GetForumTopicPopularIcons -> return serialize(requestId = requestId, function = function)
         is GetForumTopics -> return serialize(requestId = requestId, function = function)
         is GetFullRichMessage -> return serialize(requestId = requestId, function = function)
         is GetGameHighScores -> return serialize(requestId = requestId, function = function)
@@ -1541,6 +1561,10 @@ internal fun serialize(function: Any, requestId: Long): String {
         is GetGiftAuctionState -> return serialize(requestId = requestId, function = function)
         is GetGiftChatThemes -> return serialize(requestId = requestId, function = function)
         is GetGiftCollections -> return serialize(requestId = requestId, function = function)
+        is GetGiftMintingUrl -> return serialize(requestId = requestId, function = function)
+        is GetGiftOnChainDelistingTransaction -> return serialize(requestId = requestId, function = function)
+        is GetGiftOnChainListingTransaction -> return serialize(requestId = requestId, function = function)
+        is GetGiftOnChainPurchaseTransaction -> return serialize(requestId = requestId, function = function)
         is GetGiftUpgradePreview -> return serialize(requestId = requestId, function = function)
         is GetGiftsForCrafting -> return serialize(requestId = requestId, function = function)
         is GetGiveawayInfo -> return serialize(requestId = requestId, function = function)
@@ -1674,6 +1698,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is GetSearchedForTags -> return serialize(requestId = requestId, function = function)
         is GetSecretChat -> return serialize(requestId = requestId, function = function)
         is GetSpeechRecognitionLanguages -> return serialize(requestId = requestId, function = function)
+        is GetSpeechRecognitionModels -> return serialize(requestId = requestId, function = function)
         is GetStakeDiceState -> return serialize(requestId = requestId, function = function)
         is GetStarAdAccountUrl -> return serialize(requestId = requestId, function = function)
         is GetStarGiftPaymentOptions -> return serialize(requestId = requestId, function = function)
@@ -1737,7 +1762,6 @@ internal fun serialize(function: Any, requestId: Long): String {
         is GetUpgradedGiftEmojiStatuses -> return serialize(requestId = requestId, function = function)
         is GetUpgradedGiftValueInfo -> return serialize(requestId = requestId, function = function)
         is GetUpgradedGiftVariants -> return serialize(requestId = requestId, function = function)
-        is GetUpgradedGiftWithdrawalUrl -> return serialize(requestId = requestId, function = function)
         is GetUpgradedGiftsPromotionalAnimation -> return serialize(requestId = requestId, function = function)
         is GetUser -> return serialize(requestId = requestId, function = function)
         is GetUserChatBoosts -> return serialize(requestId = requestId, function = function)
@@ -1765,6 +1789,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is ImportMessages -> return serialize(requestId = requestId, function = function)
         is IncreaseGiftAuctionBid -> return serialize(requestId = requestId, function = function)
         is InviteGroupCallParticipant -> return serialize(requestId = requestId, function = function)
+        is InviteUsersToBot -> return serialize(requestId = requestId, function = function)
         is InviteVideoChatParticipants -> return serialize(requestId = requestId, function = function)
         is IsLoginEmailAddressRequired -> return serialize(requestId = requestId, function = function)
         is IsProfileAudio -> return serialize(requestId = requestId, function = function)
@@ -1789,6 +1814,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is LoadTonWalletState -> return serialize(requestId = requestId, function = function)
         is LogOut -> return serialize(requestId = requestId, function = function)
         is MarkChecklistTasksAsDone -> return serialize(requestId = requestId, function = function)
+        is MintGift -> return serialize(requestId = requestId, function = function)
         is OpenBotSimilarBot -> return serialize(requestId = requestId, function = function)
         is OpenChat -> return serialize(requestId = requestId, function = function)
         is OpenChatSimilarChat -> return serialize(requestId = requestId, function = function)
@@ -1962,6 +1988,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is SendEmailAddressVerificationCode -> return serialize(requestId = requestId, function = function)
         is SendEphemeralMessage -> return serialize(requestId = requestId, function = function)
         is SendGift -> return serialize(requestId = requestId, function = function)
+        is SendGiftOnChainPurchaseOffer -> return serialize(requestId = requestId, function = function)
         is SendGiftPurchaseOffer -> return serialize(requestId = requestId, function = function)
         is SendGroupCallMessage -> return serialize(requestId = requestId, function = function)
         is SendInlineQueryResultMessage -> return serialize(requestId = requestId, function = function)
@@ -1978,6 +2005,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is SendTextMessageDraft -> return serialize(requestId = requestId, function = function)
         is SendTonCenterApiRequest -> return serialize(requestId = requestId, function = function)
         is SendTonConnectSessionConnectResult -> return serialize(requestId = requestId, function = function)
+        is SendTonWalletTransaction -> return serialize(requestId = requestId, function = function)
         is SendTonWalletTransfer -> return serialize(requestId = requestId, function = function)
         is SendWebAppCustomRequest -> return serialize(requestId = requestId, function = function)
         is SendWebAppData -> return serialize(requestId = requestId, function = function)
@@ -1997,6 +2025,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is SetBotInfoShortDescription -> return serialize(requestId = requestId, function = function)
         is SetBotName -> return serialize(requestId = requestId, function = function)
         is SetBotProfilePhoto -> return serialize(requestId = requestId, function = function)
+        is SetBotSettings -> return serialize(requestId = requestId, function = function)
         is SetBotUpdatesStatus -> return serialize(requestId = requestId, function = function)
         is SetBusinessAccountBio -> return serialize(requestId = requestId, function = function)
         is SetBusinessAccountGiftSettings -> return serialize(requestId = requestId, function = function)
@@ -2033,6 +2062,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is SetChatPinnedStories -> return serialize(requestId = requestId, function = function)
         is SetChatProfileAccentColor -> return serialize(requestId = requestId, function = function)
         is SetChatSlowModeDelay -> return serialize(requestId = requestId, function = function)
+        is SetChatTextCompositionParameters -> return serialize(requestId = requestId, function = function)
         is SetChatTheme -> return serialize(requestId = requestId, function = function)
         is SetChatTitle -> return serialize(requestId = requestId, function = function)
         is SetCloseFriends -> return serialize(requestId = requestId, function = function)
@@ -2220,7 +2250,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is ViewSponsoredChat -> return serialize(requestId = requestId, function = function)
         is ViewTrendingStickerSets -> return serialize(requestId = requestId, function = function)
         is ViewVideoMessageAdvertisement -> return serialize(requestId = requestId, function = function)
-        is WithdrawUpgradedGift -> return serialize(requestId = requestId, function = function)
+        is WithdrawGrams -> return serialize(requestId = requestId, function = function)
         is WriteGeneratedFilePart -> return serialize(requestId = requestId, function = function)
         else -> error(message = "Unknown function type: ${function.toString()}")
     }
@@ -2232,6 +2262,14 @@ private fun serialize(requestId: Long, function: AcceptCall): String {
         put(key = "@extra", long = requestId)
         put(key = "call_id", int = function.callId)
         put(key = "protocol", value = function.protocol) { data -> serialize(dto = data) }
+    }
+}
+
+private fun serialize(requestId: Long, function: AcceptGiftOnChainPurchaseOffer): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "acceptGiftOnChainPurchaseOffer")
+        put(key = "@extra", long = requestId)
+        put(key = "message_id", long = function.messageId)
     }
 }
 
@@ -2862,6 +2900,14 @@ private fun serialize(requestId: Long, function: CancelDownloadFile): String {
         put(key = "@extra", long = requestId)
         put(key = "file_id", int = function.fileId)
         put(key = "only_if_pending", boolean = function.onlyIfPending)
+    }
+}
+
+private fun serialize(requestId: Long, function: CancelGiftOnChainPurchaseOffer): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "cancelGiftOnChainPurchaseOffer")
+        put(key = "@extra", long = requestId)
+        put(key = "message_id", long = function.messageId)
     }
 }
 
@@ -3640,6 +3686,14 @@ private fun serialize(requestId: Long, function: CreateVideoChat): String {
         put(key = "title", string = function.title)
         put(key = "start_date", int = function.startDate)
         put(key = "is_rtmp_stream", boolean = function.isRtmpStream)
+    }
+}
+
+private fun serialize(requestId: Long, function: DeclineGiftOnChainPurchaseOffer): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "declineGiftOnChainPurchaseOffer")
+        put(key = "@extra", long = requestId)
+        put(key = "message_id", long = function.messageId)
     }
 }
 
@@ -5394,6 +5448,17 @@ private fun serialize(requestId: Long, function: GetChatMessageCount): String {
     }
 }
 
+private fun serialize(requestId: Long, function: GetChatMessageCounts): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getChatMessageCounts")
+        put(key = "@extra", long = requestId)
+        put(key = "chat_id", long = function.chatId)
+        put(key = "topic_id", value = function.topicId) { data -> serialize(dto = data) }
+        put(key = "filters", objects = function.filters) { data -> serialize(dto = data) }
+        put(key = "return_local", boolean = function.returnLocal)
+    }
+}
+
 private fun serialize(requestId: Long, function: GetChatMessagePosition): String {
     return buildJsonObjectString {
         put(key = "@type", string = "getChatMessagePosition")
@@ -5948,12 +6013,23 @@ private fun serialize(requestId: Long, function: GetForumTopicLink): String {
     }
 }
 
+private fun serialize(requestId: Long, function: GetForumTopicPopularIcons): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getForumTopicPopularIcons")
+        put(key = "@extra", long = requestId)
+        put(key = "chat_id", long = function.chatId)
+    }
+}
+
 private fun serialize(requestId: Long, function: GetForumTopics): String {
     return buildJsonObjectString {
         put(key = "@type", string = "getForumTopics")
         put(key = "@extra", long = requestId)
         put(key = "chat_id", long = function.chatId)
         put(key = "query", string = function.query)
+        put(key = "icon_custom_emoji_id", long = function.iconCustomEmojiId)
+        put(key = "exclude_open", boolean = function.excludeOpen)
+        put(key = "exclude_closed", boolean = function.excludeClosed)
         put(key = "offset_date", int = function.offsetDate)
         put(key = "offset_message_id", long = function.offsetMessageId)
         put(key = "offset_forum_topic_id", int = function.offsetForumTopicId)
@@ -6010,6 +6086,43 @@ private fun serialize(requestId: Long, function: GetGiftCollections): String {
         put(key = "@type", string = "getGiftCollections")
         put(key = "@extra", long = requestId)
         put(key = "owner_id", value = function.ownerId) { data -> serialize(dto = data) }
+    }
+}
+
+private fun serialize(requestId: Long, function: GetGiftMintingUrl): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getGiftMintingUrl")
+        put(key = "@extra", long = requestId)
+        put(key = "received_gift_id", string = function.receivedGiftId)
+    }
+}
+
+private fun serialize(requestId: Long, function: GetGiftOnChainDelistingTransaction): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getGiftOnChainDelistingTransaction")
+        put(key = "@extra", long = requestId)
+        put(key = "gift_name", string = function.giftName)
+    }
+}
+
+private fun serialize(requestId: Long, function: GetGiftOnChainListingTransaction): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getGiftOnChainListingTransaction")
+        put(key = "@extra", long = requestId)
+        put(key = "gift_name", string = function.giftName)
+        put(key = "gram_amount", long = function.gramAmount)
+    }
+}
+
+private fun serialize(requestId: Long, function: GetGiftOnChainPurchaseTransaction): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getGiftOnChainPurchaseTransaction")
+        put(key = "@extra", long = requestId)
+        put(key = "gift_name", string = function.giftName)
+        put(key = "owner_id", value = function.ownerId) { data -> serialize(dto = data) }
+        put(key = "gram_amount", long = function.gramAmount)
+        put(key = "text", value = function.text) { data -> serialize(dto = data) }
+        put(key = "is_private", boolean = function.isPrivate)
     }
 }
 
@@ -7172,6 +7285,14 @@ private fun serialize(requestId: Long, function: GetSpeechRecognitionLanguages):
     }
 }
 
+private fun serialize(requestId: Long, function: GetSpeechRecognitionModels): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getSpeechRecognitionModels")
+        put(key = "@extra", long = requestId)
+        put(key = "version", int = function.version)
+    }
+}
+
 private fun serialize(requestId: Long, function: GetStakeDiceState): String {
     return buildJsonObjectString {
         put(key = "@type", string = "getStakeDiceState")
@@ -7707,14 +7828,6 @@ private fun serialize(requestId: Long, function: GetUpgradedGiftVariants): Strin
     }
 }
 
-private fun serialize(requestId: Long, function: GetUpgradedGiftWithdrawalUrl): String {
-    return buildJsonObjectString {
-        put(key = "@type", string = "getUpgradedGiftWithdrawalUrl")
-        put(key = "@extra", long = requestId)
-        put(key = "received_gift_id", string = function.receivedGiftId)
-    }
-}
-
 private fun serialize(requestId: Long, function: GetUpgradedGiftsPromotionalAnimation): String {
     return buildJsonObjectString {
         put(key = "@type", string = "getUpgradedGiftsPromotionalAnimation")
@@ -7958,6 +8071,15 @@ private fun serialize(requestId: Long, function: InviteGroupCallParticipant): St
     }
 }
 
+private fun serialize(requestId: Long, function: InviteUsersToBot): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "inviteUsersToBot")
+        put(key = "@extra", long = requestId)
+        put(key = "bot_user_id", long = function.botUserId)
+        put(key = "user_ids", longs = function.userIds)
+    }
+}
+
 private fun serialize(requestId: Long, function: InviteVideoChatParticipants): String {
     return buildJsonObjectString {
         put(key = "@type", string = "inviteVideoChatParticipants")
@@ -8158,6 +8280,15 @@ private fun serialize(requestId: Long, function: MarkChecklistTasksAsDone): Stri
         put(key = "message_id", long = function.messageId)
         put(key = "marked_as_done_task_ids", ints = function.markedAsDoneTaskIds)
         put(key = "marked_as_not_done_task_ids", ints = function.markedAsNotDoneTaskIds)
+    }
+}
+
+private fun serialize(requestId: Long, function: MintGift): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "mintGift")
+        put(key = "@extra", long = requestId)
+        put(key = "received_gift_id", string = function.receivedGiftId)
+        put(key = "keep_on_profile", boolean = function.keepOnProfile)
     }
 }
 
@@ -9399,6 +9530,8 @@ private fun serialize(requestId: Long, function: SearchGiftsForResale): String {
         put(key = "order", value = function.order) { data -> serialize(dto = data) }
         put(key = "for_crafting", boolean = function.forCrafting)
         put(key = "for_stars", boolean = function.forStars)
+        put(key = "for_grams", boolean = function.forGrams)
+        put(key = "for_fragment", boolean = function.forFragment)
         put(key = "attributes", objects = function.attributes) { data -> serialize(dto = data) }
         put(key = "offset", string = function.offset)
         put(key = "limit", int = function.limit)
@@ -9791,6 +9924,16 @@ private fun serialize(requestId: Long, function: SendGift): String {
     }
 }
 
+private fun serialize(requestId: Long, function: SendGiftOnChainPurchaseOffer): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "sendGiftOnChainPurchaseOffer")
+        put(key = "@extra", long = requestId)
+        put(key = "gift_name", string = function.giftName)
+        put(key = "gram_amount", long = function.gramAmount)
+        put(key = "duration", int = function.duration)
+    }
+}
+
 private fun serialize(requestId: Long, function: SendGiftPurchaseOffer): String {
     return buildJsonObjectString {
         put(key = "@type", string = "sendGiftPurchaseOffer")
@@ -9974,6 +10117,15 @@ private fun serialize(requestId: Long, function: SendTonConnectSessionConnectRes
     }
 }
 
+private fun serialize(requestId: Long, function: SendTonWalletTransaction): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "sendTonWalletTransaction")
+        put(key = "@extra", long = requestId)
+        put(key = "regular_transaction_data", bytes = function.regularTransactionData)
+        put(key = "gasless_transaction_data", bytes = function.gaslessTransactionData)
+    }
+}
+
 private fun serialize(requestId: Long, function: SendTonWalletTransfer): String {
     return buildJsonObjectString {
         put(key = "@type", string = "sendTonWalletTransfer")
@@ -10150,6 +10302,15 @@ private fun serialize(requestId: Long, function: SetBotProfilePhoto): String {
         put(key = "@extra", long = requestId)
         put(key = "bot_user_id", long = function.botUserId)
         put(key = "photo", value = function.photo) { data -> serialize(dto = data) }
+    }
+}
+
+private fun serialize(requestId: Long, function: SetBotSettings): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "setBotSettings")
+        put(key = "@extra", long = requestId)
+        put(key = "bot_user_id", long = function.botUserId)
+        put(key = "settings", objects = function.settings) { data -> serialize(dto = data) }
     }
 }
 
@@ -10481,6 +10642,15 @@ private fun serialize(requestId: Long, function: SetChatSlowModeDelay): String {
         put(key = "@extra", long = requestId)
         put(key = "chat_id", long = function.chatId)
         put(key = "slow_mode_delay", int = function.slowModeDelay)
+    }
+}
+
+private fun serialize(requestId: Long, function: SetChatTextCompositionParameters): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "setChatTextCompositionParameters")
+        put(key = "@extra", long = requestId)
+        put(key = "chat_id", long = function.chatId)
+        put(key = "text_composition_parameters", value = function.textCompositionParameters) { data -> serialize(dto = data) }
     }
 }
 
@@ -12205,12 +12375,10 @@ private fun serialize(requestId: Long, function: ViewVideoMessageAdvertisement):
     }
 }
 
-private fun serialize(requestId: Long, function: WithdrawUpgradedGift): String {
+private fun serialize(requestId: Long, function: WithdrawGrams): String {
     return buildJsonObjectString {
-        put(key = "@type", string = "withdrawUpgradedGift")
+        put(key = "@type", string = "withdrawGrams")
         put(key = "@extra", long = requestId)
-        put(key = "received_gift_id", string = function.receivedGiftId)
-        put(key = "keep_on_profile", boolean = function.keepOnProfile)
     }
 }
 

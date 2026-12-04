@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
  * Contains information about a Web App found by its short name.
  *
  * @property webApp The Web App.
- * @property requestWriteAccess True, if the user must be asked for the permission to the bot to send them messages.
+ * @property requestWriteAccess True, if the user must be asked for the permission for the bot to send them messages.
  * @property skipConfirmation True, if there is no need to show an ordinary open URL confirmation before opening the Web App. The field must be ignored and confirmation must be shown anyway if the Web App link was hidden.
  */
 public class FoundWebApp public constructor(

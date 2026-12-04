@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * A rule to allow all members of certain specified basic groups and supergroups to do something.
  *
- * @property chatIds The chat identifiers, total number of chats in all rules must not exceed 20.
+ * @property chatIds The chat identifiers; the total number of chats in all rules must not exceed 20.
  */
 public class UserPrivacySettingRuleAllowChatMembers public constructor(
     public val chatIds: LongArray,

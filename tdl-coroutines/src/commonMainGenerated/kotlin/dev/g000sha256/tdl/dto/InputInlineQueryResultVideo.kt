@@ -29,11 +29,11 @@ import kotlin.String
  * @property description A short description of the result, if known.
  * @property thumbnailUrl The URL of the video thumbnail (JPEG), if it exists.
  * @property videoUrl URL of the embedded video player or video file.
- * @property mimeType MIME type of the content of the video URL, only &quot;text/html&quot; or &quot;video/mp4&quot; are currently supported.
+ * @property mimeType MIME type of the content of the video URL; only &quot;text/html&quot; or &quot;video/mp4&quot; are currently supported.
  * @property videoWidth Width of the video.
  * @property videoHeight Height of the video.
  * @property videoDuration Video duration, in seconds.
- * @property replyMarkup The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null.
+ * @property replyMarkup The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null.
  * @property inputMessageContent The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageVideo, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
  */
 public class InputInlineQueryResultVideo public constructor(

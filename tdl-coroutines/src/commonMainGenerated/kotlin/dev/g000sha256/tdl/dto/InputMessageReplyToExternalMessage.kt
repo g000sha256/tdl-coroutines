@@ -23,13 +23,13 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Describes a message to be replied that is from a different chat or a forum topic; not supported in secret chats.
+ * Describes a message to be replied to that is from a different chat or a forum topic; not supported in secret chats.
  *
- * @property chatId The identifier of the chat to which the message to be replied belongs.
- * @property messageId The identifier of the message to be replied in the specified chat. A message can be replied in another chat or forum topic only if messageProperties.canBeRepliedInAnotherChat.
- * @property quote Quote from the message to be replied; pass null if none.
- * @property checklistTaskId Identifier of the checklist task in the message to be replied; pass 0 to reply to the whole message.
- * @property pollOptionId Identifier of the poll option in the message to be replied; pass an empty string if none.
+ * @property chatId The identifier of the chat to which the message to be replied to belongs.
+ * @property messageId The identifier of the message to be replied to in the specified chat. A message can be replied to in another chat or forum topic only if messageProperties.canBeRepliedInAnotherChat.
+ * @property quote Quote from the message to be replied to; pass null if none.
+ * @property checklistTaskId Identifier of the checklist task in the message to be replied to; pass 0 to reply to the whole message.
+ * @property pollOptionId Identifier of the poll option in the message to be replied to; pass an empty string if none.
  */
 public class InputMessageReplyToExternalMessage public constructor(
     public val chatId: Long,

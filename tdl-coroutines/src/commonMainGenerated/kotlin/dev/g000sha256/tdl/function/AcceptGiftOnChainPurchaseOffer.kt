@@ -16,10 +16,8 @@
 
 package dev.g000sha256.tdl.function
 
-import kotlin.Boolean
-import kotlin.String
+import kotlin.Long
 
-internal class WithdrawUpgradedGift internal constructor(
-    internal val receivedGiftId: String,
-    internal val keepOnProfile: Boolean,
+internal class AcceptGiftOnChainPurchaseOffer internal constructor(
+    internal val messageId: Long,
 )

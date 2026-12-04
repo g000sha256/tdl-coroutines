@@ -28,7 +28,7 @@ import kotlin.String
  * @property height Height of the widget; 0 if the height of the widget isn't fixed.
  * @property html HTML code of the widget; 1-32768 bytes; must not exceed 4096 bytes when compressed by zlib with the maximal compression level.
  * @property publicData Public data of the widget, which will be available in copies and forwards of the message.
- * @property chatData Data of the widget, which is specific to the chat.
+ * @property chatData Data of the widget that is specific to the chat.
  * @property caption Widget caption; pass null to use an empty caption; 0-getOption(&quot;message&#95;caption&#95;length&#95;max&quot;) characters.
  * @property showCaptionAboveMedia True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget.
  * @property allowQueries Pass true to allow the widget to send queries to the bot.

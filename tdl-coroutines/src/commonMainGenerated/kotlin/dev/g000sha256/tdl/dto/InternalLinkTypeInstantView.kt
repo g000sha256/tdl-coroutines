@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,10 +22,10 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The link must be opened in an Instant View. Call getWebPageInstantView with the given URL to process the link. If Instant View is found, then show it, otherwise, open the fallback URL in an external browser.
+ * The link must be opened in an Instant View. Call getWebPageInstantView with the given URL to process the link. If Instant View is found, then show it; otherwise, open the fallback URL in an external browser.
  *
  * @property url URL to be passed to getWebPageInstantView.
- * @property fallbackUrl An URL to open if getWebPageInstantView fails.
+ * @property fallbackUrl A URL to open if getWebPageInstantView fails.
  */
 public class InternalLinkTypeInstantView public constructor(
     public val url: String,

@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Instructs application to remove the keyboard once this message has been received. This kind of keyboard can't be received in an incoming message; instead, updateChatReplyMarkup with replyMarkupMessage == null will be sent.
+ * Instructs the application to remove the keyboard once this message has been received. This kind of keyboard can't be received in an incoming message; instead, updateChatReplyMarkup with replyMarkupMessage == null will be sent.
  *
  * @property isPersonal True, if the keyboard is removed only for the mentioned users or the target user of a reply.
  */

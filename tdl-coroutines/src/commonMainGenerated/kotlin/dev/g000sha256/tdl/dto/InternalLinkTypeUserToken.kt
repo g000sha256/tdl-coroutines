@@ -25,7 +25,7 @@ import kotlin.String
  * The link is a link to a user by a temporary token. Call searchUserByToken with the given token to process the link. If the user is found, then call createPrivateChat and open the chat.
  *
  * @property token The token.
- * @property unpaidMessagesToken Token, which allows the current user to send unpaid messages to the user; may be empty if none. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token.
+ * @property unpaidMessagesToken Token that allows the current user to send unpaid messages to the user; may be empty if none. If the token isn't empty and the user is found, then call applyUnpaidMessagesToken with the user and the token.
  */
 public class InternalLinkTypeUserToken public constructor(
     public val token: String,

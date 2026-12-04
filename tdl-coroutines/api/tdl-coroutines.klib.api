@@ -121,6 +121,8 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
         abstract fun <get-chatReplyMarkupUpdates>(): kotlinx.coroutines.flow/Flow<dev.g000sha256.tdl.dto/UpdateChatReplyMarkup> // dev.g000sha256.tdl/TdlClient.chatReplyMarkupUpdates.<get-chatReplyMarkupUpdates>|<get-chatReplyMarkupUpdates>(){}[0]
     abstract val chatRevenueAmountUpdates // dev.g000sha256.tdl/TdlClient.chatRevenueAmountUpdates|{}chatRevenueAmountUpdates[0]
         abstract fun <get-chatRevenueAmountUpdates>(): kotlinx.coroutines.flow/Flow<dev.g000sha256.tdl.dto/UpdateChatRevenueAmount> // dev.g000sha256.tdl/TdlClient.chatRevenueAmountUpdates.<get-chatRevenueAmountUpdates>|<get-chatRevenueAmountUpdates>(){}[0]
+    abstract val chatTextCompositionParametersUpdates // dev.g000sha256.tdl/TdlClient.chatTextCompositionParametersUpdates|{}chatTextCompositionParametersUpdates[0]
+        abstract fun <get-chatTextCompositionParametersUpdates>(): kotlinx.coroutines.flow/Flow<dev.g000sha256.tdl.dto/UpdateChatTextCompositionParameters> // dev.g000sha256.tdl/TdlClient.chatTextCompositionParametersUpdates.<get-chatTextCompositionParametersUpdates>|<get-chatTextCompositionParametersUpdates>(){}[0]
     abstract val chatThemeUpdates // dev.g000sha256.tdl/TdlClient.chatThemeUpdates|{}chatThemeUpdates[0]
         abstract fun <get-chatThemeUpdates>(): kotlinx.coroutines.flow/Flow<dev.g000sha256.tdl.dto/UpdateChatTheme> // dev.g000sha256.tdl/TdlClient.chatThemeUpdates.<get-chatThemeUpdates>|<get-chatThemeUpdates>(){}[0]
     abstract val chatTitleUpdates // dev.g000sha256.tdl/TdlClient.chatTitleUpdates|{}chatTitleUpdates[0]
@@ -413,6 +415,7 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
         abstract fun <get-webProxyCarrierOpenedUpdates>(): kotlinx.coroutines.flow/Flow<dev.g000sha256.tdl.dto/UpdateWebProxyCarrierOpened> // dev.g000sha256.tdl/TdlClient.webProxyCarrierOpenedUpdates.<get-webProxyCarrierOpenedUpdates>|<get-webProxyCarrierOpenedUpdates>(){}[0]
 
     abstract suspend fun acceptCall(kotlin/Int, dev.g000sha256.tdl.dto/CallProtocol): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.acceptCall|acceptCall(kotlin.Int;dev.g000sha256.tdl.dto.CallProtocol){}[0]
+    abstract suspend fun acceptGiftOnChainPurchaseOffer(kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction> // dev.g000sha256.tdl/TdlClient.acceptGiftOnChainPurchaseOffer|acceptGiftOnChainPurchaseOffer(kotlin.Long){}[0]
     abstract suspend fun acceptOauthRequest(kotlin/String, kotlin/String, kotlin/Boolean, kotlin/Boolean, dev.g000sha256.tdl.dto/TonConnectConnectData? = ...): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/HttpUrl> // dev.g000sha256.tdl/TdlClient.acceptOauthRequest|acceptOauthRequest(kotlin.String;kotlin.String;kotlin.Boolean;kotlin.Boolean;dev.g000sha256.tdl.dto.TonConnectConnectData?){}[0]
     abstract suspend fun acceptTermsOfService(kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.acceptTermsOfService|acceptTermsOfService(kotlin.String){}[0]
     abstract suspend fun activateStoryStealthMode(): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.activateStoryStealthMode|activateStoryStealthMode(){}[0]
@@ -480,6 +483,7 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
     abstract suspend fun canSendMessageToUser(kotlin/Long, kotlin/Boolean): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/CanSendMessageToUserResult> // dev.g000sha256.tdl/TdlClient.canSendMessageToUser|canSendMessageToUser(kotlin.Long;kotlin.Boolean){}[0]
     abstract suspend fun canTransferOwnership(): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/CanTransferOwnershipResult> // dev.g000sha256.tdl/TdlClient.canTransferOwnership|canTransferOwnership(){}[0]
     abstract suspend fun cancelDownloadFile(kotlin/Int, kotlin/Boolean): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.cancelDownloadFile|cancelDownloadFile(kotlin.Int;kotlin.Boolean){}[0]
+    abstract suspend fun cancelGiftOnChainPurchaseOffer(kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction> // dev.g000sha256.tdl/TdlClient.cancelGiftOnChainPurchaseOffer|cancelGiftOnChainPurchaseOffer(kotlin.Long){}[0]
     abstract suspend fun cancelPasswordReset(): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.cancelPasswordReset|cancelPasswordReset(){}[0]
     abstract suspend fun cancelPreliminaryUploadFile(kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.cancelPreliminaryUploadFile|cancelPreliminaryUploadFile(kotlin.Int){}[0]
     abstract suspend fun cancelRecoveryEmailAddressVerification(): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/PasswordState> // dev.g000sha256.tdl/TdlClient.cancelRecoveryEmailAddressVerification|cancelRecoveryEmailAddressVerification(){}[0]
@@ -567,6 +571,7 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
     abstract suspend fun createTonConnectSession(kotlin/String, kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/TonConnectSession> // dev.g000sha256.tdl/TdlClient.createTonConnectSession|createTonConnectSession(kotlin.String;kotlin.String){}[0]
     abstract suspend fun createUserTonWallet(kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/UserTonWalletAddress> // dev.g000sha256.tdl/TdlClient.createUserTonWallet|createUserTonWallet(kotlin.Long){}[0]
     abstract suspend fun createVideoChat(kotlin/Long, kotlin/String, kotlin/Int, kotlin/Boolean): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GroupCallId> // dev.g000sha256.tdl/TdlClient.createVideoChat|createVideoChat(kotlin.Long;kotlin.String;kotlin.Int;kotlin.Boolean){}[0]
+    abstract suspend fun declineGiftOnChainPurchaseOffer(kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.declineGiftOnChainPurchaseOffer|declineGiftOnChainPurchaseOffer(kotlin.Long){}[0]
     abstract suspend fun declineGroupCallInvitation(kotlin/Long, kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.declineGroupCallInvitation|declineGroupCallInvitation(kotlin.Long;kotlin.Long){}[0]
     abstract suspend fun declineOauthRequest(kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.declineOauthRequest|declineOauthRequest(kotlin.String){}[0]
     abstract suspend fun declineSuggestedPost(kotlin/Long, kotlin/Long, kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.declineSuggestedPost|declineSuggestedPost(kotlin.Long;kotlin.Long;kotlin.String){}[0]
@@ -757,6 +762,7 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
     abstract suspend fun getChatMessageByDate(kotlin/Long, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Message> // dev.g000sha256.tdl/TdlClient.getChatMessageByDate|getChatMessageByDate(kotlin.Long;kotlin.Int){}[0]
     abstract suspend fun getChatMessageCalendar(kotlin/Long, dev.g000sha256.tdl.dto/MessageTopic? = ..., dev.g000sha256.tdl.dto/SearchMessagesFilter, kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/MessageCalendar> // dev.g000sha256.tdl/TdlClient.getChatMessageCalendar|getChatMessageCalendar(kotlin.Long;dev.g000sha256.tdl.dto.MessageTopic?;dev.g000sha256.tdl.dto.SearchMessagesFilter;kotlin.Long){}[0]
     abstract suspend fun getChatMessageCount(kotlin/Long, dev.g000sha256.tdl.dto/MessageTopic? = ..., dev.g000sha256.tdl.dto/SearchMessagesFilter, kotlin/Boolean): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Count> // dev.g000sha256.tdl/TdlClient.getChatMessageCount|getChatMessageCount(kotlin.Long;dev.g000sha256.tdl.dto.MessageTopic?;dev.g000sha256.tdl.dto.SearchMessagesFilter;kotlin.Boolean){}[0]
+    abstract suspend fun getChatMessageCounts(kotlin/Long, dev.g000sha256.tdl.dto/MessageTopic? = ..., kotlin/Array<dev.g000sha256.tdl.dto/SearchMessagesFilter>, kotlin/Boolean): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/ChatMessageCounts> // dev.g000sha256.tdl/TdlClient.getChatMessageCounts|getChatMessageCounts(kotlin.Long;dev.g000sha256.tdl.dto.MessageTopic?;kotlin.Array<dev.g000sha256.tdl.dto.SearchMessagesFilter>;kotlin.Boolean){}[0]
     abstract suspend fun getChatMessagePosition(kotlin/Long, dev.g000sha256.tdl.dto/MessageTopic? = ..., dev.g000sha256.tdl.dto/SearchMessagesFilter, kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Count> // dev.g000sha256.tdl/TdlClient.getChatMessagePosition|getChatMessagePosition(kotlin.Long;dev.g000sha256.tdl.dto.MessageTopic?;dev.g000sha256.tdl.dto.SearchMessagesFilter;kotlin.Long){}[0]
     abstract suspend fun getChatNotificationSettingsExceptions(dev.g000sha256.tdl.dto/NotificationSettingsScope? = ..., kotlin/Boolean): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Chats> // dev.g000sha256.tdl/TdlClient.getChatNotificationSettingsExceptions|getChatNotificationSettingsExceptions(dev.g000sha256.tdl.dto.NotificationSettingsScope?;kotlin.Boolean){}[0]
     abstract suspend fun getChatOwnerAfterLeaving(kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/User> // dev.g000sha256.tdl/TdlClient.getChatOwnerAfterLeaving|getChatOwnerAfterLeaving(kotlin.Long){}[0]
@@ -823,13 +829,18 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
     abstract suspend fun getForumTopicDefaultIcons(): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Stickers> // dev.g000sha256.tdl/TdlClient.getForumTopicDefaultIcons|getForumTopicDefaultIcons(){}[0]
     abstract suspend fun getForumTopicHistory(kotlin/Long, kotlin/Int, kotlin/Long, kotlin/Int, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Messages> // dev.g000sha256.tdl/TdlClient.getForumTopicHistory|getForumTopicHistory(kotlin.Long;kotlin.Int;kotlin.Long;kotlin.Int;kotlin.Int){}[0]
     abstract suspend fun getForumTopicLink(kotlin/Long, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/MessageLink> // dev.g000sha256.tdl/TdlClient.getForumTopicLink|getForumTopicLink(kotlin.Long;kotlin.Int){}[0]
-    abstract suspend fun getForumTopics(kotlin/Long, kotlin/String, kotlin/Int, kotlin/Long, kotlin/Int, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/ForumTopics> // dev.g000sha256.tdl/TdlClient.getForumTopics|getForumTopics(kotlin.Long;kotlin.String;kotlin.Int;kotlin.Long;kotlin.Int;kotlin.Int){}[0]
+    abstract suspend fun getForumTopicPopularIcons(kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Stickers> // dev.g000sha256.tdl/TdlClient.getForumTopicPopularIcons|getForumTopicPopularIcons(kotlin.Long){}[0]
+    abstract suspend fun getForumTopics(kotlin/Long, kotlin/String, kotlin/Long, kotlin/Boolean, kotlin/Boolean, kotlin/Int, kotlin/Long, kotlin/Int, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/ForumTopics> // dev.g000sha256.tdl/TdlClient.getForumTopics|getForumTopics(kotlin.Long;kotlin.String;kotlin.Long;kotlin.Boolean;kotlin.Boolean;kotlin.Int;kotlin.Long;kotlin.Int;kotlin.Int){}[0]
     abstract suspend fun getFullRichMessage(kotlin/Long, kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/RichMessage> // dev.g000sha256.tdl/TdlClient.getFullRichMessage|getFullRichMessage(kotlin.Long;kotlin.Long){}[0]
     abstract suspend fun getGameHighScores(kotlin/Long, kotlin/Long, kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GameHighScores> // dev.g000sha256.tdl/TdlClient.getGameHighScores|getGameHighScores(kotlin.Long;kotlin.Long;kotlin.Long){}[0]
     abstract suspend fun getGiftAuctionAcquiredGifts(kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiftAuctionAcquiredGifts> // dev.g000sha256.tdl/TdlClient.getGiftAuctionAcquiredGifts|getGiftAuctionAcquiredGifts(kotlin.Long){}[0]
     abstract suspend fun getGiftAuctionState(kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiftAuctionState> // dev.g000sha256.tdl/TdlClient.getGiftAuctionState|getGiftAuctionState(kotlin.String){}[0]
     abstract suspend fun getGiftChatThemes(kotlin/String, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiftChatThemes> // dev.g000sha256.tdl/TdlClient.getGiftChatThemes|getGiftChatThemes(kotlin.String;kotlin.Int){}[0]
     abstract suspend fun getGiftCollections(dev.g000sha256.tdl.dto/MessageSender): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiftCollections> // dev.g000sha256.tdl/TdlClient.getGiftCollections|getGiftCollections(dev.g000sha256.tdl.dto.MessageSender){}[0]
+    abstract suspend fun getGiftMintingUrl(kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/HttpUrl> // dev.g000sha256.tdl/TdlClient.getGiftMintingUrl|getGiftMintingUrl(kotlin.String){}[0]
+    abstract suspend fun getGiftOnChainDelistingTransaction(kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiftOnChainSaleTransaction> // dev.g000sha256.tdl/TdlClient.getGiftOnChainDelistingTransaction|getGiftOnChainDelistingTransaction(kotlin.String){}[0]
+    abstract suspend fun getGiftOnChainListingTransaction(kotlin/String, kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiftOnChainSaleTransaction> // dev.g000sha256.tdl/TdlClient.getGiftOnChainListingTransaction|getGiftOnChainListingTransaction(kotlin.String;kotlin.Long){}[0]
+    abstract suspend fun getGiftOnChainPurchaseTransaction(kotlin/String, dev.g000sha256.tdl.dto/MessageSender, kotlin/Long, dev.g000sha256.tdl.dto/FormattedText, kotlin/Boolean): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiftOnChainSaleTransaction> // dev.g000sha256.tdl/TdlClient.getGiftOnChainPurchaseTransaction|getGiftOnChainPurchaseTransaction(kotlin.String;dev.g000sha256.tdl.dto.MessageSender;kotlin.Long;dev.g000sha256.tdl.dto.FormattedText;kotlin.Boolean){}[0]
     abstract suspend fun getGiftUpgradePreview(kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiftUpgradePreview> // dev.g000sha256.tdl/TdlClient.getGiftUpgradePreview|getGiftUpgradePreview(kotlin.Long){}[0]
     abstract suspend fun getGiftsForCrafting(kotlin/Long, kotlin/String, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiftsForCrafting> // dev.g000sha256.tdl/TdlClient.getGiftsForCrafting|getGiftsForCrafting(kotlin.Long;kotlin.String;kotlin.Int){}[0]
     abstract suspend fun getGiveawayInfo(kotlin/Long, kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiveawayInfo> // dev.g000sha256.tdl/TdlClient.getGiveawayInfo|getGiveawayInfo(kotlin.Long;kotlin.Long){}[0]
@@ -963,6 +974,7 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
     abstract suspend fun getSearchedForTags(kotlin/String, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Hashtags> // dev.g000sha256.tdl/TdlClient.getSearchedForTags|getSearchedForTags(kotlin.String;kotlin.Int){}[0]
     abstract suspend fun getSecretChat(kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/SecretChat> // dev.g000sha256.tdl/TdlClient.getSecretChat|getSecretChat(kotlin.Int){}[0]
     abstract suspend fun getSpeechRecognitionLanguages(kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/SpeechRecognitionLanguages> // dev.g000sha256.tdl/TdlClient.getSpeechRecognitionLanguages|getSpeechRecognitionLanguages(kotlin.Long){}[0]
+    abstract suspend fun getSpeechRecognitionModels(kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/SpeechRecognitionModels> // dev.g000sha256.tdl/TdlClient.getSpeechRecognitionModels|getSpeechRecognitionModels(kotlin.Int){}[0]
     abstract suspend fun getStakeDiceState(): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/StakeDiceState> // dev.g000sha256.tdl/TdlClient.getStakeDiceState|getStakeDiceState(){}[0]
     abstract suspend fun getStarAdAccountUrl(dev.g000sha256.tdl.dto/MessageSender): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/HttpUrl> // dev.g000sha256.tdl/TdlClient.getStarAdAccountUrl|getStarAdAccountUrl(dev.g000sha256.tdl.dto.MessageSender){}[0]
     abstract suspend fun getStarGiftPaymentOptions(kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/StarPaymentOptions> // dev.g000sha256.tdl/TdlClient.getStarGiftPaymentOptions|getStarGiftPaymentOptions(kotlin.Long){}[0]
@@ -1026,7 +1038,6 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
     abstract suspend fun getUpgradedGiftEmojiStatuses(): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/EmojiStatuses> // dev.g000sha256.tdl/TdlClient.getUpgradedGiftEmojiStatuses|getUpgradedGiftEmojiStatuses(){}[0]
     abstract suspend fun getUpgradedGiftValueInfo(kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/UpgradedGiftValueInfo> // dev.g000sha256.tdl/TdlClient.getUpgradedGiftValueInfo|getUpgradedGiftValueInfo(kotlin.String){}[0]
     abstract suspend fun getUpgradedGiftVariants(kotlin/Long, kotlin/Boolean, kotlin/Boolean): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiftUpgradeVariants> // dev.g000sha256.tdl/TdlClient.getUpgradedGiftVariants|getUpgradedGiftVariants(kotlin.Long;kotlin.Boolean;kotlin.Boolean){}[0]
-    abstract suspend fun getUpgradedGiftWithdrawalUrl(kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/HttpUrl> // dev.g000sha256.tdl/TdlClient.getUpgradedGiftWithdrawalUrl|getUpgradedGiftWithdrawalUrl(kotlin.String){}[0]
     abstract suspend fun getUpgradedGiftsPromotionalAnimation(): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Animation> // dev.g000sha256.tdl/TdlClient.getUpgradedGiftsPromotionalAnimation|getUpgradedGiftsPromotionalAnimation(){}[0]
     abstract suspend fun getUser(kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/User> // dev.g000sha256.tdl/TdlClient.getUser|getUser(kotlin.Long){}[0]
     abstract suspend fun getUserChatBoosts(kotlin/Long, kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/FoundChatBoosts> // dev.g000sha256.tdl/TdlClient.getUserChatBoosts|getUserChatBoosts(kotlin.Long;kotlin.Long){}[0]
@@ -1054,6 +1065,7 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
     abstract suspend fun importMessages(kotlin/Long, dev.g000sha256.tdl.dto/InputFile, kotlin/Array<dev.g000sha256.tdl.dto/InputFile>): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.importMessages|importMessages(kotlin.Long;dev.g000sha256.tdl.dto.InputFile;kotlin.Array<dev.g000sha256.tdl.dto.InputFile>){}[0]
     abstract suspend fun increaseGiftAuctionBid(kotlin/Long, kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.increaseGiftAuctionBid|increaseGiftAuctionBid(kotlin.Long;kotlin.Long){}[0]
     abstract suspend fun inviteGroupCallParticipant(kotlin/Int, kotlin/Long, kotlin/Boolean): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/InviteGroupCallParticipantResult> // dev.g000sha256.tdl/TdlClient.inviteGroupCallParticipant|inviteGroupCallParticipant(kotlin.Int;kotlin.Long;kotlin.Boolean){}[0]
+    abstract suspend fun inviteUsersToBot(kotlin/Long, kotlin/LongArray): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.inviteUsersToBot|inviteUsersToBot(kotlin.Long;kotlin.LongArray){}[0]
     abstract suspend fun inviteVideoChatParticipants(kotlin/Int, kotlin/LongArray): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.inviteVideoChatParticipants|inviteVideoChatParticipants(kotlin.Int;kotlin.LongArray){}[0]
     abstract suspend fun isLoginEmailAddressRequired(): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.isLoginEmailAddressRequired|isLoginEmailAddressRequired(){}[0]
     abstract suspend fun isProfileAudio(kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.isProfileAudio|isProfileAudio(kotlin.Int){}[0]
@@ -1078,6 +1090,7 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
     abstract suspend fun loadTonWalletState(): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.loadTonWalletState|loadTonWalletState(){}[0]
     abstract suspend fun logOut(): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.logOut|logOut(){}[0]
     abstract suspend fun markChecklistTasksAsDone(kotlin/Long, kotlin/Long, kotlin/IntArray, kotlin/IntArray): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.markChecklistTasksAsDone|markChecklistTasksAsDone(kotlin.Long;kotlin.Long;kotlin.IntArray;kotlin.IntArray){}[0]
+    abstract suspend fun mintGift(kotlin/String, kotlin/Boolean): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.mintGift|mintGift(kotlin.String;kotlin.Boolean){}[0]
     abstract suspend fun openBotSimilarBot(kotlin/Long, kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.openBotSimilarBot|openBotSimilarBot(kotlin.Long;kotlin.Long){}[0]
     abstract suspend fun openChat(kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.openChat|openChat(kotlin.Long){}[0]
     abstract suspend fun openChatSimilarChat(kotlin/Long, kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.openChatSimilarChat|openChatSimilarChat(kotlin.Long;kotlin.Long){}[0]
@@ -1168,7 +1181,7 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
     abstract suspend fun replaceStickerInSet(kotlin/Long, kotlin/String, dev.g000sha256.tdl.dto/InputFile, dev.g000sha256.tdl.dto/NewSticker): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.replaceStickerInSet|replaceStickerInSet(kotlin.Long;kotlin.String;dev.g000sha256.tdl.dto.InputFile;dev.g000sha256.tdl.dto.NewSticker){}[0]
     abstract suspend fun replaceTonWallet(kotlin/String, kotlin/ByteArray, dev.g000sha256.tdl.dto/TonWalletOwnershipProof): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.replaceTonWallet|replaceTonWallet(kotlin.String;kotlin.ByteArray;dev.g000sha256.tdl.dto.TonWalletOwnershipProof){}[0]
     abstract suspend fun replaceVideoChatRtmpUrl(kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/RtmpUrl> // dev.g000sha256.tdl/TdlClient.replaceVideoChatRtmpUrl|replaceVideoChatRtmpUrl(kotlin.Long){}[0]
-    abstract suspend fun replyToCallbackQueryWithEphemeralMessage(kotlin/Long, kotlin/Boolean, kotlin/Boolean, dev.g000sha256.tdl.dto/ReplyMarkup? = ..., dev.g000sha256.tdl.dto/InputMessageContent): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.replyToCallbackQueryWithEphemeralMessage|replyToCallbackQueryWithEphemeralMessage(kotlin.Long;kotlin.Boolean;kotlin.Boolean;dev.g000sha256.tdl.dto.ReplyMarkup?;dev.g000sha256.tdl.dto.InputMessageContent){}[0]
+    abstract suspend fun replyToCallbackQueryWithEphemeralMessage(kotlin/Long, kotlin/Boolean, kotlin/Boolean, dev.g000sha256.tdl.dto/ReplyMarkup? = ..., dev.g000sha256.tdl.dto/InputMessageContent): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Message> // dev.g000sha256.tdl/TdlClient.replyToCallbackQueryWithEphemeralMessage|replyToCallbackQueryWithEphemeralMessage(kotlin.Long;kotlin.Boolean;kotlin.Boolean;dev.g000sha256.tdl.dto.ReplyMarkup?;dev.g000sha256.tdl.dto.InputMessageContent){}[0]
     abstract suspend fun reportAuthenticationCodeMissing(kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.reportAuthenticationCodeMissing|reportAuthenticationCodeMissing(kotlin.String){}[0]
     abstract suspend fun reportChat(kotlin/Long, kotlin/ByteArray, kotlin/LongArray, kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/ReportChatResult> // dev.g000sha256.tdl/TdlClient.reportChat|reportChat(kotlin.Long;kotlin.ByteArray;kotlin.LongArray;kotlin.String){}[0]
     abstract suspend fun reportChatPhoto(kotlin/Long, kotlin/Int, dev.g000sha256.tdl.dto/ReportReason, kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.reportChatPhoto|reportChatPhoto(kotlin.Long;kotlin.Int;dev.g000sha256.tdl.dto.ReportReason;kotlin.String){}[0]
@@ -1213,7 +1226,7 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
     abstract suspend fun searchContacts(kotlin/String, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Users> // dev.g000sha256.tdl/TdlClient.searchContacts|searchContacts(kotlin.String;kotlin.Int){}[0]
     abstract suspend fun searchEmojis(kotlin/String, kotlin/Array<kotlin/String>): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/EmojiKeywords> // dev.g000sha256.tdl/TdlClient.searchEmojis|searchEmojis(kotlin.String;kotlin.Array<kotlin.String>){}[0]
     abstract suspend fun searchFileDownloads(kotlin/String, kotlin/Boolean, kotlin/Boolean, kotlin/String, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/FoundFileDownloads> // dev.g000sha256.tdl/TdlClient.searchFileDownloads|searchFileDownloads(kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.String;kotlin.Int){}[0]
-    abstract suspend fun searchGiftsForResale(kotlin/Long, dev.g000sha256.tdl.dto/GiftForResaleOrder, kotlin/Boolean, kotlin/Boolean, kotlin/Array<dev.g000sha256.tdl.dto/UpgradedGiftAttributeId>, kotlin/String, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiftsForResale> // dev.g000sha256.tdl/TdlClient.searchGiftsForResale|searchGiftsForResale(kotlin.Long;dev.g000sha256.tdl.dto.GiftForResaleOrder;kotlin.Boolean;kotlin.Boolean;kotlin.Array<dev.g000sha256.tdl.dto.UpgradedGiftAttributeId>;kotlin.String;kotlin.Int){}[0]
+    abstract suspend fun searchGiftsForResale(kotlin/Long, dev.g000sha256.tdl.dto/GiftForResaleOrder, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Array<dev.g000sha256.tdl.dto/UpgradedGiftAttributeId>, kotlin/String, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiftsForResale> // dev.g000sha256.tdl/TdlClient.searchGiftsForResale|searchGiftsForResale(kotlin.Long;dev.g000sha256.tdl.dto.GiftForResaleOrder;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Array<dev.g000sha256.tdl.dto.UpgradedGiftAttributeId>;kotlin.String;kotlin.Int){}[0]
     abstract suspend fun searchHashtags(kotlin/String, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Hashtags> // dev.g000sha256.tdl/TdlClient.searchHashtags|searchHashtags(kotlin.String;kotlin.Int){}[0]
     abstract suspend fun searchInstalledStickerSets(dev.g000sha256.tdl.dto/StickerType, kotlin/String, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/StickerSets> // dev.g000sha256.tdl/TdlClient.searchInstalledStickerSets|searchInstalledStickerSets(dev.g000sha256.tdl.dto.StickerType;kotlin.String;kotlin.Int){}[0]
     abstract suspend fun searchMessages(dev.g000sha256.tdl.dto/ChatList? = ..., kotlin/String, kotlin/String, kotlin/Int, dev.g000sha256.tdl.dto/SearchMessagesFilter? = ..., dev.g000sha256.tdl.dto/SearchMessagesChatTypeFilter? = ..., kotlin/Int, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/FoundMessages> // dev.g000sha256.tdl/TdlClient.searchMessages|searchMessages(dev.g000sha256.tdl.dto.ChatList?;kotlin.String;kotlin.String;kotlin.Int;dev.g000sha256.tdl.dto.SearchMessagesFilter?;dev.g000sha256.tdl.dto.SearchMessagesChatTypeFilter?;kotlin.Int;kotlin.Int){}[0]
@@ -1251,6 +1264,7 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
     abstract suspend fun sendEmailAddressVerificationCode(kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/EmailAddressAuthenticationCodeInfo> // dev.g000sha256.tdl/TdlClient.sendEmailAddressVerificationCode|sendEmailAddressVerificationCode(kotlin.String){}[0]
     abstract suspend fun sendEphemeralMessage(kotlin/Long, dev.g000sha256.tdl.dto/MessageTopic? = ..., kotlin/Long, kotlin/Long, kotlin/Boolean, dev.g000sha256.tdl.dto/InputMessageReplyTo? = ..., kotlin/Boolean, kotlin/Int, kotlin/Boolean, dev.g000sha256.tdl.dto/ReplyMarkup? = ..., dev.g000sha256.tdl.dto/InputMessageContent): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Message> // dev.g000sha256.tdl/TdlClient.sendEphemeralMessage|sendEphemeralMessage(kotlin.Long;dev.g000sha256.tdl.dto.MessageTopic?;kotlin.Long;kotlin.Long;kotlin.Boolean;dev.g000sha256.tdl.dto.InputMessageReplyTo?;kotlin.Boolean;kotlin.Int;kotlin.Boolean;dev.g000sha256.tdl.dto.ReplyMarkup?;dev.g000sha256.tdl.dto.InputMessageContent){}[0]
     abstract suspend fun sendGift(kotlin/Long, dev.g000sha256.tdl.dto/MessageSender, dev.g000sha256.tdl.dto/FormattedText, kotlin/Boolean, kotlin/Boolean): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.sendGift|sendGift(kotlin.Long;dev.g000sha256.tdl.dto.MessageSender;dev.g000sha256.tdl.dto.FormattedText;kotlin.Boolean;kotlin.Boolean){}[0]
+    abstract suspend fun sendGiftOnChainPurchaseOffer(kotlin/String, kotlin/Long, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction> // dev.g000sha256.tdl/TdlClient.sendGiftOnChainPurchaseOffer|sendGiftOnChainPurchaseOffer(kotlin.String;kotlin.Long;kotlin.Int){}[0]
     abstract suspend fun sendGiftPurchaseOffer(dev.g000sha256.tdl.dto/MessageSender, kotlin/String, dev.g000sha256.tdl.dto/GiftResalePrice, kotlin/Int, kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.sendGiftPurchaseOffer|sendGiftPurchaseOffer(dev.g000sha256.tdl.dto.MessageSender;kotlin.String;dev.g000sha256.tdl.dto.GiftResalePrice;kotlin.Int;kotlin.Long){}[0]
     abstract suspend fun sendGroupCallMessage(kotlin/Int, dev.g000sha256.tdl.dto/FormattedText, kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.sendGroupCallMessage|sendGroupCallMessage(kotlin.Int;dev.g000sha256.tdl.dto.FormattedText;kotlin.Long){}[0]
     abstract suspend fun sendInlineQueryResultMessage(kotlin/Long, dev.g000sha256.tdl.dto/MessageTopic? = ..., dev.g000sha256.tdl.dto/InputMessageReplyTo? = ..., dev.g000sha256.tdl.dto/MessageSendOptions? = ..., kotlin/Long, kotlin/String, kotlin/Boolean): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Message> // dev.g000sha256.tdl/TdlClient.sendInlineQueryResultMessage|sendInlineQueryResultMessage(kotlin.Long;dev.g000sha256.tdl.dto.MessageTopic?;dev.g000sha256.tdl.dto.InputMessageReplyTo?;dev.g000sha256.tdl.dto.MessageSendOptions?;kotlin.Long;kotlin.String;kotlin.Boolean){}[0]
@@ -1267,6 +1281,7 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
     abstract suspend fun sendTextMessageDraft(kotlin/Long, kotlin/Int, kotlin/Long, kotlin/Boolean, kotlin/Boolean, dev.g000sha256.tdl.dto/FormattedText? = ...): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.sendTextMessageDraft|sendTextMessageDraft(kotlin.Long;kotlin.Int;kotlin.Long;kotlin.Boolean;kotlin.Boolean;dev.g000sha256.tdl.dto.FormattedText?){}[0]
     abstract suspend fun sendTonCenterApiRequest(kotlin/String, dev.g000sha256.tdl.dto/TonCenterApiRequestType): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Text> // dev.g000sha256.tdl/TdlClient.sendTonCenterApiRequest|sendTonCenterApiRequest(kotlin.String;dev.g000sha256.tdl.dto.TonCenterApiRequestType){}[0]
     abstract suspend fun sendTonConnectSessionConnectResult(kotlin/Long, kotlin/ByteArray, kotlin/Boolean, kotlin/ByteArray, kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.sendTonConnectSessionConnectResult|sendTonConnectSessionConnectResult(kotlin.Long;kotlin.ByteArray;kotlin.Boolean;kotlin.ByteArray;kotlin.String){}[0]
+    abstract suspend fun sendTonWalletTransaction(kotlin/ByteArray, kotlin/ByteArray): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/TonWalletTransferResult> // dev.g000sha256.tdl/TdlClient.sendTonWalletTransaction|sendTonWalletTransaction(kotlin.ByteArray;kotlin.ByteArray){}[0]
     abstract suspend fun sendTonWalletTransfer(kotlin/Long, kotlin/String, kotlin/Long, kotlin/String, kotlin/Boolean, kotlin/Int, kotlin/ByteArray, kotlin/ByteArray): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/TonWalletTransferResult> // dev.g000sha256.tdl/TdlClient.sendTonWalletTransfer|sendTonWalletTransfer(kotlin.Long;kotlin.String;kotlin.Long;kotlin.String;kotlin.Boolean;kotlin.Int;kotlin.ByteArray;kotlin.ByteArray){}[0]
     abstract suspend fun sendWebAppCustomRequest(kotlin/Long, kotlin/String, kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/CustomRequestResult> // dev.g000sha256.tdl/TdlClient.sendWebAppCustomRequest|sendWebAppCustomRequest(kotlin.Long;kotlin.String;kotlin.String){}[0]
     abstract suspend fun sendWebAppData(kotlin/Long, kotlin/String, kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.sendWebAppData|sendWebAppData(kotlin.Long;kotlin.String;kotlin.String){}[0]
@@ -1286,6 +1301,7 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
     abstract suspend fun setBotInfoShortDescription(kotlin/Long, kotlin/String, kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.setBotInfoShortDescription|setBotInfoShortDescription(kotlin.Long;kotlin.String;kotlin.String){}[0]
     abstract suspend fun setBotName(kotlin/Long, kotlin/String, kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.setBotName|setBotName(kotlin.Long;kotlin.String;kotlin.String){}[0]
     abstract suspend fun setBotProfilePhoto(kotlin/Long, dev.g000sha256.tdl.dto/InputChatPhoto? = ...): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.setBotProfilePhoto|setBotProfilePhoto(kotlin.Long;dev.g000sha256.tdl.dto.InputChatPhoto?){}[0]
+    abstract suspend fun setBotSettings(kotlin/Long, kotlin/Array<dev.g000sha256.tdl.dto/BotSetting>): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.setBotSettings|setBotSettings(kotlin.Long;kotlin.Array<dev.g000sha256.tdl.dto.BotSetting>){}[0]
     abstract suspend fun setBotUpdatesStatus(kotlin/Int, kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.setBotUpdatesStatus|setBotUpdatesStatus(kotlin.Int;kotlin.String){}[0]
     abstract suspend fun setBusinessAccountBio(kotlin/String, kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.setBusinessAccountBio|setBusinessAccountBio(kotlin.String;kotlin.String){}[0]
     abstract suspend fun setBusinessAccountGiftSettings(kotlin/String, dev.g000sha256.tdl.dto/GiftSettings): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.setBusinessAccountGiftSettings|setBusinessAccountGiftSettings(kotlin.String;dev.g000sha256.tdl.dto.GiftSettings){}[0]
@@ -1322,6 +1338,7 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
     abstract suspend fun setChatPinnedStories(kotlin/Long, kotlin/IntArray): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.setChatPinnedStories|setChatPinnedStories(kotlin.Long;kotlin.IntArray){}[0]
     abstract suspend fun setChatProfileAccentColor(kotlin/Long, kotlin/Int, kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.setChatProfileAccentColor|setChatProfileAccentColor(kotlin.Long;kotlin.Int;kotlin.Long){}[0]
     abstract suspend fun setChatSlowModeDelay(kotlin/Long, kotlin/Int): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.setChatSlowModeDelay|setChatSlowModeDelay(kotlin.Long;kotlin.Int){}[0]
+    abstract suspend fun setChatTextCompositionParameters(kotlin/Long, dev.g000sha256.tdl.dto/TextCompositionParameters? = ...): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.setChatTextCompositionParameters|setChatTextCompositionParameters(kotlin.Long;dev.g000sha256.tdl.dto.TextCompositionParameters?){}[0]
     abstract suspend fun setChatTheme(kotlin/Long, dev.g000sha256.tdl.dto/InputChatTheme? = ...): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.setChatTheme|setChatTheme(kotlin.Long;dev.g000sha256.tdl.dto.InputChatTheme?){}[0]
     abstract suspend fun setChatTitle(kotlin/Long, kotlin/String): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.setChatTitle|setChatTitle(kotlin.Long;kotlin.String){}[0]
     abstract suspend fun setCloseFriends(kotlin/LongArray): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.setCloseFriends|setCloseFriends(kotlin.LongArray){}[0]
@@ -1509,7 +1526,7 @@ abstract class dev.g000sha256.tdl/TdlClient { // dev.g000sha256.tdl/TdlClient|nu
     abstract suspend fun viewSponsoredChat(kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.viewSponsoredChat|viewSponsoredChat(kotlin.Long){}[0]
     abstract suspend fun viewTrendingStickerSets(kotlin/LongArray): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.viewTrendingStickerSets|viewTrendingStickerSets(kotlin.LongArray){}[0]
     abstract suspend fun viewVideoMessageAdvertisement(kotlin/Long): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.viewVideoMessageAdvertisement|viewVideoMessageAdvertisement(kotlin.Long){}[0]
-    abstract suspend fun withdrawUpgradedGift(kotlin/String, kotlin/Boolean): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.withdrawUpgradedGift|withdrawUpgradedGift(kotlin.String;kotlin.Boolean){}[0]
+    abstract suspend fun withdrawGrams(): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.withdrawGrams|withdrawGrams(){}[0]
     abstract suspend fun writeGeneratedFilePart(kotlin/Long, kotlin/Long, kotlin/ByteArray): dev.g000sha256.tdl/TdlResult<dev.g000sha256.tdl.dto/Ok> // dev.g000sha256.tdl/TdlClient.writeGeneratedFilePart|writeGeneratedFilePart(kotlin.Long;kotlin.Long;kotlin.ByteArray){}[0]
 
     final object Companion { // dev.g000sha256.tdl/TdlClient.Companion|null[0]
@@ -2853,6 +2870,30 @@ final class dev.g000sha256.tdl.dto/BotAccessSettings { // dev.g000sha256.tdl.dto
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotAccessSettings.toString|toString(){}[0]
 }
 
+final class dev.g000sha256.tdl.dto/BotCallbackQueryModeAuto : dev.g000sha256.tdl.dto/BotCallbackQueryMode { // dev.g000sha256.tdl.dto/BotCallbackQueryModeAuto|null[0]
+    constructor <init>() // dev.g000sha256.tdl.dto/BotCallbackQueryModeAuto.<init>|<init>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotCallbackQueryModeAuto.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotCallbackQueryModeAuto.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotCallbackQueryModeAuto.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotCallbackQueryModeDefault : dev.g000sha256.tdl.dto/BotCallbackQueryMode { // dev.g000sha256.tdl.dto/BotCallbackQueryModeDefault|null[0]
+    constructor <init>() // dev.g000sha256.tdl.dto/BotCallbackQueryModeDefault.<init>|<init>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotCallbackQueryModeDefault.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotCallbackQueryModeDefault.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotCallbackQueryModeDefault.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotCallbackQueryModeInline : dev.g000sha256.tdl.dto/BotCallbackQueryMode { // dev.g000sha256.tdl.dto/BotCallbackQueryModeInline|null[0]
+    constructor <init>() // dev.g000sha256.tdl.dto/BotCallbackQueryModeInline.<init>|<init>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotCallbackQueryModeInline.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotCallbackQueryModeInline.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotCallbackQueryModeInline.toString|toString(){}[0]
+}
+
 final class dev.g000sha256.tdl.dto/BotCommand { // dev.g000sha256.tdl.dto/BotCommand|null[0]
     constructor <init>(kotlin/String, kotlin/String, kotlin/Boolean) // dev.g000sha256.tdl.dto/BotCommand.<init>|<init>(kotlin.String;kotlin.String;kotlin.Boolean){}[0]
 
@@ -3051,6 +3092,171 @@ final class dev.g000sha256.tdl.dto/BotMenuButton { // dev.g000sha256.tdl.dto/Bot
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotMenuButton.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotMenuButton.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotMenuButton.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotSettingAllowsUsersToCreateTopics : dev.g000sha256.tdl.dto/BotSetting { // dev.g000sha256.tdl.dto/BotSettingAllowsUsersToCreateTopics|null[0]
+    constructor <init>(kotlin/Boolean) // dev.g000sha256.tdl.dto/BotSettingAllowsUsersToCreateTopics.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val allowsUsersToCreateTopics // dev.g000sha256.tdl.dto/BotSettingAllowsUsersToCreateTopics.allowsUsersToCreateTopics|{}allowsUsersToCreateTopics[0]
+        final fun <get-allowsUsersToCreateTopics>(): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingAllowsUsersToCreateTopics.allowsUsersToCreateTopics.<get-allowsUsersToCreateTopics>|<get-allowsUsersToCreateTopics>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingAllowsUsersToCreateTopics.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingAllowsUsersToCreateTopics.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingAllowsUsersToCreateTopics.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotSettingCallbackQueryMode : dev.g000sha256.tdl.dto/BotSetting { // dev.g000sha256.tdl.dto/BotSettingCallbackQueryMode|null[0]
+    constructor <init>(dev.g000sha256.tdl.dto/BotCallbackQueryMode) // dev.g000sha256.tdl.dto/BotSettingCallbackQueryMode.<init>|<init>(dev.g000sha256.tdl.dto.BotCallbackQueryMode){}[0]
+
+    final val mode // dev.g000sha256.tdl.dto/BotSettingCallbackQueryMode.mode|{}mode[0]
+        final fun <get-mode>(): dev.g000sha256.tdl.dto/BotCallbackQueryMode // dev.g000sha256.tdl.dto/BotSettingCallbackQueryMode.mode.<get-mode>|<get-mode>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingCallbackQueryMode.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingCallbackQueryMode.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingCallbackQueryMode.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotSettingCanCommunicateWithBots : dev.g000sha256.tdl.dto/BotSetting { // dev.g000sha256.tdl.dto/BotSettingCanCommunicateWithBots|null[0]
+    constructor <init>(kotlin/Boolean) // dev.g000sha256.tdl.dto/BotSettingCanCommunicateWithBots.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val canCommunicateWithBots // dev.g000sha256.tdl.dto/BotSettingCanCommunicateWithBots.canCommunicateWithBots|{}canCommunicateWithBots[0]
+        final fun <get-canCommunicateWithBots>(): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingCanCommunicateWithBots.canCommunicateWithBots.<get-canCommunicateWithBots>|<get-canCommunicateWithBots>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingCanCommunicateWithBots.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingCanCommunicateWithBots.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingCanCommunicateWithBots.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotSettingCanConnectToBusiness : dev.g000sha256.tdl.dto/BotSetting { // dev.g000sha256.tdl.dto/BotSettingCanConnectToBusiness|null[0]
+    constructor <init>(kotlin/Boolean) // dev.g000sha256.tdl.dto/BotSettingCanConnectToBusiness.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val canConnectToBusiness // dev.g000sha256.tdl.dto/BotSettingCanConnectToBusiness.canConnectToBusiness|{}canConnectToBusiness[0]
+        final fun <get-canConnectToBusiness>(): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingCanConnectToBusiness.canConnectToBusiness.<get-canConnectToBusiness>|<get-canConnectToBusiness>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingCanConnectToBusiness.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingCanConnectToBusiness.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingCanConnectToBusiness.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotSettingCanJoinGroups : dev.g000sha256.tdl.dto/BotSetting { // dev.g000sha256.tdl.dto/BotSettingCanJoinGroups|null[0]
+    constructor <init>(kotlin/Boolean) // dev.g000sha256.tdl.dto/BotSettingCanJoinGroups.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val canJoinGroups // dev.g000sha256.tdl.dto/BotSettingCanJoinGroups.canJoinGroups|{}canJoinGroups[0]
+        final fun <get-canJoinGroups>(): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingCanJoinGroups.canJoinGroups.<get-canJoinGroups>|<get-canJoinGroups>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingCanJoinGroups.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingCanJoinGroups.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingCanJoinGroups.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotSettingCanManageBots : dev.g000sha256.tdl.dto/BotSetting { // dev.g000sha256.tdl.dto/BotSettingCanManageBots|null[0]
+    constructor <init>(kotlin/Boolean) // dev.g000sha256.tdl.dto/BotSettingCanManageBots.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val canManageBots // dev.g000sha256.tdl.dto/BotSettingCanManageBots.canManageBots|{}canManageBots[0]
+        final fun <get-canManageBots>(): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingCanManageBots.canManageBots.<get-canManageBots>|<get-canManageBots>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingCanManageBots.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingCanManageBots.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingCanManageBots.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotSettingCanReadAllGroupMessages : dev.g000sha256.tdl.dto/BotSetting { // dev.g000sha256.tdl.dto/BotSettingCanReadAllGroupMessages|null[0]
+    constructor <init>(kotlin/Boolean) // dev.g000sha256.tdl.dto/BotSettingCanReadAllGroupMessages.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val canReadAllGroupMessages // dev.g000sha256.tdl.dto/BotSettingCanReadAllGroupMessages.canReadAllGroupMessages|{}canReadAllGroupMessages[0]
+        final fun <get-canReadAllGroupMessages>(): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingCanReadAllGroupMessages.canReadAllGroupMessages.<get-canReadAllGroupMessages>|<get-canReadAllGroupMessages>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingCanReadAllGroupMessages.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingCanReadAllGroupMessages.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingCanReadAllGroupMessages.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotSettingHasTopicSidebar : dev.g000sha256.tdl.dto/BotSetting { // dev.g000sha256.tdl.dto/BotSettingHasTopicSidebar|null[0]
+    constructor <init>(kotlin/Boolean) // dev.g000sha256.tdl.dto/BotSettingHasTopicSidebar.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val hasTopicSidebar // dev.g000sha256.tdl.dto/BotSettingHasTopicSidebar.hasTopicSidebar|{}hasTopicSidebar[0]
+        final fun <get-hasTopicSidebar>(): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingHasTopicSidebar.hasTopicSidebar.<get-hasTopicSidebar>|<get-hasTopicSidebar>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingHasTopicSidebar.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingHasTopicSidebar.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingHasTopicSidebar.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotSettingHasTopics : dev.g000sha256.tdl.dto/BotSetting { // dev.g000sha256.tdl.dto/BotSettingHasTopics|null[0]
+    constructor <init>(kotlin/Boolean) // dev.g000sha256.tdl.dto/BotSettingHasTopics.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val hasTopics // dev.g000sha256.tdl.dto/BotSettingHasTopics.hasTopics|{}hasTopics[0]
+        final fun <get-hasTopics>(): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingHasTopics.hasTopics.<get-hasTopics>|<get-hasTopics>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingHasTopics.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingHasTopics.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingHasTopics.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotSettingInlineFeedback : dev.g000sha256.tdl.dto/BotSetting { // dev.g000sha256.tdl.dto/BotSettingInlineFeedback|null[0]
+    constructor <init>(kotlin/Int) // dev.g000sha256.tdl.dto/BotSettingInlineFeedback.<init>|<init>(kotlin.Int){}[0]
+
+    final val shareDenominator // dev.g000sha256.tdl.dto/BotSettingInlineFeedback.shareDenominator|{}shareDenominator[0]
+        final fun <get-shareDenominator>(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingInlineFeedback.shareDenominator.<get-shareDenominator>|<get-shareDenominator>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingInlineFeedback.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingInlineFeedback.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingInlineFeedback.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotSettingInlineQueryPlaceholder : dev.g000sha256.tdl.dto/BotSetting { // dev.g000sha256.tdl.dto/BotSettingInlineQueryPlaceholder|null[0]
+    constructor <init>(kotlin/String) // dev.g000sha256.tdl.dto/BotSettingInlineQueryPlaceholder.<init>|<init>(kotlin.String){}[0]
+
+    final val placeholder // dev.g000sha256.tdl.dto/BotSettingInlineQueryPlaceholder.placeholder|{}placeholder[0]
+        final fun <get-placeholder>(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingInlineQueryPlaceholder.placeholder.<get-placeholder>|<get-placeholder>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingInlineQueryPlaceholder.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingInlineQueryPlaceholder.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingInlineQueryPlaceholder.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotSettingIsGuard : dev.g000sha256.tdl.dto/BotSetting { // dev.g000sha256.tdl.dto/BotSettingIsGuard|null[0]
+    constructor <init>(kotlin/Boolean) // dev.g000sha256.tdl.dto/BotSettingIsGuard.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val isGuard // dev.g000sha256.tdl.dto/BotSettingIsGuard.isGuard|{}isGuard[0]
+        final fun <get-isGuard>(): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingIsGuard.isGuard.<get-isGuard>|<get-isGuard>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingIsGuard.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingIsGuard.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingIsGuard.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotSettingIsInline : dev.g000sha256.tdl.dto/BotSetting { // dev.g000sha256.tdl.dto/BotSettingIsInline|null[0]
+    constructor <init>(kotlin/Boolean) // dev.g000sha256.tdl.dto/BotSettingIsInline.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val isInline // dev.g000sha256.tdl.dto/BotSettingIsInline.isInline|{}isInline[0]
+        final fun <get-isInline>(): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingIsInline.isInline.<get-isInline>|<get-isInline>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingIsInline.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingIsInline.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingIsInline.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotSettingNeedLocation : dev.g000sha256.tdl.dto/BotSetting { // dev.g000sha256.tdl.dto/BotSettingNeedLocation|null[0]
+    constructor <init>(kotlin/Boolean) // dev.g000sha256.tdl.dto/BotSettingNeedLocation.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val needLocation // dev.g000sha256.tdl.dto/BotSettingNeedLocation.needLocation|{}needLocation[0]
+        final fun <get-needLocation>(): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingNeedLocation.needLocation.<get-needLocation>|<get-needLocation>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingNeedLocation.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingNeedLocation.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingNeedLocation.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/BotSettingSupportsGuestQueries : dev.g000sha256.tdl.dto/BotSetting { // dev.g000sha256.tdl.dto/BotSettingSupportsGuestQueries|null[0]
+    constructor <init>(kotlin/Boolean) // dev.g000sha256.tdl.dto/BotSettingSupportsGuestQueries.<init>|<init>(kotlin.Boolean){}[0]
+
+    final val supportsGuestQueries // dev.g000sha256.tdl.dto/BotSettingSupportsGuestQueries.supportsGuestQueries|{}supportsGuestQueries[0]
+        final fun <get-supportsGuestQueries>(): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingSupportsGuestQueries.supportsGuestQueries.<get-supportsGuestQueries>|<get-supportsGuestQueries>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/BotSettingSupportsGuestQueries.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/BotSettingSupportsGuestQueries.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/BotSettingSupportsGuestQueries.toString|toString(){}[0]
 }
 
 final class dev.g000sha256.tdl.dto/BotVerification { // dev.g000sha256.tdl.dto/BotVerification|null[0]
@@ -4166,7 +4372,7 @@ final class dev.g000sha256.tdl.dto/CanTransferOwnershipResultSessionTooFresh : d
 }
 
 final class dev.g000sha256.tdl.dto/Chat { // dev.g000sha256.tdl.dto/Chat|null[0]
-    constructor <init>(kotlin/Long, dev.g000sha256.tdl.dto/ChatType, kotlin/String, dev.g000sha256.tdl.dto/ChatPhotoInfo?, kotlin/Int, kotlin/Long, dev.g000sha256.tdl.dto/UpgradedGiftColors?, kotlin/Int, kotlin/Long, dev.g000sha256.tdl.dto/ChatPermissions, dev.g000sha256.tdl.dto/Message?, kotlin/Array<dev.g000sha256.tdl.dto/ChatPosition>, kotlin/Array<dev.g000sha256.tdl.dto/ChatList>, dev.g000sha256.tdl.dto/MessageSender?, dev.g000sha256.tdl.dto/BlockList?, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Int, kotlin/Long, kotlin/Long, kotlin/Int, kotlin/Int, kotlin/Int, dev.g000sha256.tdl.dto/ChatNotificationSettings, dev.g000sha256.tdl.dto/ChatAvailableReactions, kotlin/Int, dev.g000sha256.tdl.dto/EmojiStatus?, dev.g000sha256.tdl.dto/ChatBackground?, dev.g000sha256.tdl.dto/ChatTheme?, dev.g000sha256.tdl.dto/ChatActionBar?, dev.g000sha256.tdl.dto/BusinessBotManageBar?, dev.g000sha256.tdl.dto/VideoChat, dev.g000sha256.tdl.dto/ChatJoinRequestsInfo?, kotlin/Long, dev.g000sha256.tdl.dto/DraftMessage?, kotlin/String) // dev.g000sha256.tdl.dto/Chat.<init>|<init>(kotlin.Long;dev.g000sha256.tdl.dto.ChatType;kotlin.String;dev.g000sha256.tdl.dto.ChatPhotoInfo?;kotlin.Int;kotlin.Long;dev.g000sha256.tdl.dto.UpgradedGiftColors?;kotlin.Int;kotlin.Long;dev.g000sha256.tdl.dto.ChatPermissions;dev.g000sha256.tdl.dto.Message?;kotlin.Array<dev.g000sha256.tdl.dto.ChatPosition>;kotlin.Array<dev.g000sha256.tdl.dto.ChatList>;dev.g000sha256.tdl.dto.MessageSender?;dev.g000sha256.tdl.dto.BlockList?;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Int;kotlin.Long;kotlin.Long;kotlin.Int;kotlin.Int;kotlin.Int;dev.g000sha256.tdl.dto.ChatNotificationSettings;dev.g000sha256.tdl.dto.ChatAvailableReactions;kotlin.Int;dev.g000sha256.tdl.dto.EmojiStatus?;dev.g000sha256.tdl.dto.ChatBackground?;dev.g000sha256.tdl.dto.ChatTheme?;dev.g000sha256.tdl.dto.ChatActionBar?;dev.g000sha256.tdl.dto.BusinessBotManageBar?;dev.g000sha256.tdl.dto.VideoChat;dev.g000sha256.tdl.dto.ChatJoinRequestsInfo?;kotlin.Long;dev.g000sha256.tdl.dto.DraftMessage?;kotlin.String){}[0]
+    constructor <init>(kotlin/Long, dev.g000sha256.tdl.dto/ChatType, kotlin/String, dev.g000sha256.tdl.dto/ChatPhotoInfo?, kotlin/Int, kotlin/Long, dev.g000sha256.tdl.dto/UpgradedGiftColors?, kotlin/Int, kotlin/Long, dev.g000sha256.tdl.dto/ChatPermissions, dev.g000sha256.tdl.dto/Message?, kotlin/Array<dev.g000sha256.tdl.dto/ChatPosition>, kotlin/Array<dev.g000sha256.tdl.dto/ChatList>, dev.g000sha256.tdl.dto/MessageSender?, dev.g000sha256.tdl.dto/BlockList?, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Int, kotlin/Long, kotlin/Long, kotlin/Int, kotlin/Int, kotlin/Int, dev.g000sha256.tdl.dto/ChatNotificationSettings, dev.g000sha256.tdl.dto/ChatAvailableReactions, kotlin/Int, dev.g000sha256.tdl.dto/EmojiStatus?, dev.g000sha256.tdl.dto/ChatBackground?, dev.g000sha256.tdl.dto/ChatTheme?, dev.g000sha256.tdl.dto/ChatActionBar?, dev.g000sha256.tdl.dto/BusinessBotManageBar?, dev.g000sha256.tdl.dto/VideoChat, dev.g000sha256.tdl.dto/ChatJoinRequestsInfo?, kotlin/Long, dev.g000sha256.tdl.dto/DraftMessage?, dev.g000sha256.tdl.dto/TextCompositionParameters?, kotlin/String) // dev.g000sha256.tdl.dto/Chat.<init>|<init>(kotlin.Long;dev.g000sha256.tdl.dto.ChatType;kotlin.String;dev.g000sha256.tdl.dto.ChatPhotoInfo?;kotlin.Int;kotlin.Long;dev.g000sha256.tdl.dto.UpgradedGiftColors?;kotlin.Int;kotlin.Long;dev.g000sha256.tdl.dto.ChatPermissions;dev.g000sha256.tdl.dto.Message?;kotlin.Array<dev.g000sha256.tdl.dto.ChatPosition>;kotlin.Array<dev.g000sha256.tdl.dto.ChatList>;dev.g000sha256.tdl.dto.MessageSender?;dev.g000sha256.tdl.dto.BlockList?;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Int;kotlin.Long;kotlin.Long;kotlin.Int;kotlin.Int;kotlin.Int;dev.g000sha256.tdl.dto.ChatNotificationSettings;dev.g000sha256.tdl.dto.ChatAvailableReactions;kotlin.Int;dev.g000sha256.tdl.dto.EmojiStatus?;dev.g000sha256.tdl.dto.ChatBackground?;dev.g000sha256.tdl.dto.ChatTheme?;dev.g000sha256.tdl.dto.ChatActionBar?;dev.g000sha256.tdl.dto.BusinessBotManageBar?;dev.g000sha256.tdl.dto.VideoChat;dev.g000sha256.tdl.dto.ChatJoinRequestsInfo?;kotlin.Long;dev.g000sha256.tdl.dto.DraftMessage?;dev.g000sha256.tdl.dto.TextCompositionParameters?;kotlin.String){}[0]
 
     final val accentColorId // dev.g000sha256.tdl.dto/Chat.accentColorId|{}accentColorId[0]
         final fun <get-accentColorId>(): kotlin/Int // dev.g000sha256.tdl.dto/Chat.accentColorId.<get-accentColorId>|<get-accentColorId>(){}[0]
@@ -4236,6 +4442,8 @@ final class dev.g000sha256.tdl.dto/Chat { // dev.g000sha256.tdl.dto/Chat|null[0]
         final fun <get-profileBackgroundCustomEmojiId>(): kotlin/Long // dev.g000sha256.tdl.dto/Chat.profileBackgroundCustomEmojiId.<get-profileBackgroundCustomEmojiId>|<get-profileBackgroundCustomEmojiId>(){}[0]
     final val replyMarkupMessageId // dev.g000sha256.tdl.dto/Chat.replyMarkupMessageId|{}replyMarkupMessageId[0]
         final fun <get-replyMarkupMessageId>(): kotlin/Long // dev.g000sha256.tdl.dto/Chat.replyMarkupMessageId.<get-replyMarkupMessageId>|<get-replyMarkupMessageId>(){}[0]
+    final val textCompositionParameters // dev.g000sha256.tdl.dto/Chat.textCompositionParameters|{}textCompositionParameters[0]
+        final fun <get-textCompositionParameters>(): dev.g000sha256.tdl.dto/TextCompositionParameters? // dev.g000sha256.tdl.dto/Chat.textCompositionParameters.<get-textCompositionParameters>|<get-textCompositionParameters>(){}[0]
     final val theme // dev.g000sha256.tdl.dto/Chat.theme|{}theme[0]
         final fun <get-theme>(): dev.g000sha256.tdl.dto/ChatTheme? // dev.g000sha256.tdl.dto/Chat.theme.<get-theme>|<get-theme>(){}[0]
     final val title // dev.g000sha256.tdl.dto/Chat.title|{}title[0]
@@ -4268,6 +4476,21 @@ final class dev.g000sha256.tdl.dto/ChatActionBarAddContact : dev.g000sha256.tdl.
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/ChatActionBarAddContact.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/ChatActionBarAddContact.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/ChatActionBarAddContact.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/ChatActionBarBotInvite : dev.g000sha256.tdl.dto/ChatActionBar { // dev.g000sha256.tdl.dto/ChatActionBarBotInvite|null[0]
+    constructor <init>(kotlin/Boolean, kotlin/Long, kotlin/Long) // dev.g000sha256.tdl.dto/ChatActionBarBotInvite.<init>|<init>(kotlin.Boolean;kotlin.Long;kotlin.Long){}[0]
+
+    final val canUnarchive // dev.g000sha256.tdl.dto/ChatActionBarBotInvite.canUnarchive|{}canUnarchive[0]
+        final fun <get-canUnarchive>(): kotlin/Boolean // dev.g000sha256.tdl.dto/ChatActionBarBotInvite.canUnarchive.<get-canUnarchive>|<get-canUnarchive>(){}[0]
+    final val inviterUserId // dev.g000sha256.tdl.dto/ChatActionBarBotInvite.inviterUserId|{}inviterUserId[0]
+        final fun <get-inviterUserId>(): kotlin/Long // dev.g000sha256.tdl.dto/ChatActionBarBotInvite.inviterUserId.<get-inviterUserId>|<get-inviterUserId>(){}[0]
+    final val ownerUserId // dev.g000sha256.tdl.dto/ChatActionBarBotInvite.ownerUserId|{}ownerUserId[0]
+        final fun <get-ownerUserId>(): kotlin/Long // dev.g000sha256.tdl.dto/ChatActionBarBotInvite.ownerUserId.<get-ownerUserId>|<get-ownerUserId>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/ChatActionBarBotInvite.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/ChatActionBarBotInvite.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/ChatActionBarBotInvite.toString|toString(){}[0]
 }
 
 final class dev.g000sha256.tdl.dto/ChatActionBarInviteMembers : dev.g000sha256.tdl.dto/ChatActionBar { // dev.g000sha256.tdl.dto/ChatActionBarInviteMembers|null[0]
@@ -6128,6 +6351,17 @@ final class dev.g000sha256.tdl.dto/ChatMembersFilterRestricted : dev.g000sha256.
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/ChatMembersFilterRestricted.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/ChatMembersFilterRestricted.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/ChatMembersFilterRestricted.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/ChatMessageCounts { // dev.g000sha256.tdl.dto/ChatMessageCounts|null[0]
+    constructor <init>(kotlin/IntArray) // dev.g000sha256.tdl.dto/ChatMessageCounts.<init>|<init>(kotlin.IntArray){}[0]
+
+    final val counts // dev.g000sha256.tdl.dto/ChatMessageCounts.counts|{}counts[0]
+        final fun <get-counts>(): kotlin/IntArray // dev.g000sha256.tdl.dto/ChatMessageCounts.counts.<get-counts>|<get-counts>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/ChatMessageCounts.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/ChatMessageCounts.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/ChatMessageCounts.toString|toString(){}[0]
 }
 
 final class dev.g000sha256.tdl.dto/ChatMessageSender { // dev.g000sha256.tdl.dto/ChatMessageSender|null[0]
@@ -9227,6 +9461,130 @@ final class dev.g000sha256.tdl.dto/GiftForResaleOrderPriceChangeDate : dev.g000s
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/GiftForResaleOrderPriceChangeDate.toString|toString(){}[0]
 }
 
+final class dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateAccepted : dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferState { // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateAccepted|null[0]
+    constructor <init>() // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateAccepted.<init>|<init>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateAccepted.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateAccepted.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateAccepted.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceled : dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferState { // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceled|null[0]
+    constructor <init>(kotlin/Long, kotlin/Long) // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceled.<init>|<init>(kotlin.Long;kotlin.Long){}[0]
+
+    final val fineAmount // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceled.fineAmount|{}fineAmount[0]
+        final fun <get-fineAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceled.fineAmount.<get-fineAmount>|<get-fineAmount>(){}[0]
+    final val refundAmount // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceled.refundAmount|{}refundAmount[0]
+        final fun <get-refundAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceled.refundAmount.<get-refundAmount>|<get-refundAmount>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceled.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceled.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceled.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceling : dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferState { // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceling|null[0]
+    constructor <init>() // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceling.<init>|<init>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceling.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceling.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateCanceling.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateDeclined : dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferState { // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateDeclined|null[0]
+    constructor <init>(kotlin/Long) // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateDeclined.<init>|<init>(kotlin.Long){}[0]
+
+    final val refundAmount // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateDeclined.refundAmount|{}refundAmount[0]
+        final fun <get-refundAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateDeclined.refundAmount.<get-refundAmount>|<get-refundAmount>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateDeclined.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateDeclined.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateDeclined.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateExpired : dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferState { // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateExpired|null[0]
+    constructor <init>(kotlin/Long) // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateExpired.<init>|<init>(kotlin.Long){}[0]
+
+    final val refundAmount // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateExpired.refundAmount|{}refundAmount[0]
+        final fun <get-refundAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateExpired.refundAmount.<get-refundAmount>|<get-refundAmount>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateExpired.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateExpired.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateExpired.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStatePending : dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferState { // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStatePending|null[0]
+    constructor <init>() // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStatePending.<init>|<init>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStatePending.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStatePending.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStatePending.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateSettled : dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferState { // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateSettled|null[0]
+    constructor <init>() // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateSettled.<init>|<init>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateSettled.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateSettled.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferStateSettled.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction { // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction|null[0]
+    constructor <init>(kotlin/String, kotlin/Int, dev.g000sha256.tdl.dto/TonWalletMessage, dev.g000sha256.tdl.dto/TonWalletMessage?, kotlin/Long, kotlin/Long, kotlin/Long, kotlin/Long) // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.<init>|<init>(kotlin.String;kotlin.Int;dev.g000sha256.tdl.dto.TonWalletMessage;dev.g000sha256.tdl.dto.TonWalletMessage?;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.Long){}[0]
+
+    final val executionAllowanceAmount // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.executionAllowanceAmount|{}executionAllowanceAmount[0]
+        final fun <get-executionAllowanceAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.executionAllowanceAmount.<get-executionAllowanceAmount>|<get-executionAllowanceAmount>(){}[0]
+    final val expirationDate // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.expirationDate|{}expirationDate[0]
+        final fun <get-expirationDate>(): kotlin/Int // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.expirationDate.<get-expirationDate>|<get-expirationDate>(){}[0]
+    final val fineAmount // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.fineAmount|{}fineAmount[0]
+        final fun <get-fineAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.fineAmount.<get-fineAmount>|<get-fineAmount>(){}[0]
+    final val forwardAmount // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.forwardAmount|{}forwardAmount[0]
+        final fun <get-forwardAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.forwardAmount.<get-forwardAmount>|<get-forwardAmount>(){}[0]
+    final val gaslessMessage // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.gaslessMessage|{}gaslessMessage[0]
+        final fun <get-gaslessMessage>(): dev.g000sha256.tdl.dto/TonWalletMessage? // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.gaslessMessage.<get-gaslessMessage>|<get-gaslessMessage>(){}[0]
+    final val message // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.message|{}message[0]
+        final fun <get-message>(): dev.g000sha256.tdl.dto/TonWalletMessage // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.message.<get-message>|<get-message>(){}[0]
+    final val offerAddress // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.offerAddress|{}offerAddress[0]
+        final fun <get-offerAddress>(): kotlin/String // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.offerAddress.<get-offerAddress>|<get-offerAddress>(){}[0]
+    final val rentBudgetAmount // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.rentBudgetAmount|{}rentBudgetAmount[0]
+        final fun <get-rentBudgetAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.rentBudgetAmount.<get-rentBudgetAmount>|<get-rentBudgetAmount>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferTransaction.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFixedPrice : dev.g000sha256.tdl.dto/GiftOnChainSaleTransaction { // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFixedPrice|null[0]
+    constructor <init>(kotlin/String, kotlin/Array<dev.g000sha256.tdl.dto/TonWalletMessage>, kotlin/Array<dev.g000sha256.tdl.dto/TonWalletMessage>) // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFixedPrice.<init>|<init>(kotlin.String;kotlin.Array<dev.g000sha256.tdl.dto.TonWalletMessage>;kotlin.Array<dev.g000sha256.tdl.dto.TonWalletMessage>){}[0]
+
+    final val gaslessMessages // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFixedPrice.gaslessMessages|{}gaslessMessages[0]
+        final fun <get-gaslessMessages>(): kotlin/Array<dev.g000sha256.tdl.dto/TonWalletMessage> // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFixedPrice.gaslessMessages.<get-gaslessMessages>|<get-gaslessMessages>(){}[0]
+    final val messages // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFixedPrice.messages|{}messages[0]
+        final fun <get-messages>(): kotlin/Array<dev.g000sha256.tdl.dto/TonWalletMessage> // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFixedPrice.messages.<get-messages>|<get-messages>(){}[0]
+    final val saleAddress // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFixedPrice.saleAddress|{}saleAddress[0]
+        final fun <get-saleAddress>(): kotlin/String // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFixedPrice.saleAddress.<get-saleAddress>|<get-saleAddress>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFixedPrice.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFixedPrice.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFixedPrice.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFragment : dev.g000sha256.tdl.dto/GiftOnChainSaleTransaction { // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFragment|null[0]
+    constructor <init>(kotlin/String, kotlin/ByteArray, kotlin/Long, kotlin/Boolean) // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFragment.<init>|<init>(kotlin.String;kotlin.ByteArray;kotlin.Long;kotlin.Boolean){}[0]
+
+    final val gramAmount // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFragment.gramAmount|{}gramAmount[0]
+        final fun <get-gramAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFragment.gramAmount.<get-gramAmount>|<get-gramAmount>(){}[0]
+    final val isGaslessTransferAvailable // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFragment.isGaslessTransferAvailable|{}isGaslessTransferAvailable[0]
+        final fun <get-isGaslessTransferAvailable>(): kotlin/Boolean // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFragment.isGaslessTransferAvailable.<get-isGaslessTransferAvailable>|<get-isGaslessTransferAvailable>(){}[0]
+    final val nftAddress // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFragment.nftAddress|{}nftAddress[0]
+        final fun <get-nftAddress>(): kotlin/String // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFragment.nftAddress.<get-nftAddress>|<get-nftAddress>(){}[0]
+    final val payload // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFragment.payload|{}payload[0]
+        final fun <get-payload>(): kotlin/ByteArray // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFragment.payload.<get-payload>|<get-payload>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFragment.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFragment.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/GiftOnChainSaleTransactionFragment.toString|toString(){}[0]
+}
+
 final class dev.g000sha256.tdl.dto/GiftPurchaseLimits { // dev.g000sha256.tdl.dto/GiftPurchaseLimits|null[0]
     constructor <init>(kotlin/Int, kotlin/Int) // dev.g000sha256.tdl.dto/GiftPurchaseLimits.<init>|<init>(kotlin.Int;kotlin.Int){}[0]
 
@@ -9265,12 +9623,18 @@ final class dev.g000sha256.tdl.dto/GiftPurchaseOfferStateRejected : dev.g000sha2
 }
 
 final class dev.g000sha256.tdl.dto/GiftResaleParameters { // dev.g000sha256.tdl.dto/GiftResaleParameters|null[0]
-    constructor <init>(kotlin/Long, kotlin/Long, kotlin/Boolean) // dev.g000sha256.tdl.dto/GiftResaleParameters.<init>|<init>(kotlin.Long;kotlin.Long;kotlin.Boolean){}[0]
+    constructor <init>(kotlin/Long, kotlin/Long, kotlin/Long, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean) // dev.g000sha256.tdl.dto/GiftResaleParameters.<init>|<init>(kotlin.Long;kotlin.Long;kotlin.Long;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean){}[0]
 
+    final val canBeManaged // dev.g000sha256.tdl.dto/GiftResaleParameters.canBeManaged|{}canBeManaged[0]
+        final fun <get-canBeManaged>(): kotlin/Boolean // dev.g000sha256.tdl.dto/GiftResaleParameters.canBeManaged.<get-canBeManaged>|<get-canBeManaged>(){}[0]
+    final val gramAmount // dev.g000sha256.tdl.dto/GiftResaleParameters.gramAmount|{}gramAmount[0]
+        final fun <get-gramAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/GiftResaleParameters.gramAmount.<get-gramAmount>|<get-gramAmount>(){}[0]
     final val gramCentCount // dev.g000sha256.tdl.dto/GiftResaleParameters.gramCentCount|{}gramCentCount[0]
         final fun <get-gramCentCount>(): kotlin/Long // dev.g000sha256.tdl.dto/GiftResaleParameters.gramCentCount.<get-gramCentCount>|<get-gramCentCount>(){}[0]
     final val gramOnly // dev.g000sha256.tdl.dto/GiftResaleParameters.gramOnly|{}gramOnly[0]
         final fun <get-gramOnly>(): kotlin/Boolean // dev.g000sha256.tdl.dto/GiftResaleParameters.gramOnly.<get-gramOnly>|<get-gramOnly>(){}[0]
+    final val isFixedOnChain // dev.g000sha256.tdl.dto/GiftResaleParameters.isFixedOnChain|{}isFixedOnChain[0]
+        final fun <get-isFixedOnChain>(): kotlin/Boolean // dev.g000sha256.tdl.dto/GiftResaleParameters.isFixedOnChain.<get-isFixedOnChain>|<get-isFixedOnChain>(){}[0]
     final val starCount // dev.g000sha256.tdl.dto/GiftResaleParameters.starCount|{}starCount[0]
         final fun <get-starCount>(): kotlin/Long // dev.g000sha256.tdl.dto/GiftResaleParameters.starCount.<get-starCount>|<get-starCount>(){}[0]
 
@@ -11688,12 +12052,12 @@ final class dev.g000sha256.tdl.dto/InputPageBlockDocument : dev.g000sha256.tdl.d
 }
 
 final class dev.g000sha256.tdl.dto/InputPageBlockExpandableBlockQuote : dev.g000sha256.tdl.dto/InputPageBlock { // dev.g000sha256.tdl.dto/InputPageBlockExpandableBlockQuote|null[0]
-    constructor <init>(dev.g000sha256.tdl.dto/RichText, dev.g000sha256.tdl.dto/RichText?) // dev.g000sha256.tdl.dto/InputPageBlockExpandableBlockQuote.<init>|<init>(dev.g000sha256.tdl.dto.RichText;dev.g000sha256.tdl.dto.RichText?){}[0]
+    constructor <init>(kotlin/Array<dev.g000sha256.tdl.dto/InputPageBlock>, dev.g000sha256.tdl.dto/RichText?) // dev.g000sha256.tdl.dto/InputPageBlockExpandableBlockQuote.<init>|<init>(kotlin.Array<dev.g000sha256.tdl.dto.InputPageBlock>;dev.g000sha256.tdl.dto.RichText?){}[0]
 
+    final val blocks // dev.g000sha256.tdl.dto/InputPageBlockExpandableBlockQuote.blocks|{}blocks[0]
+        final fun <get-blocks>(): kotlin/Array<dev.g000sha256.tdl.dto/InputPageBlock> // dev.g000sha256.tdl.dto/InputPageBlockExpandableBlockQuote.blocks.<get-blocks>|<get-blocks>(){}[0]
     final val credit // dev.g000sha256.tdl.dto/InputPageBlockExpandableBlockQuote.credit|{}credit[0]
         final fun <get-credit>(): dev.g000sha256.tdl.dto/RichText? // dev.g000sha256.tdl.dto/InputPageBlockExpandableBlockQuote.credit.<get-credit>|<get-credit>(){}[0]
-    final val text // dev.g000sha256.tdl.dto/InputPageBlockExpandableBlockQuote.text|{}text[0]
-        final fun <get-text>(): dev.g000sha256.tdl.dto/RichText // dev.g000sha256.tdl.dto/InputPageBlockExpandableBlockQuote.text.<get-text>|<get-text>(){}[0]
 
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/InputPageBlockExpandableBlockQuote.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/InputPageBlockExpandableBlockQuote.hashCode|hashCode(){}[0]
@@ -12768,6 +13132,17 @@ final class dev.g000sha256.tdl.dto/InternalLinkTypeBotAddToChannel : dev.g000sha
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/InternalLinkTypeBotAddToChannel.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/InternalLinkTypeBotAddToChannel.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/InternalLinkTypeBotAddToChannel.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/InternalLinkTypeBotInvite : dev.g000sha256.tdl.dto/InternalLinkType { // dev.g000sha256.tdl.dto/InternalLinkTypeBotInvite|null[0]
+    constructor <init>(kotlin/String) // dev.g000sha256.tdl.dto/InternalLinkTypeBotInvite.<init>|<init>(kotlin.String){}[0]
+
+    final val botUsername // dev.g000sha256.tdl.dto/InternalLinkTypeBotInvite.botUsername|{}botUsername[0]
+        final fun <get-botUsername>(): kotlin/String // dev.g000sha256.tdl.dto/InternalLinkTypeBotInvite.botUsername.<get-botUsername>|<get-botUsername>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/InternalLinkTypeBotInvite.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/InternalLinkTypeBotInvite.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/InternalLinkTypeBotInvite.toString|toString(){}[0]
 }
 
 final class dev.g000sha256.tdl.dto/InternalLinkTypeBotStart : dev.g000sha256.tdl.dto/InternalLinkType { // dev.g000sha256.tdl.dto/InternalLinkTypeBotStart|null[0]
@@ -14033,6 +14408,14 @@ final class dev.g000sha256.tdl.dto/LinkPreviewTypeBackground : dev.g000sha256.td
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/LinkPreviewTypeBackground.toString|toString(){}[0]
 }
 
+final class dev.g000sha256.tdl.dto/LinkPreviewTypeBotInvite : dev.g000sha256.tdl.dto/LinkPreviewType { // dev.g000sha256.tdl.dto/LinkPreviewTypeBotInvite|null[0]
+    constructor <init>() // dev.g000sha256.tdl.dto/LinkPreviewTypeBotInvite.<init>|<init>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/LinkPreviewTypeBotInvite.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/LinkPreviewTypeBotInvite.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/LinkPreviewTypeBotInvite.toString|toString(){}[0]
+}
+
 final class dev.g000sha256.tdl.dto/LinkPreviewTypeChannelBoost : dev.g000sha256.tdl.dto/LinkPreviewType { // dev.g000sha256.tdl.dto/LinkPreviewTypeChannelBoost|null[0]
     constructor <init>(dev.g000sha256.tdl.dto/ChatPhoto?) // dev.g000sha256.tdl.dto/LinkPreviewTypeChannelBoost.<init>|<init>(dev.g000sha256.tdl.dto.ChatPhoto?){}[0]
 
@@ -14861,6 +15244,17 @@ final class dev.g000sha256.tdl.dto/MessageBasicGroupChatCreate : dev.g000sha256.
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/MessageBasicGroupChatCreate.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/MessageBasicGroupChatCreate.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/MessageBasicGroupChatCreate.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/MessageBotInvite : dev.g000sha256.tdl.dto/MessageContent { // dev.g000sha256.tdl.dto/MessageBotInvite|null[0]
+    constructor <init>(kotlin/Long) // dev.g000sha256.tdl.dto/MessageBotInvite.<init>|<init>(kotlin.Long){}[0]
+
+    final val inviterUserId // dev.g000sha256.tdl.dto/MessageBotInvite.inviterUserId|{}inviterUserId[0]
+        final fun <get-inviterUserId>(): kotlin/Long // dev.g000sha256.tdl.dto/MessageBotInvite.inviterUserId.<get-inviterUserId>|<get-inviterUserId>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/MessageBotInvite.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/MessageBotInvite.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/MessageBotInvite.toString|toString(){}[0]
 }
 
 final class dev.g000sha256.tdl.dto/MessageBotWriteAccessAllowed : dev.g000sha256.tdl.dto/MessageContent { // dev.g000sha256.tdl.dto/MessageBotWriteAccessAllowed|null[0]
@@ -16931,7 +17325,7 @@ final class dev.g000sha256.tdl.dto/MessageTonConnectRequest : dev.g000sha256.tdl
 }
 
 final class dev.g000sha256.tdl.dto/MessageTonWalletTransfer : dev.g000sha256.tdl.dto/MessageContent { // dev.g000sha256.tdl.dto/MessageTonWalletTransfer|null[0]
-    constructor <init>(kotlin/Long, kotlin/String, kotlin/String, kotlin/Long, kotlin/String, kotlin/Boolean) // dev.g000sha256.tdl.dto/MessageTonWalletTransfer.<init>|<init>(kotlin.Long;kotlin.String;kotlin.String;kotlin.Long;kotlin.String;kotlin.Boolean){}[0]
+    constructor <init>(kotlin/Long, kotlin/String, kotlin/String, kotlin/Long, kotlin/String, kotlin/Boolean, kotlin/String) // dev.g000sha256.tdl.dto/MessageTonWalletTransfer.<init>|<init>(kotlin.Long;kotlin.String;kotlin.String;kotlin.Long;kotlin.String;kotlin.Boolean;kotlin.String){}[0]
 
     final val amount // dev.g000sha256.tdl.dto/MessageTonWalletTransfer.amount|{}amount[0]
         final fun <get-amount>(): kotlin/Long // dev.g000sha256.tdl.dto/MessageTonWalletTransfer.amount.<get-amount>|<get-amount>(){}[0]
@@ -16939,6 +17333,8 @@ final class dev.g000sha256.tdl.dto/MessageTonWalletTransfer : dev.g000sha256.tdl
         final fun <get-comment>(): kotlin/String // dev.g000sha256.tdl.dto/MessageTonWalletTransfer.comment.<get-comment>|<get-comment>(){}[0]
     final val isCommentEncrypted // dev.g000sha256.tdl.dto/MessageTonWalletTransfer.isCommentEncrypted|{}isCommentEncrypted[0]
         final fun <get-isCommentEncrypted>(): kotlin/Boolean // dev.g000sha256.tdl.dto/MessageTonWalletTransfer.isCommentEncrypted.<get-isCommentEncrypted>|<get-isCommentEncrypted>(){}[0]
+    final val onRampProviderName // dev.g000sha256.tdl.dto/MessageTonWalletTransfer.onRampProviderName|{}onRampProviderName[0]
+        final fun <get-onRampProviderName>(): kotlin/String // dev.g000sha256.tdl.dto/MessageTonWalletTransfer.onRampProviderName.<get-onRampProviderName>|<get-onRampProviderName>(){}[0]
     final val peerAddress // dev.g000sha256.tdl.dto/MessageTonWalletTransfer.peerAddress|{}peerAddress[0]
         final fun <get-peerAddress>(): kotlin/String // dev.g000sha256.tdl.dto/MessageTonWalletTransfer.peerAddress.<get-peerAddress>|<get-peerAddress>(){}[0]
     final val senderUserId // dev.g000sha256.tdl.dto/MessageTonWalletTransfer.senderUserId|{}senderUserId[0]
@@ -17020,14 +17416,14 @@ final class dev.g000sha256.tdl.dto/MessageUpgradedGift : dev.g000sha256.tdl.dto/
         final fun <get-craftDate>(): kotlin/Int // dev.g000sha256.tdl.dto/MessageUpgradedGift.craftDate.<get-craftDate>|<get-craftDate>(){}[0]
     final val dropOriginalDetailsStarCount // dev.g000sha256.tdl.dto/MessageUpgradedGift.dropOriginalDetailsStarCount|{}dropOriginalDetailsStarCount[0]
         final fun <get-dropOriginalDetailsStarCount>(): kotlin/Long // dev.g000sha256.tdl.dto/MessageUpgradedGift.dropOriginalDetailsStarCount.<get-dropOriginalDetailsStarCount>|<get-dropOriginalDetailsStarCount>(){}[0]
-    final val exportDate // dev.g000sha256.tdl.dto/MessageUpgradedGift.exportDate|{}exportDate[0]
-        final fun <get-exportDate>(): kotlin/Int // dev.g000sha256.tdl.dto/MessageUpgradedGift.exportDate.<get-exportDate>|<get-exportDate>(){}[0]
     final val gift // dev.g000sha256.tdl.dto/MessageUpgradedGift.gift|{}gift[0]
         final fun <get-gift>(): dev.g000sha256.tdl.dto/UpgradedGift // dev.g000sha256.tdl.dto/MessageUpgradedGift.gift.<get-gift>|<get-gift>(){}[0]
     final val isPrivate // dev.g000sha256.tdl.dto/MessageUpgradedGift.isPrivate|{}isPrivate[0]
         final fun <get-isPrivate>(): kotlin/Boolean // dev.g000sha256.tdl.dto/MessageUpgradedGift.isPrivate.<get-isPrivate>|<get-isPrivate>(){}[0]
     final val isSaved // dev.g000sha256.tdl.dto/MessageUpgradedGift.isSaved|{}isSaved[0]
         final fun <get-isSaved>(): kotlin/Boolean // dev.g000sha256.tdl.dto/MessageUpgradedGift.isSaved.<get-isSaved>|<get-isSaved>(){}[0]
+    final val mintDate // dev.g000sha256.tdl.dto/MessageUpgradedGift.mintDate|{}mintDate[0]
+        final fun <get-mintDate>(): kotlin/Int // dev.g000sha256.tdl.dto/MessageUpgradedGift.mintDate.<get-mintDate>|<get-mintDate>(){}[0]
     final val nextResaleDate // dev.g000sha256.tdl.dto/MessageUpgradedGift.nextResaleDate|{}nextResaleDate[0]
         final fun <get-nextResaleDate>(): kotlin/Int // dev.g000sha256.tdl.dto/MessageUpgradedGift.nextResaleDate.<get-nextResaleDate>|<get-nextResaleDate>(){}[0]
     final val nextTransferDate // dev.g000sha256.tdl.dto/MessageUpgradedGift.nextTransferDate|{}nextTransferDate[0]
@@ -17050,6 +17446,31 @@ final class dev.g000sha256.tdl.dto/MessageUpgradedGift : dev.g000sha256.tdl.dto/
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/MessageUpgradedGift.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/MessageUpgradedGift.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/MessageUpgradedGift.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer : dev.g000sha256.tdl.dto/MessageContent { // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer|null[0]
+    constructor <init>(dev.g000sha256.tdl.dto/UpgradedGift, kotlin/Boolean, dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferState, kotlin/String, kotlin/Long, kotlin/Int, kotlin/Int, kotlin/Long) // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.<init>|<init>(dev.g000sha256.tdl.dto.UpgradedGift;kotlin.Boolean;dev.g000sha256.tdl.dto.GiftOnChainPurchaseOfferState;kotlin.String;kotlin.Long;kotlin.Int;kotlin.Int;kotlin.Long){}[0]
+
+    final val expirationDate // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.expirationDate|{}expirationDate[0]
+        final fun <get-expirationDate>(): kotlin/Int // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.expirationDate.<get-expirationDate>|<get-expirationDate>(){}[0]
+    final val feeBasisPoints // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.feeBasisPoints|{}feeBasisPoints[0]
+        final fun <get-feeBasisPoints>(): kotlin/Int // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.feeBasisPoints.<get-feeBasisPoints>|<get-feeBasisPoints>(){}[0]
+    final val gift // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.gift|{}gift[0]
+        final fun <get-gift>(): dev.g000sha256.tdl.dto/UpgradedGift // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.gift.<get-gift>|<get-gift>(){}[0]
+    final val gramAmount // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.gramAmount|{}gramAmount[0]
+        final fun <get-gramAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.gramAmount.<get-gramAmount>|<get-gramAmount>(){}[0]
+    final val isBuyer // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.isBuyer|{}isBuyer[0]
+        final fun <get-isBuyer>(): kotlin/Boolean // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.isBuyer.<get-isBuyer>|<get-isBuyer>(){}[0]
+    final val offerAddress // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.offerAddress|{}offerAddress[0]
+        final fun <get-offerAddress>(): kotlin/String // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.offerAddress.<get-offerAddress>|<get-offerAddress>(){}[0]
+    final val offerMessageId // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.offerMessageId|{}offerMessageId[0]
+        final fun <get-offerMessageId>(): kotlin/Long // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.offerMessageId.<get-offerMessageId>|<get-offerMessageId>(){}[0]
+    final val state // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.state|{}state[0]
+        final fun <get-state>(): dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferState // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.state.<get-state>|<get-state>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/MessageUpgradedGiftOnChainPurchaseOffer.toString|toString(){}[0]
 }
 
 final class dev.g000sha256.tdl.dto/MessageUpgradedGiftPurchaseOffer : dev.g000sha256.tdl.dto/MessageContent { // dev.g000sha256.tdl.dto/MessageUpgradedGiftPurchaseOffer|null[0]
@@ -18067,12 +18488,12 @@ final class dev.g000sha256.tdl.dto/PageBlockEmbeddedPost : dev.g000sha256.tdl.dt
 }
 
 final class dev.g000sha256.tdl.dto/PageBlockExpandableBlockQuote : dev.g000sha256.tdl.dto/PageBlock { // dev.g000sha256.tdl.dto/PageBlockExpandableBlockQuote|null[0]
-    constructor <init>(dev.g000sha256.tdl.dto/RichText, dev.g000sha256.tdl.dto/RichText?) // dev.g000sha256.tdl.dto/PageBlockExpandableBlockQuote.<init>|<init>(dev.g000sha256.tdl.dto.RichText;dev.g000sha256.tdl.dto.RichText?){}[0]
+    constructor <init>(kotlin/Array<dev.g000sha256.tdl.dto/PageBlock>, dev.g000sha256.tdl.dto/RichText?) // dev.g000sha256.tdl.dto/PageBlockExpandableBlockQuote.<init>|<init>(kotlin.Array<dev.g000sha256.tdl.dto.PageBlock>;dev.g000sha256.tdl.dto.RichText?){}[0]
 
+    final val blocks // dev.g000sha256.tdl.dto/PageBlockExpandableBlockQuote.blocks|{}blocks[0]
+        final fun <get-blocks>(): kotlin/Array<dev.g000sha256.tdl.dto/PageBlock> // dev.g000sha256.tdl.dto/PageBlockExpandableBlockQuote.blocks.<get-blocks>|<get-blocks>(){}[0]
     final val credit // dev.g000sha256.tdl.dto/PageBlockExpandableBlockQuote.credit|{}credit[0]
         final fun <get-credit>(): dev.g000sha256.tdl.dto/RichText? // dev.g000sha256.tdl.dto/PageBlockExpandableBlockQuote.credit.<get-credit>|<get-credit>(){}[0]
-    final val text // dev.g000sha256.tdl.dto/PageBlockExpandableBlockQuote.text|{}text[0]
-        final fun <get-text>(): dev.g000sha256.tdl.dto/RichText // dev.g000sha256.tdl.dto/PageBlockExpandableBlockQuote.text.<get-text>|<get-text>(){}[0]
 
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/PageBlockExpandableBlockQuote.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/PageBlockExpandableBlockQuote.hashCode|hashCode(){}[0]
@@ -21534,8 +21955,6 @@ final class dev.g000sha256.tdl.dto/ReceivedGift { // dev.g000sha256.tdl.dto/Rece
         final fun <get-date>(): kotlin/Int // dev.g000sha256.tdl.dto/ReceivedGift.date.<get-date>|<get-date>(){}[0]
     final val dropOriginalDetailsStarCount // dev.g000sha256.tdl.dto/ReceivedGift.dropOriginalDetailsStarCount|{}dropOriginalDetailsStarCount[0]
         final fun <get-dropOriginalDetailsStarCount>(): kotlin/Long // dev.g000sha256.tdl.dto/ReceivedGift.dropOriginalDetailsStarCount.<get-dropOriginalDetailsStarCount>|<get-dropOriginalDetailsStarCount>(){}[0]
-    final val exportDate // dev.g000sha256.tdl.dto/ReceivedGift.exportDate|{}exportDate[0]
-        final fun <get-exportDate>(): kotlin/Int // dev.g000sha256.tdl.dto/ReceivedGift.exportDate.<get-exportDate>|<get-exportDate>(){}[0]
     final val gift // dev.g000sha256.tdl.dto/ReceivedGift.gift|{}gift[0]
         final fun <get-gift>(): dev.g000sha256.tdl.dto/SentGift // dev.g000sha256.tdl.dto/ReceivedGift.gift.<get-gift>|<get-gift>(){}[0]
     final val isPinned // dev.g000sha256.tdl.dto/ReceivedGift.isPinned|{}isPinned[0]
@@ -21546,6 +21965,8 @@ final class dev.g000sha256.tdl.dto/ReceivedGift { // dev.g000sha256.tdl.dto/Rece
         final fun <get-isSaved>(): kotlin/Boolean // dev.g000sha256.tdl.dto/ReceivedGift.isSaved.<get-isSaved>|<get-isSaved>(){}[0]
     final val isUpgradeSeparate // dev.g000sha256.tdl.dto/ReceivedGift.isUpgradeSeparate|{}isUpgradeSeparate[0]
         final fun <get-isUpgradeSeparate>(): kotlin/Boolean // dev.g000sha256.tdl.dto/ReceivedGift.isUpgradeSeparate.<get-isUpgradeSeparate>|<get-isUpgradeSeparate>(){}[0]
+    final val mintDate // dev.g000sha256.tdl.dto/ReceivedGift.mintDate|{}mintDate[0]
+        final fun <get-mintDate>(): kotlin/Int // dev.g000sha256.tdl.dto/ReceivedGift.mintDate.<get-mintDate>|<get-mintDate>(){}[0]
     final val nextResaleDate // dev.g000sha256.tdl.dto/ReceivedGift.nextResaleDate|{}nextResaleDate[0]
         final fun <get-nextResaleDate>(): kotlin/Int // dev.g000sha256.tdl.dto/ReceivedGift.nextResaleDate.<get-nextResaleDate>|<get-nextResaleDate>(){}[0]
     final val nextTransferDate // dev.g000sha256.tdl.dto/ReceivedGift.nextTransferDate|{}nextTransferDate[0]
@@ -23356,6 +23777,36 @@ final class dev.g000sha256.tdl.dto/SpeechRecognitionLanguages { // dev.g000sha25
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/SpeechRecognitionLanguages.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/SpeechRecognitionLanguages.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/SpeechRecognitionLanguages.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/SpeechRecognitionModel { // dev.g000sha256.tdl.dto/SpeechRecognitionModel|null[0]
+    constructor <init>(dev.g000sha256.tdl.dto/Document, kotlin/Array<kotlin/String>, kotlin/Int) // dev.g000sha256.tdl.dto/SpeechRecognitionModel.<init>|<init>(dev.g000sha256.tdl.dto.Document;kotlin.Array<kotlin.String>;kotlin.Int){}[0]
+
+    final val document // dev.g000sha256.tdl.dto/SpeechRecognitionModel.document|{}document[0]
+        final fun <get-document>(): dev.g000sha256.tdl.dto/Document // dev.g000sha256.tdl.dto/SpeechRecognitionModel.document.<get-document>|<get-document>(){}[0]
+    final val languageCodes // dev.g000sha256.tdl.dto/SpeechRecognitionModel.languageCodes|{}languageCodes[0]
+        final fun <get-languageCodes>(): kotlin/Array<kotlin/String> // dev.g000sha256.tdl.dto/SpeechRecognitionModel.languageCodes.<get-languageCodes>|<get-languageCodes>(){}[0]
+    final val version // dev.g000sha256.tdl.dto/SpeechRecognitionModel.version|{}version[0]
+        final fun <get-version>(): kotlin/Int // dev.g000sha256.tdl.dto/SpeechRecognitionModel.version.<get-version>|<get-version>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/SpeechRecognitionModel.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/SpeechRecognitionModel.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/SpeechRecognitionModel.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/SpeechRecognitionModels { // dev.g000sha256.tdl.dto/SpeechRecognitionModels|null[0]
+    constructor <init>(kotlin/Array<dev.g000sha256.tdl.dto/SpeechRecognitionModel>, dev.g000sha256.tdl.dto/Document?, dev.g000sha256.tdl.dto/Document?) // dev.g000sha256.tdl.dto/SpeechRecognitionModels.<init>|<init>(kotlin.Array<dev.g000sha256.tdl.dto.SpeechRecognitionModel>;dev.g000sha256.tdl.dto.Document?;dev.g000sha256.tdl.dto.Document?){}[0]
+
+    final val languageDetectionModel // dev.g000sha256.tdl.dto/SpeechRecognitionModels.languageDetectionModel|{}languageDetectionModel[0]
+        final fun <get-languageDetectionModel>(): dev.g000sha256.tdl.dto/Document? // dev.g000sha256.tdl.dto/SpeechRecognitionModels.languageDetectionModel.<get-languageDetectionModel>|<get-languageDetectionModel>(){}[0]
+    final val models // dev.g000sha256.tdl.dto/SpeechRecognitionModels.models|{}models[0]
+        final fun <get-models>(): kotlin/Array<dev.g000sha256.tdl.dto/SpeechRecognitionModel> // dev.g000sha256.tdl.dto/SpeechRecognitionModels.models.<get-models>|<get-models>(){}[0]
+    final val voiceActivityDetectionModel // dev.g000sha256.tdl.dto/SpeechRecognitionModels.voiceActivityDetectionModel|{}voiceActivityDetectionModel[0]
+        final fun <get-voiceActivityDetectionModel>(): dev.g000sha256.tdl.dto/Document? // dev.g000sha256.tdl.dto/SpeechRecognitionModels.voiceActivityDetectionModel.<get-voiceActivityDetectionModel>|<get-voiceActivityDetectionModel>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/SpeechRecognitionModels.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/SpeechRecognitionModels.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/SpeechRecognitionModels.toString|toString(){}[0]
 }
 
 final class dev.g000sha256.tdl.dto/SpeechRecognitionResultError : dev.g000sha256.tdl.dto/SpeechRecognitionResult { // dev.g000sha256.tdl.dto/SpeechRecognitionResultError|null[0]
@@ -26177,6 +26628,23 @@ final class dev.g000sha256.tdl.dto/Text { // dev.g000sha256.tdl.dto/Text|null[0]
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/Text.toString|toString(){}[0]
 }
 
+final class dev.g000sha256.tdl.dto/TextCompositionParameters { // dev.g000sha256.tdl.dto/TextCompositionParameters|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/Boolean, kotlin/Boolean) // dev.g000sha256.tdl.dto/TextCompositionParameters.<init>|<init>(kotlin.String;kotlin.String;kotlin.Boolean;kotlin.Boolean){}[0]
+
+    final val addEmojis // dev.g000sha256.tdl.dto/TextCompositionParameters.addEmojis|{}addEmojis[0]
+        final fun <get-addEmojis>(): kotlin/Boolean // dev.g000sha256.tdl.dto/TextCompositionParameters.addEmojis.<get-addEmojis>|<get-addEmojis>(){}[0]
+    final val fixText // dev.g000sha256.tdl.dto/TextCompositionParameters.fixText|{}fixText[0]
+        final fun <get-fixText>(): kotlin/Boolean // dev.g000sha256.tdl.dto/TextCompositionParameters.fixText.<get-fixText>|<get-fixText>(){}[0]
+    final val styleName // dev.g000sha256.tdl.dto/TextCompositionParameters.styleName|{}styleName[0]
+        final fun <get-styleName>(): kotlin/String // dev.g000sha256.tdl.dto/TextCompositionParameters.styleName.<get-styleName>|<get-styleName>(){}[0]
+    final val translateToLanguageCode // dev.g000sha256.tdl.dto/TextCompositionParameters.translateToLanguageCode|{}translateToLanguageCode[0]
+        final fun <get-translateToLanguageCode>(): kotlin/String // dev.g000sha256.tdl.dto/TextCompositionParameters.translateToLanguageCode.<get-translateToLanguageCode>|<get-translateToLanguageCode>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/TextCompositionParameters.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/TextCompositionParameters.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/TextCompositionParameters.toString|toString(){}[0]
+}
+
 final class dev.g000sha256.tdl.dto/TextCompositionStyle { // dev.g000sha256.tdl.dto/TextCompositionStyle|null[0]
     constructor <init>(kotlin/String, kotlin/Long, kotlin/String, kotlin/Boolean, kotlin/Boolean, kotlin/Int, kotlin/String, kotlin/Long, dev.g000sha256.tdl.dto/TextCompositionStyleExample?) // dev.g000sha256.tdl.dto/TextCompositionStyle.<init>|<init>(kotlin.String;kotlin.Long;kotlin.String;kotlin.Boolean;kotlin.Boolean;kotlin.Int;kotlin.String;kotlin.Long;dev.g000sha256.tdl.dto.TextCompositionStyleExample?){}[0]
 
@@ -27014,6 +27482,19 @@ final class dev.g000sha256.tdl.dto/TonNfts { // dev.g000sha256.tdl.dto/TonNfts|n
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/TonNfts.toString|toString(){}[0]
 }
 
+final class dev.g000sha256.tdl.dto/TonSmartContractInitialState { // dev.g000sha256.tdl.dto/TonSmartContractInitialState|null[0]
+    constructor <init>(kotlin/ByteArray, kotlin/ByteArray) // dev.g000sha256.tdl.dto/TonSmartContractInitialState.<init>|<init>(kotlin.ByteArray;kotlin.ByteArray){}[0]
+
+    final val code // dev.g000sha256.tdl.dto/TonSmartContractInitialState.code|{}code[0]
+        final fun <get-code>(): kotlin/ByteArray // dev.g000sha256.tdl.dto/TonSmartContractInitialState.code.<get-code>|<get-code>(){}[0]
+    final val data // dev.g000sha256.tdl.dto/TonSmartContractInitialState.data|{}data[0]
+        final fun <get-data>(): kotlin/ByteArray // dev.g000sha256.tdl.dto/TonSmartContractInitialState.data.<get-data>|<get-data>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/TonSmartContractInitialState.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/TonSmartContractInitialState.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/TonSmartContractInitialState.toString|toString(){}[0]
+}
+
 final class dev.g000sha256.tdl.dto/TonTransaction { // dev.g000sha256.tdl.dto/TonTransaction|null[0]
     constructor <init>(kotlin/String, kotlin/Long, kotlin/Boolean, kotlin/Int, dev.g000sha256.tdl.dto/TonTransactionType) // dev.g000sha256.tdl.dto/TonTransaction.<init>|<init>(kotlin.String;kotlin.Long;kotlin.Boolean;kotlin.Int;dev.g000sha256.tdl.dto.TonTransactionType){}[0]
 
@@ -27195,6 +27676,25 @@ final class dev.g000sha256.tdl.dto/TonWalletGaslessTransfersInfo { // dev.g000sh
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletGaslessTransfersInfo.toString|toString(){}[0]
 }
 
+final class dev.g000sha256.tdl.dto/TonWalletMessage { // dev.g000sha256.tdl.dto/TonWalletMessage|null[0]
+    constructor <init>(kotlin/String, kotlin/Long, kotlin/Int, kotlin/ByteArray, dev.g000sha256.tdl.dto/TonSmartContractInitialState?) // dev.g000sha256.tdl.dto/TonWalletMessage.<init>|<init>(kotlin.String;kotlin.Long;kotlin.Int;kotlin.ByteArray;dev.g000sha256.tdl.dto.TonSmartContractInitialState?){}[0]
+
+    final val body // dev.g000sha256.tdl.dto/TonWalletMessage.body|{}body[0]
+        final fun <get-body>(): kotlin/ByteArray // dev.g000sha256.tdl.dto/TonWalletMessage.body.<get-body>|<get-body>(){}[0]
+    final val destinationAddress // dev.g000sha256.tdl.dto/TonWalletMessage.destinationAddress|{}destinationAddress[0]
+        final fun <get-destinationAddress>(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletMessage.destinationAddress.<get-destinationAddress>|<get-destinationAddress>(){}[0]
+    final val gramAmount // dev.g000sha256.tdl.dto/TonWalletMessage.gramAmount|{}gramAmount[0]
+        final fun <get-gramAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletMessage.gramAmount.<get-gramAmount>|<get-gramAmount>(){}[0]
+    final val initialState // dev.g000sha256.tdl.dto/TonWalletMessage.initialState|{}initialState[0]
+        final fun <get-initialState>(): dev.g000sha256.tdl.dto/TonSmartContractInitialState? // dev.g000sha256.tdl.dto/TonWalletMessage.initialState.<get-initialState>|<get-initialState>(){}[0]
+    final val sendMode // dev.g000sha256.tdl.dto/TonWalletMessage.sendMode|{}sendMode[0]
+        final fun <get-sendMode>(): kotlin/Int // dev.g000sha256.tdl.dto/TonWalletMessage.sendMode.<get-sendMode>|<get-sendMode>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/TonWalletMessage.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/TonWalletMessage.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletMessage.toString|toString(){}[0]
+}
+
 final class dev.g000sha256.tdl.dto/TonWalletOwnershipProof { // dev.g000sha256.tdl.dto/TonWalletOwnershipProof|null[0]
     constructor <init>(kotlin/ByteArray, kotlin/Int, kotlin/ByteArray) // dev.g000sha256.tdl.dto/TonWalletOwnershipProof.<init>|<init>(kotlin.ByteArray;kotlin.Int;kotlin.ByteArray){}[0]
 
@@ -27258,7 +27758,7 @@ final class dev.g000sha256.tdl.dto/TonWalletState { // dev.g000sha256.tdl.dto/To
 }
 
 final class dev.g000sha256.tdl.dto/TonWalletTransaction { // dev.g000sha256.tdl.dto/TonWalletTransaction|null[0]
-    constructor <init>(kotlin/String, kotlin/String, kotlin/Long, kotlin/String, kotlin/Int, kotlin/Long, dev.g000sha256.tdl.dto/TonWalletTransactionState, dev.g000sha256.tdl.dto/TonWalletTransactionType) // dev.g000sha256.tdl.dto/TonWalletTransaction.<init>|<init>(kotlin.String;kotlin.String;kotlin.Long;kotlin.String;kotlin.Int;kotlin.Long;dev.g000sha256.tdl.dto.TonWalletTransactionState;dev.g000sha256.tdl.dto.TonWalletTransactionType){}[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/Long, kotlin/String, kotlin/Int, kotlin/Long, kotlin/Boolean, dev.g000sha256.tdl.dto/TonWalletTransactionState, dev.g000sha256.tdl.dto/TonWalletTransactionType) // dev.g000sha256.tdl.dto/TonWalletTransaction.<init>|<init>(kotlin.String;kotlin.String;kotlin.Long;kotlin.String;kotlin.Int;kotlin.Long;kotlin.Boolean;dev.g000sha256.tdl.dto.TonWalletTransactionState;dev.g000sha256.tdl.dto.TonWalletTransactionType){}[0]
 
     final val date // dev.g000sha256.tdl.dto/TonWalletTransaction.date|{}date[0]
         final fun <get-date>(): kotlin/Int // dev.g000sha256.tdl.dto/TonWalletTransaction.date.<get-date>|<get-date>(){}[0]
@@ -27266,6 +27766,8 @@ final class dev.g000sha256.tdl.dto/TonWalletTransaction { // dev.g000sha256.tdl.
         final fun <get-feeAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransaction.feeAmount.<get-feeAmount>|<get-feeAmount>(){}[0]
     final val id // dev.g000sha256.tdl.dto/TonWalletTransaction.id|{}id[0]
         final fun <get-id>(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransaction.id.<get-id>|<get-id>(){}[0]
+    final val isSuspectedSpam // dev.g000sha256.tdl.dto/TonWalletTransaction.isSuspectedSpam|{}isSuspectedSpam[0]
+        final fun <get-isSuspectedSpam>(): kotlin/Boolean // dev.g000sha256.tdl.dto/TonWalletTransaction.isSuspectedSpam.<get-isSuspectedSpam>|<get-isSuspectedSpam>(){}[0]
     final val peerAddress // dev.g000sha256.tdl.dto/TonWalletTransaction.peerAddress|{}peerAddress[0]
         final fun <get-peerAddress>(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransaction.peerAddress.<get-peerAddress>|<get-peerAddress>(){}[0]
     final val peerDomain // dev.g000sha256.tdl.dto/TonWalletTransaction.peerDomain|{}peerDomain[0]
@@ -27337,6 +27839,165 @@ final class dev.g000sha256.tdl.dto/TonWalletTransactionTypeOnRampDeposit : dev.g
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/TonWalletTransactionTypeOnRampDeposit.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/TonWalletTransactionTypeOnRampDeposit.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeOnRampDeposit.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftDelisting : dev.g000sha256.tdl.dto/TonWalletTransactionType { // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftDelisting|null[0]
+    constructor <init>(dev.g000sha256.tdl.dto/TonNft?, kotlin/Long) // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftDelisting.<init>|<init>(dev.g000sha256.tdl.dto.TonNft?;kotlin.Long){}[0]
+
+    final val amount // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftDelisting.amount|{}amount[0]
+        final fun <get-amount>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftDelisting.amount.<get-amount>|<get-amount>(){}[0]
+    final val nft // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftDelisting.nft|{}nft[0]
+        final fun <get-nft>(): dev.g000sha256.tdl.dto/TonNft? // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftDelisting.nft.<get-nft>|<get-nft>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftDelisting.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftDelisting.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftDelisting.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftListing : dev.g000sha256.tdl.dto/TonWalletTransactionType { // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftListing|null[0]
+    constructor <init>(dev.g000sha256.tdl.dto/TonNft?, kotlin/Long, kotlin/Long, kotlin/Long) // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftListing.<init>|<init>(dev.g000sha256.tdl.dto.TonNft?;kotlin.Long;kotlin.Long;kotlin.Long){}[0]
+
+    final val amount // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftListing.amount|{}amount[0]
+        final fun <get-amount>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftListing.amount.<get-amount>|<get-amount>(){}[0]
+    final val nft // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftListing.nft|{}nft[0]
+        final fun <get-nft>(): dev.g000sha256.tdl.dto/TonNft? // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftListing.nft.<get-nft>|<get-nft>(){}[0]
+    final val oldPrice // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftListing.oldPrice|{}oldPrice[0]
+        final fun <get-oldPrice>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftListing.oldPrice.<get-oldPrice>|<get-oldPrice>(){}[0]
+    final val price // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftListing.price|{}price[0]
+        final fun <get-price>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftListing.price.<get-price>|<get-price>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftListing.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftListing.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftListing.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance : dev.g000sha256.tdl.dto/TonWalletTransactionType { // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance|null[0]
+    constructor <init>(dev.g000sha256.tdl.dto/TonNft?, kotlin/Boolean, kotlin/String, kotlin/String, kotlin/Long, kotlin/Long) // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.<init>|<init>(dev.g000sha256.tdl.dto.TonNft?;kotlin.Boolean;kotlin.String;kotlin.String;kotlin.Long;kotlin.Long){}[0]
+
+    final val counterpartyAddress // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.counterpartyAddress|{}counterpartyAddress[0]
+        final fun <get-counterpartyAddress>(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.counterpartyAddress.<get-counterpartyAddress>|<get-counterpartyAddress>(){}[0]
+    final val isBuyer // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.isBuyer|{}isBuyer[0]
+        final fun <get-isBuyer>(): kotlin/Boolean // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.isBuyer.<get-isBuyer>|<get-isBuyer>(){}[0]
+    final val nft // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.nft|{}nft[0]
+        final fun <get-nft>(): dev.g000sha256.tdl.dto/TonNft? // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.nft.<get-nft>|<get-nft>(){}[0]
+    final val offerAddress // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.offerAddress|{}offerAddress[0]
+        final fun <get-offerAddress>(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.offerAddress.<get-offerAddress>|<get-offerAddress>(){}[0]
+    final val price // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.price|{}price[0]
+        final fun <get-price>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.price.<get-price>|<get-price>(){}[0]
+    final val serviceFeeAmount // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.serviceFeeAmount|{}serviceFeeAmount[0]
+        final fun <get-serviceFeeAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.serviceFeeAmount.<get-serviceFeeAmount>|<get-serviceFeeAmount>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferAcceptance.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation : dev.g000sha256.tdl.dto/TonWalletTransactionType { // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation|null[0]
+    constructor <init>(dev.g000sha256.tdl.dto/TonNft?, kotlin/String, kotlin/String, kotlin/Long, kotlin/Long, kotlin/Long) // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.<init>|<init>(dev.g000sha256.tdl.dto.TonNft?;kotlin.String;kotlin.String;kotlin.Long;kotlin.Long;kotlin.Long){}[0]
+
+    final val counterpartyAddress // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.counterpartyAddress|{}counterpartyAddress[0]
+        final fun <get-counterpartyAddress>(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.counterpartyAddress.<get-counterpartyAddress>|<get-counterpartyAddress>(){}[0]
+    final val fineAmount // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.fineAmount|{}fineAmount[0]
+        final fun <get-fineAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.fineAmount.<get-fineAmount>|<get-fineAmount>(){}[0]
+    final val nft // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.nft|{}nft[0]
+        final fun <get-nft>(): dev.g000sha256.tdl.dto/TonNft? // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.nft.<get-nft>|<get-nft>(){}[0]
+    final val offerAddress // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.offerAddress|{}offerAddress[0]
+        final fun <get-offerAddress>(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.offerAddress.<get-offerAddress>|<get-offerAddress>(){}[0]
+    final val price // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.price|{}price[0]
+        final fun <get-price>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.price.<get-price>|<get-price>(){}[0]
+    final val refundAmount // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.refundAmount|{}refundAmount[0]
+        final fun <get-refundAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.refundAmount.<get-refundAmount>|<get-refundAmount>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCancellation.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation : dev.g000sha256.tdl.dto/TonWalletTransactionType { // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation|null[0]
+    constructor <init>(dev.g000sha256.tdl.dto/TonNft?, kotlin/String, kotlin/String, kotlin/Long, kotlin/Long, kotlin/Long, kotlin/Int) // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.<init>|<init>(dev.g000sha256.tdl.dto.TonNft?;kotlin.String;kotlin.String;kotlin.Long;kotlin.Long;kotlin.Long;kotlin.Int){}[0]
+
+    final val amount // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.amount|{}amount[0]
+        final fun <get-amount>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.amount.<get-amount>|<get-amount>(){}[0]
+    final val counterpartyAddress // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.counterpartyAddress|{}counterpartyAddress[0]
+        final fun <get-counterpartyAddress>(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.counterpartyAddress.<get-counterpartyAddress>|<get-counterpartyAddress>(){}[0]
+    final val expirationDate // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.expirationDate|{}expirationDate[0]
+        final fun <get-expirationDate>(): kotlin/Int // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.expirationDate.<get-expirationDate>|<get-expirationDate>(){}[0]
+    final val nft // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.nft|{}nft[0]
+        final fun <get-nft>(): dev.g000sha256.tdl.dto/TonNft? // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.nft.<get-nft>|<get-nft>(){}[0]
+    final val offerAddress // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.offerAddress|{}offerAddress[0]
+        final fun <get-offerAddress>(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.offerAddress.<get-offerAddress>|<get-offerAddress>(){}[0]
+    final val price // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.price|{}price[0]
+        final fun <get-price>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.price.<get-price>|<get-price>(){}[0]
+    final val serviceFeeAmount // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.serviceFeeAmount|{}serviceFeeAmount[0]
+        final fun <get-serviceFeeAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.serviceFeeAmount.<get-serviceFeeAmount>|<get-serviceFeeAmount>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferCreation.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline : dev.g000sha256.tdl.dto/TonWalletTransactionType { // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline|null[0]
+    constructor <init>(dev.g000sha256.tdl.dto/TonNft?, kotlin/String, kotlin/String, kotlin/Long, kotlin/Long) // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline.<init>|<init>(dev.g000sha256.tdl.dto.TonNft?;kotlin.String;kotlin.String;kotlin.Long;kotlin.Long){}[0]
+
+    final val counterpartyAddress // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline.counterpartyAddress|{}counterpartyAddress[0]
+        final fun <get-counterpartyAddress>(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline.counterpartyAddress.<get-counterpartyAddress>|<get-counterpartyAddress>(){}[0]
+    final val nft // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline.nft|{}nft[0]
+        final fun <get-nft>(): dev.g000sha256.tdl.dto/TonNft? // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline.nft.<get-nft>|<get-nft>(){}[0]
+    final val offerAddress // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline.offerAddress|{}offerAddress[0]
+        final fun <get-offerAddress>(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline.offerAddress.<get-offerAddress>|<get-offerAddress>(){}[0]
+    final val price // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline.price|{}price[0]
+        final fun <get-price>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline.price.<get-price>|<get-price>(){}[0]
+    final val refundAmount // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline.refundAmount|{}refundAmount[0]
+        final fun <get-refundAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline.refundAmount.<get-refundAmount>|<get-refundAmount>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferDecline.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration : dev.g000sha256.tdl.dto/TonWalletTransactionType { // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration|null[0]
+    constructor <init>(dev.g000sha256.tdl.dto/TonNft?, kotlin/String, kotlin/String, kotlin/Long, kotlin/Long) // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration.<init>|<init>(dev.g000sha256.tdl.dto.TonNft?;kotlin.String;kotlin.String;kotlin.Long;kotlin.Long){}[0]
+
+    final val counterpartyAddress // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration.counterpartyAddress|{}counterpartyAddress[0]
+        final fun <get-counterpartyAddress>(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration.counterpartyAddress.<get-counterpartyAddress>|<get-counterpartyAddress>(){}[0]
+    final val nft // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration.nft|{}nft[0]
+        final fun <get-nft>(): dev.g000sha256.tdl.dto/TonNft? // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration.nft.<get-nft>|<get-nft>(){}[0]
+    final val offerAddress // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration.offerAddress|{}offerAddress[0]
+        final fun <get-offerAddress>(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration.offerAddress.<get-offerAddress>|<get-offerAddress>(){}[0]
+    final val price // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration.price|{}price[0]
+        final fun <get-price>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration.price.<get-price>|<get-price>(){}[0]
+    final val refundAmount // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration.refundAmount|{}refundAmount[0]
+        final fun <get-refundAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration.refundAmount.<get-refundAmount>|<get-refundAmount>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftOfferExpiration.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftPurchase : dev.g000sha256.tdl.dto/TonWalletTransactionType { // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftPurchase|null[0]
+    constructor <init>(dev.g000sha256.tdl.dto/TonNft?, kotlin/Long) // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftPurchase.<init>|<init>(dev.g000sha256.tdl.dto.TonNft?;kotlin.Long){}[0]
+
+    final val amount // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftPurchase.amount|{}amount[0]
+        final fun <get-amount>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftPurchase.amount.<get-amount>|<get-amount>(){}[0]
+    final val nft // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftPurchase.nft|{}nft[0]
+        final fun <get-nft>(): dev.g000sha256.tdl.dto/TonNft? // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftPurchase.nft.<get-nft>|<get-nft>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftPurchase.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftPurchase.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftPurchase.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftSale : dev.g000sha256.tdl.dto/TonWalletTransactionType { // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftSale|null[0]
+    constructor <init>(dev.g000sha256.tdl.dto/TonNft?, kotlin/Long) // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftSale.<init>|<init>(dev.g000sha256.tdl.dto.TonNft?;kotlin.Long){}[0]
+
+    final val amount // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftSale.amount|{}amount[0]
+        final fun <get-amount>(): kotlin/Long // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftSale.amount.<get-amount>|<get-amount>(){}[0]
+    final val nft // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftSale.nft|{}nft[0]
+        final fun <get-nft>(): dev.g000sha256.tdl.dto/TonNft? // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftSale.nft.<get-nft>|<get-nft>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftSale.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftSale.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftSale.toString|toString(){}[0]
 }
 
 final class dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftTransfer : dev.g000sha256.tdl.dto/TonWalletTransactionType { // dev.g000sha256.tdl.dto/TonWalletTransactionTypeTelegramGiftTransfer|null[0]
@@ -28302,6 +28963,19 @@ final class dev.g000sha256.tdl.dto/UpdateChatRevenueAmount : dev.g000sha256.tdl.
     final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/UpdateChatRevenueAmount.equals|equals(kotlin.Any?){}[0]
     final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/UpdateChatRevenueAmount.hashCode|hashCode(){}[0]
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/UpdateChatRevenueAmount.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/UpdateChatTextCompositionParameters : dev.g000sha256.tdl.dto/Update { // dev.g000sha256.tdl.dto/UpdateChatTextCompositionParameters|null[0]
+    constructor <init>(kotlin/Long, dev.g000sha256.tdl.dto/TextCompositionParameters?) // dev.g000sha256.tdl.dto/UpdateChatTextCompositionParameters.<init>|<init>(kotlin.Long;dev.g000sha256.tdl.dto.TextCompositionParameters?){}[0]
+
+    final val chatId // dev.g000sha256.tdl.dto/UpdateChatTextCompositionParameters.chatId|{}chatId[0]
+        final fun <get-chatId>(): kotlin/Long // dev.g000sha256.tdl.dto/UpdateChatTextCompositionParameters.chatId.<get-chatId>|<get-chatId>(){}[0]
+    final val textCompositionParameters // dev.g000sha256.tdl.dto/UpdateChatTextCompositionParameters.textCompositionParameters|{}textCompositionParameters[0]
+        final fun <get-textCompositionParameters>(): dev.g000sha256.tdl.dto/TextCompositionParameters? // dev.g000sha256.tdl.dto/UpdateChatTextCompositionParameters.textCompositionParameters.<get-textCompositionParameters>|<get-textCompositionParameters>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/UpdateChatTextCompositionParameters.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/UpdateChatTextCompositionParameters.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/UpdateChatTextCompositionParameters.toString|toString(){}[0]
 }
 
 final class dev.g000sha256.tdl.dto/UpdateChatTheme : dev.g000sha256.tdl.dto/Update { // dev.g000sha256.tdl.dto/UpdateChatTheme|null[0]
@@ -30345,12 +31019,12 @@ final class dev.g000sha256.tdl.dto/UpgradeGiftResult { // dev.g000sha256.tdl.dto
         final fun <get-canBeTransferred>(): kotlin/Boolean // dev.g000sha256.tdl.dto/UpgradeGiftResult.canBeTransferred.<get-canBeTransferred>|<get-canBeTransferred>(){}[0]
     final val dropOriginalDetailsStarCount // dev.g000sha256.tdl.dto/UpgradeGiftResult.dropOriginalDetailsStarCount|{}dropOriginalDetailsStarCount[0]
         final fun <get-dropOriginalDetailsStarCount>(): kotlin/Long // dev.g000sha256.tdl.dto/UpgradeGiftResult.dropOriginalDetailsStarCount.<get-dropOriginalDetailsStarCount>|<get-dropOriginalDetailsStarCount>(){}[0]
-    final val exportDate // dev.g000sha256.tdl.dto/UpgradeGiftResult.exportDate|{}exportDate[0]
-        final fun <get-exportDate>(): kotlin/Int // dev.g000sha256.tdl.dto/UpgradeGiftResult.exportDate.<get-exportDate>|<get-exportDate>(){}[0]
     final val gift // dev.g000sha256.tdl.dto/UpgradeGiftResult.gift|{}gift[0]
         final fun <get-gift>(): dev.g000sha256.tdl.dto/UpgradedGift // dev.g000sha256.tdl.dto/UpgradeGiftResult.gift.<get-gift>|<get-gift>(){}[0]
     final val isSaved // dev.g000sha256.tdl.dto/UpgradeGiftResult.isSaved|{}isSaved[0]
         final fun <get-isSaved>(): kotlin/Boolean // dev.g000sha256.tdl.dto/UpgradeGiftResult.isSaved.<get-isSaved>|<get-isSaved>(){}[0]
+    final val mintDate // dev.g000sha256.tdl.dto/UpgradeGiftResult.mintDate|{}mintDate[0]
+        final fun <get-mintDate>(): kotlin/Int // dev.g000sha256.tdl.dto/UpgradeGiftResult.mintDate.<get-mintDate>|<get-mintDate>(){}[0]
     final val nextResaleDate // dev.g000sha256.tdl.dto/UpgradeGiftResult.nextResaleDate|{}nextResaleDate[0]
         final fun <get-nextResaleDate>(): kotlin/Int // dev.g000sha256.tdl.dto/UpgradeGiftResult.nextResaleDate.<get-nextResaleDate>|<get-nextResaleDate>(){}[0]
     final val nextTransferDate // dev.g000sha256.tdl.dto/UpgradeGiftResult.nextTransferDate|{}nextTransferDate[0]
@@ -30366,7 +31040,7 @@ final class dev.g000sha256.tdl.dto/UpgradeGiftResult { // dev.g000sha256.tdl.dto
 }
 
 final class dev.g000sha256.tdl.dto/UpgradedGift { // dev.g000sha256.tdl.dto/UpgradedGift|null[0]
-    constructor <init>(kotlin/Long, kotlin/Long, kotlin/Long, kotlin/String, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Long, dev.g000sha256.tdl.dto/MessageSender?, dev.g000sha256.tdl.dto/MessageSender?, kotlin/String, kotlin/String, kotlin/String, kotlin/Boolean, dev.g000sha256.tdl.dto/UpgradedGiftModel, dev.g000sha256.tdl.dto/UpgradedGiftSymbol, dev.g000sha256.tdl.dto/UpgradedGiftBackdrop, dev.g000sha256.tdl.dto/UpgradedGiftOriginalDetails?, dev.g000sha256.tdl.dto/UpgradedGiftColors?, dev.g000sha256.tdl.dto/GiftResaleParameters?, kotlin/Boolean, kotlin/Int, kotlin/String, kotlin/Long, kotlin/Long) // dev.g000sha256.tdl.dto/UpgradedGift.<init>|<init>(kotlin.Long;kotlin.Long;kotlin.Long;kotlin.String;kotlin.String;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Long;dev.g000sha256.tdl.dto.MessageSender?;dev.g000sha256.tdl.dto.MessageSender?;kotlin.String;kotlin.String;kotlin.String;kotlin.Boolean;dev.g000sha256.tdl.dto.UpgradedGiftModel;dev.g000sha256.tdl.dto.UpgradedGiftSymbol;dev.g000sha256.tdl.dto.UpgradedGiftBackdrop;dev.g000sha256.tdl.dto.UpgradedGiftOriginalDetails?;dev.g000sha256.tdl.dto.UpgradedGiftColors?;dev.g000sha256.tdl.dto.GiftResaleParameters?;kotlin.Boolean;kotlin.Int;kotlin.String;kotlin.Long;kotlin.Long){}[0]
+    constructor <init>(kotlin/Long, kotlin/Long, kotlin/Long, kotlin/String, kotlin/String, kotlin/Int, kotlin/Int, kotlin/Int, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Boolean, kotlin/Long, dev.g000sha256.tdl.dto/MessageSender?, dev.g000sha256.tdl.dto/MessageSender?, kotlin/String, kotlin/String, kotlin/String, kotlin/Boolean, dev.g000sha256.tdl.dto/UpgradedGiftModel, dev.g000sha256.tdl.dto/UpgradedGiftSymbol, dev.g000sha256.tdl.dto/UpgradedGiftBackdrop, dev.g000sha256.tdl.dto/UpgradedGiftOriginalDetails?, dev.g000sha256.tdl.dto/UpgradedGiftColors?, kotlin/Boolean, dev.g000sha256.tdl.dto/GiftResaleParameters?, kotlin/Int, kotlin/Boolean, kotlin/Long, kotlin/Int, kotlin/String, kotlin/Long, kotlin/Long) // dev.g000sha256.tdl.dto/UpgradedGift.<init>|<init>(kotlin.Long;kotlin.Long;kotlin.Long;kotlin.String;kotlin.String;kotlin.Int;kotlin.Int;kotlin.Int;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Boolean;kotlin.Long;dev.g000sha256.tdl.dto.MessageSender?;dev.g000sha256.tdl.dto.MessageSender?;kotlin.String;kotlin.String;kotlin.String;kotlin.Boolean;dev.g000sha256.tdl.dto.UpgradedGiftModel;dev.g000sha256.tdl.dto.UpgradedGiftSymbol;dev.g000sha256.tdl.dto.UpgradedGiftBackdrop;dev.g000sha256.tdl.dto.UpgradedGiftOriginalDetails?;dev.g000sha256.tdl.dto.UpgradedGiftColors?;kotlin.Boolean;dev.g000sha256.tdl.dto.GiftResaleParameters?;kotlin.Int;kotlin.Boolean;kotlin.Long;kotlin.Int;kotlin.String;kotlin.Long;kotlin.Long){}[0]
 
     final val backdrop // dev.g000sha256.tdl.dto/UpgradedGift.backdrop|{}backdrop[0]
         final fun <get-backdrop>(): dev.g000sha256.tdl.dto/UpgradedGiftBackdrop // dev.g000sha256.tdl.dto/UpgradedGift.backdrop.<get-backdrop>|<get-backdrop>(){}[0]
@@ -30378,6 +31052,8 @@ final class dev.g000sha256.tdl.dto/UpgradedGift { // dev.g000sha256.tdl.dto/Upgr
         final fun <get-colors>(): dev.g000sha256.tdl.dto/UpgradedGiftColors? // dev.g000sha256.tdl.dto/UpgradedGift.colors.<get-colors>|<get-colors>(){}[0]
     final val craftProbabilityPerMille // dev.g000sha256.tdl.dto/UpgradedGift.craftProbabilityPerMille|{}craftProbabilityPerMille[0]
         final fun <get-craftProbabilityPerMille>(): kotlin/Int // dev.g000sha256.tdl.dto/UpgradedGift.craftProbabilityPerMille.<get-craftProbabilityPerMille>|<get-craftProbabilityPerMille>(){}[0]
+    final val feeBasisPoints // dev.g000sha256.tdl.dto/UpgradedGift.feeBasisPoints|{}feeBasisPoints[0]
+        final fun <get-feeBasisPoints>(): kotlin/Int // dev.g000sha256.tdl.dto/UpgradedGift.feeBasisPoints.<get-feeBasisPoints>|<get-feeBasisPoints>(){}[0]
     final val giftAddress // dev.g000sha256.tdl.dto/UpgradedGift.giftAddress|{}giftAddress[0]
         final fun <get-giftAddress>(): kotlin/String // dev.g000sha256.tdl.dto/UpgradedGift.giftAddress.<get-giftAddress>|<get-giftAddress>(){}[0]
     final val hostId // dev.g000sha256.tdl.dto/UpgradedGift.hostId|{}hostId[0]
@@ -30394,6 +31070,8 @@ final class dev.g000sha256.tdl.dto/UpgradedGift { // dev.g000sha256.tdl.dto/Upgr
         final fun <get-isThemeAvailable>(): kotlin/Boolean // dev.g000sha256.tdl.dto/UpgradedGift.isThemeAvailable.<get-isThemeAvailable>|<get-isThemeAvailable>(){}[0]
     final val maxUpgradedCount // dev.g000sha256.tdl.dto/UpgradedGift.maxUpgradedCount|{}maxUpgradedCount[0]
         final fun <get-maxUpgradedCount>(): kotlin/Int // dev.g000sha256.tdl.dto/UpgradedGift.maxUpgradedCount.<get-maxUpgradedCount>|<get-maxUpgradedCount>(){}[0]
+    final val minOnChainPurchaseOfferGramAmount // dev.g000sha256.tdl.dto/UpgradedGift.minOnChainPurchaseOfferGramAmount|{}minOnChainPurchaseOfferGramAmount[0]
+        final fun <get-minOnChainPurchaseOfferGramAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/UpgradedGift.minOnChainPurchaseOfferGramAmount.<get-minOnChainPurchaseOfferGramAmount>|<get-minOnChainPurchaseOfferGramAmount>(){}[0]
     final val model // dev.g000sha256.tdl.dto/UpgradedGift.model|{}model[0]
         final fun <get-model>(): dev.g000sha256.tdl.dto/UpgradedGiftModel // dev.g000sha256.tdl.dto/UpgradedGift.model.<get-model>|<get-model>(){}[0]
     final val name // dev.g000sha256.tdl.dto/UpgradedGift.name|{}name[0]
@@ -30422,6 +31100,8 @@ final class dev.g000sha256.tdl.dto/UpgradedGift { // dev.g000sha256.tdl.dto/Upgr
         final fun <get-totalUpgradedCount>(): kotlin/Int // dev.g000sha256.tdl.dto/UpgradedGift.totalUpgradedCount.<get-totalUpgradedCount>|<get-totalUpgradedCount>(){}[0]
     final val usedThemeChatId // dev.g000sha256.tdl.dto/UpgradedGift.usedThemeChatId|{}usedThemeChatId[0]
         final fun <get-usedThemeChatId>(): kotlin/Long // dev.g000sha256.tdl.dto/UpgradedGift.usedThemeChatId.<get-usedThemeChatId>|<get-usedThemeChatId>(){}[0]
+    final val usesOnChainResale // dev.g000sha256.tdl.dto/UpgradedGift.usesOnChainResale|{}usesOnChainResale[0]
+        final fun <get-usesOnChainResale>(): kotlin/Boolean // dev.g000sha256.tdl.dto/UpgradedGift.usesOnChainResale.<get-usesOnChainResale>|<get-usesOnChainResale>(){}[0]
     final val valueAmount // dev.g000sha256.tdl.dto/UpgradedGift.valueAmount|{}valueAmount[0]
         final fun <get-valueAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/UpgradedGift.valueAmount.<get-valueAmount>|<get-valueAmount>(){}[0]
     final val valueCurrency // dev.g000sha256.tdl.dto/UpgradedGift.valueCurrency|{}valueCurrency[0]
@@ -30663,6 +31343,28 @@ final class dev.g000sha256.tdl.dto/UpgradedGiftOriginOffer : dev.g000sha256.tdl.
     final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/UpgradedGiftOriginOffer.toString|toString(){}[0]
 }
 
+final class dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainOffer : dev.g000sha256.tdl.dto/UpgradedGiftOrigin { // dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainOffer|null[0]
+    constructor <init>(kotlin/Long) // dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainOffer.<init>|<init>(kotlin.Long){}[0]
+
+    final val gramAmount // dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainOffer.gramAmount|{}gramAmount[0]
+        final fun <get-gramAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainOffer.gramAmount.<get-gramAmount>|<get-gramAmount>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainOffer.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainOffer.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainOffer.toString|toString(){}[0]
+}
+
+final class dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainResale : dev.g000sha256.tdl.dto/UpgradedGiftOrigin { // dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainResale|null[0]
+    constructor <init>(kotlin/Long) // dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainResale.<init>|<init>(kotlin.Long){}[0]
+
+    final val gramAmount // dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainResale.gramAmount|{}gramAmount[0]
+        final fun <get-gramAmount>(): kotlin/Long // dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainResale.gramAmount.<get-gramAmount>|<get-gramAmount>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainResale.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainResale.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // dev.g000sha256.tdl.dto/UpgradedGiftOriginOnChainResale.toString|toString(){}[0]
+}
+
 final class dev.g000sha256.tdl.dto/UpgradedGiftOriginPrepaidUpgrade : dev.g000sha256.tdl.dto/UpgradedGiftOrigin { // dev.g000sha256.tdl.dto/UpgradedGiftOriginPrepaidUpgrade|null[0]
     constructor <init>() // dev.g000sha256.tdl.dto/UpgradedGiftOriginPrepaidUpgrade.<init>|<init>(){}[0]
 
@@ -30771,8 +31473,8 @@ final class dev.g000sha256.tdl.dto/UpgradedGiftValueInfo { // dev.g000sha256.tdl
         final fun <get-lastSaleDate>(): kotlin/Int // dev.g000sha256.tdl.dto/UpgradedGiftValueInfo.lastSaleDate.<get-lastSaleDate>|<get-lastSaleDate>(){}[0]
     final val lastSalePrice // dev.g000sha256.tdl.dto/UpgradedGiftValueInfo.lastSalePrice|{}lastSalePrice[0]
         final fun <get-lastSalePrice>(): kotlin/Long // dev.g000sha256.tdl.dto/UpgradedGiftValueInfo.lastSalePrice.<get-lastSalePrice>|<get-lastSalePrice>(){}[0]
-    final val minimumPrice // dev.g000sha256.tdl.dto/UpgradedGiftValueInfo.minimumPrice|{}minimumPrice[0]
-        final fun <get-minimumPrice>(): kotlin/Long // dev.g000sha256.tdl.dto/UpgradedGiftValueInfo.minimumPrice.<get-minimumPrice>|<get-minimumPrice>(){}[0]
+    final val minPrice // dev.g000sha256.tdl.dto/UpgradedGiftValueInfo.minPrice|{}minPrice[0]
+        final fun <get-minPrice>(): kotlin/Long // dev.g000sha256.tdl.dto/UpgradedGiftValueInfo.minPrice.<get-minPrice>|<get-minPrice>(){}[0]
     final val telegramListedGiftCount // dev.g000sha256.tdl.dto/UpgradedGiftValueInfo.telegramListedGiftCount|{}telegramListedGiftCount[0]
         final fun <get-telegramListedGiftCount>(): kotlin/Int // dev.g000sha256.tdl.dto/UpgradedGiftValueInfo.telegramListedGiftCount.<get-telegramListedGiftCount>|<get-telegramListedGiftCount>(){}[0]
     final val value // dev.g000sha256.tdl.dto/UpgradedGiftValueInfo.value|{}value[0]
@@ -32008,7 +32710,11 @@ sealed class dev.g000sha256.tdl.dto/BackgroundType // dev.g000sha256.tdl.dto/Bac
 
 sealed class dev.g000sha256.tdl.dto/BlockList // dev.g000sha256.tdl.dto/BlockList|null[0]
 
+sealed class dev.g000sha256.tdl.dto/BotCallbackQueryMode // dev.g000sha256.tdl.dto/BotCallbackQueryMode|null[0]
+
 sealed class dev.g000sha256.tdl.dto/BotCommandScope // dev.g000sha256.tdl.dto/BotCommandScope|null[0]
+
+sealed class dev.g000sha256.tdl.dto/BotSetting // dev.g000sha256.tdl.dto/BotSetting|null[0]
 
 sealed class dev.g000sha256.tdl.dto/BotWriteAccessAllowReason // dev.g000sha256.tdl.dto/BotWriteAccessAllowReason|null[0]
 
@@ -32115,6 +32821,10 @@ sealed class dev.g000sha256.tdl.dto/FirebaseAuthenticationSettings // dev.g000sh
 sealed class dev.g000sha256.tdl.dto/FirebaseDeviceVerificationParameters // dev.g000sha256.tdl.dto/FirebaseDeviceVerificationParameters|null[0]
 
 sealed class dev.g000sha256.tdl.dto/GiftForResaleOrder // dev.g000sha256.tdl.dto/GiftForResaleOrder|null[0]
+
+sealed class dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferState // dev.g000sha256.tdl.dto/GiftOnChainPurchaseOfferState|null[0]
+
+sealed class dev.g000sha256.tdl.dto/GiftOnChainSaleTransaction // dev.g000sha256.tdl.dto/GiftOnChainSaleTransaction|null[0]
 
 sealed class dev.g000sha256.tdl.dto/GiftPurchaseOfferState // dev.g000sha256.tdl.dto/GiftPurchaseOfferState|null[0]
 

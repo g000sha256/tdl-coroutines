@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.LongArray
 import kotlin.String
 
 /**
- * The list of group call participants that can send and receive encrypted call data has changed; for group calls not bound to a chat only.
+ * The list of group call participants who can send and receive encrypted call data has changed; for group calls not bound to a chat only.
  *
  * @property groupCallId Identifier of the group call.
  * @property participantUserIds New list of group call participant user identifiers. The identifiers may be invalid or the corresponding users may be unknown. The participants must be shown in the list of group call participants even if there is no information about them.

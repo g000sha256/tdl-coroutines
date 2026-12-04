@@ -22,11 +22,11 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The parameters of speech recognition without Telegram Premium subscription have changed.
+ * The parameters of speech recognition without a Telegram Premium subscription have changed.
  *
- * @property maxMediaDuration The maximum allowed duration of media for speech recognition without Telegram Premium subscription, in seconds.
+ * @property maxMediaDuration The maximum allowed duration of media for speech recognition without a Telegram Premium subscription, in seconds.
  * @property weeklyCount The total number of allowed speech recognitions per week; 0 if none.
- * @property leftCount Number of left speech recognition attempts this week.
+ * @property leftCount Number of remaining speech recognition attempts this week.
  * @property nextResetDate Point in time (Unix timestamp) when the weekly number of tries will reset; 0 if unknown.
  */
 public class UpdateSpeechRecognitionTrial public constructor(

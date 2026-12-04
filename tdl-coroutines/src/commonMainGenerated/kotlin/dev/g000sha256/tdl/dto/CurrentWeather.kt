@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * Describes the current weather.
  *
- * @property temperature Temperature, in degree Celsius.
+ * @property temperature Temperature, in degrees Celsius.
  * @property emoji Emoji representing the weather.
  */
 public class CurrentWeather public constructor(

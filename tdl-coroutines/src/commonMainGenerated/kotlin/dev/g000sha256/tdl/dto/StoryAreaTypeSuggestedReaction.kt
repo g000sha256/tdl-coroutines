@@ -22,12 +22,12 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * An area pointing to a suggested reaction. App needs to show a clickable reaction on the area and call setStoryReaction when the area is clicked.
+ * An area pointing to a suggested reaction. The app needs to show a clickable reaction on the area and call setStoryReaction when the area is clicked.
  *
  * @property reactionType Type of the reaction.
  * @property totalCount Number of times the reaction was added.
- * @property isDark True, if reaction has a dark background.
- * @property isFlipped True, if reaction corner is flipped.
+ * @property isDark True, if the reaction has a dark background.
+ * @property isFlipped True, if the reaction corner is flipped.
  */
 public class StoryAreaTypeSuggestedReaction public constructor(
     public val reactionType: ReactionType,

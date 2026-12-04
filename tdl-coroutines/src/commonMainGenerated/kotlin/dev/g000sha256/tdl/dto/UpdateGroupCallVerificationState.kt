@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,7 +26,7 @@ import kotlin.String
  * The verification state of an encrypted group call has changed; for group calls not bound to a chat only.
  *
  * @property groupCallId Identifier of the group call.
- * @property generation The call state generation to which the emoji corresponds. If generation is different for two users, then their emoji may be also different.
+ * @property generation The call state generation to which the emoji corresponds. If the generation is different for two users, then their emoji may also be different.
  * @property emojis Group call state fingerprint represented as 4 emoji; may be empty if the state isn't verified yet.
  */
 public class UpdateGroupCallVerificationState public constructor(

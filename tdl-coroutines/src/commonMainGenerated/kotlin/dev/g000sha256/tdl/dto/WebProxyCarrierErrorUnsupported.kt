@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The application can't open the carrier, because the platform can't create hidden web views or define the bridge object; TDLib will not retry until the proxy is enabled again.
+ * The application can't open the carrier because the platform can't create hidden web views or define the bridge object; TDLib will not retry until the proxy is enabled again.
  */
 public class WebProxyCarrierErrorUnsupported public constructor() : WebProxyCarrierError() {
     override fun equals(other: Any?): Boolean {

@@ -35,17 +35,17 @@ import kotlin.String
  * @property isBeingEdited True, if the story is being edited by the current user.
  * @property isEdited True, if the story was edited.
  * @property isPostedToChatPage True, if the story is saved in the profile of the chat that posted it and will be available there after expiration.
- * @property isVisibleOnlyForSelf True, if the story is visible only for the current user.
+ * @property isVisibleOnlyForSelf True, if the story is visible only to the current user.
  * @property canBeAddedToAlbum True, if the story can be added to an album using createStoryAlbum and addStoryAlbumStories.
  * @property canBeDeleted True, if the story can be deleted.
  * @property canBeEdited True, if the story can be edited.
- * @property canBeForwarded True, if the story can be forwarded as a message or reposted as a story. Otherwise, screenshotting and saving of the story content must be also forbidden.
- * @property canBeReplied True, if the story can be replied in the chat with the user who posted the story.
+ * @property canBeForwarded True, if the story can be forwarded as a message or reposted as a story. Otherwise, screenshotting and saving of the story content must also be forbidden.
+ * @property canBeReplied True, if the story can be replied to in the chat with the user who posted the story.
  * @property canSetPrivacySettings True, if the story privacy settings can be changed.
  * @property canToggleIsPostedToChatPage True, if the story's isPostedToChatPage value can be changed.
  * @property canGetStatistics True, if the story statistics are available through getStoryStatistics.
  * @property canGetInteractions True, if interactions with the story can be received through getStoryInteractions.
- * @property hasExpiredViewers True, if users who viewed the story can't be received, because the story has expired more than getOption(&quot;story&#95;viewers&#95;expiration&#95;delay&quot;) seconds ago.
+ * @property hasExpiredViewers True, if users who viewed the story can't be received because the story expired more than getOption(&quot;story&#95;viewers&#95;expiration&#95;delay&quot;) seconds ago.
  * @property repostInfo Information about the original story; may be null if the story wasn't reposted.
  * @property interactionInfo Information about interactions with the story; may be null if the story isn't owned or there were no interactions.
  * @property chosenReactionType Type of the chosen reaction; may be null if none.

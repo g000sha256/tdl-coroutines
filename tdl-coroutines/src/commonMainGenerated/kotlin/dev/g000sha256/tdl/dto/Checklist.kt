@@ -27,10 +27,10 @@ import kotlin.String
  *
  * @property title Title of the checklist; may contain only Bold, Italic, Underline, Strikethrough, Spoiler, CustomEmoji, and DateTime entities.
  * @property tasks List of tasks in the checklist.
- * @property othersCanAddTasks True, if users other than creator of the list can add tasks to the list.
- * @property canAddTasks True, if the current user can add tasks to the list if they have Telegram Premium subscription.
- * @property othersCanMarkTasksAsDone True, if users other than creator of the list can mark tasks as done or not done. If true, then the checklist is called &quot;group checklist&quot;.
- * @property canMarkTasksAsDone True, if the current user can mark tasks as done or not done if they have Telegram Premium subscription.
+ * @property othersCanAddTasks True, if users other than the creator of the list can add tasks to the list.
+ * @property canAddTasks True, if the current user can add tasks to the list if they have a Telegram Premium subscription.
+ * @property othersCanMarkTasksAsDone True, if users other than the creator of the list can mark tasks as done or not done. If true, then the checklist is called &quot;group checklist&quot;.
+ * @property canMarkTasksAsDone True, if the current user can mark tasks as done or not done if they have a Telegram Premium subscription.
  */
 public class Checklist public constructor(
     public val title: FormattedText,

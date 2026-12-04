@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -40,7 +40,7 @@ import kotlin.String
  * @property isAllowedAsChatEmojiStatus True, if stickers in the sticker set are custom emoji that can be used as chat emoji status; for custom emoji sticker sets only.
  * @property isViewed True for already viewed trending sticker sets.
  * @property size Total number of stickers in the set.
- * @property covers Up to the first 5 stickers from the set, depending on the context. If the application needs more stickers the full sticker set needs to be requested.
+ * @property covers Up to the first 5 stickers from the set, depending on the context. If the application needs more stickers, the full sticker set needs to be requested.
  */
 public class StickerSetInfo public constructor(
     public val id: Long,

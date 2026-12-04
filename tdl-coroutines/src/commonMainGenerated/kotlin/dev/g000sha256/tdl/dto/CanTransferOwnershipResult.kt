@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,6 +18,6 @@ package dev.g000sha256.tdl.dto
 
 /**
  * This class is an abstract base class.
- * Represents result of checking whether the current session can be used to transfer a chat ownership to another user.
+ * Represents result of checking whether the current session can be used to transfer chat ownership to another user.
  */
 public sealed class CanTransferOwnershipResult protected constructor()

@@ -29,7 +29,7 @@ import kotlin.String
  * @property userId Identifier of the user who bought the product.
  * @property productInfo Information about the bought product.
  * @property invoicePayload Invoice payload.
- * @property affiliate Information about the affiliate which received commission from the transaction; may be null if none.
+ * @property affiliate Information about the affiliate that received commission from the transaction; may be null if none.
  */
 public class StarTransactionTypeBotInvoiceSale public constructor(
     public val userId: Long,

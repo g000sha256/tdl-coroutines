@@ -28,7 +28,7 @@ import kotlin.String
  * @property chatId Chat identifier.
  * @property request Join request.
  * @property userChatId Chat identifier of the private chat with the user.
- * @property inviteLink The invite link, which was used to send join request; may be null.
+ * @property inviteLink The invite link that was used to send the join request; may be null.
  * @property queryId Identifier of the join request query, which can be used in answerChatJoinRequestQuery; 0 if none.
  */
 public class UpdateNewChatJoinRequest public constructor(

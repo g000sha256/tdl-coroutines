@@ -27,7 +27,7 @@ import kotlin.String
  * Describes a TON wallet card, which is shown on the profile page of a user to everyone.
  *
  * @property address Address of the wallet.
- * @property gramAmount Balance of the wallet, in the smallest units of the cryptocurrency; may be slightly outdated.
+ * @property gramAmount Balance of the wallet, in the smallest units of TON Grams; may be slightly outdated.
  * @property stickers Stickers placed on the card.
  * @property backgroundNftAddress Address of the NFT of one of the stickers, whose colors must be used for the card background; may be empty if the default background must be used.
  */

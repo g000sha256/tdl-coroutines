@@ -40,14 +40,14 @@ import kotlin.String
  * @property date Point in time (Unix timestamp) when the gift was sent.
  * @property gift The gift.
  * @property collectionIds Identifiers of collections to which the gift is added; only for the receiver of the gift.
- * @property sellStarCount Number of Telegram Stars that can be claimed by the receiver instead of the regular gift; 0 if the gift can't be sold by the current user.
+ * @property sellStarCount Number of Telegram Stars that can be claimed by the receiver instead of the regular gift within getOption(&quot;gift&#95;sell&#95;period&quot;) seconds from its sending; 0 if the gift can't be sold by the receiver.
  * @property prepaidUpgradeStarCount Number of Telegram Stars that were paid by the sender for the ability to upgrade the gift.
- * @property isUpgradeSeparate True, if the upgrade was bought after the gift was sent. In this case, prepaid upgrade cost must not be added to the gift cost.
+ * @property isUpgradeSeparate True, if the upgrade was bought after the gift was sent. In this case, the prepaid upgrade cost must not be added to the gift cost.
  * @property transferStarCount Number of Telegram Stars that must be paid to transfer the upgraded gift; only for the receiver of the gift.
- * @property dropOriginalDetailsStarCount Number of Telegram Stars that must be paid to drop original details of the upgraded gift; 0 if not available; only for the receiver of the gift.
+ * @property dropOriginalDetailsStarCount Number of Telegram Stars that must be paid to drop the original details of the upgraded gift; 0 if not available; only for the receiver of the gift.
  * @property nextTransferDate Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past; 0 if the gift can be transferred immediately or transfer isn't possible; only for the receiver of the gift.
  * @property nextResaleDate Point in time (Unix timestamp) when the gift can be resold to another user; can be in the past; 0 if the gift can't be resold; only for the receiver of the gift.
- * @property exportDate Point in time (Unix timestamp) when the upgraded gift can be transferred to the TON blockchain as an NFT; can be in the past; 0 if NFT export isn't possible; only for the receiver of the gift.
+ * @property mintDate Point in time (Unix timestamp) when the upgraded gift can be minted as an NFT; can be in the past; 0 if the gift can't be minted; only for the receiver of the gift.
  * @property prepaidUpgradeHash If non-empty, then the user can pay for an upgrade of the gift using buyGiftUpgrade.
  * @property craftDate Point in time (Unix timestamp) when the gift can be used to craft another gift; can be in the past; only for the receiver of the gift.
  */
@@ -73,7 +73,7 @@ public class ReceivedGift public constructor(
     public val dropOriginalDetailsStarCount: Long,
     public val nextTransferDate: Int,
     public val nextResaleDate: Int,
-    public val exportDate: Int,
+    public val mintDate: Int,
     public val prepaidUpgradeHash: String,
     public val craftDate: Int,
 ) {
@@ -152,7 +152,7 @@ public class ReceivedGift public constructor(
         if (other.nextResaleDate != nextResaleDate) {
             return false
         }
-        if (other.exportDate != exportDate) {
+        if (other.mintDate != mintDate) {
             return false
         }
         if (other.prepaidUpgradeHash != prepaidUpgradeHash) {
@@ -184,7 +184,7 @@ public class ReceivedGift public constructor(
         hashCode = 31 * hashCode + dropOriginalDetailsStarCount.hashCode()
         hashCode = 31 * hashCode + nextTransferDate.hashCode()
         hashCode = 31 * hashCode + nextResaleDate.hashCode()
-        hashCode = 31 * hashCode + exportDate.hashCode()
+        hashCode = 31 * hashCode + mintDate.hashCode()
         hashCode = 31 * hashCode + prepaidUpgradeHash.hashCode()
         hashCode = 31 * hashCode + craftDate.hashCode()
         return hashCode
@@ -259,8 +259,8 @@ public class ReceivedGift public constructor(
             append("nextResaleDate=")
             append(nextResaleDate)
             append(", ")
-            append("exportDate=")
-            append(exportDate)
+            append("mintDate=")
+            append(mintDate)
             append(", ")
             append("prepaidUpgradeHash=")
             append(prepaidUpgradeHash)

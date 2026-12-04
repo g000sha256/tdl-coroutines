@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * A button that opens a specified URL and automatically authorize the current user by calling getLoginUrlInfo; not supported in ephemeral messages.
+ * A button that opens a specified URL and automatically authorizes the current user by calling getLoginUrlInfo; not supported in ephemeral messages.
  *
  * @property url An HTTP URL to pass to getLoginUrlInfo.
  * @property id Unique button identifier.

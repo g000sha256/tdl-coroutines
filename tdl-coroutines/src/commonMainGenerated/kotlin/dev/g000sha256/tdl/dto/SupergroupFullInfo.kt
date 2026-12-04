@@ -33,13 +33,13 @@ import kotlin.String
  * @property memberCount Number of members in the supergroup or channel; 0 if unknown.
  * @property administratorCount Number of privileged users in the supergroup or channel; 0 if unknown.
  * @property restrictedCount Number of restricted users in the supergroup; 0 if unknown.
- * @property bannedCount Number of users banned from chat; 0 if unknown.
+ * @property bannedCount Number of users banned from the chat; 0 if unknown.
  * @property linkedChatId Chat identifier of a discussion group for the channel, or a channel, for which the supergroup is the designated discussion group; 0 if none or unknown.
  * @property directMessagesChatId Chat identifier of a direct messages group for the channel, or a channel, for which the supergroup is the designated direct messages group; 0 if none.
  * @property slowModeDelay Delay between consecutive sent messages for non-administrator supergroup members, in seconds.
- * @property slowModeDelayExpiresIn Time left before next message can be sent in the supergroup, in seconds. An updateSupergroupFullInfo update is not triggered when value of this field changes, but both new and old values are non-zero.
- * @property canEnablePaidMessages True, if paid messages can be enabled in the supergroup chat; for supergroup only.
- * @property canEnablePaidReaction True, if paid reaction can be enabled in the channel chat; for channels only.
+ * @property slowModeDelayExpiresIn Time left before the next message can be sent in the supergroup, in seconds. An updateSupergroupFullInfo update is not triggered when the value of this field changes, but both new and old values are non-zero.
+ * @property canEnablePaidMessages True, if paid messages can be enabled in the supergroup chat; for supergroups only.
+ * @property canEnablePaidReaction True, if the paid reaction can be enabled in the channel chat; for channels only.
  * @property canGetMembers True, if members of the chat can be retrieved via getSupergroupMembers or searchChatMembers.
  * @property hasHiddenMembers True, if non-administrators can receive only administrators and bots using getSupergroupMembers or searchChatMembers.
  * @property canHideMembers True, if non-administrators and non-bots can be hidden in responses to getSupergroupMembers and searchChatMembers for non-administrators.
@@ -55,21 +55,21 @@ import kotlin.String
  * @property hasAggressiveAntiSpamEnabled True, if aggressive anti-spam checks are enabled in the supergroup. The value of this field is only available to chat administrators.
  * @property hasPaidMediaAllowed True, if paid media can be sent and forwarded to the channel chat; for channels only.
  * @property hasPinnedStories True, if the supergroup or channel has pinned stories.
- * @property giftCount Number of saved to profile gifts for channels without canPostMessages administrator right, otherwise, the total number of received gifts.
+ * @property giftCount Number of gifts saved to the profile for channels without canPostMessages administrator right; otherwise, the total number of received gifts.
  * @property myBoostCount Number of times the current user boosted the supergroup or channel.
  * @property unrestrictBoostCount Number of times the supergroup must be boosted by a user to ignore slow mode and chat permission restrictions; 0 if unspecified.
  * @property outgoingPaidMessageStarCount Number of Telegram Stars that must be paid by the current user for each sent message to the supergroup.
  * @property stickerSetId Identifier of the supergroup sticker set that must be shown before user sticker sets; 0 if none.
- * @property customEmojiStickerSetId Identifier of the custom emoji sticker set that can be used in the supergroup without Telegram Premium subscription; 0 if none.
+ * @property customEmojiStickerSetId Identifier of the custom emoji sticker set that can be used in the supergroup without a Telegram Premium subscription; 0 if none.
  * @property location Location to which the supergroup is connected; may be null if none.
  * @property inviteLink Primary invite link for the chat; may be null. For chat administrators with canInviteUsers right only.
  * @property guardBotUserId User identifier of the guard bot in the group; for chat administrators only.
  * @property botCommands List of commands of bots in the group.
- * @property botVerification Information about verification status of the supergroup or the channel provided by a bot; may be null if none or unknown.
+ * @property botVerification Information about the verification status of the supergroup or the channel provided by a bot; may be null if none or unknown.
  * @property mainProfileTab The main tab chosen by the administrators of the channel; may be null if not chosen manually.
  * @property shareTheme Theme of the screen for sharing a link to the supergroup or the channel; may be null if the default theme is used.
- * @property upgradedFromBasicGroupId Identifier of the basic group from which supergroup was upgraded; 0 if none.
- * @property upgradedFromMaxMessageId Identifier of the last message in the basic group from which supergroup was upgraded; 0 if none.
+ * @property upgradedFromBasicGroupId Identifier of the basic group from which the supergroup was upgraded; 0 if none.
+ * @property upgradedFromMaxMessageId Identifier of the last message in the basic group from which the supergroup was upgraded; 0 if none.
  */
 public class SupergroupFullInfo public constructor(
     public val photo: ChatPhoto?,

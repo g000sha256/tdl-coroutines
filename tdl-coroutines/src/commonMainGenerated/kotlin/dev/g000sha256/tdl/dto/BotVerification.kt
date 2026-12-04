@@ -27,7 +27,7 @@ import kotlin.String
  *
  * @property botUserId Identifier of the bot that provided the verification.
  * @property iconCustomEmojiId Identifier of the custom emoji that is used as the verification sign.
- * @property customDescription Custom description of verification reason set by the bot. Can contain only Mention, Hashtag, Cashtag, PhoneNumber, BankCardNumber, TonAddress, Url, and EmailAddress entities.
+ * @property customDescription Custom description of the verification reason set by the bot. Can contain only Mention, Hashtag, Cashtag, PhoneNumber, BankCardNumber, TonAddress, Url, and EmailAddress entities.
  */
 public class BotVerification public constructor(
     public val botUserId: Long,

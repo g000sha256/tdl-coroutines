@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Contains information about the availability of a temporary password, which can be used for payments and withdrawal of upgraded gifts.
+ * Contains information about the availability of a temporary password.
  *
  * @property hasPassword True, if a temporary password is available.
  * @property validFor Time left before the temporary password expires, in seconds.

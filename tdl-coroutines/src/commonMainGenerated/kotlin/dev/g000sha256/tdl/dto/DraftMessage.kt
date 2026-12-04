@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * Contains information about a message draft.
  *
- * @property replyTo Information about the message to be replied; inputMessageReplyToStory is unsupported; may be null if none.
+ * @property replyTo Information about the message to be replied to; inputMessageReplyToStory is unsupported; may be null if none.
  * @property date Point in time (Unix timestamp) when the draft was created.
  * @property content Content of the message draft.
  * @property effectId Identifier of the effect to apply to the message when it is sent; 0 if none.

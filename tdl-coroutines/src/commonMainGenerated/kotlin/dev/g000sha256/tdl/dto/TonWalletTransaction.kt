@@ -26,11 +26,12 @@ import kotlin.String
  * Represents a transaction with the TON wallet of the current user.
  *
  * @property id Unique identifier of the transaction.
- * @property peerAddress Address in the TON blockchain of the transaction peer; may be empty if the transaction isn't a wallet transfer.
+ * @property peerAddress Address on the TON blockchain of the transaction peer; may be empty if the transaction isn't a wallet transfer.
  * @property peerUserId Identifier of the other user who participated in the transaction; 0 if unknown.
  * @property peerDomain Identifier of the domain assigned to the peer address; may be empty if none.
  * @property date Point in time (Unix timestamp) when the transaction was completed.
- * @property feeAmount The fee amount paid for the transaction in TON Grams, in the smallest units of the cryptocurrency.
+ * @property feeAmount The fee amount paid for the transaction, in the smallest units of TON Grams.
+ * @property isSuspectedSpam True, if the transaction is suspected to be spam.
  * @property state State of the transaction.
  * @property type Type of the transaction.
  */
@@ -41,6 +42,7 @@ public class TonWalletTransaction public constructor(
     public val peerDomain: String,
     public val date: Int,
     public val feeAmount: Long,
+    public val isSuspectedSpam: Boolean,
     public val state: TonWalletTransactionState,
     public val type: TonWalletTransactionType,
 ) {
@@ -73,6 +75,9 @@ public class TonWalletTransaction public constructor(
         if (other.feeAmount != feeAmount) {
             return false
         }
+        if (other.isSuspectedSpam != isSuspectedSpam) {
+            return false
+        }
         if (other.state != state) {
             return false
         }
@@ -87,6 +92,7 @@ public class TonWalletTransaction public constructor(
         hashCode = 31 * hashCode + peerDomain.hashCode()
         hashCode = 31 * hashCode + date.hashCode()
         hashCode = 31 * hashCode + feeAmount.hashCode()
+        hashCode = 31 * hashCode + isSuspectedSpam.hashCode()
         hashCode = 31 * hashCode + state.hashCode()
         hashCode = 31 * hashCode + type.hashCode()
         return hashCode
@@ -113,6 +119,9 @@ public class TonWalletTransaction public constructor(
             append(", ")
             append("feeAmount=")
             append(feeAmount)
+            append(", ")
+            append("isSuspectedSpam=")
+            append(isSuspectedSpam)
             append(", ")
             append("state=")
             append(state)

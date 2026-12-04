@@ -23,9 +23,9 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A detailed statistics about Telegram Stars earned by a user or a chat.
+ * Detailed statistics about Telegram Stars earned by a user or a chat.
  *
- * @property revenueByDayGraph A graph containing amount of revenue in a given day.
+ * @property revenueByDayGraph A graph containing the amount of revenue on a given day.
  * @property status Telegram Star revenue status.
  * @property usdRate Current exchange rate of a Telegram Star to USD.
  */

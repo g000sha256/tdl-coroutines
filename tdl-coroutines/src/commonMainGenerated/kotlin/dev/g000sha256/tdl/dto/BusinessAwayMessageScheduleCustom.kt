@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
  * Send away messages only in the specified time span.
  *
  * @property startDate Point in time (Unix timestamp) when the away messages will start to be sent.
- * @property endDate Point in time (Unix timestamp) when the away messages will stop to be sent.
+ * @property endDate Point in time (Unix timestamp) when the away messages will stop being sent.
  */
 public class BusinessAwayMessageScheduleCustom public constructor(
     public val startDate: Int,

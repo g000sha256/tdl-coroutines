@@ -26,11 +26,11 @@ import kotlin.String
  * Describes a completed giveaway.
  *
  * @property creationDate Point in time (Unix timestamp) when the giveaway was created.
- * @property actualWinnersSelectionDate Point in time (Unix timestamp) when the winners were selected. May be bigger than winners selection date specified in parameters of the giveaway.
+ * @property actualWinnersSelectionDate Point in time (Unix timestamp) when the winners were selected. May be later than the winners selection date specified in the parameters of the giveaway.
  * @property wasRefunded True, if the giveaway was canceled and was fully refunded.
  * @property isWinner True, if the current user is a winner of the giveaway.
  * @property winnerCount Number of winners in the giveaway.
- * @property activationCount Number of winners, which activated their gift codes; for Telegram Premium giveaways only.
+ * @property activationCount Number of winners who activated their gift codes; for Telegram Premium giveaways only.
  * @property giftCode Telegram Premium gift code that was received by the current user; empty if the user isn't a winner in the giveaway or the giveaway isn't a Telegram Premium giveaway.
  * @property wonStarCount The Telegram Star amount won by the current user; 0 if the user isn't a winner in the giveaway or the giveaway isn't a Telegram Star giveaway.
  */

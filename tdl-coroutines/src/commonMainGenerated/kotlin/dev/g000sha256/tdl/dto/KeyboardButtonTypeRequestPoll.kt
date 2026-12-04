@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,8 +24,8 @@ import kotlin.String
 /**
  * A button that allows the user to create and send a poll when pressed; available only in private chats.
  *
- * @property forceRegular If true, only regular polls must be allowed to create.
- * @property forceQuiz If true, only polls in quiz mode must be allowed to create.
+ * @property forceRegular If true, only regular polls must be allowed to be created.
+ * @property forceQuiz If true, only polls in quiz mode must be allowed to be created.
  */
 public class KeyboardButtonTypeRequestPoll public constructor(
     public val forceRegular: Boolean,

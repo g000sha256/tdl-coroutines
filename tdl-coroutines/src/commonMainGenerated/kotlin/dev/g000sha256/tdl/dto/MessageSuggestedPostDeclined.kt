@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,7 +26,7 @@ import kotlin.String
  * A suggested post was declined.
  *
  * @property suggestedPostMessageId Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message.
- * @property comment Comment added by administrator of the channel when the post was declined.
+ * @property comment Comment added by an administrator of the channel when the post was declined.
  */
 public class MessageSuggestedPostDeclined public constructor(
     public val suggestedPostMessageId: Long,

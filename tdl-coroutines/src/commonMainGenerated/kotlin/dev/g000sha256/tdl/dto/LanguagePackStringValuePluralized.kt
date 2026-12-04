@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A language pack string which has different forms based on the number of some object it mentions. See https://www.unicode.org/cldr/charts/latest/supplemental/language&#95;plural&#95;rules.html for more information.
+ * A language pack string that has different forms based on the number of some object it mentions. See https://www.unicode.org/cldr/charts/latest/supplemental/language&#95;plural&#95;rules.html for more information.
  *
  * @property zeroValue Value for zero objects.
  * @property oneValue Value for one object.

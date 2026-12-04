@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * A price for direct messages was changed in the channel chat.
  *
- * @property isEnabled True, if direct messages group was enabled for the channel; false otherwise.
+ * @property isEnabled True, if the direct messages group was enabled for the channel; false otherwise.
  * @property paidMessageStarCount The new number of Telegram Stars that must be paid by non-administrator users of the channel chat for each message sent to the direct messages group; 0 if the direct messages group was disabled or the messages are free.
  */
 public class MessageDirectMessagePriceChanged public constructor(

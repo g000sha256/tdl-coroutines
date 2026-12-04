@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Chat hasProtectedContent setting was requested to be disabled.
+ * The chat hasProtectedContent setting was requested to be disabled.
  *
  * @property isExpired True, if the request has expired.
  */

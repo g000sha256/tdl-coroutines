@@ -26,7 +26,7 @@ import kotlin.String
  *
  * @property poll Information about the poll.
  * @property description Description of the poll.
- * @property media Media attached to the poll; may be null if none. If present, currently, can be only of the types pollMediaAnimation, pollMediaAudio, pollMediaDocument, pollMediaLocation, pollMediaPhoto, pollMediaVenue, or pollMediaVideo.
+ * @property media Media attached to the poll; may be null if none. If present, currently, can only be of the types pollMediaAnimation, pollMediaAudio, pollMediaDocument, pollMediaLocation, pollMediaPhoto, pollMediaVenue, or pollMediaVideo.
  * @property canAddOption True, if an option can be added to the poll using addPollOption.
  */
 public class MessagePoll public constructor(

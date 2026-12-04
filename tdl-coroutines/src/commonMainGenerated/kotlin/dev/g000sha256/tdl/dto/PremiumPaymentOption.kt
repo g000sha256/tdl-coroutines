@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,14 +23,14 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Describes an option for buying Telegram Premium to a user.
+ * Describes an option for buying Telegram Premium for a user.
  *
  * @property currency ISO 4217 currency code for Telegram Premium subscription payment.
  * @property amount The amount to pay, in the smallest units of the currency.
  * @property discountPercentage The discount associated with this option, as a percentage.
  * @property monthCount Number of months the Telegram Premium subscription will be active. Use getPremiumInfoSticker to get the sticker to be used as representation of the Telegram Premium subscription.
  * @property storeProductId Identifier of the store product associated with the option.
- * @property paymentLink An internal link to be opened for buying Telegram Premium to the user if store payment isn't possible; may be null if direct payment isn't available.
+ * @property paymentLink An internal link to be opened for buying Telegram Premium for the user if store payment isn't possible; may be null if direct payment isn't available.
  */
 public class PremiumPaymentOption public constructor(
     public val currency: String,

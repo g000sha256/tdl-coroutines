@@ -25,8 +25,8 @@ import kotlin.String
  * The user must buy Telegram Premium as an in-store purchase to log in. Call checkAuthenticationPremiumPurchase and then setAuthenticationPremiumPurchaseTransaction.
  *
  * @property storeProductId Identifier of the store product that must be bought.
- * @property premiumDayCount Duration of the Telegram Premium subscription after the purchase; may be 0 if Telegram Premium subscription will not be granted.
- * @property supportEmailAddress Email address to use for support if the user has issues with Telegram Premium purchase.
+ * @property premiumDayCount Duration of the Telegram Premium subscription after the purchase; may be 0 if a Telegram Premium subscription will not be granted.
+ * @property supportEmailAddress Email address to use for support if the user has issues with the Telegram Premium purchase.
  * @property supportEmailSubject Subject for the email sent to the support email address.
  */
 public class AuthorizationStateWaitPremiumPurchase public constructor(

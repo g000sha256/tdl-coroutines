@@ -24,7 +24,7 @@ import kotlin.String
 /**
  * The application language section.
  *
- * @property subsection Subsection of the section; may be one of &quot;&quot;, &quot;show-button&quot; for Show Translate Button toggle, &quot;translate-chats&quot; for Translate Entire Chats toggle, &quot;do-not-translate&quot; - for Do Not Translate language list.
+ * @property subsection Subsection of the section; may be one of &quot;&quot;, &quot;show-button&quot; for the Show Translate Button toggle, &quot;translate-chats&quot; for the Translate Entire Chats toggle, &quot;do-not-translate&quot; for the Do Not Translate language list.
  */
 public class SettingsSectionLanguage public constructor(
     public val subsection: String,

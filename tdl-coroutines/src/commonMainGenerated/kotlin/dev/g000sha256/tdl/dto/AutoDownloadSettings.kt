@@ -33,7 +33,7 @@ import kotlin.String
  * @property preloadLargeVideos True, if the beginning of video files needs to be preloaded for instant playback.
  * @property preloadNextAudio True, if the next audio track needs to be preloaded while the user is listening to an audio file.
  * @property preloadStories True, if stories need to be preloaded.
- * @property useLessDataForCalls True, if &quot;use less data for calls&quot; option needs to be enabled.
+ * @property useLessDataForCalls True, if the &quot;use less data for calls&quot; option needs to be enabled.
  */
 public class AutoDownloadSettings public constructor(
     public val isAutoDownloadEnabled: Boolean,

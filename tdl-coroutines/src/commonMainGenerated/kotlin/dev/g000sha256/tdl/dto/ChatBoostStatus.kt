@@ -27,15 +27,15 @@ import kotlin.String
 /**
  * Describes current boost status of a chat.
  *
- * @property boostUrl An HTTP URL, which can be used to boost the chat.
+ * @property boostUrl An HTTP URL that can be used to boost the chat.
  * @property appliedSlotIds Identifiers of boost slots of the current user applied to the chat.
  * @property level Current boost level of the chat.
  * @property giftCodeBoostCount The number of boosts received by the chat from created Telegram Premium gift codes and giveaways; always 0 if the current user isn't an administrator in the chat.
  * @property boostCount The number of boosts received by the chat.
  * @property currentLevelBoostCount The number of boosts added to reach the current level.
  * @property nextLevelBoostCount The number of boosts needed to reach the next level; 0 if the next level isn't available.
- * @property premiumMemberCount Approximate number of Telegram Premium subscribers joined the chat; always 0 if the current user isn't an administrator in the chat.
- * @property premiumMemberPercentage A percentage of Telegram Premium subscribers joined the chat; always 0 if the current user isn't an administrator in the chat.
+ * @property premiumMemberCount Approximate number of Telegram Premium subscribers who joined the chat; always 0 if the current user isn't an administrator in the chat.
+ * @property premiumMemberPercentage A percentage of Telegram Premium subscribers who joined the chat; always 0 if the current user isn't an administrator in the chat.
  * @property prepaidGiveaways The list of prepaid giveaways available for the chat; only for chat administrators.
  */
 public class ChatBoostStatus public constructor(

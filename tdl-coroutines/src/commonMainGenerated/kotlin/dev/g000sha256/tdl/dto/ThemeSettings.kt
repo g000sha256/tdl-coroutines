@@ -29,7 +29,7 @@ import kotlin.String
  * @property background The background to be used in chats; may be null.
  * @property outgoingMessageFill The fill to be used as a background for outgoing messages; may be null if the fill from the base theme must be used instead.
  * @property animateOutgoingMessageFill If true, the freeform gradient fill needs to be animated on every sent message.
- * @property hasOutgoingMessageAccentColor True, if there is chosen accent color for outgoing messages; otherwise, the color must be deduced from other theme settings.
+ * @property hasOutgoingMessageAccentColor True, if there is a chosen accent color for outgoing messages; otherwise, the color must be deduced from other theme settings.
  * @property outgoingMessageAccentColor Accent color of outgoing messages in ARGB format; must be ignored if hasOutgoingMessageAccentColor is false.
  */
 public class ThemeSettings public constructor(

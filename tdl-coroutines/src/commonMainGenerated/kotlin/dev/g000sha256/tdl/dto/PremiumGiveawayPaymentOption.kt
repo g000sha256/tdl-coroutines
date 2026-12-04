@@ -23,14 +23,14 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Describes an option for creating of Telegram Premium giveaway or manual distribution of Telegram Premium among chat members. Use telegramPaymentPurposePremiumGiftCodes or telegramPaymentPurposePremiumGiveaway for out-of-store payments.
+ * Describes an option for creating a Telegram Premium giveaway or manual distribution of Telegram Premium among chat members. Use telegramPaymentPurposePremiumGiftCodes or telegramPaymentPurposePremiumGiveaway for out-of-store payments.
  *
  * @property currency ISO 4217 currency code for Telegram Premium gift code payment.
  * @property amount The amount to pay, in the smallest units of the currency.
  * @property winnerCount Number of users who will be able to activate the gift codes.
  * @property monthCount Number of months the Telegram Premium subscription will be active.
  * @property storeProductId Identifier of the store product associated with the option; may be empty if none.
- * @property storeProductQuantity Number of times the store product must be paid.
+ * @property storeProductQuantity Number of times the store product must be paid for.
  */
 public class PremiumGiveawayPaymentOption public constructor(
     public val currency: String,

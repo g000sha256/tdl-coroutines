@@ -28,8 +28,8 @@ import kotlin.String
  * @property allowFlashCall Pass true if the authentication code may be sent via a flash call to the specified phone number.
  * @property allowMissedCall Pass true if the authentication code may be sent via a missed call to the specified phone number.
  * @property isCurrentPhoneNumber Pass true if the authenticated phone number is used on the current device.
- * @property hasUnknownPhoneNumber Pass true if there is a SIM card in the current device, but it is not possible to check whether phone number matches.
- * @property allowSmsRetrieverApi For official applications only. True, if the application can use Android SMS Retriever API (requires Google Play Services >= 10.2) to automatically receive the authentication code from the SMS. See https://developers.google.com/identity/sms-retriever/ for more details.
+ * @property hasUnknownPhoneNumber Pass true if there is a SIM card in the current device, but it is not possible to check whether the phone number matches.
+ * @property allowSmsRetrieverApi For official applications only. True, if the application can use the Android SMS Retriever API (requires Google Play Services >= 10.2) to automatically receive the authentication code from the SMS. See https://developers.google.com/identity/sms-retriever/ for more details.
  * @property firebaseAuthenticationSettings For official Android and iOS applications only; pass null otherwise. Settings for Firebase Authentication.
  * @property authenticationTokens List of up to 20 authentication tokens, recently received in updateOption(&quot;authentication&#95;token&quot;) in previously logged out sessions; for setAuthenticationPhoneNumber only.
  */

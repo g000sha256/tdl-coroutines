@@ -26,7 +26,7 @@ import kotlin.String
  * The link is a link for sending Grams from the user's TON wallet.
  *
  * @property receiver Chosen receiver of the transfer; may be null if none.
- * @property gramAmount The pre-filled amount of TON Grams to send; in the smallest units of the cryptocurrency.
+ * @property gramAmount The pre-filled amount to send, in the smallest units of TON Grams.
  */
 public class InternalLinkTypeTonWalletTransfer public constructor(
     public val `receiver`: TonWalletTransferReceiver?,

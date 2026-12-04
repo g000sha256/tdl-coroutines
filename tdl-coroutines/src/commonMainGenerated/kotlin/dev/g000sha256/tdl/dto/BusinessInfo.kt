@@ -26,12 +26,12 @@ import kotlin.String
  *
  * @property location Location of the business; may be null if none.
  * @property openingHours Opening hours of the business; may be null if none. The hours are guaranteed to be valid and have already been split by week days.
- * @property localOpeningHours Opening hours of the business in the local time; may be null if none. The hours are guaranteed to be valid and have already been split by week days. Local time zone identifier will be empty. An updateUserFullInfo update is not triggered when value of this field changes.
- * @property nextOpenIn Time left before the business will open the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when value of this field changes.
- * @property nextCloseIn Time left before the business will close the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when value of this field changes.
- * @property greetingMessageSettings The greeting message; may be null if none or the Business account is not of the current user.
- * @property awayMessageSettings The away message; may be null if none or the Business account is not of the current user.
- * @property startPage Information about start page of the account; may be null if none.
+ * @property localOpeningHours Opening hours of the business in the local time; may be null if none. The hours are guaranteed to be valid and have already been split by week days. The local time zone identifier will be empty. An updateUserFullInfo update is not triggered when the value of this field changes.
+ * @property nextOpenIn Time left before the business will open the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when the value of this field changes.
+ * @property nextCloseIn Time left before the business will close the next time, in seconds; 0 if unknown. An updateUserFullInfo update is not triggered when the value of this field changes.
+ * @property greetingMessageSettings The greeting message; may be null if none or the business account doesn't belong to the current user.
+ * @property awayMessageSettings The away message; may be null if none or the business account doesn't belong to the current user.
+ * @property startPage Information about the start page of the account; may be null if none.
  */
 public class BusinessInfo public constructor(
     public val location: BusinessLocation?,

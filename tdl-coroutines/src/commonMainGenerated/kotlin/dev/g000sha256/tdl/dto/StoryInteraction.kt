@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Represents interaction with a story.
+ * Represents an interaction with a story.
  *
  * @property actorId Identifier of the user or chat that made the interaction.
  * @property interactionDate Approximate point in time (Unix timestamp) when the interaction happened.

@@ -25,9 +25,9 @@ import kotlin.String
 /**
  * Contains information about TON Grams earned by the current user.
  *
- * @property totalAmount Total Gram amount earned; in the smallest units of the cryptocurrency.
- * @property balanceAmount The Gram amount that isn't withdrawn yet; in the smallest units of the cryptocurrency.
- * @property availableAmount The Gram amount that is available for withdrawal; in the smallest units of the cryptocurrency.
+ * @property totalAmount Total amount earned, in the smallest units of TON Grams.
+ * @property balanceAmount The amount that isn't withdrawn yet, in the smallest units of TON Grams.
+ * @property availableAmount The amount that is available for withdrawal, in the smallest units of TON Grams.
  * @property withdrawalEnabled True, if Grams can be withdrawn.
  */
 public class GramRevenueStatus public constructor(

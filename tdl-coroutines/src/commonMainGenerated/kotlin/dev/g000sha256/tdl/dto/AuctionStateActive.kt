@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,17 +28,17 @@ import kotlin.String
  * Contains information about an ongoing or scheduled auction.
  *
  * @property startDate Point in time (Unix timestamp) when the auction started or will start.
- * @property endDate Point in time (Unix timestamp) when the auction will be ended.
+ * @property endDate Point in time (Unix timestamp) when the auction will end.
  * @property minBid The minimum possible bid in the auction in Telegram Stars.
  * @property bidLevels A sparse list of bids that were made in the auction.
- * @property topBidderUserIds User identifiers of at most 3 users with the biggest bids.
+ * @property topBidderUserIds User identifiers of at most 3 users with the largest bids.
  * @property rounds Rounds of the auction in which their duration or extension rules are changed.
  * @property currentRoundEndDate Point in time (Unix timestamp) when the current round will end.
  * @property currentRoundNumber 1-based number of the current round.
  * @property totalRoundCount The total number of rounds.
- * @property distributedItemCount The number of items that were purchased on the auction by all users.
- * @property leftItemCount The number of items that have to be distributed on the auction.
- * @property acquiredItemCount The number of items that were purchased by the current user on the auction.
+ * @property distributedItemCount The number of items that were purchased at the auction by all users.
+ * @property leftItemCount The number of items that have to be distributed at the auction.
+ * @property acquiredItemCount The number of items that were purchased by the current user at the auction.
  * @property userBid Bid of the current user in the auction; may be null if none.
  */
 public class AuctionStateActive public constructor(

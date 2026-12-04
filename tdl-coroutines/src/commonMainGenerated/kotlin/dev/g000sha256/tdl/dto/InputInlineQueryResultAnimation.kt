@@ -27,13 +27,13 @@ import kotlin.String
  * @property id Unique identifier of the query result.
  * @property title Title of the query result.
  * @property thumbnailUrl URL of the result thumbnail (JPEG, GIF, or MPEG4), if it exists.
- * @property thumbnailMimeType MIME type of the video thumbnail. If non-empty, must be one of &quot;image/jpeg&quot;, &quot;image/gif&quot; and &quot;video/mp4&quot;.
- * @property videoUrl The URL of the video file (file size must not exceed 1MB).
+ * @property thumbnailMimeType MIME type of the video thumbnail. If non-empty, must be one of &quot;image/jpeg&quot;, &quot;image/gif&quot;, and &quot;video/mp4&quot;.
+ * @property videoUrl The URL of the video file (file size must not exceed 1 MB).
  * @property videoMimeType MIME type of the video file. Must be one of &quot;image/gif&quot; and &quot;video/mp4&quot;.
  * @property videoDuration Duration of the video, in seconds.
  * @property videoWidth Width of the video.
  * @property videoHeight Height of the video.
- * @property replyMarkup The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null.
+ * @property replyMarkup The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null.
  * @property inputMessageContent The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageAnimation, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
  */
 public class InputInlineQueryResultAnimation public constructor(

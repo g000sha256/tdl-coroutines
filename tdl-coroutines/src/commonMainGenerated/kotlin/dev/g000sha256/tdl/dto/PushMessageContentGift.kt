@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,8 +25,8 @@ import kotlin.String
 /**
  * A message with a gift.
  *
- * @property starCount Number of Telegram Stars that sender paid for the gift.
- * @property isPrepaidUpgrade True, if the message is about prepaid upgrade of the gift by another user instead of actual receiving of a new gift.
+ * @property starCount Number of Telegram Stars that the sender paid for the gift.
+ * @property isPrepaidUpgrade True, if the message is about a prepaid upgrade of the gift by another user instead of the actual receipt of a new gift.
  */
 public class PushMessageContentGift public constructor(
     public val starCount: Long,

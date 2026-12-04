@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * The user can't participate in the giveaway, because they are an administrator in one of the chats that created the giveaway.
+ * The user can't participate in the giveaway because they are an administrator in one of the chats that created the giveaway.
  *
  * @property chatId Identifier of the chat administered by the user.
  */

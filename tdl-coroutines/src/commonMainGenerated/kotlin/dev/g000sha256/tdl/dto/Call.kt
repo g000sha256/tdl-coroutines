@@ -25,8 +25,8 @@ import kotlin.String
 /**
  * Describes a call.
  *
- * @property id Call identifier, not persistent.
- * @property uniqueId Persistent unique call identifier; 0 if isn't assigned yet by the server.
+ * @property id Call identifier; not persistent.
+ * @property uniqueId Persistent unique call identifier; 0 if it isn't assigned yet by the server.
  * @property userId User identifier of the other call participant.
  * @property isOutgoing True, if the call is outgoing.
  * @property isVideo True, if the call is a video call.

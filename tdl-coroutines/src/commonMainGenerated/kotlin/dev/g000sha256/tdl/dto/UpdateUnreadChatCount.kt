@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,9 +22,9 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Number of unread chats, i.e. with unread messages or marked as unread, has changed. This update is sent only if the message database is used.
+ * The number of unread chats, i.e., with unread messages or marked as unread, has changed. This update is sent only if the message database is used.
  *
- * @property chatList The chat list with changed number of unread messages.
+ * @property chatList The chat list with a changed number of unread messages.
  * @property totalCount Approximate total number of chats in the chat list.
  * @property unreadCount Total number of unread chats.
  * @property unreadUnmutedCount Total number of unread unmuted chats.

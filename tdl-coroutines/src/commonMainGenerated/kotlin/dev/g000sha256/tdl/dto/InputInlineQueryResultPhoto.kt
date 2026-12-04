@@ -22,16 +22,16 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Represents link to a JPEG image.
+ * Represents a link to a JPEG image.
  *
  * @property id Unique identifier of the query result.
  * @property title Title of the result, if known.
  * @property description A short description of the result, if known.
  * @property thumbnailUrl URL of the photo thumbnail, if it exists.
- * @property photoUrl The URL of the JPEG photo (photo size must not exceed 5MB).
+ * @property photoUrl The URL of the JPEG photo (photo size must not exceed 5 MB).
  * @property photoWidth Width of the photo.
  * @property photoHeight Height of the photo.
- * @property replyMarkup The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null.
+ * @property replyMarkup The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null.
  * @property inputMessageContent The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessagePhoto, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
  */
 public class InputInlineQueryResultPhoto public constructor(

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,7 +27,7 @@ import kotlin.String
  *
  * @property sourceGroups List of synchronization source groups of the video.
  * @property endpointId Video channel endpoint identifier.
- * @property isPaused True, if the video is paused. This flag needs to be ignored, if new video frames are received.
+ * @property isPaused True, if the video is paused. This flag needs to be ignored if new video frames are received.
  */
 public class GroupCallParticipantVideoInfo public constructor(
     public val sourceGroups: Array<GroupCallVideoSourceGroup>,

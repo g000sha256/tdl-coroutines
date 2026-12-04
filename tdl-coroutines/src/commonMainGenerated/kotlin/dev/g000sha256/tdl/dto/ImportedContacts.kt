@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,7 +27,7 @@ import kotlin.String
  * Represents the result of an importContacts request.
  *
  * @property userIds User identifiers of the imported contacts in the same order as they were specified in the request; 0 if the contact is not yet a registered user.
- * @property importerCount The number of users that imported the corresponding contact; 0 for already registered users or if unavailable.
+ * @property importerCount The number of users who imported the corresponding contact; 0 for already registered users or if unavailable.
  */
 public class ImportedContacts public constructor(
     public val userIds: LongArray,

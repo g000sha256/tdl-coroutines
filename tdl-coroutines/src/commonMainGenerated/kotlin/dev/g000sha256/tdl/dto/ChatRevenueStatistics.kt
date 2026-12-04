@@ -23,10 +23,10 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A detailed statistics about revenue earned from sponsored messages in a chat.
+ * Detailed statistics about revenue earned from sponsored messages in a chat.
  *
- * @property revenueByHourGraph A graph containing amount of revenue in a given hour.
- * @property revenueGraph A graph containing amount of revenue.
+ * @property revenueByHourGraph A graph containing the amount of revenue in a given hour.
+ * @property revenueGraph A graph containing the amount of revenue.
  * @property revenueAmount Amount of earned revenue.
  * @property usdRate Current exchange rate of the cryptocurrency in which revenue is calculated to USD.
  */

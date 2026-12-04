@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,8 +25,8 @@ import kotlin.String
  * Describes parameters for age verification of the current user.
  *
  * @property minAge The minimum age required to view restricted content.
- * @property verificationBotUsername Username of the bot which main Web App may be used to verify age of the user.
- * @property country Unique name for the country or region, which legislation required age verification. May be used to get the corresponding localization key.
+ * @property verificationBotUsername Username of the bot whose main Web App may be used to verify the age of the user.
+ * @property country Unique name for the country or region whose legislation required age verification. May be used to get the corresponding localization key.
  */
 public class AgeVerificationParameters public constructor(
     public val minAge: Int,

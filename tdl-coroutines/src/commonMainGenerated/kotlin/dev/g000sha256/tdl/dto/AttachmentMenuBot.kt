@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,21 +23,21 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Represents a bot, which can be added to attachment or side menu.
+ * Represents a bot that can be added to the attachment or side menu.
  *
  * @property botUserId User identifier of the bot.
- * @property supportsSelfChat True, if the bot supports opening from attachment menu in the chat with the bot.
- * @property supportsUserChats True, if the bot supports opening from attachment menu in private chats with ordinary users.
- * @property supportsBotChats True, if the bot supports opening from attachment menu in private chats with other bots.
- * @property supportsGroupChats True, if the bot supports opening from attachment menu in basic group and supergroup chats.
- * @property supportsChannelChats True, if the bot supports opening from attachment menu in channel chats.
+ * @property supportsSelfChat True, if the bot supports opening from the attachment menu in the chat with the bot.
+ * @property supportsUserChats True, if the bot supports opening from the attachment menu in private chats with ordinary users.
+ * @property supportsBotChats True, if the bot supports opening from the attachment menu in private chats with other bots.
+ * @property supportsGroupChats True, if the bot supports opening from the attachment menu in basic group and supergroup chats.
+ * @property supportsChannelChats True, if the bot supports opening from the attachment menu in channel chats.
  * @property requestWriteAccess True, if the user must be asked for the permission to send messages to the bot.
- * @property isAdded True, if the bot was explicitly added by the user. If the bot isn't added, then on the first bot launch toggleBotIsAddedToAttachmentMenu must be called and the bot must be added or removed.
+ * @property isAdded True, if the bot was explicitly added by the user. If the bot isn't added, then, on the first bot launch, toggleBotIsAddedToAttachmentMenu must be called and the bot must be added or removed.
  * @property showInAttachmentMenu True, if the bot must be shown in the attachment menu.
  * @property showInSideMenu True, if the bot must be shown in the side menu.
- * @property showDisclaimerInSideMenu True, if a disclaimer, why the bot is shown in the side menu, is needed.
- * @property name Name for the bot in attachment menu.
- * @property nameColor Color to highlight selected name of the bot if appropriate; may be null.
+ * @property showDisclaimerInSideMenu True, if a disclaimer explaining why the bot is shown in the side menu is needed.
+ * @property name Name for the bot in the attachment menu.
+ * @property nameColor Color to highlight the selected name of the bot if appropriate; may be null.
  * @property defaultIcon Default icon for the bot in SVG format; may be null.
  * @property iosStaticIcon Icon for the bot in SVG format for the official iOS app; may be null.
  * @property iosAnimatedIcon Icon for the bot in TGS format for the official iOS app; may be null.
@@ -46,7 +46,7 @@ import kotlin.String
  * @property androidSideMenuIcon Icon for the bot in SVG format for the official Android app side menu; may be null.
  * @property macosIcon Icon for the bot in TGS format for the official native macOS app; may be null.
  * @property macosSideMenuIcon Icon for the bot in PNG format for the official macOS app side menu; may be null.
- * @property iconColor Color to highlight selected icon of the bot if appropriate; may be null.
+ * @property iconColor Color to highlight the selected icon of the bot if appropriate; may be null.
  * @property webAppPlaceholder Default placeholder for opened Web Apps in SVG format; may be null.
  */
 public class AttachmentMenuBot public constructor(

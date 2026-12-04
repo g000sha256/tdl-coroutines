@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * A rule to restrict all members of specified basic groups and supergroups from doing something.
  *
- * @property chatIds The chat identifiers, total number of chats in all rules must not exceed 20.
+ * @property chatIds The chat identifiers; the total number of chats in all rules must not exceed 20.
  */
 public class UserPrivacySettingRuleRestrictChatMembers public constructor(
     public val chatIds: LongArray,

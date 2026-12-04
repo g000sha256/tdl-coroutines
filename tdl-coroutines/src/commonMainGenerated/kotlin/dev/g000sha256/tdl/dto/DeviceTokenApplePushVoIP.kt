@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A token for Apple Push Notification service VoIP notifications.
+ * A token for the Apple Push Notification service VoIP notifications.
  *
  * @property deviceToken Device token; may be empty to deregister a device.
  * @property isAppSandbox True, if App Sandbox is enabled.

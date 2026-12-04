@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,10 +22,10 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A video chat participant volume level was changed.
+ * A video chat participant's volume level was changed.
  *
  * @property participantId Identifier of the affected group call participant.
- * @property volumeLevel New value of volumeLevel; 1-20000 in hundreds of percents.
+ * @property volumeLevel New value of volumeLevel; 1-20000 in hundredths of a percent.
  */
 public class ChatEventVideoChatParticipantVolumeLevelChanged public constructor(
     public val participantId: MessageSender,

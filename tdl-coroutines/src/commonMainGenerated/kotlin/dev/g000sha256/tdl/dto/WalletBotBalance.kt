@@ -24,7 +24,7 @@ import kotlin.String
 /**
  * Describes balance of the current user in the bot https://t.me/walt.
  *
- * @property hasBalance True, if the user has positive TON Gram balance.
+ * @property hasBalance True, if the user has a positive TON Gram balance.
  * @property url The URL to open to launch the bot; may be empty if none.
  */
 public class WalletBotBalance public constructor(

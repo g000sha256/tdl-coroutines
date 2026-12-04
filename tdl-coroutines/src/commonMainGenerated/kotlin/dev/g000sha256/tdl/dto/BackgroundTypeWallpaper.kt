@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,8 +24,8 @@ import kotlin.String
 /**
  * A wallpaper in JPEG format.
  *
- * @property isBlurred True, if the wallpaper must be downscaled to fit in 450x450 square and then box-blurred with radius 12.
- * @property isMoving True, if the background needs to be slightly moved when device is tilted.
+ * @property isBlurred True, if the wallpaper must be downscaled to fit in a 450x450 square and then box-blurred with a radius of 12.
+ * @property isMoving True, if the background needs to be slightly moved when the device is tilted.
  */
 public class BackgroundTypeWallpaper public constructor(
     public val isBlurred: Boolean,

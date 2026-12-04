@@ -26,8 +26,8 @@ import kotlin.String
  * Contains information about a user who has failed to be added to a chat.
  *
  * @property userId User identifier.
- * @property premiumWouldAllowInvite True, if subscription to Telegram Premium would have allowed to add the user to the chat.
- * @property premiumRequiredToSendMessages True, if subscription to Telegram Premium is required to send the user chat invite link.
+ * @property premiumWouldAllowInvite True, if a subscription to Telegram Premium would have allowed adding the user to the chat.
+ * @property premiumRequiredToSendMessages True, if a subscription to Telegram Premium is required to send the user a chat invite link.
  */
 public class FailedToAddMember public constructor(
     public val userId: Long,

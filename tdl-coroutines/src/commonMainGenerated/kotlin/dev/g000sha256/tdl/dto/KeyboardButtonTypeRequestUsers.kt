@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,9 +30,9 @@ import kotlin.String
  * @property restrictUserIsPremium True, if the shared users must or must not be Telegram Premium users.
  * @property userIsPremium True, if the shared users must be Telegram Premium users; otherwise, the shared users must not be Telegram Premium users. Ignored if restrictUserIsPremium is false.
  * @property maxQuantity The maximum number of users to share.
- * @property requestName Pass true to request name of the users; bots only.
- * @property requestUsername Pass true to request username of the users; bots only.
- * @property requestPhoto Pass true to request photo of the users; bots only.
+ * @property requestName Pass true to request the names of the users; bots only.
+ * @property requestUsername Pass true to request the usernames of the users; bots only.
+ * @property requestPhoto Pass true to request the photos of the users; bots only.
  */
 public class KeyboardButtonTypeRequestUsers public constructor(
     public val id: Int,

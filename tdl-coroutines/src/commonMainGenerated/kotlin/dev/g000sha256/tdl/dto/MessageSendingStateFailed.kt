@@ -29,8 +29,8 @@ import kotlin.String
  * @property error The cause of the message sending failure.
  * @property canRetry True, if the message can be re-sent using resendMessages or readdQuickReplyShortcutMessages.
  * @property needAnotherSender True, if the message can be re-sent only on behalf of a different sender.
- * @property needAnotherReplyQuote True, if the message can be re-sent only if another quote is chosen in the message that is replied by the given message.
- * @property needDropReply True, if the message can be re-sent only if the message to be replied is removed. This will be done automatically by resendMessages.
+ * @property needAnotherReplyQuote True, if the message can be re-sent only if another quote is chosen in the message that is replied to by the given message.
+ * @property needDropReply True, if the message can be re-sent only if the message to be replied to is removed. This will be done automatically by resendMessages.
  * @property requiredPaidMessageStarCount The number of Telegram Stars that must be paid to send the message; 0 if the current amount is correct.
  * @property retryAfter Time left before the message can be re-sent, in seconds. No update is sent when this field changes.
  */

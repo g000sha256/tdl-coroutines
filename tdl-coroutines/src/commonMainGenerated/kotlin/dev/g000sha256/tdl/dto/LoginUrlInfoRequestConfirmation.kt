@@ -28,7 +28,7 @@ import kotlin.String
  * @property url An HTTP URL to be opened.
  * @property domain A domain of the URL.
  * @property botUserId User identifier of a bot linked with the website.
- * @property requestWriteAccess True, if the user must be asked for the permission to the bot to send them messages.
+ * @property requestWriteAccess True, if the user must be asked for the permission for the bot to send them messages.
  */
 public class LoginUrlInfoRequestConfirmation public constructor(
     public val url: String,

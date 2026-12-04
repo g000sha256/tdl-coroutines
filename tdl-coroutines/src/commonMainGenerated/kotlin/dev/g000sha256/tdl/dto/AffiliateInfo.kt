@@ -26,7 +26,7 @@ import kotlin.String
  * Contains information about an affiliate that received commission from a Telegram Star transaction.
  *
  * @property commissionPerMille The number of Telegram Stars received by the affiliate for each 1000 Telegram Stars received by the program owner.
- * @property affiliateChatId Identifier of the chat which received the commission.
+ * @property affiliateChatId Identifier of the chat that received the commission.
  * @property starAmount The Telegram Star amount that was received by the affiliate; can be negative for refunds.
  */
 public class AffiliateInfo public constructor(

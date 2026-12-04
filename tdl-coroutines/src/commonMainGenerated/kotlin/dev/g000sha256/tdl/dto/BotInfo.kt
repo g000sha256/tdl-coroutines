@@ -30,10 +30,10 @@ import kotlin.String
  * @property description The text shown in the chat with the bot if the chat is empty.
  * @property photo Photo shown in the chat with the bot if the chat is empty; may be null.
  * @property animation Animation shown in the chat with the bot if the chat is empty; may be null.
- * @property managerBotUserId Identifier of the bot, which manages the bot; 0 if none or unknown; for owner of the bot only.
- * @property menuButton Information about a button to show instead of the bot commands menu button; may be null if ordinary bot commands menu must be shown.
+ * @property managerBotUserId Identifier of the bot that manages the bot; 0 if none or unknown; for the owner of the bot only.
+ * @property menuButton Information about a button to show instead of the bot commands menu button; may be null if the ordinary bot commands menu must be shown.
  * @property commands List of the bot commands.
- * @property privacyPolicyUrl The HTTP link to the privacy policy of the bot. If empty, then /privacy command must be used if supported by the bot. If the command isn't supported, then https://telegram.org/privacy-tpa must be opened.
+ * @property privacyPolicyUrl The HTTP link to the privacy policy of the bot. If empty, then the /privacy command must be used if supported by the bot. If the command isn't supported, then https://telegram.org/privacy-tpa must be opened.
  * @property defaultGroupAdministratorRights Default administrator rights for adding the bot to basic group and supergroup chats; may be null.
  * @property defaultChannelAdministratorRights Default administrator rights for adding the bot to channels; may be null.
  * @property affiliateProgram Information about the affiliate program of the bot; may be null if none.
@@ -43,12 +43,12 @@ import kotlin.String
  * @property webAppHeaderDarkColor Default dark header color for bot Web Apps; -1 if not specified.
  * @property verificationParameters Parameters of the verification that can be provided by the bot; may be null if none or the current user isn't the owner of the bot.
  * @property canGetRevenueStatistics True, if the bot's revenue statistics are available to the current user.
- * @property canManageEmojiStatus True, if the bot can manage emoji status of the current user.
+ * @property canManageEmojiStatus True, if the bot can manage the emoji status of the current user.
  * @property hasMediaPreviews True, if the bot has media previews.
- * @property editCommandsLink The internal link, which can be used to edit bot commands; may be null.
- * @property editDescriptionLink The internal link, which can be used to edit bot description; may be null.
- * @property editDescriptionMediaLink The internal link, which can be used to edit the photo or animation shown in the chat with the bot if the chat is empty; may be null.
- * @property editSettingsLink The internal link, which can be used to edit bot settings; may be null.
+ * @property editCommandsLink The internal link that can be used to edit bot commands; may be null.
+ * @property editDescriptionLink The internal link that can be used to edit the bot description; may be null.
+ * @property editDescriptionMediaLink The internal link that can be used to edit the photo or animation shown in the chat with the bot if the chat is empty; may be null.
+ * @property editSettingsLink The internal link that can be used to edit bot settings; may be null.
  */
 public class BotInfo public constructor(
     public val shortDescription: String,

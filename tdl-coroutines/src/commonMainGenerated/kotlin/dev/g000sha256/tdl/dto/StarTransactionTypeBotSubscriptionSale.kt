@@ -27,10 +27,10 @@ import kotlin.String
  * The transaction is a sale of a subscription by the bot; relevant for bots only.
  *
  * @property userId Identifier of the user who bought the subscription.
- * @property subscriptionPeriod The number of seconds between consecutive Telegram Star debitings.
+ * @property subscriptionPeriod The number of seconds between consecutive Telegram Star debits.
  * @property productInfo Information about the bought subscription; may be null if no information about the subscription is available.
  * @property invoicePayload Invoice payload.
- * @property affiliate Information about the affiliate which received commission from the transaction; may be null if none.
+ * @property affiliate Information about the affiliate that received commission from the transaction; may be null if none.
  */
 public class StarTransactionTypeBotSubscriptionSale public constructor(
     public val userId: Long,

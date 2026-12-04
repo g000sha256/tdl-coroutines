@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Contains information about supported accent color for user profile photo background.
+ * Contains information about a supported accent color for user profile photo background.
  *
  * @property id Profile accent color identifier.
  * @property lightThemeColors Accent colors expected to be used in light themes.

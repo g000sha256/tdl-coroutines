@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -22,9 +22,9 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The payment form is for a payment in Telegram Stars for subscription.
+ * The payment form is for a payment in Telegram Stars for a subscription.
  *
- * @property pricing Information about subscription plan.
+ * @property pricing Information about the subscription plan.
  */
 public class PaymentFormTypeStarSubscription public constructor(
     public val pricing: StarSubscriptionPricing,

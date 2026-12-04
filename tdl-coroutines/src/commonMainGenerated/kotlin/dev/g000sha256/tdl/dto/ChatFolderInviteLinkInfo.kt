@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,9 +25,9 @@ import kotlin.String
 /**
  * Contains information about an invite link to a chat folder.
  *
- * @property chatFolderInfo Basic information about the chat folder; chat folder identifier will be 0 if the user didn't have the chat folder yet.
- * @property missingChatIds Identifiers of the chats from the link, which aren't added to the folder yet.
- * @property addedChatIds Identifiers of the chats from the link, which are added to the folder already.
+ * @property chatFolderInfo Basic information about the chat folder; the chat folder identifier will be 0 if the user doesn't have the chat folder yet.
+ * @property missingChatIds Identifiers of the chats from the link that aren't added to the folder yet.
+ * @property addedChatIds Identifiers of the chats from the link that are added to the folder already.
  */
 public class ChatFolderInviteLinkInfo public constructor(
     public val chatFolderInfo: ChatFolderInfo,

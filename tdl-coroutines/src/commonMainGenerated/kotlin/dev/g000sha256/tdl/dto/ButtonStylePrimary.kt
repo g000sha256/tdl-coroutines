@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The button has dark blue color.
+ * The button has a dark blue color.
  */
 public class ButtonStylePrimary public constructor() : ButtonStyle() {
     override fun equals(other: Any?): Boolean {

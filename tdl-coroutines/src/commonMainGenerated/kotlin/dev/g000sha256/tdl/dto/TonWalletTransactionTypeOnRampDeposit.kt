@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * The transaction is a deposit from an on-ramp provider.
  *
- * @property amount The amount of received cryptocurrency, in the smallest units of the cryptocurrency.
+ * @property amount The received amount, in the smallest units of TON Grams.
  * @property providerName Name of the on-ramp provider.
  */
 public class TonWalletTransactionTypeOnRampDeposit public constructor(

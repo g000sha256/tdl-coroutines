@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,9 +24,9 @@ import kotlin.String
 /**
  * Contains auto-download settings presets for the current user.
  *
- * @property low Preset with lowest settings; expected to be used by default when roaming.
+ * @property low Preset with the lowest settings; expected to be used by default when roaming.
  * @property medium Preset with medium settings; expected to be used by default when using mobile data.
- * @property high Preset with highest settings; expected to be used by default when connected on Wi-Fi.
+ * @property high Preset with the highest settings; expected to be used by default when connected on Wi-Fi.
  */
 public class AutoDownloadSettingsPresets public constructor(
     public val low: AutoDownloadSettings,

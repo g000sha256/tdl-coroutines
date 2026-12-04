@@ -33,7 +33,7 @@ import kotlin.String
  * @property amount The paid amount, in the smallest units of the currency; 0 if unknown.
  * @property cryptocurrency Cryptocurrency used to pay for the gift; may be empty if none or unknown.
  * @property cryptocurrencyAmount The paid amount, in the smallest units of the cryptocurrency; 0 if unknown.
- * @property monthCount Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't integer.
+ * @property monthCount Number of months the Telegram Premium subscription will be active after code activation; 0 if the number of months isn't an integer.
  * @property dayCount Number of days the Telegram Premium subscription will be active after code activation.
  * @property sticker A sticker to be shown in the message; may be null if unknown.
  * @property code The gift code.

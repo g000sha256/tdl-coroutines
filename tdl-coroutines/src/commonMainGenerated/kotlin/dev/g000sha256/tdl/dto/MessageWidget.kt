@@ -29,7 +29,7 @@ import kotlin.String
  * @property height Height of the widget; 0 if the height of the widget isn't fixed.
  * @property html HTML code of the widget.
  * @property publicData Public data of the widget.
- * @property chatData Data of the widget, which is specific to the chat.
+ * @property chatData Data of the widget that is specific to the chat.
  * @property widgetId Identifier of the shared widget; 0 if the widget isn't shared.
  * @property caption Widget caption.
  * @property showCaptionAboveMedia True, if the caption must be shown above the widget; otherwise, the caption must be shown below the widget.

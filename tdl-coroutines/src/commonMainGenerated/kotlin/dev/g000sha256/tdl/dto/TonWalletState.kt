@@ -24,11 +24,11 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Describes state of the wallet of the current user in the TON blockchain.
+ * Describes state of the wallet of the current user on the TON blockchain.
  *
  * @property address Address of the wallet; may be empty if none.
  * @property publicKey Public key of the wallet; may be empty if none.
- * @property gramAmount The total amount of owned TON Grams, in the smallest units of the cryptocurrency.
+ * @property gramAmount The total owned amount, in the smallest units of TON Grams.
  * @property isBeingCreated True, if the wallet is being created.
  * @property isBackupEnabled True, if backup for the wallet key is enabled.
  * @property canEnableBackup True, if the user can enable backup for the wallet key.

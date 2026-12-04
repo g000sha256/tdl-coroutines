@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,8 +24,8 @@ import kotlin.String
 /**
  * A digit-only authentication code is delivered via Firebase Authentication to the official iOS application.
  *
- * @property receipt Receipt of successful application token validation to compare with receipt from push notification.
- * @property pushTimeout Time after the next authentication method is expected to be used if verification push notification isn't received, in seconds.
+ * @property receipt Receipt of successful application token validation to compare with the receipt from a push notification.
+ * @property pushTimeout Time after which the next authentication method is expected to be used if the verification push notification isn't received, in seconds.
  * @property length Length of the code.
  */
 public class AuthenticationCodeTypeFirebaseIos public constructor(

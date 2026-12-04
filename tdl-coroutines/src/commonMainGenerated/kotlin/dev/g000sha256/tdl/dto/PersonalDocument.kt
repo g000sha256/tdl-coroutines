@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A personal document, containing some information about a user.
+ * A personal document containing some information about a user.
  *
  * @property files List of files containing the pages of the document.
  * @property translation List of files containing a certified English translation of the document.

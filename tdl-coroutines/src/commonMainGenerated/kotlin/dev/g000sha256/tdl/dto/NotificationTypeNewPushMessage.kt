@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,10 +23,10 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * New message was received through a push notification.
+ * A new message was received through a push notification.
  *
- * @property messageId The message identifier. The message will not be available in the chat history, but the identifier can be used in viewMessages, or as a message to be replied in the same chat.
- * @property senderId Identifier of the sender of the message. Corresponding user or chat may be inaccessible.
+ * @property messageId The message identifier. The message will not be available in the chat history, but the identifier can be used in viewMessages, or as a message to be replied to in the same chat.
+ * @property senderId Identifier of the sender of the message. The corresponding user or chat may be inaccessible.
  * @property senderName Name of the sender.
  * @property isOutgoing True, if the message is outgoing.
  * @property content Push message content.

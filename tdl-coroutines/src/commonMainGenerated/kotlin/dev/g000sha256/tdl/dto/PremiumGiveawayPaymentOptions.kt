@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Contains a list of options for creating of Telegram Premium giveaway or manual distribution of Telegram Premium among chat members.
+ * Contains a list of options for creating a Telegram Premium giveaway or manual distribution of Telegram Premium among chat members.
  *
  * @property options The list of options.
  */

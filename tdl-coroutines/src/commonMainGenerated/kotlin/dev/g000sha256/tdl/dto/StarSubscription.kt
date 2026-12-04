@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Contains information about subscription to a channel chat, a bot, or a business account that was paid in Telegram Stars.
+ * Contains information about a subscription to a channel chat, a bot, or a business account that was paid in Telegram Stars.
  *
  * @property id Unique identifier of the subscription.
  * @property chatId Identifier of the chat that is subscribed.

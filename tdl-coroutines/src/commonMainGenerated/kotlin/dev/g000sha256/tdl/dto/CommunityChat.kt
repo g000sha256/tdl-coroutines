@@ -26,7 +26,7 @@ import kotlin.String
  * Describes a chat in a community.
  *
  * @property chatId Identifier of the chat in the community.
- * @property canViewHistory True, if message history of the chat can be viewed.
+ * @property canViewHistory True, if the message history of the chat can be viewed.
  * @property isHidden True, if the chat is hidden in the list of community chats; for community administrators only.
  */
 public class CommunityChat public constructor(

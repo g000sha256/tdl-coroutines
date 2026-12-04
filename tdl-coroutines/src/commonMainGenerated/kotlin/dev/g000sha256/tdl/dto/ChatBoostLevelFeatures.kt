@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,13 +29,13 @@ import kotlin.String
  * @property customEmojiReactionCount Number of custom emoji reactions that can be added to the list of available reactions.
  * @property titleColorCount Number of custom colors for chat title.
  * @property profileAccentColorCount Number of custom colors for profile photo background.
- * @property canSetProfileBackgroundCustomEmoji True, if custom emoji for profile background can be set.
- * @property accentColorCount Number of custom colors for background of empty chat photo, replies to messages and link previews.
- * @property canSetBackgroundCustomEmoji True, if custom emoji for reply header and link preview background can be set.
- * @property canSetEmojiStatus True, if emoji status can be set.
+ * @property canSetProfileBackgroundCustomEmoji True, if a custom emoji for the profile background can be set.
+ * @property accentColorCount Number of custom colors for background of empty chat photo, replies to messages, and link previews.
+ * @property canSetBackgroundCustomEmoji True, if a custom emoji for the reply header and link preview background can be set.
+ * @property canSetEmojiStatus True, if an emoji status can be set.
  * @property chatThemeBackgroundCount Number of chat theme backgrounds that can be set as chat background.
- * @property canSetCustomBackground True, if custom background can be set in the chat for all users.
- * @property canSetCustomEmojiStickerSet True, if custom emoji sticker set can be set for the chat.
+ * @property canSetCustomBackground True, if a custom background can be set in the chat for all users.
+ * @property canSetCustomEmojiStickerSet True, if a custom emoji sticker set can be set for the chat.
  * @property canEnableAutomaticTranslation True, if automatic translation of messages can be enabled in the chat.
  * @property canRecognizeSpeech True, if speech recognition can be used for video note and voice note messages by all users.
  * @property canDisableSponsoredMessages True, if sponsored messages can be disabled in the chat.

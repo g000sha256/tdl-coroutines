@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * A message sender activity in the chat has changed.
+ * A message sender's activity in the chat has changed.
  *
  * @property chatId Chat identifier.
  * @property topicId Identifier of the specific topic in which the action was performed; may be null if none.

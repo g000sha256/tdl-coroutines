@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -41,17 +41,17 @@ import kotlin.String
  * @property isContact The user is a contact of the current user.
  * @property isMutualContact The user is a contact of the current user and the current user is a contact of the user.
  * @property isCloseFriend The user is a close friend of the current user; implies that the user is a contact.
- * @property verificationStatus Information about verification status of the user; may be null if none.
+ * @property verificationStatus Information about the verification status of the user; may be null if none.
  * @property isPremium True, if the user is a Telegram Premium user.
- * @property isSupport True, if the user is Telegram support account.
+ * @property isSupport True, if the user is a Telegram support account.
  * @property restrictionInfo Information about restrictions that must be applied to the corresponding private chat; may be null if none.
  * @property activeStoryState State of active stories of the user; may be null if the user has no active stories.
  * @property restrictsNewChats True, if the user may restrict new chats with non-contacts. Use canSendMessageToUser to check whether the current user can message the user or try to create a chat with them.
- * @property paidMessageStarCount Number of Telegram Stars that must be paid by general user for each sent message to the user. If positive and userFullInfo is unknown, use canSendMessageToUser to check whether the current user must pay.
- * @property haveAccess If false, the user is inaccessible, and the only information known about the user is inside this class. Identifier of the user can't be passed to any method.
+ * @property paidMessageStarCount Number of Telegram Stars that must be paid by a general user for each sent message to the user. If positive and userFullInfo is unknown, use canSendMessageToUser to check whether the current user must pay.
+ * @property haveAccess If false, the user is inaccessible, and the only information known about the user is inside this class. The identifier of the user can't be passed to any method.
  * @property type Type of the user.
  * @property languageCode IETF language tag of the user's language; only available to bots.
- * @property addedToAttachmentMenu True, if the user added the current bot to attachment menu; only available to bots.
+ * @property addedToAttachmentMenu True, if the user added the current bot to the attachment menu; only available to bots.
  */
 public class User public constructor(
     public val id: Long,

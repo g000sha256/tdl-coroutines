@@ -26,7 +26,7 @@ import kotlin.String
  * The link is a link to the Telegram Star purchase section of the application.
  *
  * @property starCount The number of Telegram Stars that must be owned by the user.
- * @property purpose Purpose of Telegram Star purchase. Arbitrary string specified by the server, for example, &quot;subs&quot; if the Telegram Stars are required to extend channel subscriptions.
+ * @property purpose Purpose of the Telegram Star purchase. An arbitrary string specified by the server, for example, &quot;subs&quot; if the Telegram Stars are required to extend channel subscriptions.
  */
 public class InternalLinkTypeStarPurchase public constructor(
     public val starCount: Long,

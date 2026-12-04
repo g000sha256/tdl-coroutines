@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Approval of suggested post has failed, because the user who proposed the post didn't have enough funds.
+ * Approval of the suggested post has failed because the user who proposed the post didn't have enough funds.
  *
  * @property suggestedPostMessageId Identifier of the message with the suggested post; may be 0 or an identifier of a deleted message.
  * @property price Price of the suggested post.

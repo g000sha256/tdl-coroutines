@@ -24,10 +24,10 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Describes a TON wallet of the user, who is used in a widget query.
+ * Describes the user's TON wallet used in a widget query.
  *
  * @property address Address of the wallet.
- * @property gramAmount Balance of the wallet, in the smallest units of the cryptocurrency.
+ * @property gramAmount Balance of the wallet, in the smallest units of TON Grams.
  * @property publicKey Public key of the wallet; may be empty if unknown.
  * @property stateInit Serialized StateInit of the wallet contract; must be empty if and only if publicKey is empty.
  */

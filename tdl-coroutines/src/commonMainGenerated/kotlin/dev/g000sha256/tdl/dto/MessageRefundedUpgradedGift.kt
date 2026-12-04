@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A gift which purchase, upgrade, or transfer were refunded.
+ * A gift whose purchase, upgrade, or transfer was refunded.
  *
  * @property gift The gift.
  * @property senderId Sender of the gift.

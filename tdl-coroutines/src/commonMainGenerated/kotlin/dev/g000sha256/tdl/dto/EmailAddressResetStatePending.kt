@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -24,7 +24,7 @@ import kotlin.String
 /**
  * Email address reset has already been requested. Call resetAuthenticationEmailAddress to check whether immediate reset is possible.
  *
- * @property resetIn Left time before the email address will be reset, in seconds. updateAuthorizationState is not sent when this field changes.
+ * @property resetIn Time left before the email address will be reset, in seconds. updateAuthorizationState is not sent when this field changes.
  */
 public class EmailAddressResetStatePending public constructor(
     public val resetIn: Int,

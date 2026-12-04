@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,7 +26,7 @@ import kotlin.String
 /**
  * A payment has been received by the bot or the business account.
  *
- * @property currency Currency for price of the product.
+ * @property currency Currency for the price of the product.
  * @property totalAmount Total price for the product, in the smallest units of the currency.
  * @property subscriptionUntilDate Point in time (Unix timestamp) when the subscription will expire; 0 if unknown or the payment isn't recurring.
  * @property isRecurring True, if this is a recurring payment.

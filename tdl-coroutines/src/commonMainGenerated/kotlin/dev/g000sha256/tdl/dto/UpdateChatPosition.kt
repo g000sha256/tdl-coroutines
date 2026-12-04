@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,7 +26,7 @@ import kotlin.String
  * The position of a chat in a chat list has changed. An updateChatLastMessage or updateChatDraftMessage update might be sent instead of the update.
  *
  * @property chatId Chat identifier.
- * @property position New chat position. If new order is 0, then the chat needs to be removed from the list.
+ * @property position New chat position. If the new order is 0, then the chat needs to be removed from the list.
  */
 public class UpdateChatPosition public constructor(
     public val chatId: Long,

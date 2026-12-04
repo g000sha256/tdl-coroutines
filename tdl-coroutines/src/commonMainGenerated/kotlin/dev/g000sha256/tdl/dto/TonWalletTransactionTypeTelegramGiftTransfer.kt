@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * A Telegram gift was minted as a TON NFT or was transferred from Telegram to the wallet or back; peer details aren't available for the transaction.
+ * A Telegram gift was minted as a TON NFT directly to the wallet, or a minted gift was linked to or unlinked from a Telegram account. Information about the other user isn't available.
  *
  * @property nft The minted or transferred NFT.
  * @property isOutgoing True, if the transfer is from the wallet to Telegram.

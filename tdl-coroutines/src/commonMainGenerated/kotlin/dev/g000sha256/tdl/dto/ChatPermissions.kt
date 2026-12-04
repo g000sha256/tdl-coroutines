@@ -35,7 +35,7 @@ import kotlin.String
  * @property canSendOtherMessages True, if the user can send animations, games, stickers, widgets, and dice and use inline bots.
  * @property canAddLinkPreviews True, if the user may add a link preview to their messages.
  * @property canReactToMessages True, if the user can react to messages.
- * @property canEditTag True, if the user may change the tag of self.
+ * @property canEditTag True, if the user may change their own tag.
  * @property canChangeInfo True, if the user can change the chat title, photo, and other settings.
  * @property canInviteUsers True, if the user can invite new users to the chat.
  * @property canPinMessages True, if the user can pin messages.

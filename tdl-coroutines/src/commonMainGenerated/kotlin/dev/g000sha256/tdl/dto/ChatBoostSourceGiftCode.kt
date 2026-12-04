@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * The chat created a Telegram Premium gift code for a user.
  *
- * @property userId Identifier of a user, for which the gift code was created.
+ * @property userId Identifier of a user for whom the gift code was created.
  * @property giftCode The created Telegram Premium gift code, which is known only if this is a gift code for the current user, or it has already been claimed.
  */
 public class ChatBoostSourceGiftCode public constructor(

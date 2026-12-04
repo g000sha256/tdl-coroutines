@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,8 +26,8 @@ import kotlin.String
  * Describes a chat background.
  *
  * @property id Unique background identifier.
- * @property isDefault True, if this is one of default backgrounds.
- * @property isDark True, if the background is dark and is recommended to be used with dark theme.
+ * @property isDefault True, if this is one of the default backgrounds.
+ * @property isDark True, if the background is dark and is recommended to be used with a dark theme.
  * @property name Unique background name.
  * @property document Document with the background; may be null. Null only for filled and chat theme backgrounds.
  * @property type Type of the background.

@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * Describes a user or a chat as a member of another chat.
  *
- * @property memberId Identifier of the chat member. Currently, other chats can be only Left or Banned. Only supergroups and channels can have other chats as Left or Banned members and these chats must be supergroups or channels.
+ * @property memberId Identifier of the chat member. Currently, other chats can only be Left or Banned. Only supergroups and channels can have other chats as Left or Banned members and these chats must be supergroups or channels.
  * @property tag Tag of the chat member or its custom title if the member is an administrator of the chat; 0-16 characters without emoji; applicable to basic groups and supergroups only.
  * @property inviterUserId Identifier of a user who invited/promoted/banned this member in the chat; 0 if unknown.
  * @property joinedChatDate Point in time (Unix timestamp) when the user joined/was promoted/was banned in the chat.

@@ -24,7 +24,7 @@ import kotlin.String
 /**
  * Proof of the wallet ownership.
  *
- * @property payload Payload to be used for the proof (e.g. nonce + expiration timestamp).
+ * @property payload Payload to be used for the proof (e.g., nonce + expiration timestamp).
  */
 public class TonConnectConnectItemProof public constructor(
     public val payload: String,

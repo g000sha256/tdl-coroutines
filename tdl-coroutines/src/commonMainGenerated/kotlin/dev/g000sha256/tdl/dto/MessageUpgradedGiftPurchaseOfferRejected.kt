@@ -27,7 +27,7 @@ import kotlin.String
  *
  * @property gift The gift.
  * @property price The proposed price.
- * @property offerMessageId Identifier of the message with purchase offer which was rejected or expired; may be 0 or an identifier of a deleted message.
+ * @property offerMessageId Identifier of the message with the purchase offer that was rejected or expired; may be 0 or an identifier of a deleted message.
  * @property wasExpired True, if the offer has expired; otherwise, the offer was explicitly rejected.
  */
 public class MessageUpgradedGiftPurchaseOfferRejected public constructor(

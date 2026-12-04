@@ -26,7 +26,7 @@ import kotlin.String
  * A bot managed by another bot was created by the user.
  *
  * @property botUserId User identifier of the created bot.
- * @property managerBotUserId Identifier of the bot which will manage the new bot.
+ * @property managerBotUserId Identifier of the bot that will manage the new bot.
  */
 public class MessageManagedBotCreated public constructor(
     public val botUserId: Long,

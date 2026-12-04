@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The TON Gram revenue earned by the current user has changed. If Gram transaction screen of the chat is opened, then getTonTransactions may be called to fetch new transactions.
+ * The TON Gram revenue earned by the current user has changed. If the Gram transaction screen of the chat is opened, then getTonTransactions may be called to fetch new transactions.
  *
  * @property status New Gram revenue status.
  */

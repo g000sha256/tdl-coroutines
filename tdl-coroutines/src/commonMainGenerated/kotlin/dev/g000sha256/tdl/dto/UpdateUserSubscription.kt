@@ -23,7 +23,7 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Subscription of a user to the bot was changed; for bots only.
+ * The subscription of a user to the bot was changed; for bots only.
  *
  * @property userId Identifier of the user.
  * @property payload Bot-specified subscription invoice payload.

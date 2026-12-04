@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * The original story was a public story that was posted by a known chat.
  *
- * @property chatId Identifier of the chat that posted original story.
+ * @property chatId Identifier of the chat that posted the original story.
  * @property storyId Story identifier of the original story.
  */
 public class StoryOriginPublicStory public constructor(

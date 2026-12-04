@@ -29,18 +29,18 @@ import kotlin.String
  *
  * @property id Message identifier; unique for the chat to which the message belongs.
  * @property senderId Identifier of the sender of the message.
- * @property receiverId Identifier of the user or the chat which received the ephemeral message; may be null. Always null for non-ephemeral messages.
+ * @property receiverId Identifier of the user or the chat that received the ephemeral message; may be null. Always null for non-ephemeral messages.
  * @property chatId Chat identifier.
  * @property sendingState The sending state of the message; may be null if the message isn't being sent and didn't fail to be sent.
  * @property schedulingState The scheduling state of the message; may be null if the message isn't scheduled.
  * @property isOutgoing True, if the message is outgoing.
  * @property isPinned True, if the message is pinned.
- * @property isFromOffline True, if the message was sent because of a scheduled action by the message sender, for example, as away, or greeting service message.
- * @property canBeSaved True, if content of the message can be saved locally.
- * @property hasTimestampedMedia True, if media timestamp entities refers to a media in this message as opposed to a media in the replied message.
- * @property isChannelPost True, if the message is a channel post. All messages to channels are channel posts, all other messages are not channel posts.
- * @property isPaidStarSuggestedPost True, if the message is a suggested channel post which was paid in Telegram Stars; a warning must be shown if the message is deleted in less than getOption(&quot;suggested&#95;post&#95;lifetime&#95;min&quot;) seconds after sending.
- * @property isPaidGramSuggestedPost True, if the message is a suggested channel post which was paid in TON Grams; a warning must be shown if the message is deleted in less than getOption(&quot;suggested&#95;post&#95;lifetime&#95;min&quot;) seconds after sending.
+ * @property isFromOffline True, if the message was sent because of a scheduled action by the message sender, for example, as an away or greeting service message.
+ * @property canBeSaved True, if the content of the message can be saved locally.
+ * @property hasTimestampedMedia True, if media timestamp entities refer to media in this message as opposed to media in the replied-to message.
+ * @property isChannelPost True, if the message is a channel post. All messages to channels are channel posts; all other messages are not channel posts.
+ * @property isPaidStarSuggestedPost True, if the message is a suggested channel post that was paid for in Telegram Stars; a warning must be shown if the message is deleted in less than getOption(&quot;suggested&#95;post&#95;lifetime&#95;min&quot;) seconds after sending.
+ * @property isPaidGramSuggestedPost True, if the message is a suggested channel post that was paid for in TON Grams; a warning must be shown if the message is deleted in less than getOption(&quot;suggested&#95;post&#95;lifetime&#95;min&quot;) seconds after sending.
  * @property containsUnreadMention True, if the message contains an unread mention for the current user.
  * @property containsUnreadPollVotes True, if the message is a poll message with unread votes.
  * @property date Point in time (Unix timestamp) when the message was sent; 0 for scheduled messages.
@@ -49,15 +49,15 @@ import kotlin.String
  * @property importInfo Information about the initial message for messages created with importMessages; may be null if the message isn't imported.
  * @property interactionInfo Information about interactions with the message; may be null if none.
  * @property unreadReactions Information about unread reactions added to the message.
- * @property factCheck Information about fact-check added to the message; may be null if none.
+ * @property factCheck Information about the fact-check added to the message; may be null if none.
  * @property suggestedPostInfo Information about the suggested post; may be null if the message isn't a suggested post.
  * @property replyTo Information about the message or the story this message is replying to; may be null if none.
  * @property topicId Identifier of the topic within the chat to which the message belongs; may be null if none; may change when the chat is converted to a forum or back.
  * @property selfDestructType The message's self-destruct type; may be null if none.
  * @property selfDestructIn Time left before the message self-destruct timer expires, in seconds; 0 if self-destruction isn't scheduled yet.
- * @property autoDeleteIn Time left before the message will be automatically deleted by messageAutoDeleteTime setting of the chat, in seconds; 0 if never.
+ * @property autoDeleteIn Time left before the message will be automatically deleted by the messageAutoDeleteTime setting of the chat, in seconds; 0 if never.
  * @property viaBotUserId If non-zero, the user identifier of the inline bot through which this message was sent.
- * @property guestBotCallerId The identifier of the user or chat which used a guest bot to send the message; may be null if none.
+ * @property guestBotCallerId The identifier of the user or chat that used a guest bot to send the message; may be null if none.
  * @property senderBusinessBotUserId If non-zero, the user identifier of the business bot that sent this message.
  * @property senderBoostCount Number of times the sender of the message boosted the supergroup at the time the message was sent; 0 if none or unknown. For messages sent by the current user, supergroupFullInfo.myBoostCount must be used instead.
  * @property senderTag Tag of the sender of the message in the supergroup at the time the message was sent; may be empty if none or unknown. For messages sent in basic groups or by supergroup administrators, the current custom title or tag must be used instead.
@@ -66,7 +66,7 @@ import kotlin.String
  * @property mediaAlbumId Unique identifier of an album this message belongs to; 0 if none. Only audios, documents, photos and videos can be grouped together in albums.
  * @property effectId Unique identifier of the effect added to the message; 0 if none.
  * @property restrictionInfo Information about the restrictions that must be applied to the message content; may be null if none.
- * @property summaryLanguageCode IETF language tag of the message language on which it can be summarized; empty if summary isn't available for the message.
+ * @property summaryLanguageCode IETF language tag of the message language in which it can be summarized; empty if a summary isn't available for the message.
  * @property content Content of the message.
  * @property ephemeralContent Content of the message, which is visible only to the current user and must be shown instead of the regular content; may be null if none.
  * @property replyMarkup Reply markup for the message; may be null if none.

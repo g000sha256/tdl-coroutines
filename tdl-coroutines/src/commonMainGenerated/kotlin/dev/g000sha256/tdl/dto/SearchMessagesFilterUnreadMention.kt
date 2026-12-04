@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Returns only messages with unread mentions of the current user, or messages that are replies to their messages. When using this filter the results can't be additionally filtered by a query or by the sending user.
+ * Returns only messages with unread mentions of the current user, or messages that are replies to their messages. When using this filter, the results can't be additionally filtered by a query or by the sending user.
  */
 public class SearchMessagesFilterUnreadMention public constructor() : SearchMessagesFilter() {
     override fun equals(other: Any?): Boolean {

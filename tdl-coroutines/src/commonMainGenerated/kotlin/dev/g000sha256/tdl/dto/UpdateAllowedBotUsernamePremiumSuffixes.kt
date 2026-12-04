@@ -23,7 +23,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Lists of suffixes allowed in secondary bot usernames, which can be added additionally to the main username if the bot's owner has a Telegram Premium subscription.
+ * Lists of suffixes allowed in secondary bot usernames, which can be added in addition to the main username if the bot's owner has a Telegram Premium subscription.
  *
  * @property suffixes The list of allowed suffixes.
  */

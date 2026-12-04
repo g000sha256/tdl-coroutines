@@ -31,10 +31,10 @@ import kotlin.String
  * @property receivedGiftId Unique identifier of the received gift for the current user; only for the receiver of the gift.
  * @property text Message added to the gift.
  * @property uniqueGiftNumber Unique number of the gift among gifts upgraded from the same gift after upgrade; 0 if yet unassigned.
- * @property sellStarCount Number of Telegram Stars that can be claimed by the receiver instead of the regular gift; 0 if the gift can't be sold by the receiver.
+ * @property sellStarCount Number of Telegram Stars that can be claimed by the receiver instead of the regular gift within getOption(&quot;gift&#95;sell&#95;period&quot;) seconds from its sending; 0 if the gift can't be sold by the receiver.
  * @property prepaidUpgradeStarCount Number of Telegram Stars that were paid by the sender for the ability to upgrade the gift.
- * @property isUpgradeSeparate True, if the upgrade was bought after the gift was sent. In this case, prepaid upgrade cost must not be added to the gift cost.
- * @property isFromAuction True, if the message is a notification about a gift won on an auction.
+ * @property isUpgradeSeparate True, if the upgrade was bought after the gift was sent. In this case, the prepaid upgrade cost must not be added to the gift cost.
+ * @property isFromAuction True, if the message is a notification about a gift won at an auction.
  * @property isPrivate True, if the sender and gift text are shown only to the gift receiver; otherwise, everyone will be able to see them.
  * @property isSaved True, if the gift is displayed on the user's or the channel's profile page; only for the receiver of the gift.
  * @property isPrepaidUpgrade True, if the message is about prepaid upgrade of the gift by another user.

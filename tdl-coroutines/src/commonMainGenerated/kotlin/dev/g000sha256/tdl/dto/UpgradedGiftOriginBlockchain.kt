@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The gift was assigned from blockchain and isn't owned by the current user. The gift can't be transferred, resold, or withdrawn to blockchain.
+ * The minted gift was linked to a user or a chat and isn't owned by the current user. The gift can't be transferred or resold.
  */
 public class UpgradedGiftOriginBlockchain public constructor() : UpgradedGiftOrigin() {
     override fun equals(other: Any?): Boolean {

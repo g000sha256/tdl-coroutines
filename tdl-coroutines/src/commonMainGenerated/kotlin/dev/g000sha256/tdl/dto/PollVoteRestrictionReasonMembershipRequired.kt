@@ -23,9 +23,9 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * The user must be a member of the chat for at least a day to vote.
+ * The user must have been a member of the chat for at least a day to vote.
  *
- * @property chatId Identifier of the chat which must be joined for at least a day before the user can vote.
+ * @property chatId Identifier of the chat that must be joined for at least a day before the user can vote.
  */
 public class PollVoteRestrictionReasonMembershipRequired public constructor(
     public val chatId: Long,

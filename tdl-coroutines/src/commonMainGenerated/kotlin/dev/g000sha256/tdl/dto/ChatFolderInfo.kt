@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,7 +27,7 @@ import kotlin.String
  * @property id Unique chat folder identifier.
  * @property name The name of the folder.
  * @property icon The chosen or default icon for the chat folder.
- * @property colorId The identifier of the chosen color for the chat folder icon; from -1 to 6. If -1, then color is disabled.
+ * @property colorId The identifier of the chosen color for the chat folder icon; from -1 to 6. If -1, then the color is disabled.
  * @property isShareable True, if at least one link has been created for the folder.
  * @property hasMyInviteLinks True, if the chat folder has invite links created by the current user.
  */

@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The transaction is a payment for stake dice throw.
+ * The transaction is a payment for a stake dice throw.
  */
 public class TonTransactionTypeStakeDiceStake public constructor() : TonTransactionType() {
     override fun equals(other: Any?): Boolean {

@@ -18,6 +18,6 @@ package dev.g000sha256.tdl.dto
 
 /**
  * This class is an abstract base class.
- * Represents a filter for type of the chats to search for.
+ * Represents a filter for the type of the chats to search for.
  */
 public sealed class SearchChatTypeFilter protected constructor()

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * A new high score was achieved in a game.
  *
- * @property gameMessageId Identifier of the message with the game, can be an identifier of a deleted message.
+ * @property gameMessageId Identifier of the message with the game; can be an identifier of a deleted message.
  * @property gameId Identifier of the game; may be different from the games presented in the message with the game.
  * @property score New score.
  */

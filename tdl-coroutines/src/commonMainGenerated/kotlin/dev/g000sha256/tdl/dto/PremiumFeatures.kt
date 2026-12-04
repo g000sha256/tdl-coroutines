@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,10 +23,10 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Contains information about features, available to Premium users.
+ * Contains information about features available to Premium users.
  *
  * @property features The list of available features.
- * @property limits The list of limits, increased for Premium users.
+ * @property limits The list of limits increased for Premium users.
  * @property paymentLink An internal link to be opened to pay for Telegram Premium if store payment isn't possible; may be null if direct payment isn't available.
  */
 public class PremiumFeatures public constructor(

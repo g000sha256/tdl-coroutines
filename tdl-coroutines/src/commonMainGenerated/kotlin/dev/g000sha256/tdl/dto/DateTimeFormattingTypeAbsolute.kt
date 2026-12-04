@@ -26,7 +26,7 @@ import kotlin.String
  *
  * @property timePrecision The precision with which hours, minutes and seconds are shown.
  * @property datePrecision The precision with which the date is shown.
- * @property showDayOfWeek True, if the day of week must be shown.
+ * @property showDayOfWeek True, if the day of the week must be shown.
  */
 public class DateTimeFormattingTypeAbsolute public constructor(
     public val timePrecision: DateTimePartPrecision,

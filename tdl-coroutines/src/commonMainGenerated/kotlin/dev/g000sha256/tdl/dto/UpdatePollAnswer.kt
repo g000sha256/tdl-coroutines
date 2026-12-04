@@ -29,8 +29,8 @@ import kotlin.String
  *
  * @property pollId Unique poll identifier.
  * @property voterId Identifier of the message sender that changed the answer to the poll.
- * @property optionIds Unique identifiers of answer options, that were chosen by the user.
- * @property optionPositions 0-based identifiers of answer options, that were chosen by the user.
+ * @property optionIds Unique identifiers of answer options that were chosen by the user.
+ * @property optionPositions 0-based identifiers of answer options that were chosen by the user.
  */
 public class UpdatePollAnswer public constructor(
     public val pollId: Long,

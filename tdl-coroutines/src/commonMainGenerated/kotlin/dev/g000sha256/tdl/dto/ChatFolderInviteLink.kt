@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,7 +27,7 @@ import kotlin.String
  *
  * @property inviteLink The chat folder invite link.
  * @property name Name of the link.
- * @property chatIds Identifiers of chats, included in the link.
+ * @property chatIds Identifiers of chats included in the link.
  */
 public class ChatFolderInviteLink public constructor(
     public val inviteLink: String,

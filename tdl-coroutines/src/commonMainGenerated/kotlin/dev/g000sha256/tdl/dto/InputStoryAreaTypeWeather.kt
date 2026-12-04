@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * An area with information about weather.
  *
- * @property temperature Temperature, in degree Celsius.
+ * @property temperature Temperature, in degrees Celsius.
  * @property emoji Emoji representing the weather.
  * @property backgroundColor A color of the area background in the ARGB format.
  */

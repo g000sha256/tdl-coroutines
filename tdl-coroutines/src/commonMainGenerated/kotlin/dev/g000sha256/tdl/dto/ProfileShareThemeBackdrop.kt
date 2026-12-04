@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * Describes a backdrop, which can be used as a background of a theme of the screen for sharing a link to a user or a chat.
+ * Describes a backdrop that can be used as a background of a theme of the screen for sharing a link to a user or a chat.
  *
  * @property id Unique identifier of the backdrop.
  * @property name Name of the backdrop.

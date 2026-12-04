@@ -29,8 +29,8 @@ import kotlin.String
  * @property customEmojiId Identifier of the custom emoji corresponding to the style; 0 if none.
  * @property title Title of the style in the user application's language.
  * @property isCustom True, if the style is created by a user.
- * @property isCreator True, if the user is creator of the style.
- * @property installCount Number of users that installed the style; for created custom styles only; 0 if unknown.
+ * @property isCreator True, if the user is the creator of the style.
+ * @property installCount Number of users who installed the style; for created custom styles only; 0 if unknown.
  * @property prompt Prompt of the style; for created custom styles only.
  * @property creatorUserId User identifier of the creator of the style; 0 if none or unknown.
  * @property englishExample Example of the style usage in English; may be null if unknown.

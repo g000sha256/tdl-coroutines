@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The list of stories, shown in the Archive chat list.
+ * The list of stories shown in the Archive chat list.
  */
 public class StoryListArchive public constructor() : StoryList() {
     override fun equals(other: Any?): Boolean {

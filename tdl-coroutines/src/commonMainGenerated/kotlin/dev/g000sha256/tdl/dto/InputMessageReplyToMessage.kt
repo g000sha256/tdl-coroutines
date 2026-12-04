@@ -23,12 +23,12 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Describes a message to be replied in the same chat and forum topic.
+ * Describes a message to be replied to in the same chat and forum topic.
  *
- * @property messageId The identifier of the message to be replied in the same chat and forum topic. A message can be replied in the same chat and forum topic only if messageProperties.canBeReplied.
- * @property quote Quote from the message to be replied; pass null if none. Must always be null for replies in secret chats.
- * @property checklistTaskId Identifier of the checklist task in the message to be replied; pass 0 to reply to the whole message.
- * @property pollOptionId Identifier of the poll option in the message to be replied; pass an empty string if none.
+ * @property messageId The identifier of the message to be replied to in the same chat and forum topic. A message can be replied to in the same chat and forum topic only if messageProperties.canBeReplied.
+ * @property quote Quote from the message to be replied to; pass null if none. Must always be null for replies in secret chats.
+ * @property checklistTaskId Identifier of the checklist task in the message to be replied to; pass 0 to reply to the whole message.
+ * @property pollOptionId Identifier of the poll option in the message to be replied to; pass an empty string if none.
  */
 public class InputMessageReplyToMessage public constructor(
     public val messageId: Long,

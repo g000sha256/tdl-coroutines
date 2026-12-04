@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,12 +27,12 @@ import kotlin.String
  * @property participantId Identifier of the group call participant.
  * @property audioSourceId User's audio channel synchronization source identifier.
  * @property screenSharingAudioSourceId User's screen sharing audio channel synchronization source identifier.
- * @property videoInfo Information about user's video channel; may be null if there is no active video.
- * @property screenSharingVideoInfo Information about user's screen sharing video channel; may be null if there is no active screen sharing video.
+ * @property videoInfo Information about the user's video channel; may be null if there is no active video.
+ * @property screenSharingVideoInfo Information about the user's screen sharing video channel; may be null if there is no active screen sharing video.
  * @property bio The participant user's bio or the participant chat's description.
  * @property isCurrentUser True, if the participant is the current user.
  * @property isSpeaking True, if the participant is speaking as set by setGroupCallParticipantIsSpeaking.
- * @property isHandRaised True, if the participant hand is raised.
+ * @property isHandRaised True, if the participant's hand is raised.
  * @property canBeMutedForAllUsers True, if the current user can mute the participant for all other group call participants.
  * @property canBeUnmutedForAllUsers True, if the current user can allow the participant to unmute themselves or unmute the participant (if the participant is the current user).
  * @property canBeMutedForCurrentUser True, if the current user can mute the participant only for self.
@@ -40,8 +40,8 @@ import kotlin.String
  * @property isMutedForAllUsers True, if the participant is muted for all users.
  * @property isMutedForCurrentUser True, if the participant is muted for the current user.
  * @property canUnmuteSelf True, if the participant is muted for all users, but can unmute themselves.
- * @property volumeLevel Participant's volume level; 1-20000 in hundreds of percents.
- * @property order User's order in the group call participant list. Orders must be compared lexicographically. The bigger is order, the higher is user in the list. If order is empty, the user must be removed from the participant list.
+ * @property volumeLevel Participant's volume level; 1-20000 in hundredths of a percent.
+ * @property order User's order in the group call participant list. Orders must be compared lexicographically. The greater the order, the higher the user is in the list. If the order is empty, the user must be removed from the participant list.
  */
 public class GroupCallParticipant public constructor(
     public val participantId: MessageSender,

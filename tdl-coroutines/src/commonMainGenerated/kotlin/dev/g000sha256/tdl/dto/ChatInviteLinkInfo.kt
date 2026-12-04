@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -34,11 +34,11 @@ import kotlin.String
  * @property accentColorId Identifier of the accent color for chat title and background of chat photo.
  * @property description Chat description.
  * @property memberCount Number of members in the chat.
- * @property memberUserIds User identifiers of some chat members that may be known to the current user.
- * @property subscriptionInfo Information about subscription plan that must be paid by the user to use the link; may be null if the link doesn't require subscription.
- * @property createsJoinRequest True, if the link only creates join request.
- * @property isPublic True, if the chat is a public supergroup or channel, i.e. it has a username or it is a location-based supergroup.
- * @property verificationStatus Information about verification status of the chat; may be null if none.
+ * @property memberUserIds User identifiers of some chat members who may be known to the current user.
+ * @property subscriptionInfo Information about the subscription plan that must be paid for by the user to use the link; may be null if the link doesn't require a subscription.
+ * @property createsJoinRequest True, if the link only creates a join request.
+ * @property isPublic True, if the chat is a public supergroup or channel, i.e., it has a username or it is a location-based supergroup.
+ * @property verificationStatus Information about the verification status of the chat; may be null if none.
  */
 public class ChatInviteLinkInfo public constructor(
     public val chatId: Long,

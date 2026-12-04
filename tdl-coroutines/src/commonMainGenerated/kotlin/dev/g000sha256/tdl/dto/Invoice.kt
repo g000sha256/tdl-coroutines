@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,11 +29,11 @@ import kotlin.String
  *
  * @property currency ISO 4217 currency code.
  * @property priceParts A list of objects used to calculate the total price of the product.
- * @property subscriptionPeriod The number of seconds between consecutive Telegram Star debiting for subscription invoices; 0 if the invoice doesn't create subscription.
+ * @property subscriptionPeriod The number of seconds between consecutive Telegram Star debits for subscription invoices; 0 if the invoice doesn't create a subscription.
  * @property maxTipAmount The maximum allowed amount of tip in the smallest units of the currency.
  * @property suggestedTipAmounts Suggested amounts of tip in the smallest units of the currency.
- * @property recurringPaymentTermsOfServiceUrl An HTTP URL with terms of service for recurring payments. If non-empty, the invoice payment will result in recurring payments and the user must accept the terms of service before allowed to pay.
- * @property termsOfServiceUrl An HTTP URL with terms of service for non-recurring payments. If non-empty, then the user must accept the terms of service before allowed to pay.
+ * @property recurringPaymentTermsOfServiceUrl An HTTP URL with terms of service for recurring payments. If non-empty, the invoice payment will result in recurring payments and the user must accept the terms of service before being allowed to pay.
+ * @property termsOfServiceUrl An HTTP URL with terms of service for non-recurring payments. If non-empty, then the user must accept the terms of service before being allowed to pay.
  * @property isTest True, if the payment is a test payment.
  * @property needName True, if the user's name is needed for payment.
  * @property needPhoneNumber True, if the user's phone number is needed for payment.

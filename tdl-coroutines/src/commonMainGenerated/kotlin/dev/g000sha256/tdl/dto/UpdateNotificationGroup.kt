@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,9 +30,9 @@ import kotlin.String
  * @property notificationGroupId Unique notification group identifier.
  * @property type New type of the notification group.
  * @property chatId Identifier of a chat to which all notifications in the group belong.
- * @property notificationSettingsChatId Chat identifier, which notification settings must be applied to the added notifications.
+ * @property notificationSettingsChatId Identifier of the chat whose notification settings must be applied to the added notifications.
  * @property notificationSoundId Identifier of the notification sound to be played; 0 if sound is disabled.
- * @property totalCount Total number of unread notifications in the group, can be bigger than number of active notifications.
+ * @property totalCount Total number of unread notifications in the group; can be greater than the number of active notifications.
  * @property addedNotifications List of added group notifications, sorted by notification identifier.
  * @property removedNotificationIds Identifiers of removed group notifications, sorted by notification identifier.
  */

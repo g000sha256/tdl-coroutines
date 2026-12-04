@@ -25,7 +25,7 @@ import kotlin.String
  * A section heading.
  *
  * @property text Text of the section heading.
- * @property size Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest.
+ * @property size Relative size of the text font; 1-6; 1 is the largest, 6 is the smallest.
  */
 public class PageBlockSectionHeading public constructor(
     public val text: RichText,

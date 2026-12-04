@@ -29,7 +29,7 @@ import kotlin.String
  * @property thumbnailUrl URL of the result thumbnail, if it exists.
  * @property thumbnailWidth Thumbnail width, if known.
  * @property thumbnailHeight Thumbnail height, if known.
- * @property replyMarkup The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null.
+ * @property replyMarkup The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null.
  * @property inputMessageContent The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
  */
 public class InputInlineQueryResultContact public constructor(

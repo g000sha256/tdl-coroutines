@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -23,14 +23,14 @@ import kotlin.Long
 import kotlin.String
 
 /**
- * Contains information about the last message from which a new message was forwarded last time.
+ * Contains information about the last message from which a new message was last forwarded.
  *
  * @property chatId Identifier of the chat to which the message that was forwarded belonged; may be 0 if unknown.
  * @property messageId Identifier of the message; may be 0 if unknown.
- * @property senderId Identifier of the sender of the message; may be null if unknown or the new message was forwarded not to Saved Messages.
+ * @property senderId Identifier of the sender of the message; may be null if unknown or the new message wasn't forwarded to Saved Messages.
  * @property senderName Name of the sender of the message if the sender is hidden by their privacy settings.
- * @property date Point in time (Unix timestamp) when the message is sent; 0 if unknown.
- * @property isOutgoing True, if the message that was forwarded is outgoing; always false if sender is unknown.
+ * @property date Point in time (Unix timestamp) when the message was sent; 0 if unknown.
+ * @property isOutgoing True, if the message that was forwarded is outgoing; always false if the sender is unknown.
  */
 public class ForwardSource public constructor(
     public val chatId: Long,

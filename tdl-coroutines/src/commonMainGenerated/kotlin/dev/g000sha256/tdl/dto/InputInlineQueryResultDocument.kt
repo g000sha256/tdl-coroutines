@@ -32,7 +32,7 @@ import kotlin.String
  * @property thumbnailUrl The URL of the file thumbnail, if it exists.
  * @property thumbnailWidth Width of the thumbnail.
  * @property thumbnailHeight Height of the thumbnail.
- * @property replyMarkup The message reply markup; pass null if none. Must be of type replyMarkupInlineKeyboard or null.
+ * @property replyMarkup The message reply markup; pass null if none. Must be of the type replyMarkupInlineKeyboard or null.
  * @property inputMessageContent The content of the message to be sent. Must be one of the following types: inputMessageText, inputMessageRichMessage, inputMessageDocument, inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation, inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or inputMessageContact.
  */
 public class InputInlineQueryResultDocument public constructor(

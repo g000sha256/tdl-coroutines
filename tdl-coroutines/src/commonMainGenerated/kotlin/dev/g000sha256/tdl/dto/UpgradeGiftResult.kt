@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,10 +30,10 @@ import kotlin.String
  * @property isSaved True, if the gift is displayed on the user's or the channel's profile page.
  * @property canBeTransferred True, if the gift can be transferred to another owner.
  * @property transferStarCount Number of Telegram Stars that must be paid to transfer the upgraded gift.
- * @property dropOriginalDetailsStarCount Number of Telegram Stars that must be paid to drop original details of the upgraded gift; 0 if not available.
+ * @property dropOriginalDetailsStarCount Number of Telegram Stars that must be paid to drop the original details of the upgraded gift; 0 if not available.
  * @property nextTransferDate Point in time (Unix timestamp) when the gift can be transferred to another owner; can be in the past; 0 if the gift can be transferred immediately or transfer isn't possible.
  * @property nextResaleDate Point in time (Unix timestamp) when the gift can be resold to another user; can be in the past; 0 if the gift can't be resold; only for the receiver of the gift.
- * @property exportDate Point in time (Unix timestamp) when the gift can be transferred to the TON blockchain as an NFT; can be in the past.
+ * @property mintDate Point in time (Unix timestamp) when the gift can be minted as an NFT; can be in the past.
  */
 public class UpgradeGiftResult public constructor(
     public val gift: UpgradedGift,
@@ -44,7 +44,7 @@ public class UpgradeGiftResult public constructor(
     public val dropOriginalDetailsStarCount: Long,
     public val nextTransferDate: Int,
     public val nextResaleDate: Int,
-    public val exportDate: Int,
+    public val mintDate: Int,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -81,7 +81,7 @@ public class UpgradeGiftResult public constructor(
         if (other.nextResaleDate != nextResaleDate) {
             return false
         }
-        return other.exportDate == exportDate
+        return other.mintDate == mintDate
     }
 
     override fun hashCode(): Int {
@@ -94,7 +94,7 @@ public class UpgradeGiftResult public constructor(
         hashCode = 31 * hashCode + dropOriginalDetailsStarCount.hashCode()
         hashCode = 31 * hashCode + nextTransferDate.hashCode()
         hashCode = 31 * hashCode + nextResaleDate.hashCode()
-        hashCode = 31 * hashCode + exportDate.hashCode()
+        hashCode = 31 * hashCode + mintDate.hashCode()
         return hashCode
     }
 
@@ -126,8 +126,8 @@ public class UpgradeGiftResult public constructor(
             append("nextResaleDate=")
             append(nextResaleDate)
             append(", ")
-            append("exportDate=")
-            append(exportDate)
+            append("mintDate=")
+            append(mintDate)
             append(")")
         }
     }

@@ -22,7 +22,7 @@ import kotlin.Int
 import kotlin.String
 
 /**
- * The button has red color.
+ * The button has a red color.
  */
 public class ButtonStyleDanger public constructor() : ButtonStyle() {
     override fun equals(other: Any?): Boolean {

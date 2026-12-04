@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,7 +26,7 @@ import kotlin.String
  * A message with a live location was viewed. When the update is received, the application is expected to update the live location.
  *
  * @property chatId Identifier of the chat with the live location message.
- * @property messageId Identifier of the message with live location.
+ * @property messageId Identifier of the message with the live location.
  */
 public class UpdateMessageLiveLocationViewed public constructor(
     public val chatId: Long,
