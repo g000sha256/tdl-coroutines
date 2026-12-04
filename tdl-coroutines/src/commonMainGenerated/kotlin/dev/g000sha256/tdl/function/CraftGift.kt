@@ -16,9 +16,9 @@
 
 package dev.g000sha256.tdl.function
 
-import kotlin.Array
 import kotlin.String
+import kotlin.collections.List
 
 internal class CraftGift internal constructor(
-    internal val receivedGiftIds: Array<String>,
+    internal val receivedGiftIds: List<String>,
 )

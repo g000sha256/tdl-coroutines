@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a sticker set.
@@ -56,8 +56,8 @@ public class StickerSet public constructor(
     public val needsRepainting: Boolean,
     public val isAllowedAsChatEmojiStatus: Boolean,
     public val isViewed: Boolean,
-    public val stickers: Array<Sticker>,
-    public val emojis: Array<Emojis>,
+    public val stickers: List<Sticker>,
+    public val emojis: List<Emojis>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -109,11 +109,10 @@ public class StickerSet public constructor(
         if (other.isViewed != isViewed) {
             return false
         }
-        val stickersEquals = other.stickers.contentDeepEquals(stickers)
-        if (!stickersEquals) {
+        if (other.stickers != stickers) {
             return false
         }
-        return other.emojis.contentDeepEquals(emojis)
+        return other.emojis == emojis
     }
 
     override fun hashCode(): Int {
@@ -131,8 +130,8 @@ public class StickerSet public constructor(
         hashCode = 31 * hashCode + needsRepainting.hashCode()
         hashCode = 31 * hashCode + isAllowedAsChatEmojiStatus.hashCode()
         hashCode = 31 * hashCode + isViewed.hashCode()
-        hashCode = 31 * hashCode + stickers.contentDeepHashCode()
-        hashCode = 31 * hashCode + emojis.contentDeepHashCode()
+        hashCode = 31 * hashCode + stickers.hashCode()
+        hashCode = 31 * hashCode + emojis.hashCode()
         return hashCode
     }
 
@@ -180,14 +179,10 @@ public class StickerSet public constructor(
             append(isViewed)
             append(", ")
             append("stickers=")
-            stickers
-                .contentDeepToString()
-                .also { append(it) }
+            append(stickers)
             append(", ")
             append("emojis=")
-            emojis
-                .contentDeepToString()
-                .also { append(it) }
+            append(emojis)
             append(")")
         }
     }

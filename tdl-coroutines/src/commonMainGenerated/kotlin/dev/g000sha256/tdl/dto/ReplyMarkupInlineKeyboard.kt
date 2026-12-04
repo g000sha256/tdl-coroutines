@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains an inline keyboard layout.
@@ -29,7 +29,7 @@ import kotlin.String
  * @property forceReply True, if a reply to the message must be forced when the message is received.
  */
 public class ReplyMarkupInlineKeyboard public constructor(
-    public val rows: Array<Array<InlineKeyboardButton>>,
+    public val rows: List<List<InlineKeyboardButton>>,
     public val forceReply: Boolean,
 ) : ReplyMarkup() {
     override fun equals(other: Any?): Boolean {
@@ -43,8 +43,7 @@ public class ReplyMarkupInlineKeyboard public constructor(
             return false
         }
         other as ReplyMarkupInlineKeyboard
-        val rowsEquals = other.rows.contentDeepEquals(rows)
-        if (!rowsEquals) {
+        if (other.rows != rows) {
             return false
         }
         return other.forceReply == forceReply
@@ -52,7 +51,7 @@ public class ReplyMarkupInlineKeyboard public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + rows.contentDeepHashCode()
+        hashCode = 31 * hashCode + rows.hashCode()
         hashCode = 31 * hashCode + forceReply.hashCode()
         return hashCode
     }
@@ -62,9 +61,7 @@ public class ReplyMarkupInlineKeyboard public constructor(
             append("ReplyMarkupInlineKeyboard")
             append("(")
             append("rows=")
-            rows
-                .contentDeepToString()
-                .also { append(it) }
+            append(rows)
             append(", ")
             append("forceReply=")
             append(forceReply)

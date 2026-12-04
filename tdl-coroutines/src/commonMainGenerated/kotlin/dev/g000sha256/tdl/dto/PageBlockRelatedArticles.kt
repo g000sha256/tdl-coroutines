@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Related articles; instant view only.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class PageBlockRelatedArticles public constructor(
     public val header: RichText,
-    public val articles: Array<PageBlockRelatedArticle>,
+    public val articles: List<PageBlockRelatedArticle>,
 ) : PageBlock() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class PageBlockRelatedArticles public constructor(
         if (other.header != header) {
             return false
         }
-        return other.articles.contentDeepEquals(articles)
+        return other.articles == articles
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + header.hashCode()
-        hashCode = 31 * hashCode + articles.contentDeepHashCode()
+        hashCode = 31 * hashCode + articles.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class PageBlockRelatedArticles public constructor(
             append(header)
             append(", ")
             append("articles=")
-            articles
-                .contentDeepToString()
-                .also { append(it) }
+            append(articles)
             append(")")
         }
     }

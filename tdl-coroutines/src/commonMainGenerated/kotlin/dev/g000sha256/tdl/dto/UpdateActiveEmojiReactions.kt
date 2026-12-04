@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The list of active emoji reactions has changed.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property emojis The new list of active emoji reactions.
  */
 public class UpdateActiveEmojiReactions public constructor(
-    public val emojis: Array<String>,
+    public val emojis: List<String>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class UpdateActiveEmojiReactions public constructor(
             return false
         }
         other as UpdateActiveEmojiReactions
-        return other.emojis.contentDeepEquals(emojis)
+        return other.emojis == emojis
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + emojis.contentDeepHashCode()
+        hashCode = 31 * hashCode + emojis.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class UpdateActiveEmojiReactions public constructor(
             append("UpdateActiveEmojiReactions")
             append("(")
             append("emojis=")
-            emojis
-                .contentDeepToString()
-                .also { append(it) }
+            append(emojis)
             append(")")
         }
     }

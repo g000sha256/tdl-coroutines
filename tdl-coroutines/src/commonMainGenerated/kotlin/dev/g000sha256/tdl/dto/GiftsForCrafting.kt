@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of gifts received by a user or a chat.
@@ -32,8 +32,8 @@ import kotlin.String
  */
 public class GiftsForCrafting public constructor(
     public val totalCount: Int,
-    public val gifts: Array<ReceivedGift>,
-    public val attributePersistenceProbabilities: Array<AttributeCraftPersistenceProbability>,
+    public val gifts: List<ReceivedGift>,
+    public val attributePersistenceProbabilities: List<AttributeCraftPersistenceProbability>,
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -50,12 +50,10 @@ public class GiftsForCrafting public constructor(
         if (other.totalCount != totalCount) {
             return false
         }
-        val giftsEquals = other.gifts.contentDeepEquals(gifts)
-        if (!giftsEquals) {
+        if (other.gifts != gifts) {
             return false
         }
-        val attributePersistenceProbabilitiesEquals = other.attributePersistenceProbabilities.contentDeepEquals(attributePersistenceProbabilities)
-        if (!attributePersistenceProbabilitiesEquals) {
+        if (other.attributePersistenceProbabilities != attributePersistenceProbabilities) {
             return false
         }
         return other.nextOffset == nextOffset
@@ -64,8 +62,8 @@ public class GiftsForCrafting public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + totalCount.hashCode()
-        hashCode = 31 * hashCode + gifts.contentDeepHashCode()
-        hashCode = 31 * hashCode + attributePersistenceProbabilities.contentDeepHashCode()
+        hashCode = 31 * hashCode + gifts.hashCode()
+        hashCode = 31 * hashCode + attributePersistenceProbabilities.hashCode()
         hashCode = 31 * hashCode + nextOffset.hashCode()
         return hashCode
     }
@@ -78,14 +76,10 @@ public class GiftsForCrafting public constructor(
             append(totalCount)
             append(", ")
             append("gifts=")
-            gifts
-                .contentDeepToString()
-                .also { append(it) }
+            append(gifts)
             append(", ")
             append("attributePersistenceProbabilities=")
-            attributePersistenceProbabilities
-                .contentDeepToString()
-                .also { append(it) }
+            append(attributePersistenceProbabilities)
             append(", ")
             append("nextOffset=")
             append(nextOffset)

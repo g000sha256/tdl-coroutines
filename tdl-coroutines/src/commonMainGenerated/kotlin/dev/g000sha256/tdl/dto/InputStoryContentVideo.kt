@@ -20,8 +20,8 @@ import kotlin.Any
 import kotlin.Boolean
 import kotlin.Double
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A video story.
@@ -34,7 +34,7 @@ import kotlin.String
  */
 public class InputStoryContentVideo public constructor(
     public val video: InputFile,
-    public val addedStickerFileIds: IntArray,
+    public val addedStickerFileIds: List<Int>,
     public val duration: Double,
     public val coverFrameTimestamp: Double,
     public val isAnimation: Boolean,
@@ -53,8 +53,7 @@ public class InputStoryContentVideo public constructor(
         if (other.video != video) {
             return false
         }
-        val addedStickerFileIdsEquals = other.addedStickerFileIds.contentEquals(addedStickerFileIds)
-        if (!addedStickerFileIdsEquals) {
+        if (other.addedStickerFileIds != addedStickerFileIds) {
             return false
         }
         val durationEquals = other.duration.compareTo(other = duration) == 0
@@ -71,7 +70,7 @@ public class InputStoryContentVideo public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + video.hashCode()
-        hashCode = 31 * hashCode + addedStickerFileIds.contentHashCode()
+        hashCode = 31 * hashCode + addedStickerFileIds.hashCode()
         hashCode = 31 * hashCode + duration.hashCode()
         hashCode = 31 * hashCode + coverFrameTimestamp.hashCode()
         hashCode = 31 * hashCode + isAnimation.hashCode()
@@ -86,9 +85,7 @@ public class InputStoryContentVideo public constructor(
             append(video)
             append(", ")
             append("addedStickerFileIds=")
-            addedStickerFileIds
-                .contentToString()
-                .also { append(it) }
+            append(addedStickerFileIds)
             append(", ")
             append("duration=")
             append(duration)

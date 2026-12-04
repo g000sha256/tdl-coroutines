@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains properties of a message and describes actions that can be done with the message right now.
@@ -103,7 +104,7 @@ public class MessageProperties public constructor(
     public val canReportReactions: Boolean,
     public val canReportSupergroupSpam: Boolean,
     public val canSetFactCheck: Boolean,
-    public val customEmojiIds: LongArray,
+    public val customEmojiIds: List<Long>,
     public val hasProtectedContentByCurrentUser: Boolean,
     public val hasProtectedContentByOtherUser: Boolean,
     public val needShowStatistics: Boolean,
@@ -227,8 +228,7 @@ public class MessageProperties public constructor(
         if (other.canSetFactCheck != canSetFactCheck) {
             return false
         }
-        val customEmojiIdsEquals = other.customEmojiIds.contentEquals(customEmojiIds)
-        if (!customEmojiIdsEquals) {
+        if (other.customEmojiIds != customEmojiIds) {
             return false
         }
         if (other.hasProtectedContentByCurrentUser != hasProtectedContentByCurrentUser) {
@@ -278,7 +278,7 @@ public class MessageProperties public constructor(
         hashCode = 31 * hashCode + canReportReactions.hashCode()
         hashCode = 31 * hashCode + canReportSupergroupSpam.hashCode()
         hashCode = 31 * hashCode + canSetFactCheck.hashCode()
-        hashCode = 31 * hashCode + customEmojiIds.contentHashCode()
+        hashCode = 31 * hashCode + customEmojiIds.hashCode()
         hashCode = 31 * hashCode + hasProtectedContentByCurrentUser.hashCode()
         hashCode = 31 * hashCode + hasProtectedContentByOtherUser.hashCode()
         hashCode = 31 * hashCode + needShowStatistics.hashCode()
@@ -398,9 +398,7 @@ public class MessageProperties public constructor(
             append(canSetFactCheck)
             append(", ")
             append("customEmojiIds=")
-            customEmojiIds
-                .contentToString()
-                .also { append(it) }
+            append(customEmojiIds)
             append(", ")
             append("hasProtectedContentByCurrentUser=")
             append(hasProtectedContentByCurrentUser)

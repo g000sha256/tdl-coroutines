@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of Telegram Star transactions.
@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class StarTransactions public constructor(
     public val starAmount: StarAmount,
-    public val transactions: Array<StarTransaction>,
+    public val transactions: List<StarTransaction>,
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -48,8 +48,7 @@ public class StarTransactions public constructor(
         if (other.starAmount != starAmount) {
             return false
         }
-        val transactionsEquals = other.transactions.contentDeepEquals(transactions)
-        if (!transactionsEquals) {
+        if (other.transactions != transactions) {
             return false
         }
         return other.nextOffset == nextOffset
@@ -58,7 +57,7 @@ public class StarTransactions public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + starAmount.hashCode()
-        hashCode = 31 * hashCode + transactions.contentDeepHashCode()
+        hashCode = 31 * hashCode + transactions.hashCode()
         hashCode = 31 * hashCode + nextOffset.hashCode()
         return hashCode
     }
@@ -71,9 +70,7 @@ public class StarTransactions public constructor(
             append(starAmount)
             append(", ")
             append("transactions=")
-            transactions
-                .contentDeepToString()
-                .also { append(it) }
+            append(transactions)
             append(", ")
             append("nextOffset=")
             append(nextOffset)

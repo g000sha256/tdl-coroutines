@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of found affiliate programs.
@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class FoundAffiliatePrograms public constructor(
     public val totalCount: Int,
-    public val programs: Array<FoundAffiliateProgram>,
+    public val programs: List<FoundAffiliateProgram>,
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -48,8 +48,7 @@ public class FoundAffiliatePrograms public constructor(
         if (other.totalCount != totalCount) {
             return false
         }
-        val programsEquals = other.programs.contentDeepEquals(programs)
-        if (!programsEquals) {
+        if (other.programs != programs) {
             return false
         }
         return other.nextOffset == nextOffset
@@ -58,7 +57,7 @@ public class FoundAffiliatePrograms public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + totalCount.hashCode()
-        hashCode = 31 * hashCode + programs.contentDeepHashCode()
+        hashCode = 31 * hashCode + programs.hashCode()
         hashCode = 31 * hashCode + nextOffset.hashCode()
         return hashCode
     }
@@ -71,9 +70,7 @@ public class FoundAffiliatePrograms public constructor(
             append(totalCount)
             append(", ")
             append("programs=")
-            programs
-                .contentDeepToString()
-                .also { append(it) }
+            append(programs)
             append(", ")
             append("nextOffset=")
             append(nextOffset)

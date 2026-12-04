@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a session with its pending TON Connect requests.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class TonConnectRequests public constructor(
     public val session: TonConnectSession,
-    public val requests: Array<TonConnectRequest>,
+    public val requests: List<TonConnectRequest>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class TonConnectRequests public constructor(
         if (other.session != session) {
             return false
         }
-        return other.requests.contentDeepEquals(requests)
+        return other.requests == requests
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + session.hashCode()
-        hashCode = 31 * hashCode + requests.contentDeepHashCode()
+        hashCode = 31 * hashCode + requests.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class TonConnectRequests public constructor(
             append(session)
             append(", ")
             append("requests=")
-            requests
-                .contentDeepToString()
-                .also { append(it) }
+            append(requests)
             append(")")
         }
     }

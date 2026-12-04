@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A collapsible block.
@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class PageBlockDetails public constructor(
     public val header: RichText,
-    public val blocks: Array<PageBlock>,
+    public val blocks: List<PageBlock>,
     public val isOpen: Boolean,
 ) : PageBlock() {
     override fun equals(other: Any?): Boolean {
@@ -48,8 +48,7 @@ public class PageBlockDetails public constructor(
         if (other.header != header) {
             return false
         }
-        val blocksEquals = other.blocks.contentDeepEquals(blocks)
-        if (!blocksEquals) {
+        if (other.blocks != blocks) {
             return false
         }
         return other.isOpen == isOpen
@@ -58,7 +57,7 @@ public class PageBlockDetails public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + header.hashCode()
-        hashCode = 31 * hashCode + blocks.contentDeepHashCode()
+        hashCode = 31 * hashCode + blocks.hashCode()
         hashCode = 31 * hashCode + isOpen.hashCode()
         return hashCode
     }
@@ -71,9 +70,7 @@ public class PageBlockDetails public constructor(
             append(header)
             append(", ")
             append("blocks=")
-            blocks
-                .contentDeepToString()
-                .also { append(it) }
+            append(blocks)
             append(", ")
             append("isOpen=")
             append(isOpen)

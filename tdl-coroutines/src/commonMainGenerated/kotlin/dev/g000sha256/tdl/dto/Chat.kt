@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A chat; can be a private chat, basic group, supergroup, or secret chat.
@@ -84,8 +84,8 @@ public class Chat public constructor(
     public val profileBackgroundCustomEmojiId: Long,
     public val permissions: ChatPermissions,
     public val lastMessage: Message?,
-    public val positions: Array<ChatPosition>,
-    public val chatLists: Array<ChatList>,
+    public val positions: List<ChatPosition>,
+    public val chatLists: List<ChatList>,
     public val messageSenderId: MessageSender?,
     public val blockList: BlockList?,
     public val hasProtectedContent: Boolean,
@@ -163,12 +163,10 @@ public class Chat public constructor(
         if (other.lastMessage != lastMessage) {
             return false
         }
-        val positionsEquals = other.positions.contentDeepEquals(positions)
-        if (!positionsEquals) {
+        if (other.positions != positions) {
             return false
         }
-        val chatListsEquals = other.chatLists.contentDeepEquals(chatLists)
-        if (!chatListsEquals) {
+        if (other.chatLists != chatLists) {
             return false
         }
         if (other.messageSenderId != messageSenderId) {
@@ -280,8 +278,8 @@ public class Chat public constructor(
         hashCode = 31 * hashCode + profileBackgroundCustomEmojiId.hashCode()
         hashCode = 31 * hashCode + permissions.hashCode()
         hashCode = 31 * hashCode + lastMessage.hashCode()
-        hashCode = 31 * hashCode + positions.contentDeepHashCode()
-        hashCode = 31 * hashCode + chatLists.contentDeepHashCode()
+        hashCode = 31 * hashCode + positions.hashCode()
+        hashCode = 31 * hashCode + chatLists.hashCode()
         hashCode = 31 * hashCode + messageSenderId.hashCode()
         hashCode = 31 * hashCode + blockList.hashCode()
         hashCode = 31 * hashCode + hasProtectedContent.hashCode()
@@ -355,14 +353,10 @@ public class Chat public constructor(
             append(lastMessage)
             append(", ")
             append("positions=")
-            positions
-                .contentDeepToString()
-                .also { append(it) }
+            append(positions)
             append(", ")
             append("chatLists=")
-            chatLists
-                .contentDeepToString()
-                .also { append(it) }
+            append(chatLists)
             append(", ")
             append("messageSenderId=")
             append(messageSenderId)

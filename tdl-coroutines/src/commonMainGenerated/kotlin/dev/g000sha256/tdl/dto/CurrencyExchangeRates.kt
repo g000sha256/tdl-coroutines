@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of currency exchange rates.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property rates A list of currency exchange rates.
  */
 public class CurrencyExchangeRates public constructor(
-    public val rates: Array<CurrencyExchangeRate>,
+    public val rates: List<CurrencyExchangeRate>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class CurrencyExchangeRates public constructor(
             return false
         }
         other as CurrencyExchangeRates
-        return other.rates.contentDeepEquals(rates)
+        return other.rates == rates
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + rates.contentDeepHashCode()
+        hashCode = 31 * hashCode + rates.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class CurrencyExchangeRates public constructor(
             append("CurrencyExchangeRates")
             append("(")
             append("rates=")
-            rates
-                .contentDeepToString()
-                .also { append(it) }
+            append(rates)
             append(")")
         }
     }

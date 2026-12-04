@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about found messages, split by days according to the option &quot;utc&#95;time&#95;offset&quot;.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class MessageCalendar public constructor(
     public val totalCount: Int,
-    public val days: Array<MessageCalendarDay>,
+    public val days: List<MessageCalendarDay>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class MessageCalendar public constructor(
         if (other.totalCount != totalCount) {
             return false
         }
-        return other.days.contentDeepEquals(days)
+        return other.days == days
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + totalCount.hashCode()
-        hashCode = 31 * hashCode + days.contentDeepHashCode()
+        hashCode = 31 * hashCode + days.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class MessageCalendar public constructor(
             append(totalCount)
             append(", ")
             append("days=")
-            days
-                .contentDeepToString()
-                .also { append(it) }
+            append(days)
             append(")")
         }
     }

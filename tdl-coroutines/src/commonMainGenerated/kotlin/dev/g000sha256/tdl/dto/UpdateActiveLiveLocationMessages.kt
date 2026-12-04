@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The list of messages with an active live location that need to be updated by the application has changed. The list is persistent across application restarts only if the message database is used.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property messages The list of messages with active live locations.
  */
 public class UpdateActiveLiveLocationMessages public constructor(
-    public val messages: Array<Message>,
+    public val messages: List<Message>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class UpdateActiveLiveLocationMessages public constructor(
             return false
         }
         other as UpdateActiveLiveLocationMessages
-        return other.messages.contentDeepEquals(messages)
+        return other.messages == messages
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + messages.contentDeepHashCode()
+        hashCode = 31 * hashCode + messages.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class UpdateActiveLiveLocationMessages public constructor(
             append("UpdateActiveLiveLocationMessages")
             append("(")
             append("messages=")
-            messages
-                .contentDeepToString()
-                .also { append(it) }
+            append(messages)
             append(")")
         }
     }

@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of names of upgraded gift collections. The name of the collection of an upgraded gift is the part of upgradedGift.name before the last &quot;-&quot;.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property names The names.
  */
 public class UpgradedGiftCollectionNames public constructor(
-    public val names: Array<String>,
+    public val names: List<String>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class UpgradedGiftCollectionNames public constructor(
             return false
         }
         other as UpgradedGiftCollectionNames
-        return other.names.contentDeepEquals(names)
+        return other.names == names
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + names.contentDeepHashCode()
+        hashCode = 31 * hashCode + names.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class UpgradedGiftCollectionNames public constructor(
             append("UpgradedGiftCollectionNames")
             append("(")
             append("names=")
-            names
-                .contentDeepToString()
-                .also { append(it) }
+            append(names)
             append(")")
         }
     }

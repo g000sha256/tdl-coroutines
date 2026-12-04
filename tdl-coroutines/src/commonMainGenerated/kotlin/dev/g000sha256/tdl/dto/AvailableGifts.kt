@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of gifts that can be sent to another user or channel chat.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property gifts The list of gifts.
  */
 public class AvailableGifts public constructor(
-    public val gifts: Array<AvailableGift>,
+    public val gifts: List<AvailableGift>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class AvailableGifts public constructor(
             return false
         }
         other as AvailableGifts
-        return other.gifts.contentDeepEquals(gifts)
+        return other.gifts == gifts
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + gifts.contentDeepHashCode()
+        hashCode = 31 * hashCode + gifts.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class AvailableGifts public constructor(
             append("AvailableGifts")
             append("(")
             append("gifts=")
-            gifts
-                .contentDeepToString()
-                .also { append(it) }
+            append(gifts)
             append(")")
         }
     }

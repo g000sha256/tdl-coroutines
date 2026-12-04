@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,10 +18,10 @@ package dev.g000sha256.tdl.function
 
 import dev.g000sha256.tdl.dto.InputMessageContent
 import dev.g000sha256.tdl.dto.InputMessageReplyTo
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 internal class SendBusinessMessageAlbum internal constructor(
     internal val businessConnectionId: String,
@@ -30,5 +30,5 @@ internal class SendBusinessMessageAlbum internal constructor(
     internal val disableNotification: Boolean,
     internal val protectContent: Boolean,
     internal val effectId: Long,
-    internal val inputMessageContents: Array<InputMessageContent>,
+    internal val inputMessageContents: List<InputMessageContent>,
 )

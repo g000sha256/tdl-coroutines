@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes opening hours of a business.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class BusinessOpeningHours public constructor(
     public val timeZoneId: String,
-    public val openingHours: Array<BusinessOpeningHoursInterval>,
+    public val openingHours: List<BusinessOpeningHoursInterval>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class BusinessOpeningHours public constructor(
         if (other.timeZoneId != timeZoneId) {
             return false
         }
-        return other.openingHours.contentDeepEquals(openingHours)
+        return other.openingHours == openingHours
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + timeZoneId.hashCode()
-        hashCode = 31 * hashCode + openingHours.contentDeepHashCode()
+        hashCode = 31 * hashCode + openingHours.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class BusinessOpeningHours public constructor(
             append(timeZoneId)
             append(", ")
             append("openingHours=")
-            openingHours
-                .contentDeepToString()
-                .also { append(it) }
+            append(openingHours)
             append(")")
         }
     }

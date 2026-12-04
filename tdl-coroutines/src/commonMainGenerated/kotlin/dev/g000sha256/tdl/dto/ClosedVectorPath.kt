@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a closed vector path. The path begins at the end point of the last command. The coordinate system origin is in the upper-left corner.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property commands List of vector path commands.
  */
 public class ClosedVectorPath public constructor(
-    public val commands: Array<VectorPathCommand>,
+    public val commands: List<VectorPathCommand>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class ClosedVectorPath public constructor(
             return false
         }
         other as ClosedVectorPath
-        return other.commands.contentDeepEquals(commands)
+        return other.commands == commands
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + commands.contentDeepHashCode()
+        hashCode = 31 * hashCode + commands.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class ClosedVectorPath public constructor(
             append("ClosedVectorPath")
             append("(")
             append("commands=")
-            commands
-                .contentDeepToString()
-                .also { append(it) }
+            append(commands)
             append(")")
         }
     }

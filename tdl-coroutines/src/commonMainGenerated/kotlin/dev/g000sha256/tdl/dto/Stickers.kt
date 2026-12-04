@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of stickers.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property stickers List of stickers.
  */
 public class Stickers public constructor(
-    public val stickers: Array<Sticker>,
+    public val stickers: List<Sticker>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class Stickers public constructor(
             return false
         }
         other as Stickers
-        return other.stickers.contentDeepEquals(stickers)
+        return other.stickers == stickers
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + stickers.contentDeepHashCode()
+        hashCode = 31 * hashCode + stickers.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class Stickers public constructor(
             append("Stickers")
             append("(")
             append("stickers=")
-            stickers
-                .contentDeepToString()
-                .also { append(it) }
+            append(stickers)
             append(")")
         }
     }

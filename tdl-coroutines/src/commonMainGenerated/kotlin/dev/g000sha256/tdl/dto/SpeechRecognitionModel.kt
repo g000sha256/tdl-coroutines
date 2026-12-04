@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes a model for on-device speech recognition.
@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class SpeechRecognitionModel public constructor(
     public val document: Document,
-    public val languageCodes: Array<String>,
+    public val languageCodes: List<String>,
     public val version: Int,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -48,8 +48,7 @@ public class SpeechRecognitionModel public constructor(
         if (other.document != document) {
             return false
         }
-        val languageCodesEquals = other.languageCodes.contentDeepEquals(languageCodes)
-        if (!languageCodesEquals) {
+        if (other.languageCodes != languageCodes) {
             return false
         }
         return other.version == version
@@ -58,7 +57,7 @@ public class SpeechRecognitionModel public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + document.hashCode()
-        hashCode = 31 * hashCode + languageCodes.contentDeepHashCode()
+        hashCode = 31 * hashCode + languageCodes.hashCode()
         hashCode = 31 * hashCode + version.hashCode()
         return hashCode
     }
@@ -71,9 +70,7 @@ public class SpeechRecognitionModel public constructor(
             append(document)
             append(", ")
             append("languageCodes=")
-            languageCodes
-                .contentDeepToString()
-                .also { append(it) }
+            append(languageCodes)
             append(", ")
             append("version=")
             append(version)

@@ -20,8 +20,8 @@ import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
-import kotlin.LongArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about a chat invite link.
@@ -49,7 +49,7 @@ public class ChatInviteLinkInfo public constructor(
     public val accentColorId: Int,
     public val description: String,
     public val memberCount: Int,
-    public val memberUserIds: LongArray,
+    public val memberUserIds: List<Long>,
     public val subscriptionInfo: ChatInviteLinkSubscriptionInfo?,
     public val createsJoinRequest: Boolean,
     public val isPublic: Boolean,
@@ -90,8 +90,7 @@ public class ChatInviteLinkInfo public constructor(
         if (other.memberCount != memberCount) {
             return false
         }
-        val memberUserIdsEquals = other.memberUserIds.contentEquals(memberUserIds)
-        if (!memberUserIdsEquals) {
+        if (other.memberUserIds != memberUserIds) {
             return false
         }
         if (other.subscriptionInfo != subscriptionInfo) {
@@ -116,7 +115,7 @@ public class ChatInviteLinkInfo public constructor(
         hashCode = 31 * hashCode + accentColorId.hashCode()
         hashCode = 31 * hashCode + description.hashCode()
         hashCode = 31 * hashCode + memberCount.hashCode()
-        hashCode = 31 * hashCode + memberUserIds.contentHashCode()
+        hashCode = 31 * hashCode + memberUserIds.hashCode()
         hashCode = 31 * hashCode + subscriptionInfo.hashCode()
         hashCode = 31 * hashCode + createsJoinRequest.hashCode()
         hashCode = 31 * hashCode + isPublic.hashCode()
@@ -153,9 +152,7 @@ public class ChatInviteLinkInfo public constructor(
             append(memberCount)
             append(", ")
             append("memberUserIds=")
-            memberUserIds
-                .contentToString()
-                .also { append(it) }
+            append(memberUserIds)
             append(", ")
             append("subscriptionInfo=")
             append(subscriptionInfo)

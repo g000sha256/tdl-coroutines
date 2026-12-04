@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The list of unread reactions added to a message was changed.
@@ -34,7 +34,7 @@ import kotlin.String
 public class UpdateMessageUnreadReactions public constructor(
     public val chatId: Long,
     public val messageId: Long,
-    public val unreadReactions: Array<UnreadReaction>,
+    public val unreadReactions: List<UnreadReaction>,
     public val unreadReactionCount: Int,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
@@ -54,8 +54,7 @@ public class UpdateMessageUnreadReactions public constructor(
         if (other.messageId != messageId) {
             return false
         }
-        val unreadReactionsEquals = other.unreadReactions.contentDeepEquals(unreadReactions)
-        if (!unreadReactionsEquals) {
+        if (other.unreadReactions != unreadReactions) {
             return false
         }
         return other.unreadReactionCount == unreadReactionCount
@@ -65,7 +64,7 @@ public class UpdateMessageUnreadReactions public constructor(
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + chatId.hashCode()
         hashCode = 31 * hashCode + messageId.hashCode()
-        hashCode = 31 * hashCode + unreadReactions.contentDeepHashCode()
+        hashCode = 31 * hashCode + unreadReactions.hashCode()
         hashCode = 31 * hashCode + unreadReactionCount.hashCode()
         return hashCode
     }
@@ -81,9 +80,7 @@ public class UpdateMessageUnreadReactions public constructor(
             append(messageId)
             append(", ")
             append("unreadReactions=")
-            unreadReactions
-                .contentDeepToString()
-                .also { append(it) }
+            append(unreadReactions)
             append(", ")
             append("unreadReactionCount=")
             append(unreadReactionCount)

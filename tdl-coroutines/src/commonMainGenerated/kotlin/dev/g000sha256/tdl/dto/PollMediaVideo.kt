@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A video.
@@ -33,8 +33,8 @@ import kotlin.String
  */
 public class PollMediaVideo public constructor(
     public val video: Video,
-    public val alternativeVideos: Array<AlternativeVideo>,
-    public val storyboards: Array<VideoStoryboard>,
+    public val alternativeVideos: List<AlternativeVideo>,
+    public val storyboards: List<VideoStoryboard>,
     public val cover: Photo?,
     public val startTimestamp: Int,
 ) : PollMedia() {
@@ -52,12 +52,10 @@ public class PollMediaVideo public constructor(
         if (other.video != video) {
             return false
         }
-        val alternativeVideosEquals = other.alternativeVideos.contentDeepEquals(alternativeVideos)
-        if (!alternativeVideosEquals) {
+        if (other.alternativeVideos != alternativeVideos) {
             return false
         }
-        val storyboardsEquals = other.storyboards.contentDeepEquals(storyboards)
-        if (!storyboardsEquals) {
+        if (other.storyboards != storyboards) {
             return false
         }
         if (other.cover != cover) {
@@ -69,8 +67,8 @@ public class PollMediaVideo public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + video.hashCode()
-        hashCode = 31 * hashCode + alternativeVideos.contentDeepHashCode()
-        hashCode = 31 * hashCode + storyboards.contentDeepHashCode()
+        hashCode = 31 * hashCode + alternativeVideos.hashCode()
+        hashCode = 31 * hashCode + storyboards.hashCode()
         hashCode = 31 * hashCode + cover.hashCode()
         hashCode = 31 * hashCode + startTimestamp.hashCode()
         return hashCode
@@ -84,14 +82,10 @@ public class PollMediaVideo public constructor(
             append(video)
             append(", ")
             append("alternativeVideos=")
-            alternativeVideos
-                .contentDeepToString()
-                .also { append(it) }
+            append(alternativeVideos)
             append(", ")
             append("storyboards=")
-            storyboards
-                .contentDeepToString()
-                .also { append(it) }
+            append(storyboards)
             append(", ")
             append("cover=")
             append(cover)

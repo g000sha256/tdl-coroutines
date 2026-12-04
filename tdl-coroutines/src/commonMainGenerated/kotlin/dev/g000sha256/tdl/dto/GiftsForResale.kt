@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes gifts available for resale.
@@ -34,10 +34,10 @@ import kotlin.String
  */
 public class GiftsForResale public constructor(
     public val totalCount: Int,
-    public val gifts: Array<GiftForResale>,
-    public val models: Array<UpgradedGiftModelCount>,
-    public val symbols: Array<UpgradedGiftSymbolCount>,
-    public val backdrops: Array<UpgradedGiftBackdropCount>,
+    public val gifts: List<GiftForResale>,
+    public val models: List<UpgradedGiftModelCount>,
+    public val symbols: List<UpgradedGiftSymbolCount>,
+    public val backdrops: List<UpgradedGiftBackdropCount>,
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -54,20 +54,16 @@ public class GiftsForResale public constructor(
         if (other.totalCount != totalCount) {
             return false
         }
-        val giftsEquals = other.gifts.contentDeepEquals(gifts)
-        if (!giftsEquals) {
+        if (other.gifts != gifts) {
             return false
         }
-        val modelsEquals = other.models.contentDeepEquals(models)
-        if (!modelsEquals) {
+        if (other.models != models) {
             return false
         }
-        val symbolsEquals = other.symbols.contentDeepEquals(symbols)
-        if (!symbolsEquals) {
+        if (other.symbols != symbols) {
             return false
         }
-        val backdropsEquals = other.backdrops.contentDeepEquals(backdrops)
-        if (!backdropsEquals) {
+        if (other.backdrops != backdrops) {
             return false
         }
         return other.nextOffset == nextOffset
@@ -76,10 +72,10 @@ public class GiftsForResale public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + totalCount.hashCode()
-        hashCode = 31 * hashCode + gifts.contentDeepHashCode()
-        hashCode = 31 * hashCode + models.contentDeepHashCode()
-        hashCode = 31 * hashCode + symbols.contentDeepHashCode()
-        hashCode = 31 * hashCode + backdrops.contentDeepHashCode()
+        hashCode = 31 * hashCode + gifts.hashCode()
+        hashCode = 31 * hashCode + models.hashCode()
+        hashCode = 31 * hashCode + symbols.hashCode()
+        hashCode = 31 * hashCode + backdrops.hashCode()
         hashCode = 31 * hashCode + nextOffset.hashCode()
         return hashCode
     }
@@ -92,24 +88,16 @@ public class GiftsForResale public constructor(
             append(totalCount)
             append(", ")
             append("gifts=")
-            gifts
-                .contentDeepToString()
-                .also { append(it) }
+            append(gifts)
             append(", ")
             append("models=")
-            models
-                .contentDeepToString()
-                .also { append(it) }
+            append(models)
             append(", ")
             append("symbols=")
-            symbols
-                .contentDeepToString()
-                .also { append(it) }
+            append(symbols)
             append(", ")
             append("backdrops=")
-            backdrops
-                .contentDeepToString()
-                .also { append(it) }
+            append(backdrops)
             append(", ")
             append("nextOffset=")
             append(nextOffset)

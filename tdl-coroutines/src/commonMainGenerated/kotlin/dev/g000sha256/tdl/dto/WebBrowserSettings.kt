@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes web browser settings.
@@ -32,8 +32,8 @@ import kotlin.String
  */
 public class WebBrowserSettings public constructor(
     public val openExternalBrowser: Boolean,
-    public val externalExceptions: Array<WebDomainException>,
-    public val inAppExceptions: Array<WebDomainException>,
+    public val externalExceptions: List<WebDomainException>,
+    public val inAppExceptions: List<WebDomainException>,
     public val displayCloseButton: Boolean,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -50,12 +50,10 @@ public class WebBrowserSettings public constructor(
         if (other.openExternalBrowser != openExternalBrowser) {
             return false
         }
-        val externalExceptionsEquals = other.externalExceptions.contentDeepEquals(externalExceptions)
-        if (!externalExceptionsEquals) {
+        if (other.externalExceptions != externalExceptions) {
             return false
         }
-        val inAppExceptionsEquals = other.inAppExceptions.contentDeepEquals(inAppExceptions)
-        if (!inAppExceptionsEquals) {
+        if (other.inAppExceptions != inAppExceptions) {
             return false
         }
         return other.displayCloseButton == displayCloseButton
@@ -64,8 +62,8 @@ public class WebBrowserSettings public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + openExternalBrowser.hashCode()
-        hashCode = 31 * hashCode + externalExceptions.contentDeepHashCode()
-        hashCode = 31 * hashCode + inAppExceptions.contentDeepHashCode()
+        hashCode = 31 * hashCode + externalExceptions.hashCode()
+        hashCode = 31 * hashCode + inAppExceptions.hashCode()
         hashCode = 31 * hashCode + displayCloseButton.hashCode()
         return hashCode
     }
@@ -78,14 +76,10 @@ public class WebBrowserSettings public constructor(
             append(openExternalBrowser)
             append(", ")
             append("externalExceptions=")
-            externalExceptions
-                .contentDeepToString()
-                .also { append(it) }
+            append(externalExceptions)
             append(", ")
             append("inAppExceptions=")
-            inAppExceptions
-                .contentDeepToString()
-                .also { append(it) }
+            append(inAppExceptions)
             append(", ")
             append("displayCloseButton=")
             append(displayCloseButton)

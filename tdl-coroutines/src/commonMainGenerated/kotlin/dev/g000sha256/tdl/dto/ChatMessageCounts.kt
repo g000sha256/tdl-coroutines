@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains approximate numbers of messages in a chat.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property counts Approximate number of messages for each of the requested filters in the same order; -1 for the numbers of messages, which are unknown locally, if only local data was requested.
  */
 public class ChatMessageCounts public constructor(
-    public val counts: IntArray,
+    public val counts: List<Int>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class ChatMessageCounts public constructor(
             return false
         }
         other as ChatMessageCounts
-        return other.counts.contentEquals(counts)
+        return other.counts == counts
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + counts.contentHashCode()
+        hashCode = 31 * hashCode + counts.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class ChatMessageCounts public constructor(
             append("ChatMessageCounts")
             append("(")
             append("counts=")
-            counts
-                .contentToString()
-                .also { append(it) }
+            append(counts)
             append(")")
         }
     }

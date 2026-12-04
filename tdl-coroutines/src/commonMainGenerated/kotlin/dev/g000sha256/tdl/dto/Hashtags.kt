@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of hashtags.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property hashtags A list of hashtags.
  */
 public class Hashtags public constructor(
-    public val hashtags: Array<String>,
+    public val hashtags: List<String>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class Hashtags public constructor(
             return false
         }
         other as Hashtags
-        return other.hashtags.contentDeepEquals(hashtags)
+        return other.hashtags == hashtags
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + hashtags.contentDeepHashCode()
+        hashCode = 31 * hashCode + hashtags.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class Hashtags public constructor(
             append("Hashtags")
             append("(")
             append("hashtags=")
-            hashtags
-                .contentDeepToString()
-                .also { append(it) }
+            append(hashtags)
             append(")")
         }
     }

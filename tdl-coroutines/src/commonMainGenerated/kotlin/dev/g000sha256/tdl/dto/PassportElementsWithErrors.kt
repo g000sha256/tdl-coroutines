@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about Telegram Passport elements and corresponding errors.
@@ -29,8 +29,8 @@ import kotlin.String
  * @property errors Errors in the elements that are already available.
  */
 public class PassportElementsWithErrors public constructor(
-    public val elements: Array<PassportElement>,
-    public val errors: Array<PassportElementError>,
+    public val elements: List<PassportElement>,
+    public val errors: List<PassportElementError>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -43,17 +43,16 @@ public class PassportElementsWithErrors public constructor(
             return false
         }
         other as PassportElementsWithErrors
-        val elementsEquals = other.elements.contentDeepEquals(elements)
-        if (!elementsEquals) {
+        if (other.elements != elements) {
             return false
         }
-        return other.errors.contentDeepEquals(errors)
+        return other.errors == errors
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + elements.contentDeepHashCode()
-        hashCode = 31 * hashCode + errors.contentDeepHashCode()
+        hashCode = 31 * hashCode + elements.hashCode()
+        hashCode = 31 * hashCode + errors.hashCode()
         return hashCode
     }
 
@@ -62,14 +61,10 @@ public class PassportElementsWithErrors public constructor(
             append("PassportElementsWithErrors")
             append("(")
             append("elements=")
-            elements
-                .contentDeepToString()
-                .also { append(it) }
+            append(elements)
             append(", ")
             append("errors=")
-            errors
-                .contentDeepToString()
-                .also { append(it) }
+            append(errors)
             append(")")
         }
     }

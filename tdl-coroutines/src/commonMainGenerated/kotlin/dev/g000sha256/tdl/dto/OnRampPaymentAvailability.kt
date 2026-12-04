@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes availability of cryptocurrency purchase through an on-ramp provider.
@@ -34,7 +34,7 @@ import kotlin.String
 public class OnRampPaymentAvailability public constructor(
     public val isAllowed: Boolean,
     public val isPurchaseAllowed: Boolean,
-    public val methods: Array<OnRampPaymentMethod>,
+    public val methods: List<OnRampPaymentMethod>,
     public val countryCode: String,
     public val state: String,
 ) {
@@ -55,8 +55,7 @@ public class OnRampPaymentAvailability public constructor(
         if (other.isPurchaseAllowed != isPurchaseAllowed) {
             return false
         }
-        val methodsEquals = other.methods.contentDeepEquals(methods)
-        if (!methodsEquals) {
+        if (other.methods != methods) {
             return false
         }
         if (other.countryCode != countryCode) {
@@ -69,7 +68,7 @@ public class OnRampPaymentAvailability public constructor(
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + isAllowed.hashCode()
         hashCode = 31 * hashCode + isPurchaseAllowed.hashCode()
-        hashCode = 31 * hashCode + methods.contentDeepHashCode()
+        hashCode = 31 * hashCode + methods.hashCode()
         hashCode = 31 * hashCode + countryCode.hashCode()
         hashCode = 31 * hashCode + state.hashCode()
         return hashCode
@@ -86,9 +85,7 @@ public class OnRampPaymentAvailability public constructor(
             append(isPurchaseAllowed)
             append(", ")
             append("methods=")
-            methods
-                .contentDeepToString()
-                .also { append(it) }
+            append(methods)
             append(", ")
             append("countryCode=")
             append(countryCode)

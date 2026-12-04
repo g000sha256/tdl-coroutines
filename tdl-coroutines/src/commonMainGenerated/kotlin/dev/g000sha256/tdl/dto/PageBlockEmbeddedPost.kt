@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * An embedded post; instant view only.
@@ -37,7 +37,7 @@ public class PageBlockEmbeddedPost public constructor(
     public val author: String,
     public val authorPhoto: Photo?,
     public val date: Int,
-    public val blocks: Array<PageBlock>,
+    public val blocks: List<PageBlock>,
     public val caption: PageBlockCaption?,
 ) : PageBlock() {
     override fun equals(other: Any?): Boolean {
@@ -63,8 +63,7 @@ public class PageBlockEmbeddedPost public constructor(
         if (other.date != date) {
             return false
         }
-        val blocksEquals = other.blocks.contentDeepEquals(blocks)
-        if (!blocksEquals) {
+        if (other.blocks != blocks) {
             return false
         }
         return other.caption == caption
@@ -76,7 +75,7 @@ public class PageBlockEmbeddedPost public constructor(
         hashCode = 31 * hashCode + author.hashCode()
         hashCode = 31 * hashCode + authorPhoto.hashCode()
         hashCode = 31 * hashCode + date.hashCode()
-        hashCode = 31 * hashCode + blocks.contentDeepHashCode()
+        hashCode = 31 * hashCode + blocks.hashCode()
         hashCode = 31 * hashCode + caption.hashCode()
         return hashCode
     }
@@ -98,9 +97,7 @@ public class PageBlockEmbeddedPost public constructor(
             append(date)
             append(", ")
             append("blocks=")
-            blocks
-                .contentDeepToString()
-                .also { append(it) }
+            append(blocks)
             append(", ")
             append("caption=")
             append(caption)

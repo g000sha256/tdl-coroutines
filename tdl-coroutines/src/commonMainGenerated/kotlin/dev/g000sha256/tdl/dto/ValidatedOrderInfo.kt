@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a temporary identifier of validated order information, which is stored for one hour, and the available shipping options.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class ValidatedOrderInfo public constructor(
     public val orderInfoId: String,
-    public val shippingOptions: Array<ShippingOption>,
+    public val shippingOptions: List<ShippingOption>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class ValidatedOrderInfo public constructor(
         if (other.orderInfoId != orderInfoId) {
             return false
         }
-        return other.shippingOptions.contentDeepEquals(shippingOptions)
+        return other.shippingOptions == shippingOptions
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + orderInfoId.hashCode()
-        hashCode = 31 * hashCode + shippingOptions.contentDeepHashCode()
+        hashCode = 31 * hashCode + shippingOptions.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class ValidatedOrderInfo public constructor(
             append(orderInfoId)
             append(", ")
             append("shippingOptions=")
-            shippingOptions
-                .contentDeepToString()
-                .also { append(it) }
+            append(shippingOptions)
             append(")")
         }
     }

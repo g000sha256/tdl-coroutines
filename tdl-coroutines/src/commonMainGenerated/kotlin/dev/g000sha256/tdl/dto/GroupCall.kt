@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes a group call.
@@ -79,7 +79,7 @@ public class GroupCall public constructor(
     public val hasHiddenListeners: Boolean,
     public val loadedAllParticipants: Boolean,
     public val messageSenderId: MessageSender?,
-    public val recentSpeakers: Array<GroupCallRecentSpeaker>,
+    public val recentSpeakers: List<GroupCallRecentSpeaker>,
     public val isMyVideoEnabled: Boolean,
     public val isMyVideoPaused: Boolean,
     public val canEnableVideo: Boolean,
@@ -161,8 +161,7 @@ public class GroupCall public constructor(
         if (other.messageSenderId != messageSenderId) {
             return false
         }
-        val recentSpeakersEquals = other.recentSpeakers.contentDeepEquals(recentSpeakers)
-        if (!recentSpeakersEquals) {
+        if (other.recentSpeakers != recentSpeakers) {
             return false
         }
         if (other.isMyVideoEnabled != isMyVideoEnabled) {
@@ -222,7 +221,7 @@ public class GroupCall public constructor(
         hashCode = 31 * hashCode + hasHiddenListeners.hashCode()
         hashCode = 31 * hashCode + loadedAllParticipants.hashCode()
         hashCode = 31 * hashCode + messageSenderId.hashCode()
-        hashCode = 31 * hashCode + recentSpeakers.contentDeepHashCode()
+        hashCode = 31 * hashCode + recentSpeakers.hashCode()
         hashCode = 31 * hashCode + isMyVideoEnabled.hashCode()
         hashCode = 31 * hashCode + isMyVideoPaused.hashCode()
         hashCode = 31 * hashCode + canEnableVideo.hashCode()
@@ -300,9 +299,7 @@ public class GroupCall public constructor(
             append(messageSenderId)
             append(", ")
             append("recentSpeakers=")
-            recentSpeakers
-                .contentDeepToString()
-                .also { append(it) }
+            append(recentSpeakers)
             append(", ")
             append("isMyVideoEnabled=")
             append(isMyVideoEnabled)

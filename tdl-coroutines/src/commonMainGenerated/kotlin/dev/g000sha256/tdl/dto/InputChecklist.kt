@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes a checklist to be sent.
@@ -32,7 +32,7 @@ import kotlin.String
  */
 public class InputChecklist public constructor(
     public val title: FormattedText,
-    public val tasks: Array<InputChecklistTask>,
+    public val tasks: List<InputChecklistTask>,
     public val othersCanAddTasks: Boolean,
     public val othersCanMarkTasksAsDone: Boolean,
 ) {
@@ -50,8 +50,7 @@ public class InputChecklist public constructor(
         if (other.title != title) {
             return false
         }
-        val tasksEquals = other.tasks.contentDeepEquals(tasks)
-        if (!tasksEquals) {
+        if (other.tasks != tasks) {
             return false
         }
         if (other.othersCanAddTasks != othersCanAddTasks) {
@@ -63,7 +62,7 @@ public class InputChecklist public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + title.hashCode()
-        hashCode = 31 * hashCode + tasks.contentDeepHashCode()
+        hashCode = 31 * hashCode + tasks.hashCode()
         hashCode = 31 * hashCode + othersCanAddTasks.hashCode()
         hashCode = 31 * hashCode + othersCanMarkTasksAsDone.hashCode()
         return hashCode
@@ -77,9 +76,7 @@ public class InputChecklist public constructor(
             append(title)
             append(", ")
             append("tasks=")
-            tasks
-                .contentDeepToString()
-                .also { append(it) }
+            append(tasks)
             append(", ")
             append("othersCanAddTasks=")
             append(othersCanAddTasks)

@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of gifts that were acquired by the current user at an auction.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property gifts The list of acquired gifts.
  */
 public class GiftAuctionAcquiredGifts public constructor(
-    public val gifts: Array<GiftAuctionAcquiredGift>,
+    public val gifts: List<GiftAuctionAcquiredGift>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class GiftAuctionAcquiredGifts public constructor(
             return false
         }
         other as GiftAuctionAcquiredGifts
-        return other.gifts.contentDeepEquals(gifts)
+        return other.gifts == gifts
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + gifts.contentDeepHashCode()
+        hashCode = 31 * hashCode + gifts.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class GiftAuctionAcquiredGifts public constructor(
             append("GiftAuctionAcquiredGifts")
             append("(")
             append("gifts=")
-            gifts
-                .contentDeepToString()
-                .also { append(it) }
+            append(gifts)
             append(")")
         }
     }

@@ -34,7 +34,7 @@ internal fun JsonObjectBuilder.put(key: String, bytes: ByteArray) {
     put(key = key, value = base64)
 }
 
-internal fun JsonObjectBuilder.put(key: String, bytes: Array<ByteArray>) {
+internal fun JsonObjectBuilder.put(key: String, bytes: List<ByteArray>) {
     putJsonArray(key = key) {
         bytes.forEach { array ->
             val base64 = array.toBase64()
@@ -51,7 +51,7 @@ internal fun JsonObjectBuilder.put(key: String, int: Int) {
     put(key = key, value = int)
 }
 
-internal fun JsonObjectBuilder.put(key: String, ints: IntArray) {
+internal fun JsonObjectBuilder.put(key: String, ints: List<Int>) {
     putJsonArray(key = key) {
         ints.forEach { element -> add(value = element) }
     }
@@ -61,7 +61,7 @@ internal fun JsonObjectBuilder.put(key: String, long: Long) {
     put(key = key, value = long)
 }
 
-internal fun JsonObjectBuilder.put(key: String, longs: LongArray) {
+internal fun JsonObjectBuilder.put(key: String, longs: List<Long>) {
     putJsonArray(key = key) {
         longs.forEach { element -> add(value = element) }
     }
@@ -82,7 +82,7 @@ internal fun <T> JsonObjectBuilder.put(
 
 internal fun <T> JsonObjectBuilder.put(
     key: String,
-    objects: Array<T>,
+    objects: List<T>,
     transformer: Transformer<T, JsonElement>,
 ) {
     putJsonArray(key = key) {
@@ -95,7 +95,7 @@ internal fun <T> JsonObjectBuilder.put(
 
 internal fun <T> JsonObjectBuilder.putNullable(
     key: String,
-    objects: Array<T?>,
+    objects: List<T?>,
     transformer: Transformer<T, JsonElement>,
 ) {
     putJsonArray(key = key) {
@@ -112,7 +112,7 @@ internal fun <T> JsonObjectBuilder.putNullable(
 
 internal fun <T> JsonObjectBuilder.put(
     key: String,
-    objectArrays: Array<Array<T>>,
+    objectArrays: List<List<T>>,
     transformer: Transformer<T, JsonElement>,
 ) {
     putJsonArray(key = key) {
@@ -131,7 +131,7 @@ internal fun JsonObjectBuilder.put(key: String, string: String) {
     put(key = key, value = string)
 }
 
-internal fun JsonObjectBuilder.put(key: String, strings: Array<String>) {
+internal fun JsonObjectBuilder.put(key: String, strings: List<String>) {
     putJsonArray(key = key) {
         strings.forEach { element -> add(value = element) }
     }

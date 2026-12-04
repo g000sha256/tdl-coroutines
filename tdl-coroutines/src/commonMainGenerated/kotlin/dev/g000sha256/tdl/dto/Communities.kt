@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of communities.
@@ -28,7 +29,7 @@ import kotlin.String
  * @property communityIds List of community identifiers.
  */
 public class Communities public constructor(
-    public val communityIds: LongArray,
+    public val communityIds: List<Long>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +42,12 @@ public class Communities public constructor(
             return false
         }
         other as Communities
-        return other.communityIds.contentEquals(communityIds)
+        return other.communityIds == communityIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + communityIds.contentHashCode()
+        hashCode = 31 * hashCode + communityIds.hashCode()
         return hashCode
     }
 
@@ -55,9 +56,7 @@ public class Communities public constructor(
             append("Communities")
             append("(")
             append("communityIds=")
-            communityIds
-                .contentToString()
-                .also { append(it) }
+            append(communityIds)
             append(")")
         }
     }

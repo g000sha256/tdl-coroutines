@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The list of quick reply shortcuts has changed.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property shortcutIds The new list of identifiers of quick reply shortcuts.
  */
 public class UpdateQuickReplyShortcuts public constructor(
-    public val shortcutIds: IntArray,
+    public val shortcutIds: List<Int>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class UpdateQuickReplyShortcuts public constructor(
             return false
         }
         other as UpdateQuickReplyShortcuts
-        return other.shortcutIds.contentEquals(shortcutIds)
+        return other.shortcutIds == shortcutIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + shortcutIds.contentHashCode()
+        hashCode = 31 * hashCode + shortcutIds.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class UpdateQuickReplyShortcuts public constructor(
             append("UpdateQuickReplyShortcuts")
             append("(")
             append("shortcutIds=")
-            shortcutIds
-                .contentToString()
-                .also { append(it) }
+            append(shortcutIds)
             append(")")
         }
     }

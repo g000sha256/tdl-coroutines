@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about features available to Business user accounts.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property features The list of available business features.
  */
 public class BusinessFeatures public constructor(
-    public val features: Array<BusinessFeature>,
+    public val features: List<BusinessFeature>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class BusinessFeatures public constructor(
             return false
         }
         other as BusinessFeatures
-        return other.features.contentDeepEquals(features)
+        return other.features == features
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + features.contentDeepHashCode()
+        hashCode = 31 * hashCode + features.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class BusinessFeatures public constructor(
             append("BusinessFeatures")
             append("(")
             append("features=")
-            features
-                .contentDeepToString()
-                .also { append(it) }
+            append(features)
             append(")")
         }
     }

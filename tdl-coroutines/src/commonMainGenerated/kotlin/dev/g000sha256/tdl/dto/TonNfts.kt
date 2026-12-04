@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of TON NFTs.
@@ -29,7 +29,7 @@ import kotlin.String
  * @property nextOffset The offset for the next request. If empty, then there are no more results.
  */
 public class TonNfts public constructor(
-    public val nfts: Array<TonNft>,
+    public val nfts: List<TonNft>,
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -43,8 +43,7 @@ public class TonNfts public constructor(
             return false
         }
         other as TonNfts
-        val nftsEquals = other.nfts.contentDeepEquals(nfts)
-        if (!nftsEquals) {
+        if (other.nfts != nfts) {
             return false
         }
         return other.nextOffset == nextOffset
@@ -52,7 +51,7 @@ public class TonNfts public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + nfts.contentDeepHashCode()
+        hashCode = 31 * hashCode + nfts.hashCode()
         hashCode = 31 * hashCode + nextOffset.hashCode()
         return hashCode
     }
@@ -62,9 +61,7 @@ public class TonNfts public constructor(
             append("TonNfts")
             append("(")
             append("nfts=")
-            nfts
-                .contentDeepToString()
-                .also { append(it) }
+            append(nfts)
             append(", ")
             append("nextOffset=")
             append(nextOffset)

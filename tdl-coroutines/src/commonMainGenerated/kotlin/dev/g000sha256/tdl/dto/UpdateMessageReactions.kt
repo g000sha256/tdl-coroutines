@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Reactions added to a message with anonymous reactions have changed; for bots only.
@@ -35,7 +35,7 @@ public class UpdateMessageReactions public constructor(
     public val chatId: Long,
     public val messageId: Long,
     public val date: Int,
-    public val reactions: Array<MessageReaction>,
+    public val reactions: List<MessageReaction>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -57,7 +57,7 @@ public class UpdateMessageReactions public constructor(
         if (other.date != date) {
             return false
         }
-        return other.reactions.contentDeepEquals(reactions)
+        return other.reactions == reactions
     }
 
     override fun hashCode(): Int {
@@ -65,7 +65,7 @@ public class UpdateMessageReactions public constructor(
         hashCode = 31 * hashCode + chatId.hashCode()
         hashCode = 31 * hashCode + messageId.hashCode()
         hashCode = 31 * hashCode + date.hashCode()
-        hashCode = 31 * hashCode + reactions.contentDeepHashCode()
+        hashCode = 31 * hashCode + reactions.hashCode()
         return hashCode
     }
 
@@ -83,9 +83,7 @@ public class UpdateMessageReactions public constructor(
             append(date)
             append(", ")
             append("reactions=")
-            reactions
-                .contentDeepToString()
-                .also { append(it) }
+            append(reactions)
             append(")")
         }
     }

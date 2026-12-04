@@ -17,12 +17,12 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Double
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains full information about a supergroup or channel.
@@ -109,7 +109,7 @@ public class SupergroupFullInfo public constructor(
     public val location: ChatLocation?,
     public val inviteLink: ChatInviteLink?,
     public val guardBotUserId: Long,
-    public val botCommands: Array<BotCommands>,
+    public val botCommands: List<BotCommands>,
     public val botVerification: BotVerification?,
     public val mainProfileTab: ProfileTab?,
     public val shareTheme: ProfileShareTheme?,
@@ -239,8 +239,7 @@ public class SupergroupFullInfo public constructor(
         if (other.guardBotUserId != guardBotUserId) {
             return false
         }
-        val botCommandsEquals = other.botCommands.contentDeepEquals(botCommands)
-        if (!botCommandsEquals) {
+        if (other.botCommands != botCommands) {
             return false
         }
         if (other.botVerification != botVerification) {
@@ -297,7 +296,7 @@ public class SupergroupFullInfo public constructor(
         hashCode = 31 * hashCode + location.hashCode()
         hashCode = 31 * hashCode + inviteLink.hashCode()
         hashCode = 31 * hashCode + guardBotUserId.hashCode()
-        hashCode = 31 * hashCode + botCommands.contentDeepHashCode()
+        hashCode = 31 * hashCode + botCommands.hashCode()
         hashCode = 31 * hashCode + botVerification.hashCode()
         hashCode = 31 * hashCode + mainProfileTab.hashCode()
         hashCode = 31 * hashCode + shareTheme.hashCode()
@@ -422,9 +421,7 @@ public class SupergroupFullInfo public constructor(
             append(guardBotUserId)
             append(", ")
             append("botCommands=")
-            botCommands
-                .contentDeepToString()
-                .also { append(it) }
+            append(botCommands)
             append(", ")
             append("botVerification=")
             append(botVerification)

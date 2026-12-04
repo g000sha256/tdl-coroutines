@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains all possible variants of upgraded gifts for the given regular gift.
@@ -30,9 +30,9 @@ import kotlin.String
  * @property backdrops Backdrops that can be chosen for the gift after upgrade.
  */
 public class GiftUpgradeVariants public constructor(
-    public val models: Array<UpgradedGiftModel>,
-    public val symbols: Array<UpgradedGiftSymbol>,
-    public val backdrops: Array<UpgradedGiftBackdrop>,
+    public val models: List<UpgradedGiftModel>,
+    public val symbols: List<UpgradedGiftSymbol>,
+    public val backdrops: List<UpgradedGiftBackdrop>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -45,22 +45,20 @@ public class GiftUpgradeVariants public constructor(
             return false
         }
         other as GiftUpgradeVariants
-        val modelsEquals = other.models.contentDeepEquals(models)
-        if (!modelsEquals) {
+        if (other.models != models) {
             return false
         }
-        val symbolsEquals = other.symbols.contentDeepEquals(symbols)
-        if (!symbolsEquals) {
+        if (other.symbols != symbols) {
             return false
         }
-        return other.backdrops.contentDeepEquals(backdrops)
+        return other.backdrops == backdrops
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + models.contentDeepHashCode()
-        hashCode = 31 * hashCode + symbols.contentDeepHashCode()
-        hashCode = 31 * hashCode + backdrops.contentDeepHashCode()
+        hashCode = 31 * hashCode + models.hashCode()
+        hashCode = 31 * hashCode + symbols.hashCode()
+        hashCode = 31 * hashCode + backdrops.hashCode()
         return hashCode
     }
 
@@ -69,19 +67,13 @@ public class GiftUpgradeVariants public constructor(
             append("GiftUpgradeVariants")
             append("(")
             append("models=")
-            models
-                .contentDeepToString()
-                .also { append(it) }
+            append(models)
             append(", ")
             append("symbols=")
-            symbols
-                .contentDeepToString()
-                .also { append(it) }
+            append(symbols)
             append(", ")
             append("backdrops=")
-            backdrops
-                .contentDeepToString()
-                .also { append(it) }
+            append(backdrops)
             append(")")
         }
     }

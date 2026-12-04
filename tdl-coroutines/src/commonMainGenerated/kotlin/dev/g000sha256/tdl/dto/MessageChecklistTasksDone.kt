@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,9 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Some tasks from a checklist were marked as done or not done.
@@ -32,8 +32,8 @@ import kotlin.String
  */
 public class MessageChecklistTasksDone public constructor(
     public val checklistMessageId: Long,
-    public val markedAsDoneTaskIds: IntArray,
-    public val markedAsNotDoneTaskIds: IntArray,
+    public val markedAsDoneTaskIds: List<Int>,
+    public val markedAsNotDoneTaskIds: List<Int>,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -49,18 +49,17 @@ public class MessageChecklistTasksDone public constructor(
         if (other.checklistMessageId != checklistMessageId) {
             return false
         }
-        val markedAsDoneTaskIdsEquals = other.markedAsDoneTaskIds.contentEquals(markedAsDoneTaskIds)
-        if (!markedAsDoneTaskIdsEquals) {
+        if (other.markedAsDoneTaskIds != markedAsDoneTaskIds) {
             return false
         }
-        return other.markedAsNotDoneTaskIds.contentEquals(markedAsNotDoneTaskIds)
+        return other.markedAsNotDoneTaskIds == markedAsNotDoneTaskIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + checklistMessageId.hashCode()
-        hashCode = 31 * hashCode + markedAsDoneTaskIds.contentHashCode()
-        hashCode = 31 * hashCode + markedAsNotDoneTaskIds.contentHashCode()
+        hashCode = 31 * hashCode + markedAsDoneTaskIds.hashCode()
+        hashCode = 31 * hashCode + markedAsNotDoneTaskIds.hashCode()
         return hashCode
     }
 
@@ -72,14 +71,10 @@ public class MessageChecklistTasksDone public constructor(
             append(checklistMessageId)
             append(", ")
             append("markedAsDoneTaskIds=")
-            markedAsDoneTaskIds
-                .contentToString()
-                .also { append(it) }
+            append(markedAsDoneTaskIds)
             append(", ")
             append("markedAsNotDoneTaskIds=")
-            markedAsNotDoneTaskIds
-                .contentToString()
-                .also { append(it) }
+            append(markedAsNotDoneTaskIds)
             append(")")
         }
     }

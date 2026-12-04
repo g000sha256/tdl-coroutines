@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * New chat members were added.
@@ -28,7 +29,7 @@ import kotlin.String
  * @property memberUserIds User identifiers of the new members.
  */
 public class MessageChatAddMembers public constructor(
-    public val memberUserIds: LongArray,
+    public val memberUserIds: List<Long>,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +42,12 @@ public class MessageChatAddMembers public constructor(
             return false
         }
         other as MessageChatAddMembers
-        return other.memberUserIds.contentEquals(memberUserIds)
+        return other.memberUserIds == memberUserIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + memberUserIds.contentHashCode()
+        hashCode = 31 * hashCode + memberUserIds.hashCode()
         return hashCode
     }
 
@@ -55,9 +56,7 @@ public class MessageChatAddMembers public constructor(
             append("MessageChatAddMembers")
             append("(")
             append("memberUserIds=")
-            memberUserIds
-                .contentToString()
-                .also { append(it) }
+            append(memberUserIds)
             append(")")
         }
     }

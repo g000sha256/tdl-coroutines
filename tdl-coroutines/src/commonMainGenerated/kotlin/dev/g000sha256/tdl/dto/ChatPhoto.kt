@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes a chat or user profile photo.
@@ -38,7 +38,7 @@ public class ChatPhoto public constructor(
     public val id: Long,
     public val addedDate: Int,
     public val minithumbnail: Minithumbnail?,
-    public val sizes: Array<PhotoSize>,
+    public val sizes: List<PhotoSize>,
     public val animation: AnimatedChatPhoto?,
     public val smallAnimation: AnimatedChatPhoto?,
     public val sticker: ChatPhotoSticker?,
@@ -63,8 +63,7 @@ public class ChatPhoto public constructor(
         if (other.minithumbnail != minithumbnail) {
             return false
         }
-        val sizesEquals = other.sizes.contentDeepEquals(sizes)
-        if (!sizesEquals) {
+        if (other.sizes != sizes) {
             return false
         }
         if (other.animation != animation) {
@@ -81,7 +80,7 @@ public class ChatPhoto public constructor(
         hashCode = 31 * hashCode + id.hashCode()
         hashCode = 31 * hashCode + addedDate.hashCode()
         hashCode = 31 * hashCode + minithumbnail.hashCode()
-        hashCode = 31 * hashCode + sizes.contentDeepHashCode()
+        hashCode = 31 * hashCode + sizes.hashCode()
         hashCode = 31 * hashCode + animation.hashCode()
         hashCode = 31 * hashCode + smallAnimation.hashCode()
         hashCode = 31 * hashCode + sticker.hashCode()
@@ -102,9 +101,7 @@ public class ChatPhoto public constructor(
             append(minithumbnail)
             append(", ")
             append("sizes=")
-            sizes
-                .contentDeepToString()
-                .also { append(it) }
+            append(sizes)
             append(", ")
             append("animation=")
             append(animation)

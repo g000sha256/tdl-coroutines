@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A poll in quiz mode, which has predefined correct answers.
@@ -30,7 +30,7 @@ import kotlin.String
  * @property explanationMedia Media that is shown when the user chooses an incorrect answer or taps on the lamp icon; pass null if none. Must be one of the following types: inputPollMediaAnimation, inputPollMediaAudio, inputPollMediaDocument, inputPollMediaLocation, inputPollMediaPhoto, inputPollMediaVenue, or inputPollMediaVideo without caption.
  */
 public class InputPollTypeQuiz public constructor(
-    public val correctOptionIds: IntArray,
+    public val correctOptionIds: List<Int>,
     public val explanation: FormattedText,
     public val explanationMedia: InputPollMedia?,
 ) : InputPollType() {
@@ -45,8 +45,7 @@ public class InputPollTypeQuiz public constructor(
             return false
         }
         other as InputPollTypeQuiz
-        val correctOptionIdsEquals = other.correctOptionIds.contentEquals(correctOptionIds)
-        if (!correctOptionIdsEquals) {
+        if (other.correctOptionIds != correctOptionIds) {
             return false
         }
         if (other.explanation != explanation) {
@@ -57,7 +56,7 @@ public class InputPollTypeQuiz public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + correctOptionIds.contentHashCode()
+        hashCode = 31 * hashCode + correctOptionIds.hashCode()
         hashCode = 31 * hashCode + explanation.hashCode()
         hashCode = 31 * hashCode + explanationMedia.hashCode()
         return hashCode
@@ -68,9 +67,7 @@ public class InputPollTypeQuiz public constructor(
             append("InputPollTypeQuiz")
             append("(")
             append("correctOptionIds=")
-            correctOptionIds
-                .contentToString()
-                .also { append(it) }
+            append(correctOptionIds)
             append(", ")
             append("explanation=")
             append(explanation)

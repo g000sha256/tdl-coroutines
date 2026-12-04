@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A theme with emoji placed on a background.
@@ -30,7 +30,7 @@ import kotlin.String
  * @property backgroundBackdropId Identifier of the backdrop to be used as background; ignored if useDefaultBackground is true. Use getProfileShareThemeBackdrops to get the list of available backdrops.
  */
 public class InputProfileShareThemeEmoji public constructor(
-    public val emojis: Array<EmojiType>,
+    public val emojis: List<EmojiType>,
     public val useDefaultBackground: Boolean,
     public val backgroundBackdropId: Int,
 ) : InputProfileShareTheme() {
@@ -45,8 +45,7 @@ public class InputProfileShareThemeEmoji public constructor(
             return false
         }
         other as InputProfileShareThemeEmoji
-        val emojisEquals = other.emojis.contentDeepEquals(emojis)
-        if (!emojisEquals) {
+        if (other.emojis != emojis) {
             return false
         }
         if (other.useDefaultBackground != useDefaultBackground) {
@@ -57,7 +56,7 @@ public class InputProfileShareThemeEmoji public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + emojis.contentDeepHashCode()
+        hashCode = 31 * hashCode + emojis.hashCode()
         hashCode = 31 * hashCode + useDefaultBackground.hashCode()
         hashCode = 31 * hashCode + backgroundBackdropId.hashCode()
         return hashCode
@@ -68,9 +67,7 @@ public class InputProfileShareThemeEmoji public constructor(
             append("InputProfileShareThemeEmoji")
             append("(")
             append("emojis=")
-            emojis
-                .contentDeepToString()
-                .also { append(it) }
+            append(emojis)
             append(", ")
             append("useDefaultBackground=")
             append(useDefaultBackground)

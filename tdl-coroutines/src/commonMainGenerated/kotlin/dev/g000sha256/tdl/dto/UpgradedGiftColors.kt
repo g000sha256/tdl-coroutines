@@ -19,9 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about color scheme for user's name, background of empty chat photo, replies to messages, and link previews.
@@ -39,9 +39,9 @@ public class UpgradedGiftColors public constructor(
     public val modelCustomEmojiId: Long,
     public val symbolCustomEmojiId: Long,
     public val lightThemeAccentColor: Int,
-    public val lightThemeColors: IntArray,
+    public val lightThemeColors: List<Int>,
     public val darkThemeAccentColor: Int,
-    public val darkThemeColors: IntArray,
+    public val darkThemeColors: List<Int>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -66,14 +66,13 @@ public class UpgradedGiftColors public constructor(
         if (other.lightThemeAccentColor != lightThemeAccentColor) {
             return false
         }
-        val lightThemeColorsEquals = other.lightThemeColors.contentEquals(lightThemeColors)
-        if (!lightThemeColorsEquals) {
+        if (other.lightThemeColors != lightThemeColors) {
             return false
         }
         if (other.darkThemeAccentColor != darkThemeAccentColor) {
             return false
         }
-        return other.darkThemeColors.contentEquals(darkThemeColors)
+        return other.darkThemeColors == darkThemeColors
     }
 
     override fun hashCode(): Int {
@@ -82,9 +81,9 @@ public class UpgradedGiftColors public constructor(
         hashCode = 31 * hashCode + modelCustomEmojiId.hashCode()
         hashCode = 31 * hashCode + symbolCustomEmojiId.hashCode()
         hashCode = 31 * hashCode + lightThemeAccentColor.hashCode()
-        hashCode = 31 * hashCode + lightThemeColors.contentHashCode()
+        hashCode = 31 * hashCode + lightThemeColors.hashCode()
         hashCode = 31 * hashCode + darkThemeAccentColor.hashCode()
-        hashCode = 31 * hashCode + darkThemeColors.contentHashCode()
+        hashCode = 31 * hashCode + darkThemeColors.hashCode()
         return hashCode
     }
 
@@ -105,17 +104,13 @@ public class UpgradedGiftColors public constructor(
             append(lightThemeAccentColor)
             append(", ")
             append("lightThemeColors=")
-            lightThemeColors
-                .contentToString()
-                .also { append(it) }
+            append(lightThemeColors)
             append(", ")
             append("darkThemeAccentColor=")
             append(darkThemeAccentColor)
             append(", ")
             append("darkThemeColors=")
-            darkThemeColors
-                .contentToString()
-                .also { append(it) }
+            append(darkThemeColors)
             append(")")
         }
     }

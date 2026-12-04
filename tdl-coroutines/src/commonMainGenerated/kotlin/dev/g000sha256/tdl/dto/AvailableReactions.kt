@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of reactions that can be added to a message.
@@ -33,9 +33,9 @@ import kotlin.String
  * @property unavailabilityReason The reason why the current user can't add reactions to the message, even though some other users can; may be null if none.
  */
 public class AvailableReactions public constructor(
-    public val topReactions: Array<AvailableReaction>,
-    public val recentReactions: Array<AvailableReaction>,
-    public val popularReactions: Array<AvailableReaction>,
+    public val topReactions: List<AvailableReaction>,
+    public val recentReactions: List<AvailableReaction>,
+    public val popularReactions: List<AvailableReaction>,
     public val allowCustomEmoji: Boolean,
     public val areTags: Boolean,
     public val unavailabilityReason: ReactionUnavailabilityReason?,
@@ -51,16 +51,13 @@ public class AvailableReactions public constructor(
             return false
         }
         other as AvailableReactions
-        val topReactionsEquals = other.topReactions.contentDeepEquals(topReactions)
-        if (!topReactionsEquals) {
+        if (other.topReactions != topReactions) {
             return false
         }
-        val recentReactionsEquals = other.recentReactions.contentDeepEquals(recentReactions)
-        if (!recentReactionsEquals) {
+        if (other.recentReactions != recentReactions) {
             return false
         }
-        val popularReactionsEquals = other.popularReactions.contentDeepEquals(popularReactions)
-        if (!popularReactionsEquals) {
+        if (other.popularReactions != popularReactions) {
             return false
         }
         if (other.allowCustomEmoji != allowCustomEmoji) {
@@ -74,9 +71,9 @@ public class AvailableReactions public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + topReactions.contentDeepHashCode()
-        hashCode = 31 * hashCode + recentReactions.contentDeepHashCode()
-        hashCode = 31 * hashCode + popularReactions.contentDeepHashCode()
+        hashCode = 31 * hashCode + topReactions.hashCode()
+        hashCode = 31 * hashCode + recentReactions.hashCode()
+        hashCode = 31 * hashCode + popularReactions.hashCode()
         hashCode = 31 * hashCode + allowCustomEmoji.hashCode()
         hashCode = 31 * hashCode + areTags.hashCode()
         hashCode = 31 * hashCode + unavailabilityReason.hashCode()
@@ -88,19 +85,13 @@ public class AvailableReactions public constructor(
             append("AvailableReactions")
             append("(")
             append("topReactions=")
-            topReactions
-                .contentDeepToString()
-                .also { append(it) }
+            append(topReactions)
             append(", ")
             append("recentReactions=")
-            recentReactions
-                .contentDeepToString()
-                .also { append(it) }
+            append(recentReactions)
             append(", ")
             append("popularReactions=")
-            popularReactions
-                .contentDeepToString()
-                .also { append(it) }
+            append(popularReactions)
             append(", ")
             append("allowCustomEmoji=")
             append(allowCustomEmoji)

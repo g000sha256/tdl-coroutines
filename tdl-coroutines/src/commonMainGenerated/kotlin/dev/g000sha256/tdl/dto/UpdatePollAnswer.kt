@@ -17,12 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A user changed the answer to a poll; for bots only.
@@ -35,8 +34,8 @@ import kotlin.String
 public class UpdatePollAnswer public constructor(
     public val pollId: Long,
     public val voterId: MessageSender,
-    public val optionIds: Array<String>,
-    public val optionPositions: IntArray,
+    public val optionIds: List<String>,
+    public val optionPositions: List<Int>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -55,19 +54,18 @@ public class UpdatePollAnswer public constructor(
         if (other.voterId != voterId) {
             return false
         }
-        val optionIdsEquals = other.optionIds.contentDeepEquals(optionIds)
-        if (!optionIdsEquals) {
+        if (other.optionIds != optionIds) {
             return false
         }
-        return other.optionPositions.contentEquals(optionPositions)
+        return other.optionPositions == optionPositions
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + pollId.hashCode()
         hashCode = 31 * hashCode + voterId.hashCode()
-        hashCode = 31 * hashCode + optionIds.contentDeepHashCode()
-        hashCode = 31 * hashCode + optionPositions.contentHashCode()
+        hashCode = 31 * hashCode + optionIds.hashCode()
+        hashCode = 31 * hashCode + optionPositions.hashCode()
         return hashCode
     }
 
@@ -82,14 +80,10 @@ public class UpdatePollAnswer public constructor(
             append(voterId)
             append(", ")
             append("optionIds=")
-            optionIds
-                .contentDeepToString()
-                .also { append(it) }
+            append(optionIds)
             append(", ")
             append("optionPositions=")
-            optionPositions
-                .contentToString()
-                .also { append(it) }
+            append(optionPositions)
             append(")")
         }
     }

@@ -17,11 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The list of supported accent colors has changed.
@@ -30,8 +29,8 @@ import kotlin.String
  * @property availableAccentColorIds The list of accent color identifiers, which can be set through setAccentColor and setChatAccentColor. The colors must be shown in the specified order.
  */
 public class UpdateAccentColors public constructor(
-    public val colors: Array<AccentColor>,
-    public val availableAccentColorIds: IntArray,
+    public val colors: List<AccentColor>,
+    public val availableAccentColorIds: List<Int>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -44,17 +43,16 @@ public class UpdateAccentColors public constructor(
             return false
         }
         other as UpdateAccentColors
-        val colorsEquals = other.colors.contentDeepEquals(colors)
-        if (!colorsEquals) {
+        if (other.colors != colors) {
             return false
         }
-        return other.availableAccentColorIds.contentEquals(availableAccentColorIds)
+        return other.availableAccentColorIds == availableAccentColorIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + colors.contentDeepHashCode()
-        hashCode = 31 * hashCode + availableAccentColorIds.contentHashCode()
+        hashCode = 31 * hashCode + colors.hashCode()
+        hashCode = 31 * hashCode + availableAccentColorIds.hashCode()
         return hashCode
     }
 
@@ -63,14 +61,10 @@ public class UpdateAccentColors public constructor(
             append("UpdateAccentColors")
             append("(")
             append("colors=")
-            colors
-                .contentDeepToString()
-                .also { append(it) }
+            append(colors)
             append(", ")
             append("availableAccentColorIds=")
-            availableAccentColorIds
-                .contentToString()
-                .also { append(it) }
+            append(availableAccentColorIds)
             append(")")
         }
     }

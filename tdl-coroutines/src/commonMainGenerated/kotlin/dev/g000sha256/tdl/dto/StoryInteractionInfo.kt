@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about interactions with a story.
@@ -34,7 +35,7 @@ public class StoryInteractionInfo public constructor(
     public val viewCount: Int,
     public val forwardCount: Int,
     public val reactionCount: Int,
-    public val recentViewerUserIds: LongArray,
+    public val recentViewerUserIds: List<Long>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -56,7 +57,7 @@ public class StoryInteractionInfo public constructor(
         if (other.reactionCount != reactionCount) {
             return false
         }
-        return other.recentViewerUserIds.contentEquals(recentViewerUserIds)
+        return other.recentViewerUserIds == recentViewerUserIds
     }
 
     override fun hashCode(): Int {
@@ -64,7 +65,7 @@ public class StoryInteractionInfo public constructor(
         hashCode = 31 * hashCode + viewCount.hashCode()
         hashCode = 31 * hashCode + forwardCount.hashCode()
         hashCode = 31 * hashCode + reactionCount.hashCode()
-        hashCode = 31 * hashCode + recentViewerUserIds.contentHashCode()
+        hashCode = 31 * hashCode + recentViewerUserIds.hashCode()
         return hashCode
     }
 
@@ -82,9 +83,7 @@ public class StoryInteractionInfo public constructor(
             append(reactionCount)
             append(", ")
             append("recentViewerUserIds=")
-            recentViewerUserIds
-                .contentToString()
-                .also { append(it) }
+            append(recentViewerUserIds)
             append(")")
         }
     }

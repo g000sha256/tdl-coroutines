@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of emoji statuses.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property emojiStatuses The list of emoji status identifiers.
  */
 public class EmojiStatuses public constructor(
-    public val emojiStatuses: Array<EmojiStatus>,
+    public val emojiStatuses: List<EmojiStatus>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class EmojiStatuses public constructor(
             return false
         }
         other as EmojiStatuses
-        return other.emojiStatuses.contentDeepEquals(emojiStatuses)
+        return other.emojiStatuses == emojiStatuses
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + emojiStatuses.contentDeepHashCode()
+        hashCode = 31 * hashCode + emojiStatuses.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class EmojiStatuses public constructor(
             append("EmojiStatuses")
             append("(")
             append("emojiStatuses=")
-            emojiStatuses
-                .contentDeepToString()
-                .also { append(it) }
+            append(emojiStatuses)
             append(")")
         }
     }

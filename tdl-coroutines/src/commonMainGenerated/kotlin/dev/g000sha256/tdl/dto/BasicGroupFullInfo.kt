@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains full information about a basic group.
@@ -39,11 +39,11 @@ public class BasicGroupFullInfo public constructor(
     public val photo: ChatPhoto?,
     public val description: String,
     public val creatorUserId: Long,
-    public val members: Array<ChatMember>,
+    public val members: List<ChatMember>,
     public val canHideMembers: Boolean,
     public val canToggleAggressiveAntiSpam: Boolean,
     public val inviteLink: ChatInviteLink?,
-    public val botCommands: Array<BotCommands>,
+    public val botCommands: List<BotCommands>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -65,8 +65,7 @@ public class BasicGroupFullInfo public constructor(
         if (other.creatorUserId != creatorUserId) {
             return false
         }
-        val membersEquals = other.members.contentDeepEquals(members)
-        if (!membersEquals) {
+        if (other.members != members) {
             return false
         }
         if (other.canHideMembers != canHideMembers) {
@@ -78,7 +77,7 @@ public class BasicGroupFullInfo public constructor(
         if (other.inviteLink != inviteLink) {
             return false
         }
-        return other.botCommands.contentDeepEquals(botCommands)
+        return other.botCommands == botCommands
     }
 
     override fun hashCode(): Int {
@@ -86,11 +85,11 @@ public class BasicGroupFullInfo public constructor(
         hashCode = 31 * hashCode + photo.hashCode()
         hashCode = 31 * hashCode + description.hashCode()
         hashCode = 31 * hashCode + creatorUserId.hashCode()
-        hashCode = 31 * hashCode + members.contentDeepHashCode()
+        hashCode = 31 * hashCode + members.hashCode()
         hashCode = 31 * hashCode + canHideMembers.hashCode()
         hashCode = 31 * hashCode + canToggleAggressiveAntiSpam.hashCode()
         hashCode = 31 * hashCode + inviteLink.hashCode()
-        hashCode = 31 * hashCode + botCommands.contentDeepHashCode()
+        hashCode = 31 * hashCode + botCommands.hashCode()
         return hashCode
     }
 
@@ -108,9 +107,7 @@ public class BasicGroupFullInfo public constructor(
             append(creatorUserId)
             append(", ")
             append("members=")
-            members
-                .contentDeepToString()
-                .also { append(it) }
+            append(members)
             append(", ")
             append("canHideMembers=")
             append(canHideMembers)
@@ -122,9 +119,7 @@ public class BasicGroupFullInfo public constructor(
             append(inviteLink)
             append(", ")
             append("botCommands=")
-            botCommands
-                .contentDeepToString()
-                .also { append(it) }
+            append(botCommands)
             append(")")
         }
     }

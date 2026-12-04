@@ -18,13 +18,13 @@ package dev.g000sha256.tdl.function
 
 import dev.g000sha256.tdl.dto.CallProblem
 import dev.g000sha256.tdl.dto.InputCall
-import kotlin.Array
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 internal class SendCallRating internal constructor(
     internal val callId: InputCall,
     internal val rating: Int,
     internal val comment: String,
-    internal val problems: Array<CallProblem>,
+    internal val problems: List<CallProblem>,
 )

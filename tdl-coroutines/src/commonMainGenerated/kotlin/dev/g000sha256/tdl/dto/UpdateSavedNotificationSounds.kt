@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The list of saved notification sounds was updated. This update may not be sent until information about a notification sound was requested for the first time.
@@ -28,7 +29,7 @@ import kotlin.String
  * @property notificationSoundIds The new list of identifiers of saved notification sounds.
  */
 public class UpdateSavedNotificationSounds public constructor(
-    public val notificationSoundIds: LongArray,
+    public val notificationSoundIds: List<Long>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +42,12 @@ public class UpdateSavedNotificationSounds public constructor(
             return false
         }
         other as UpdateSavedNotificationSounds
-        return other.notificationSoundIds.contentEquals(notificationSoundIds)
+        return other.notificationSoundIds == notificationSoundIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + notificationSoundIds.contentHashCode()
+        hashCode = 31 * hashCode + notificationSoundIds.hashCode()
         return hashCode
     }
 
@@ -55,9 +56,7 @@ public class UpdateSavedNotificationSounds public constructor(
             append("UpdateSavedNotificationSounds")
             append("(")
             append("notificationSoundIds=")
-            notificationSoundIds
-                .contentToString()
-                .also { append(it) }
+            append(notificationSoundIds)
             append(")")
         }
     }

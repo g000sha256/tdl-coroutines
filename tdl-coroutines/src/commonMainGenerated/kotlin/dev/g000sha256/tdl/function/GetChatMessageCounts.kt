@@ -18,13 +18,13 @@ package dev.g000sha256.tdl.function
 
 import dev.g000sha256.tdl.dto.MessageTopic
 import dev.g000sha256.tdl.dto.SearchMessagesFilter
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Long
+import kotlin.collections.List
 
 internal class GetChatMessageCounts internal constructor(
     internal val chatId: Long,
     internal val topicId: MessageTopic?,
-    internal val filters: Array<SearchMessagesFilter>,
+    internal val filters: List<SearchMessagesFilter>,
     internal val returnLocal: Boolean,
 )

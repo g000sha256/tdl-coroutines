@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of websites the current user is logged in to with Telegram.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property websites List of connected websites.
  */
 public class ConnectedWebsites public constructor(
-    public val websites: Array<ConnectedWebsite>,
+    public val websites: List<ConnectedWebsite>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class ConnectedWebsites public constructor(
             return false
         }
         other as ConnectedWebsites
-        return other.websites.contentDeepEquals(websites)
+        return other.websites == websites
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + websites.contentDeepHashCode()
+        hashCode = 31 * hashCode + websites.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class ConnectedWebsites public constructor(
             append("ConnectedWebsites")
             append("(")
             append("websites=")
-            websites
-                .contentDeepToString()
-                .also { append(it) }
+            append(websites)
             append(")")
         }
     }

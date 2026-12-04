@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of currencies.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property currencies A list of ISO 4217 currency codes.
  */
 public class Currencies public constructor(
-    public val currencies: Array<String>,
+    public val currencies: List<String>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class Currencies public constructor(
             return false
         }
         other as Currencies
-        return other.currencies.contentDeepEquals(currencies)
+        return other.currencies == currencies
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + currencies.contentDeepHashCode()
+        hashCode = 31 * hashCode + currencies.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class Currencies public constructor(
             append("Currencies")
             append("(")
             append("currencies=")
-            currencies
-                .contentDeepToString()
-                .also { append(it) }
+            append(currencies)
             append(")")
         }
     }

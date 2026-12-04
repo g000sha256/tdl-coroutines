@@ -17,12 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
-import kotlin.LongArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Product invoice.
@@ -45,10 +44,10 @@ import kotlin.String
  */
 public class Invoice public constructor(
     public val currency: String,
-    public val priceParts: Array<LabeledPricePart>,
+    public val priceParts: List<LabeledPricePart>,
     public val subscriptionPeriod: Int,
     public val maxTipAmount: Long,
-    public val suggestedTipAmounts: LongArray,
+    public val suggestedTipAmounts: List<Long>,
     public val recurringPaymentTermsOfServiceUrl: String,
     public val termsOfServiceUrl: String,
     public val isTest: Boolean,
@@ -74,8 +73,7 @@ public class Invoice public constructor(
         if (other.currency != currency) {
             return false
         }
-        val pricePartsEquals = other.priceParts.contentDeepEquals(priceParts)
-        if (!pricePartsEquals) {
+        if (other.priceParts != priceParts) {
             return false
         }
         if (other.subscriptionPeriod != subscriptionPeriod) {
@@ -84,8 +82,7 @@ public class Invoice public constructor(
         if (other.maxTipAmount != maxTipAmount) {
             return false
         }
-        val suggestedTipAmountsEquals = other.suggestedTipAmounts.contentEquals(suggestedTipAmounts)
-        if (!suggestedTipAmountsEquals) {
+        if (other.suggestedTipAmounts != suggestedTipAmounts) {
             return false
         }
         if (other.recurringPaymentTermsOfServiceUrl != recurringPaymentTermsOfServiceUrl) {
@@ -121,10 +118,10 @@ public class Invoice public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + currency.hashCode()
-        hashCode = 31 * hashCode + priceParts.contentDeepHashCode()
+        hashCode = 31 * hashCode + priceParts.hashCode()
         hashCode = 31 * hashCode + subscriptionPeriod.hashCode()
         hashCode = 31 * hashCode + maxTipAmount.hashCode()
-        hashCode = 31 * hashCode + suggestedTipAmounts.contentHashCode()
+        hashCode = 31 * hashCode + suggestedTipAmounts.hashCode()
         hashCode = 31 * hashCode + recurringPaymentTermsOfServiceUrl.hashCode()
         hashCode = 31 * hashCode + termsOfServiceUrl.hashCode()
         hashCode = 31 * hashCode + isTest.hashCode()
@@ -146,9 +143,7 @@ public class Invoice public constructor(
             append(currency)
             append(", ")
             append("priceParts=")
-            priceParts
-                .contentDeepToString()
-                .also { append(it) }
+            append(priceParts)
             append(", ")
             append("subscriptionPeriod=")
             append(subscriptionPeriod)
@@ -157,9 +152,7 @@ public class Invoice public constructor(
             append(maxTipAmount)
             append(", ")
             append("suggestedTipAmounts=")
-            suggestedTipAmounts
-                .contentToString()
-                .also { append(it) }
+            append(suggestedTipAmounts)
             append(", ")
             append("recurringPaymentTermsOfServiceUrl=")
             append(recurringPaymentTermsOfServiceUrl)

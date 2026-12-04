@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The chat active usernames were changed.
@@ -29,8 +29,8 @@ import kotlin.String
  * @property newUsernames New list of active usernames.
  */
 public class ChatEventActiveUsernamesChanged public constructor(
-    public val oldUsernames: Array<String>,
-    public val newUsernames: Array<String>,
+    public val oldUsernames: List<String>,
+    public val newUsernames: List<String>,
 ) : ChatEventAction() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -43,17 +43,16 @@ public class ChatEventActiveUsernamesChanged public constructor(
             return false
         }
         other as ChatEventActiveUsernamesChanged
-        val oldUsernamesEquals = other.oldUsernames.contentDeepEquals(oldUsernames)
-        if (!oldUsernamesEquals) {
+        if (other.oldUsernames != oldUsernames) {
             return false
         }
-        return other.newUsernames.contentDeepEquals(newUsernames)
+        return other.newUsernames == newUsernames
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + oldUsernames.contentDeepHashCode()
-        hashCode = 31 * hashCode + newUsernames.contentDeepHashCode()
+        hashCode = 31 * hashCode + oldUsernames.hashCode()
+        hashCode = 31 * hashCode + newUsernames.hashCode()
         return hashCode
     }
 
@@ -62,14 +61,10 @@ public class ChatEventActiveUsernamesChanged public constructor(
             append("ChatEventActiveUsernamesChanged")
             append("(")
             append("oldUsernames=")
-            oldUsernames
-                .contentDeepToString()
-                .also { append(it) }
+            append(oldUsernames)
             append(", ")
             append("newUsernames=")
-            newUsernames
-                .contentDeepToString()
-                .also { append(it) }
+            append(newUsernames)
             append(")")
         }
     }

@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes one answer option of a poll.
@@ -42,7 +42,7 @@ public class PollOption public constructor(
     public val media: PollMedia?,
     public val voterCount: Int,
     public val votePercentage: Int,
-    public val recentVoterIds: Array<MessageSender>,
+    public val recentVoterIds: List<MessageSender>,
     public val isChosen: Boolean,
     public val isBeingChosen: Boolean,
     public val author: MessageSender?,
@@ -74,8 +74,7 @@ public class PollOption public constructor(
         if (other.votePercentage != votePercentage) {
             return false
         }
-        val recentVoterIdsEquals = other.recentVoterIds.contentDeepEquals(recentVoterIds)
-        if (!recentVoterIdsEquals) {
+        if (other.recentVoterIds != recentVoterIds) {
             return false
         }
         if (other.isChosen != isChosen) {
@@ -97,7 +96,7 @@ public class PollOption public constructor(
         hashCode = 31 * hashCode + media.hashCode()
         hashCode = 31 * hashCode + voterCount.hashCode()
         hashCode = 31 * hashCode + votePercentage.hashCode()
-        hashCode = 31 * hashCode + recentVoterIds.contentDeepHashCode()
+        hashCode = 31 * hashCode + recentVoterIds.hashCode()
         hashCode = 31 * hashCode + isChosen.hashCode()
         hashCode = 31 * hashCode + isBeingChosen.hashCode()
         hashCode = 31 * hashCode + author.hashCode()
@@ -125,9 +124,7 @@ public class PollOption public constructor(
             append(votePercentage)
             append(", ")
             append("recentVoterIds=")
-            recentVoterIds
-                .contentDeepToString()
-                .also { append(it) }
+            append(recentVoterIds)
             append(", ")
             append("isChosen=")
             append(isChosen)

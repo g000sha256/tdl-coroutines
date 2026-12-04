@@ -17,9 +17,9 @@
 package dev.g000sha256.tdl.function
 
 import kotlin.Long
-import kotlin.LongArray
+import kotlin.collections.List
 
 internal class InviteUsersToBot internal constructor(
     internal val botUserId: Long,
-    internal val userIds: LongArray,
+    internal val userIds: List<Long>,
 )

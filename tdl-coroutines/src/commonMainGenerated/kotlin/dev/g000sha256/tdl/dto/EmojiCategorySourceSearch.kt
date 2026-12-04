@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The category contains a list of similar emoji to search for in getStickers and searchStickers for stickers, or getInlineQueryResults with the bot getOption(&quot;animation&#95;search&#95;bot&#95;username&quot;) for animations.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property emojis List of emojis to search for.
  */
 public class EmojiCategorySourceSearch public constructor(
-    public val emojis: Array<String>,
+    public val emojis: List<String>,
 ) : EmojiCategorySource() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class EmojiCategorySourceSearch public constructor(
             return false
         }
         other as EmojiCategorySourceSearch
-        return other.emojis.contentDeepEquals(emojis)
+        return other.emojis == emojis
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + emojis.contentDeepHashCode()
+        hashCode = 31 * hashCode + emojis.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class EmojiCategorySourceSearch public constructor(
             append("EmojiCategorySourceSearch")
             append("(")
             append("emojis=")
-            emojis
-                .contentDeepToString()
-                .also { append(it) }
+            append(emojis)
             append(")")
         }
     }

@@ -17,12 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
-import kotlin.LongArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about an ongoing or scheduled auction.
@@ -45,9 +44,9 @@ public class AuctionStateActive public constructor(
     public val startDate: Int,
     public val endDate: Int,
     public val minBid: Long,
-    public val bidLevels: Array<AuctionBid>,
-    public val topBidderUserIds: LongArray,
-    public val rounds: Array<AuctionRound>,
+    public val bidLevels: List<AuctionBid>,
+    public val topBidderUserIds: List<Long>,
+    public val rounds: List<AuctionRound>,
     public val currentRoundEndDate: Int,
     public val currentRoundNumber: Int,
     public val totalRoundCount: Int,
@@ -76,16 +75,13 @@ public class AuctionStateActive public constructor(
         if (other.minBid != minBid) {
             return false
         }
-        val bidLevelsEquals = other.bidLevels.contentDeepEquals(bidLevels)
-        if (!bidLevelsEquals) {
+        if (other.bidLevels != bidLevels) {
             return false
         }
-        val topBidderUserIdsEquals = other.topBidderUserIds.contentEquals(topBidderUserIds)
-        if (!topBidderUserIdsEquals) {
+        if (other.topBidderUserIds != topBidderUserIds) {
             return false
         }
-        val roundsEquals = other.rounds.contentDeepEquals(rounds)
-        if (!roundsEquals) {
+        if (other.rounds != rounds) {
             return false
         }
         if (other.currentRoundEndDate != currentRoundEndDate) {
@@ -114,9 +110,9 @@ public class AuctionStateActive public constructor(
         hashCode = 31 * hashCode + startDate.hashCode()
         hashCode = 31 * hashCode + endDate.hashCode()
         hashCode = 31 * hashCode + minBid.hashCode()
-        hashCode = 31 * hashCode + bidLevels.contentDeepHashCode()
-        hashCode = 31 * hashCode + topBidderUserIds.contentHashCode()
-        hashCode = 31 * hashCode + rounds.contentDeepHashCode()
+        hashCode = 31 * hashCode + bidLevels.hashCode()
+        hashCode = 31 * hashCode + topBidderUserIds.hashCode()
+        hashCode = 31 * hashCode + rounds.hashCode()
         hashCode = 31 * hashCode + currentRoundEndDate.hashCode()
         hashCode = 31 * hashCode + currentRoundNumber.hashCode()
         hashCode = 31 * hashCode + totalRoundCount.hashCode()
@@ -141,19 +137,13 @@ public class AuctionStateActive public constructor(
             append(minBid)
             append(", ")
             append("bidLevels=")
-            bidLevels
-                .contentDeepToString()
-                .also { append(it) }
+            append(bidLevels)
             append(", ")
             append("topBidderUserIds=")
-            topBidderUserIds
-                .contentToString()
-                .also { append(it) }
+            append(topBidderUserIds)
             append(", ")
             append("rounds=")
-            rounds
-                .contentDeepToString()
-                .also { append(it) }
+            append(rounds)
             append(", ")
             append("currentRoundEndDate=")
             append(currentRoundEndDate)

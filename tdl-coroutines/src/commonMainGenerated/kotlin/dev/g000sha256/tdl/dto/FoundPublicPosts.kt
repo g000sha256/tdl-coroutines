@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of messages found by a public post search.
@@ -31,7 +31,7 @@ import kotlin.String
  * @property areLimitsExceeded True, if the query has failed because search limits are exceeded. In this case, searchLimits.dailyFreeQueryCount will be equal to 0.
  */
 public class FoundPublicPosts public constructor(
-    public val messages: Array<Message>,
+    public val messages: List<Message>,
     public val nextOffset: String,
     public val searchLimits: PublicPostSearchLimits?,
     public val areLimitsExceeded: Boolean,
@@ -47,8 +47,7 @@ public class FoundPublicPosts public constructor(
             return false
         }
         other as FoundPublicPosts
-        val messagesEquals = other.messages.contentDeepEquals(messages)
-        if (!messagesEquals) {
+        if (other.messages != messages) {
             return false
         }
         if (other.nextOffset != nextOffset) {
@@ -62,7 +61,7 @@ public class FoundPublicPosts public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + messages.contentDeepHashCode()
+        hashCode = 31 * hashCode + messages.hashCode()
         hashCode = 31 * hashCode + nextOffset.hashCode()
         hashCode = 31 * hashCode + searchLimits.hashCode()
         hashCode = 31 * hashCode + areLimitsExceeded.hashCode()
@@ -74,9 +73,7 @@ public class FoundPublicPosts public constructor(
             append("FoundPublicPosts")
             append("(")
             append("messages=")
-            messages
-                .contentDeepToString()
-                .also { append(it) }
+            append(messages)
             append(", ")
             append("nextOffset=")
             append(nextOffset)

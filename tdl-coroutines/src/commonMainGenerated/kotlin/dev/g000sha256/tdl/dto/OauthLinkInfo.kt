@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Information about the OAuth authorization.
@@ -63,7 +63,7 @@ public class OauthLinkInfo public constructor(
     public val ipAddress: String,
     public val location: String,
     public val matchCodeFirst: Boolean,
-    public val matchCodes: Array<String>,
+    public val matchCodes: List<String>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -127,7 +127,7 @@ public class OauthLinkInfo public constructor(
         if (other.matchCodeFirst != matchCodeFirst) {
             return false
         }
-        return other.matchCodes.contentDeepEquals(matchCodes)
+        return other.matchCodes == matchCodes
     }
 
     override fun hashCode(): Int {
@@ -149,7 +149,7 @@ public class OauthLinkInfo public constructor(
         hashCode = 31 * hashCode + ipAddress.hashCode()
         hashCode = 31 * hashCode + location.hashCode()
         hashCode = 31 * hashCode + matchCodeFirst.hashCode()
-        hashCode = 31 * hashCode + matchCodes.contentDeepHashCode()
+        hashCode = 31 * hashCode + matchCodes.hashCode()
         return hashCode
     }
 
@@ -209,9 +209,7 @@ public class OauthLinkInfo public constructor(
             append(matchCodeFirst)
             append(", ")
             append("matchCodes=")
-            matchCodes
-                .contentDeepToString()
-                .also { append(it) }
+            append(matchCodes)
             append(")")
         }
     }

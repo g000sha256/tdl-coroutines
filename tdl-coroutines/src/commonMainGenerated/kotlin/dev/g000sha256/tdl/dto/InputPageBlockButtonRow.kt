@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A list of buttons shown in a row.
@@ -29,7 +29,7 @@ import kotlin.String
  * @property align Horizontal alignment of the buttons; pass null if the buttons must be shown full-width.
  */
 public class InputPageBlockButtonRow public constructor(
-    public val buttons: Array<InlineButton>,
+    public val buttons: List<InlineButton>,
     public val align: PageBlockHorizontalAlignment?,
 ) : InputPageBlock() {
     override fun equals(other: Any?): Boolean {
@@ -43,8 +43,7 @@ public class InputPageBlockButtonRow public constructor(
             return false
         }
         other as InputPageBlockButtonRow
-        val buttonsEquals = other.buttons.contentDeepEquals(buttons)
-        if (!buttonsEquals) {
+        if (other.buttons != buttons) {
             return false
         }
         return other.align == align
@@ -52,7 +51,7 @@ public class InputPageBlockButtonRow public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + buttons.contentDeepHashCode()
+        hashCode = 31 * hashCode + buttons.hashCode()
         hashCode = 31 * hashCode + align.hashCode()
         return hashCode
     }
@@ -62,9 +61,7 @@ public class InputPageBlockButtonRow public constructor(
             append("InputPageBlockButtonRow")
             append("(")
             append("buttons=")
-            buttons
-                .contentDeepToString()
-                .also { append(it) }
+            append(buttons)
             append(", ")
             append("align=")
             append(align)

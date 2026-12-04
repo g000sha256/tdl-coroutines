@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Double
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Detailed statistics about a channel chat.
@@ -71,7 +71,7 @@ public class ChatStatisticsChannel public constructor(
     public val storyInteractionGraph: StatisticalGraph,
     public val storyReactionGraph: StatisticalGraph,
     public val instantViewInteractionGraph: StatisticalGraph,
-    public val recentInteractions: Array<ChatStatisticsInteractionInfo>,
+    public val recentInteractions: List<ChatStatisticsInteractionInfo>,
 ) : ChatStatistics() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -148,7 +148,7 @@ public class ChatStatisticsChannel public constructor(
         if (other.instantViewInteractionGraph != instantViewInteractionGraph) {
             return false
         }
-        return other.recentInteractions.contentDeepEquals(recentInteractions)
+        return other.recentInteractions == recentInteractions
     }
 
     override fun hashCode(): Int {
@@ -174,7 +174,7 @@ public class ChatStatisticsChannel public constructor(
         hashCode = 31 * hashCode + storyInteractionGraph.hashCode()
         hashCode = 31 * hashCode + storyReactionGraph.hashCode()
         hashCode = 31 * hashCode + instantViewInteractionGraph.hashCode()
-        hashCode = 31 * hashCode + recentInteractions.contentDeepHashCode()
+        hashCode = 31 * hashCode + recentInteractions.hashCode()
         return hashCode
     }
 
@@ -246,9 +246,7 @@ public class ChatStatisticsChannel public constructor(
             append(instantViewInteractionGraph)
             append(", ")
             append("recentInteractions=")
-            recentInteractions
-                .contentDeepToString()
-                .also { append(it) }
+            append(recentInteractions)
             append(")")
         }
     }

@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about a message thread.
@@ -38,7 +38,7 @@ public class MessageThreadInfo public constructor(
     public val messageThreadId: Long,
     public val replyInfo: MessageReplyInfo?,
     public val unreadMessageCount: Int,
-    public val messages: Array<Message>,
+    public val messages: List<Message>,
     public val draftMessage: DraftMessage?,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -64,8 +64,7 @@ public class MessageThreadInfo public constructor(
         if (other.unreadMessageCount != unreadMessageCount) {
             return false
         }
-        val messagesEquals = other.messages.contentDeepEquals(messages)
-        if (!messagesEquals) {
+        if (other.messages != messages) {
             return false
         }
         return other.draftMessage == draftMessage
@@ -77,7 +76,7 @@ public class MessageThreadInfo public constructor(
         hashCode = 31 * hashCode + messageThreadId.hashCode()
         hashCode = 31 * hashCode + replyInfo.hashCode()
         hashCode = 31 * hashCode + unreadMessageCount.hashCode()
-        hashCode = 31 * hashCode + messages.contentDeepHashCode()
+        hashCode = 31 * hashCode + messages.hashCode()
         hashCode = 31 * hashCode + draftMessage.hashCode()
         return hashCode
     }
@@ -99,9 +98,7 @@ public class MessageThreadInfo public constructor(
             append(unreadMessageCount)
             append(", ")
             append("messages=")
-            messages
-                .contentDeepToString()
-                .also { append(it) }
+            append(messages)
             append(", ")
             append("draftMessage=")
             append(draftMessage)

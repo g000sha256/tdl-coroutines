@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The list of auctions in which the current user participates has changed.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property states New states of the auctions.
  */
 public class UpdateActiveGiftAuctions public constructor(
-    public val states: Array<GiftAuctionState>,
+    public val states: List<GiftAuctionState>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class UpdateActiveGiftAuctions public constructor(
             return false
         }
         other as UpdateActiveGiftAuctions
-        return other.states.contentDeepEquals(states)
+        return other.states == states
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + states.contentDeepHashCode()
+        hashCode = 31 * hashCode + states.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class UpdateActiveGiftAuctions public constructor(
             append("UpdateActiveGiftAuctions")
             append("(")
             append("states=")
-            states
-                .contentDeepToString()
-                .also { append(it) }
+            append(states)
             append(")")
         }
     }

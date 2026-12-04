@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes chance of the crafted gift to have the backdrop or symbol of one of the original gifts.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property persistenceChancePerMille The 4 numbers that describe probability of the craft result to have the same attribute as one of the original gifts if 1, 2, 3, or 4 gifts with the attribute are used in the craft. Each number represents the number of crafted gifts with the original attribute per 1000 successful crafts.
  */
 public class AttributeCraftPersistenceProbability public constructor(
-    public val persistenceChancePerMille: IntArray,
+    public val persistenceChancePerMille: List<Int>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class AttributeCraftPersistenceProbability public constructor(
             return false
         }
         other as AttributeCraftPersistenceProbability
-        return other.persistenceChancePerMille.contentEquals(persistenceChancePerMille)
+        return other.persistenceChancePerMille == persistenceChancePerMille
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + persistenceChancePerMille.contentHashCode()
+        hashCode = 31 * hashCode + persistenceChancePerMille.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class AttributeCraftPersistenceProbability public constructor(
             append("AttributeCraftPersistenceProbability")
             append("(")
             append("persistenceChancePerMille=")
-            persistenceChancePerMille
-                .contentToString()
-                .also { append(it) }
+            append(persistenceChancePerMille)
             append(")")
         }
     }

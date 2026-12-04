@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The list of group call participants who can send and receive encrypted call data has changed; for group calls not bound to a chat only.
@@ -30,7 +31,7 @@ import kotlin.String
  */
 public class UpdateGroupCallParticipants public constructor(
     public val groupCallId: Int,
-    public val participantUserIds: LongArray,
+    public val participantUserIds: List<Long>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +47,13 @@ public class UpdateGroupCallParticipants public constructor(
         if (other.groupCallId != groupCallId) {
             return false
         }
-        return other.participantUserIds.contentEquals(participantUserIds)
+        return other.participantUserIds == participantUserIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + groupCallId.hashCode()
-        hashCode = 31 * hashCode + participantUserIds.contentHashCode()
+        hashCode = 31 * hashCode + participantUserIds.hashCode()
         return hashCode
     }
 
@@ -64,9 +65,7 @@ public class UpdateGroupCallParticipants public constructor(
             append(groupCallId)
             append(", ")
             append("participantUserIds=")
-            participantUserIds
-                .contentToString()
-                .also { append(it) }
+            append(participantUserIds)
             append(")")
         }
     }

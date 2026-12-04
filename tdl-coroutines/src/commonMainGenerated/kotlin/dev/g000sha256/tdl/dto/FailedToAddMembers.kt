@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of users who have failed to be added to a chat.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property failedToAddMembers Information about users who weren't added to the chat.
  */
 public class FailedToAddMembers public constructor(
-    public val failedToAddMembers: Array<FailedToAddMember>,
+    public val failedToAddMembers: List<FailedToAddMember>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class FailedToAddMembers public constructor(
             return false
         }
         other as FailedToAddMembers
-        return other.failedToAddMembers.contentDeepEquals(failedToAddMembers)
+        return other.failedToAddMembers == failedToAddMembers
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + failedToAddMembers.contentDeepHashCode()
+        hashCode = 31 * hashCode + failedToAddMembers.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class FailedToAddMembers public constructor(
             append("FailedToAddMembers")
             append("(")
             append("failedToAddMembers=")
-            failedToAddMembers
-                .contentDeepToString()
-                .also { append(it) }
+            append(failedToAddMembers)
             append(")")
         }
     }

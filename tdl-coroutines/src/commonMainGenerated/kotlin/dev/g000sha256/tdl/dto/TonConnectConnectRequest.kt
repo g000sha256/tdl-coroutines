@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about a request to connect the user's TON wallet to a dApp using TON Connect.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class TonConnectConnectRequest public constructor(
     public val manifestUrl: String,
-    public val items: Array<TonConnectConnectItem>,
+    public val items: List<TonConnectConnectItem>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class TonConnectConnectRequest public constructor(
         if (other.manifestUrl != manifestUrl) {
             return false
         }
-        return other.items.contentDeepEquals(items)
+        return other.items == items
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + manifestUrl.hashCode()
-        hashCode = 31 * hashCode + items.contentDeepHashCode()
+        hashCode = 31 * hashCode + items.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class TonConnectConnectRequest public constructor(
             append(manifestUrl)
             append(", ")
             append("items=")
-            items
-                .contentDeepToString()
-                .also { append(it) }
+            append(items)
             append(")")
         }
     }

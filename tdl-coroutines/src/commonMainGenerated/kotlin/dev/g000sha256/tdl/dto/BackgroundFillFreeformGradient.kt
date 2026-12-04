@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes a freeform gradient fill of a background.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property colors A list of 3 or 4 colors of the freeform gradient in the RGB format.
  */
 public class BackgroundFillFreeformGradient public constructor(
-    public val colors: IntArray,
+    public val colors: List<Int>,
 ) : BackgroundFill() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class BackgroundFillFreeformGradient public constructor(
             return false
         }
         other as BackgroundFillFreeformGradient
-        return other.colors.contentEquals(colors)
+        return other.colors == colors
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + colors.contentHashCode()
+        hashCode = 31 * hashCode + colors.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class BackgroundFillFreeformGradient public constructor(
             append("BackgroundFillFreeformGradient")
             append("(")
             append("colors=")
-            colors
-                .contentToString()
-                .also { append(it) }
+            append(colors)
             append(")")
         }
     }

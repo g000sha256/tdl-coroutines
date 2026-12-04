@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about a bot.
@@ -57,7 +57,7 @@ public class BotInfo public constructor(
     public val animation: Animation?,
     public val managerBotUserId: Long,
     public val menuButton: BotMenuButton?,
-    public val commands: Array<BotCommand>,
+    public val commands: List<BotCommand>,
     public val privacyPolicyUrl: String,
     public val defaultGroupAdministratorRights: ChatAdministratorRights?,
     public val defaultChannelAdministratorRights: ChatAdministratorRights?,
@@ -104,8 +104,7 @@ public class BotInfo public constructor(
         if (other.menuButton != menuButton) {
             return false
         }
-        val commandsEquals = other.commands.contentDeepEquals(commands)
-        if (!commandsEquals) {
+        if (other.commands != commands) {
             return false
         }
         if (other.privacyPolicyUrl != privacyPolicyUrl) {
@@ -164,7 +163,7 @@ public class BotInfo public constructor(
         hashCode = 31 * hashCode + animation.hashCode()
         hashCode = 31 * hashCode + managerBotUserId.hashCode()
         hashCode = 31 * hashCode + menuButton.hashCode()
-        hashCode = 31 * hashCode + commands.contentDeepHashCode()
+        hashCode = 31 * hashCode + commands.hashCode()
         hashCode = 31 * hashCode + privacyPolicyUrl.hashCode()
         hashCode = 31 * hashCode + defaultGroupAdministratorRights.hashCode()
         hashCode = 31 * hashCode + defaultChannelAdministratorRights.hashCode()
@@ -207,9 +206,7 @@ public class BotInfo public constructor(
             append(menuButton)
             append(", ")
             append("commands=")
-            commands
-                .contentDeepToString()
-                .also { append(it) }
+            append(commands)
             append(", ")
             append("privacyPolicyUrl=")
             append(privacyPolicyUrl)

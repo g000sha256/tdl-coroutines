@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of trending sticker sets.
@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class TrendingStickerSets public constructor(
     public val totalCount: Int,
-    public val sets: Array<StickerSetInfo>,
+    public val sets: List<StickerSetInfo>,
     public val isPremium: Boolean,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -48,8 +48,7 @@ public class TrendingStickerSets public constructor(
         if (other.totalCount != totalCount) {
             return false
         }
-        val setsEquals = other.sets.contentDeepEquals(sets)
-        if (!setsEquals) {
+        if (other.sets != sets) {
             return false
         }
         return other.isPremium == isPremium
@@ -58,7 +57,7 @@ public class TrendingStickerSets public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + totalCount.hashCode()
-        hashCode = 31 * hashCode + sets.contentDeepHashCode()
+        hashCode = 31 * hashCode + sets.hashCode()
         hashCode = 31 * hashCode + isPremium.hashCode()
         return hashCode
     }
@@ -71,9 +70,7 @@ public class TrendingStickerSets public constructor(
             append(totalCount)
             append(", ")
             append("sets=")
-            sets
-                .contentDeepToString()
-                .also { append(it) }
+            append(sets)
             append(", ")
             append("isPremium=")
             append(isPremium)

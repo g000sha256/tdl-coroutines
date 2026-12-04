@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of downloaded files found by a search.
@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class FoundFileDownloads public constructor(
     public val totalCounts: DownloadedFileCounts,
-    public val files: Array<FileDownload>,
+    public val files: List<FileDownload>,
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -48,8 +48,7 @@ public class FoundFileDownloads public constructor(
         if (other.totalCounts != totalCounts) {
             return false
         }
-        val filesEquals = other.files.contentDeepEquals(files)
-        if (!filesEquals) {
+        if (other.files != files) {
             return false
         }
         return other.nextOffset == nextOffset
@@ -58,7 +57,7 @@ public class FoundFileDownloads public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + totalCounts.hashCode()
-        hashCode = 31 * hashCode + files.contentDeepHashCode()
+        hashCode = 31 * hashCode + files.hashCode()
         hashCode = 31 * hashCode + nextOffset.hashCode()
         return hashCode
     }
@@ -71,9 +70,7 @@ public class FoundFileDownloads public constructor(
             append(totalCounts)
             append(", ")
             append("files=")
-            files
-                .contentDeepToString()
-                .also { append(it) }
+            append(files)
             append(", ")
             append("nextOffset=")
             append(nextOffset)

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about a Telegram Passport authorization form that was requested.
@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class PassportAuthorizationForm public constructor(
     public val id: Int,
-    public val requiredElements: Array<PassportRequiredElement>,
+    public val requiredElements: List<PassportRequiredElement>,
     public val privacyPolicyUrl: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -48,8 +48,7 @@ public class PassportAuthorizationForm public constructor(
         if (other.id != id) {
             return false
         }
-        val requiredElementsEquals = other.requiredElements.contentDeepEquals(requiredElements)
-        if (!requiredElementsEquals) {
+        if (other.requiredElements != requiredElements) {
             return false
         }
         return other.privacyPolicyUrl == privacyPolicyUrl
@@ -58,7 +57,7 @@ public class PassportAuthorizationForm public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + id.hashCode()
-        hashCode = 31 * hashCode + requiredElements.contentDeepHashCode()
+        hashCode = 31 * hashCode + requiredElements.hashCode()
         hashCode = 31 * hashCode + privacyPolicyUrl.hashCode()
         return hashCode
     }
@@ -71,9 +70,7 @@ public class PassportAuthorizationForm public constructor(
             append(id)
             append(", ")
             append("requiredElements=")
-            requiredElements
-                .contentDeepToString()
-                .also { append(it) }
+            append(requiredElements)
             append(", ")
             append("privacyPolicyUrl=")
             append(privacyPolicyUrl)

@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of chat members who joined a chat via an invite link.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class ChatInviteLinkMembers public constructor(
     public val totalCount: Int,
-    public val members: Array<ChatInviteLinkMember>,
+    public val members: List<ChatInviteLinkMember>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class ChatInviteLinkMembers public constructor(
         if (other.totalCount != totalCount) {
             return false
         }
-        return other.members.contentDeepEquals(members)
+        return other.members == members
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + totalCount.hashCode()
-        hashCode = 31 * hashCode + members.contentDeepHashCode()
+        hashCode = 31 * hashCode + members.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class ChatInviteLinkMembers public constructor(
             append(totalCount)
             append(", ")
             append("members=")
-            members
-                .contentDeepToString()
-                .also { append(it) }
+            append(members)
             append(")")
         }
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of options for gifting Telegram Premium to a user.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property options The list of options sorted by Telegram Premium subscription duration.
  */
 public class PremiumGiftPaymentOptions public constructor(
-    public val options: Array<PremiumGiftPaymentOption>,
+    public val options: List<PremiumGiftPaymentOption>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class PremiumGiftPaymentOptions public constructor(
             return false
         }
         other as PremiumGiftPaymentOptions
-        return other.options.contentDeepEquals(options)
+        return other.options == options
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + options.contentDeepHashCode()
+        hashCode = 31 * hashCode + options.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class PremiumGiftPaymentOptions public constructor(
             append("PremiumGiftPaymentOptions")
             append("(")
             append("options=")
-            options
-                .contentDeepToString()
-                .also { append(it) }
+            append(options)
             append(")")
         }
     }

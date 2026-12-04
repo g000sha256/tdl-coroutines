@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A rich message defined by blocks.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property blocks Content of the message.
  */
 public class RichMessageSourceBlocks public constructor(
-    public val blocks: Array<InputPageBlock>,
+    public val blocks: List<InputPageBlock>,
 ) : RichMessageSource() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class RichMessageSourceBlocks public constructor(
             return false
         }
         other as RichMessageSourceBlocks
-        return other.blocks.contentDeepEquals(blocks)
+        return other.blocks == blocks
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + blocks.contentDeepHashCode()
+        hashCode = 31 * hashCode + blocks.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class RichMessageSourceBlocks public constructor(
             append("RichMessageSourceBlocks")
             append("(")
             append("blocks=")
-            blocks
-                .contentDeepToString()
-                .also { append(it) }
+            append(blocks)
             append(")")
         }
     }

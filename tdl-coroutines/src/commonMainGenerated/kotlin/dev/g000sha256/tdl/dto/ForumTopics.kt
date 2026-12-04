@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes a list of forum topics.
@@ -34,7 +34,7 @@ import kotlin.String
  */
 public class ForumTopics public constructor(
     public val totalCount: Int,
-    public val topics: Array<ForumTopic>,
+    public val topics: List<ForumTopic>,
     public val nextOffsetDate: Int,
     public val nextOffsetMessageId: Long,
     public val nextOffsetForumTopicId: Int,
@@ -53,8 +53,7 @@ public class ForumTopics public constructor(
         if (other.totalCount != totalCount) {
             return false
         }
-        val topicsEquals = other.topics.contentDeepEquals(topics)
-        if (!topicsEquals) {
+        if (other.topics != topics) {
             return false
         }
         if (other.nextOffsetDate != nextOffsetDate) {
@@ -69,7 +68,7 @@ public class ForumTopics public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + totalCount.hashCode()
-        hashCode = 31 * hashCode + topics.contentDeepHashCode()
+        hashCode = 31 * hashCode + topics.hashCode()
         hashCode = 31 * hashCode + nextOffsetDate.hashCode()
         hashCode = 31 * hashCode + nextOffsetMessageId.hashCode()
         hashCode = 31 * hashCode + nextOffsetForumTopicId.hashCode()
@@ -84,9 +83,7 @@ public class ForumTopics public constructor(
             append(totalCount)
             append(", ")
             append("topics=")
-            topics
-                .contentDeepToString()
-                .also { append(it) }
+            append(topics)
             append(", ")
             append("nextOffsetDate=")
             append(nextOffsetDate)

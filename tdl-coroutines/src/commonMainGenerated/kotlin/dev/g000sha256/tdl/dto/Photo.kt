@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes a photo.
@@ -32,7 +32,7 @@ import kotlin.String
 public class Photo public constructor(
     public val hasStickers: Boolean,
     public val minithumbnail: Minithumbnail?,
-    public val sizes: Array<PhotoSize>,
+    public val sizes: List<PhotoSize>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -51,14 +51,14 @@ public class Photo public constructor(
         if (other.minithumbnail != minithumbnail) {
             return false
         }
-        return other.sizes.contentDeepEquals(sizes)
+        return other.sizes == sizes
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + hasStickers.hashCode()
         hashCode = 31 * hashCode + minithumbnail.hashCode()
-        hashCode = 31 * hashCode + sizes.contentDeepHashCode()
+        hashCode = 31 * hashCode + sizes.hashCode()
         return hashCode
     }
 
@@ -73,9 +73,7 @@ public class Photo public constructor(
             append(minithumbnail)
             append(", ")
             append("sizes=")
-            sizes
-                .contentDeepToString()
-                .also { append(it) }
+            append(sizes)
             append(")")
         }
     }

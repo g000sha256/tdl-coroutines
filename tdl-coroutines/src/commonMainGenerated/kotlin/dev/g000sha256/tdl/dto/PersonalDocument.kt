@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A personal document containing some information about a user.
@@ -29,8 +29,8 @@ import kotlin.String
  * @property translation List of files containing a certified English translation of the document.
  */
 public class PersonalDocument public constructor(
-    public val files: Array<DatedFile>,
-    public val translation: Array<DatedFile>,
+    public val files: List<DatedFile>,
+    public val translation: List<DatedFile>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -43,17 +43,16 @@ public class PersonalDocument public constructor(
             return false
         }
         other as PersonalDocument
-        val filesEquals = other.files.contentDeepEquals(files)
-        if (!filesEquals) {
+        if (other.files != files) {
             return false
         }
-        return other.translation.contentDeepEquals(translation)
+        return other.translation == translation
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + files.contentDeepHashCode()
-        hashCode = 31 * hashCode + translation.contentDeepHashCode()
+        hashCode = 31 * hashCode + files.hashCode()
+        hashCode = 31 * hashCode + translation.hashCode()
         return hashCode
     }
 
@@ -62,14 +61,10 @@ public class PersonalDocument public constructor(
             append("PersonalDocument")
             append("(")
             append("files=")
-            files
-                .contentDeepToString()
-                .also { append(it) }
+            append(files)
             append(", ")
             append("translation=")
-            translation
-                .contentDeepToString()
-                .also { append(it) }
+            append(translation)
             append(")")
         }
     }

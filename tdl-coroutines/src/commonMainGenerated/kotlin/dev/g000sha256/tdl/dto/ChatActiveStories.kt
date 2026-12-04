@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes active stories posted by a chat.
@@ -39,7 +39,7 @@ public class ChatActiveStories public constructor(
     public val order: Long,
     public val canBeArchived: Boolean,
     public val maxReadStoryId: Int,
-    public val stories: Array<StoryInfo>,
+    public val stories: List<StoryInfo>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -67,7 +67,7 @@ public class ChatActiveStories public constructor(
         if (other.maxReadStoryId != maxReadStoryId) {
             return false
         }
-        return other.stories.contentDeepEquals(stories)
+        return other.stories == stories
     }
 
     override fun hashCode(): Int {
@@ -77,7 +77,7 @@ public class ChatActiveStories public constructor(
         hashCode = 31 * hashCode + order.hashCode()
         hashCode = 31 * hashCode + canBeArchived.hashCode()
         hashCode = 31 * hashCode + maxReadStoryId.hashCode()
-        hashCode = 31 * hashCode + stories.contentDeepHashCode()
+        hashCode = 31 * hashCode + stories.hashCode()
         return hashCode
     }
 
@@ -101,9 +101,7 @@ public class ChatActiveStories public constructor(
             append(maxReadStoryId)
             append(", ")
             append("stories=")
-            stories
-                .contentDeepToString()
-                .also { append(it) }
+            append(stories)
             append(")")
         }
     }

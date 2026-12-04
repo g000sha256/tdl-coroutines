@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about a group call participant's video channel.
@@ -30,7 +30,7 @@ import kotlin.String
  * @property isPaused True, if the video is paused. This flag needs to be ignored if new video frames are received.
  */
 public class GroupCallParticipantVideoInfo public constructor(
-    public val sourceGroups: Array<GroupCallVideoSourceGroup>,
+    public val sourceGroups: List<GroupCallVideoSourceGroup>,
     public val endpointId: String,
     public val isPaused: Boolean,
 ) {
@@ -45,8 +45,7 @@ public class GroupCallParticipantVideoInfo public constructor(
             return false
         }
         other as GroupCallParticipantVideoInfo
-        val sourceGroupsEquals = other.sourceGroups.contentDeepEquals(sourceGroups)
-        if (!sourceGroupsEquals) {
+        if (other.sourceGroups != sourceGroups) {
             return false
         }
         if (other.endpointId != endpointId) {
@@ -57,7 +56,7 @@ public class GroupCallParticipantVideoInfo public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + sourceGroups.contentDeepHashCode()
+        hashCode = 31 * hashCode + sourceGroups.hashCode()
         hashCode = 31 * hashCode + endpointId.hashCode()
         hashCode = 31 * hashCode + isPaused.hashCode()
         return hashCode
@@ -68,9 +67,7 @@ public class GroupCallParticipantVideoInfo public constructor(
             append("GroupCallParticipantVideoInfo")
             append("(")
             append("sourceGroups=")
-            sourceGroups
-                .contentDeepToString()
-                .also { append(it) }
+            append(sourceGroups)
             append(", ")
             append("endpointId=")
             append(endpointId)

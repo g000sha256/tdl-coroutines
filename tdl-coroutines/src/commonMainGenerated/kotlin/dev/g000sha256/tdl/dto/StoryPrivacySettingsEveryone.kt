@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The story can be viewed by everyone.
@@ -28,7 +29,7 @@ import kotlin.String
  * @property exceptUserIds Identifiers of the users who can't see the story; always unknown and empty for non-owned stories.
  */
 public class StoryPrivacySettingsEveryone public constructor(
-    public val exceptUserIds: LongArray,
+    public val exceptUserIds: List<Long>,
 ) : StoryPrivacySettings() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +42,12 @@ public class StoryPrivacySettingsEveryone public constructor(
             return false
         }
         other as StoryPrivacySettingsEveryone
-        return other.exceptUserIds.contentEquals(exceptUserIds)
+        return other.exceptUserIds == exceptUserIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + exceptUserIds.contentHashCode()
+        hashCode = 31 * hashCode + exceptUserIds.hashCode()
         return hashCode
     }
 
@@ -55,9 +56,7 @@ public class StoryPrivacySettingsEveryone public constructor(
             append("StoryPrivacySettingsEveryone")
             append("(")
             append("exceptUserIds=")
-            exceptUserIds
-                .contentToString()
-                .also { append(it) }
+            append(exceptUserIds)
             append(")")
         }
     }

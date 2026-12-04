@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of probable languages of speech.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property languageCodes IETF language tags of the languages in descending order of their probability; for example, &quot;en-US&quot;.
  */
 public class SpeechRecognitionLanguages public constructor(
-    public val languageCodes: Array<String>,
+    public val languageCodes: List<String>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class SpeechRecognitionLanguages public constructor(
             return false
         }
         other as SpeechRecognitionLanguages
-        return other.languageCodes.contentDeepEquals(languageCodes)
+        return other.languageCodes == languageCodes
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + languageCodes.contentDeepHashCode()
+        hashCode = 31 * hashCode + languageCodes.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class SpeechRecognitionLanguages public constructor(
             append("SpeechRecognitionLanguages")
             append("(")
             append("languageCodes=")
-            languageCodes
-                .contentDeepToString()
-                .also { append(it) }
+            append(languageCodes)
             append(")")
         }
     }

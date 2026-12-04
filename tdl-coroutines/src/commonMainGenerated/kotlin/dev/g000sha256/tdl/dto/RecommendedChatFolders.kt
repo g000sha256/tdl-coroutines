@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of recommended chat folders.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property chatFolders List of recommended chat folders.
  */
 public class RecommendedChatFolders public constructor(
-    public val chatFolders: Array<RecommendedChatFolder>,
+    public val chatFolders: List<RecommendedChatFolder>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class RecommendedChatFolders public constructor(
             return false
         }
         other as RecommendedChatFolders
-        return other.chatFolders.contentDeepEquals(chatFolders)
+        return other.chatFolders == chatFolders
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + chatFolders.contentDeepHashCode()
+        hashCode = 31 * hashCode + chatFolders.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class RecommendedChatFolders public constructor(
             append("RecommendedChatFolders")
             append("(")
             append("chatFolders=")
-            chatFolders
-                .contentDeepToString()
-                .also { append(it) }
+            append(chatFolders)
             append(")")
         }
     }

@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes a message with rich formatting.
@@ -30,7 +30,7 @@ import kotlin.String
  * @property isFull True, if the object contains the full message. Otherwise, getFullRichMessage must be used to get the full message.
  */
 public class RichMessage public constructor(
-    public val blocks: Array<PageBlock>,
+    public val blocks: List<PageBlock>,
     public val isRtl: Boolean,
     public val isFull: Boolean,
 ) {
@@ -45,8 +45,7 @@ public class RichMessage public constructor(
             return false
         }
         other as RichMessage
-        val blocksEquals = other.blocks.contentDeepEquals(blocks)
-        if (!blocksEquals) {
+        if (other.blocks != blocks) {
             return false
         }
         if (other.isRtl != isRtl) {
@@ -57,7 +56,7 @@ public class RichMessage public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + blocks.contentDeepHashCode()
+        hashCode = 31 * hashCode + blocks.hashCode()
         hashCode = 31 * hashCode + isRtl.hashCode()
         hashCode = 31 * hashCode + isFull.hashCode()
         return hashCode
@@ -68,9 +67,7 @@ public class RichMessage public constructor(
             append("RichMessage")
             append("(")
             append("blocks=")
-            blocks
-                .contentDeepToString()
-                .also { append(it) }
+            append(blocks)
             append(", ")
             append("isRtl=")
             append(isRtl)

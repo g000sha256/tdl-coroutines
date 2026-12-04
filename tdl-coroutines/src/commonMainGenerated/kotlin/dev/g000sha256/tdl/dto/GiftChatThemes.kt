@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of chat themes based on upgraded gifts.
@@ -29,7 +29,7 @@ import kotlin.String
  * @property nextOffset The offset for the next request. If empty, then there are no more results.
  */
 public class GiftChatThemes public constructor(
-    public val themes: Array<GiftChatTheme>,
+    public val themes: List<GiftChatTheme>,
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -43,8 +43,7 @@ public class GiftChatThemes public constructor(
             return false
         }
         other as GiftChatThemes
-        val themesEquals = other.themes.contentDeepEquals(themes)
-        if (!themesEquals) {
+        if (other.themes != themes) {
             return false
         }
         return other.nextOffset == nextOffset
@@ -52,7 +51,7 @@ public class GiftChatThemes public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + themes.contentDeepHashCode()
+        hashCode = 31 * hashCode + themes.hashCode()
         hashCode = 31 * hashCode + nextOffset.hashCode()
         return hashCode
     }
@@ -62,9 +61,7 @@ public class GiftChatThemes public constructor(
             append("GiftChatThemes")
             append("(")
             append("themes=")
-            themes
-                .contentDeepToString()
-                .also { append(it) }
+            append(themes)
             append(", ")
             append("nextOffset=")
             append(nextOffset)

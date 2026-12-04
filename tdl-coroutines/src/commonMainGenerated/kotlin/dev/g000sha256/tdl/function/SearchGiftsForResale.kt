@@ -18,11 +18,11 @@ package dev.g000sha256.tdl.function
 
 import dev.g000sha256.tdl.dto.GiftForResaleOrder
 import dev.g000sha256.tdl.dto.UpgradedGiftAttributeId
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 internal class SearchGiftsForResale internal constructor(
     internal val giftId: Long,
@@ -31,7 +31,7 @@ internal class SearchGiftsForResale internal constructor(
     internal val forStars: Boolean,
     internal val forGrams: Boolean,
     internal val forFragment: Boolean,
-    internal val attributes: Array<UpgradedGiftAttributeId>,
+    internal val attributes: List<UpgradedGiftAttributeId>,
     internal val offset: String,
     internal val limit: Int,
 )

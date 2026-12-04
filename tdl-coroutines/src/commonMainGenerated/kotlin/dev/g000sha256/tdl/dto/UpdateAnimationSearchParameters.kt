@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The parameters of animation search through the getOption(&quot;animation&#95;search&#95;bot&#95;username&quot;) bot have changed.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class UpdateAnimationSearchParameters public constructor(
     public val provider: String,
-    public val emojis: Array<String>,
+    public val emojis: List<String>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class UpdateAnimationSearchParameters public constructor(
         if (other.provider != provider) {
             return false
         }
-        return other.emojis.contentDeepEquals(emojis)
+        return other.emojis == emojis
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + provider.hashCode()
-        hashCode = 31 * hashCode + emojis.contentDeepHashCode()
+        hashCode = 31 * hashCode + emojis.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class UpdateAnimationSearchParameters public constructor(
             append(provider)
             append(", ")
             append("emojis=")
-            emojis
-                .contentDeepToString()
-                .also { append(it) }
+            append(emojis)
             append(")")
         }
     }

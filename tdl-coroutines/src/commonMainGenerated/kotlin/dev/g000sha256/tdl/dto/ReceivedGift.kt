@@ -19,9 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a gift received by a user or a chat.
@@ -65,7 +65,7 @@ public class ReceivedGift public constructor(
     public val wasRefunded: Boolean,
     public val date: Int,
     public val gift: SentGift,
-    public val collectionIds: IntArray,
+    public val collectionIds: List<Int>,
     public val sellStarCount: Long,
     public val prepaidUpgradeStarCount: Long,
     public val isUpgradeSeparate: Boolean,
@@ -127,8 +127,7 @@ public class ReceivedGift public constructor(
         if (other.gift != gift) {
             return false
         }
-        val collectionIdsEquals = other.collectionIds.contentEquals(collectionIds)
-        if (!collectionIdsEquals) {
+        if (other.collectionIds != collectionIds) {
             return false
         }
         if (other.sellStarCount != sellStarCount) {
@@ -176,7 +175,7 @@ public class ReceivedGift public constructor(
         hashCode = 31 * hashCode + wasRefunded.hashCode()
         hashCode = 31 * hashCode + date.hashCode()
         hashCode = 31 * hashCode + gift.hashCode()
-        hashCode = 31 * hashCode + collectionIds.contentHashCode()
+        hashCode = 31 * hashCode + collectionIds.hashCode()
         hashCode = 31 * hashCode + sellStarCount.hashCode()
         hashCode = 31 * hashCode + prepaidUpgradeStarCount.hashCode()
         hashCode = 31 * hashCode + isUpgradeSeparate.hashCode()
@@ -234,9 +233,7 @@ public class ReceivedGift public constructor(
             append(gift)
             append(", ")
             append("collectionIds=")
-            collectionIds
-                .contentToString()
-                .also { append(it) }
+            append(collectionIds)
             append(", ")
             append("sellStarCount=")
             append(sellStarCount)

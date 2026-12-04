@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The link is a link to a gift collection.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property icons Icons for some gifts from the collection; may be empty.
  */
 public class LinkPreviewTypeGiftCollection public constructor(
-    public val icons: Array<Sticker>,
+    public val icons: List<Sticker>,
 ) : LinkPreviewType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class LinkPreviewTypeGiftCollection public constructor(
             return false
         }
         other as LinkPreviewTypeGiftCollection
-        return other.icons.contentDeepEquals(icons)
+        return other.icons == icons
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + icons.contentDeepHashCode()
+        hashCode = 31 * hashCode + icons.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class LinkPreviewTypeGiftCollection public constructor(
             append("LinkPreviewTypeGiftCollection")
             append("(")
             append("icons=")
-            icons
-                .contentDeepToString()
-                .also { append(it) }
+            append(icons)
             append(")")
         }
     }

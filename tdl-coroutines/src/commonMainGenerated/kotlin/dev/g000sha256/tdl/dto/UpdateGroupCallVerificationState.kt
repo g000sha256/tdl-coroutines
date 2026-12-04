@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The verification state of an encrypted group call has changed; for group calls not bound to a chat only.
@@ -32,7 +32,7 @@ import kotlin.String
 public class UpdateGroupCallVerificationState public constructor(
     public val groupCallId: Int,
     public val generation: Int,
-    public val emojis: Array<String>,
+    public val emojis: List<String>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -51,14 +51,14 @@ public class UpdateGroupCallVerificationState public constructor(
         if (other.generation != generation) {
             return false
         }
-        return other.emojis.contentDeepEquals(emojis)
+        return other.emojis == emojis
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + groupCallId.hashCode()
         hashCode = 31 * hashCode + generation.hashCode()
-        hashCode = 31 * hashCode + emojis.contentDeepHashCode()
+        hashCode = 31 * hashCode + emojis.hashCode()
         return hashCode
     }
 
@@ -73,9 +73,7 @@ public class UpdateGroupCallVerificationState public constructor(
             append(generation)
             append(", ")
             append("emojis=")
-            emojis
-                .contentDeepToString()
-                .also { append(it) }
+            append(emojis)
             append(")")
         }
     }

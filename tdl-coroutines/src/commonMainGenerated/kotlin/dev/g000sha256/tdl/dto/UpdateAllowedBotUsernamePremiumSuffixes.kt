@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Lists of suffixes allowed in secondary bot usernames, which can be added in addition to the main username if the bot's owner has a Telegram Premium subscription.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property suffixes The list of allowed suffixes.
  */
 public class UpdateAllowedBotUsernamePremiumSuffixes public constructor(
-    public val suffixes: Array<String>,
+    public val suffixes: List<String>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class UpdateAllowedBotUsernamePremiumSuffixes public constructor(
             return false
         }
         other as UpdateAllowedBotUsernamePremiumSuffixes
-        return other.suffixes.contentDeepEquals(suffixes)
+        return other.suffixes == suffixes
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + suffixes.contentDeepHashCode()
+        hashCode = 31 * hashCode + suffixes.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class UpdateAllowedBotUsernamePremiumSuffixes public constructor(
             append("UpdateAllowedBotUsernamePremiumSuffixes")
             append("(")
             append("suffixes=")
-            suffixes
-                .contentDeepToString()
-                .also { append(it) }
+            append(suffixes)
             append(")")
         }
     }

@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes usernames assigned to a user, a supergroup, or a channel.
@@ -32,10 +32,10 @@ import kotlin.String
  * @property secondaryUsername Secondary non-collectible username. Currently, must be non-empty only for bot accounts. Can't be used in toggleBotUsernameIsActive; use addBotSecondaryUsername or deleteBotSecondaryUsername to edit it. If the username is disabled, then a Telegram Premium subscription is required to re-enable it.
  */
 public class Usernames public constructor(
-    public val activeUsernames: Array<String>,
-    public val disabledUsernames: Array<String>,
+    public val activeUsernames: List<String>,
+    public val disabledUsernames: List<String>,
     public val editableUsername: String,
-    public val collectibleUsernames: Array<String>,
+    public val collectibleUsernames: List<String>,
     public val secondaryUsername: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -49,19 +49,16 @@ public class Usernames public constructor(
             return false
         }
         other as Usernames
-        val activeUsernamesEquals = other.activeUsernames.contentDeepEquals(activeUsernames)
-        if (!activeUsernamesEquals) {
+        if (other.activeUsernames != activeUsernames) {
             return false
         }
-        val disabledUsernamesEquals = other.disabledUsernames.contentDeepEquals(disabledUsernames)
-        if (!disabledUsernamesEquals) {
+        if (other.disabledUsernames != disabledUsernames) {
             return false
         }
         if (other.editableUsername != editableUsername) {
             return false
         }
-        val collectibleUsernamesEquals = other.collectibleUsernames.contentDeepEquals(collectibleUsernames)
-        if (!collectibleUsernamesEquals) {
+        if (other.collectibleUsernames != collectibleUsernames) {
             return false
         }
         return other.secondaryUsername == secondaryUsername
@@ -69,10 +66,10 @@ public class Usernames public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + activeUsernames.contentDeepHashCode()
-        hashCode = 31 * hashCode + disabledUsernames.contentDeepHashCode()
+        hashCode = 31 * hashCode + activeUsernames.hashCode()
+        hashCode = 31 * hashCode + disabledUsernames.hashCode()
         hashCode = 31 * hashCode + editableUsername.hashCode()
-        hashCode = 31 * hashCode + collectibleUsernames.contentDeepHashCode()
+        hashCode = 31 * hashCode + collectibleUsernames.hashCode()
         hashCode = 31 * hashCode + secondaryUsername.hashCode()
         return hashCode
     }
@@ -82,22 +79,16 @@ public class Usernames public constructor(
             append("Usernames")
             append("(")
             append("activeUsernames=")
-            activeUsernames
-                .contentDeepToString()
-                .also { append(it) }
+            append(activeUsernames)
             append(", ")
             append("disabledUsernames=")
-            disabledUsernames
-                .contentDeepToString()
-                .also { append(it) }
+            append(disabledUsernames)
             append(", ")
             append("editableUsername=")
             append(editableUsername)
             append(", ")
             append("collectibleUsernames=")
-            collectibleUsernames
-                .contentDeepToString()
-                .also { append(it) }
+            append(collectibleUsernames)
             append(", ")
             append("secondaryUsername=")
             append(secondaryUsername)

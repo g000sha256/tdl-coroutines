@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents the results of the inline query. Use sendInlineQueryResultMessage to send the result of the query.
@@ -34,7 +34,7 @@ import kotlin.String
 public class InlineQueryResults public constructor(
     public val inlineQueryId: Long,
     public val button: InlineQueryResultsButton?,
-    public val results: Array<InlineQueryResult>,
+    public val results: List<InlineQueryResult>,
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -54,8 +54,7 @@ public class InlineQueryResults public constructor(
         if (other.button != button) {
             return false
         }
-        val resultsEquals = other.results.contentDeepEquals(results)
-        if (!resultsEquals) {
+        if (other.results != results) {
             return false
         }
         return other.nextOffset == nextOffset
@@ -65,7 +64,7 @@ public class InlineQueryResults public constructor(
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + inlineQueryId.hashCode()
         hashCode = 31 * hashCode + button.hashCode()
-        hashCode = 31 * hashCode + results.contentDeepHashCode()
+        hashCode = 31 * hashCode + results.hashCode()
         hashCode = 31 * hashCode + nextOffset.hashCode()
         return hashCode
     }
@@ -81,9 +80,7 @@ public class InlineQueryResults public constructor(
             append(button)
             append(", ")
             append("results=")
-            results
-                .contentDeepToString()
-                .also { append(it) }
+            append(results)
             append(", ")
             append("nextOffset=")
             append(nextOffset)

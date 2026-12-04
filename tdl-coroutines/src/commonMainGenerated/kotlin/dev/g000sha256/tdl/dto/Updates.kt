@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of updates.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property updates List of updates.
  */
 public class Updates public constructor(
-    public val updates: Array<Update>,
+    public val updates: List<Update>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class Updates public constructor(
             return false
         }
         other as Updates
-        return other.updates.contentDeepEquals(updates)
+        return other.updates == updates
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + updates.contentDeepHashCode()
+        hashCode = 31 * hashCode + updates.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class Updates public constructor(
             append("Updates")
             append("(")
             append("updates=")
-            updates
-                .contentDeepToString()
-                .also { append(it) }
+            append(updates)
             append(")")
         }
     }

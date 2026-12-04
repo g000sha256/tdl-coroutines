@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A slideshow.
@@ -29,7 +29,7 @@ import kotlin.String
  * @property caption Block caption; may be null if none.
  */
 public class PageBlockSlideshow public constructor(
-    public val blocks: Array<PageBlock>,
+    public val blocks: List<PageBlock>,
     public val caption: PageBlockCaption?,
 ) : PageBlock() {
     override fun equals(other: Any?): Boolean {
@@ -43,8 +43,7 @@ public class PageBlockSlideshow public constructor(
             return false
         }
         other as PageBlockSlideshow
-        val blocksEquals = other.blocks.contentDeepEquals(blocks)
-        if (!blocksEquals) {
+        if (other.blocks != blocks) {
             return false
         }
         return other.caption == caption
@@ -52,7 +51,7 @@ public class PageBlockSlideshow public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + blocks.contentDeepHashCode()
+        hashCode = 31 * hashCode + blocks.hashCode()
         hashCode = 31 * hashCode + caption.hashCode()
         return hashCode
     }
@@ -62,9 +61,7 @@ public class PageBlockSlideshow public constructor(
             append("PageBlockSlideshow")
             append("(")
             append("blocks=")
-            blocks
-                .contentDeepToString()
-                .also { append(it) }
+            append(blocks)
             append(", ")
             append("caption=")
             append(caption)

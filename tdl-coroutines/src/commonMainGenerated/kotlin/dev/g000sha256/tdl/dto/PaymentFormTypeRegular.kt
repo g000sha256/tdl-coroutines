@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The payment form is for a regular payment.
@@ -39,9 +39,9 @@ public class PaymentFormTypeRegular public constructor(
     public val invoice: Invoice,
     public val paymentProviderUserId: Long,
     public val paymentProvider: PaymentProvider,
-    public val additionalPaymentOptions: Array<PaymentOption>,
+    public val additionalPaymentOptions: List<PaymentOption>,
     public val savedOrderInfo: OrderInfo?,
-    public val savedCredentials: Array<SavedCredentials>,
+    public val savedCredentials: List<SavedCredentials>,
     public val canSaveCredentials: Boolean,
     public val needPassword: Boolean,
 ) : PaymentFormType() {
@@ -65,15 +65,13 @@ public class PaymentFormTypeRegular public constructor(
         if (other.paymentProvider != paymentProvider) {
             return false
         }
-        val additionalPaymentOptionsEquals = other.additionalPaymentOptions.contentDeepEquals(additionalPaymentOptions)
-        if (!additionalPaymentOptionsEquals) {
+        if (other.additionalPaymentOptions != additionalPaymentOptions) {
             return false
         }
         if (other.savedOrderInfo != savedOrderInfo) {
             return false
         }
-        val savedCredentialsEquals = other.savedCredentials.contentDeepEquals(savedCredentials)
-        if (!savedCredentialsEquals) {
+        if (other.savedCredentials != savedCredentials) {
             return false
         }
         if (other.canSaveCredentials != canSaveCredentials) {
@@ -87,9 +85,9 @@ public class PaymentFormTypeRegular public constructor(
         hashCode = 31 * hashCode + invoice.hashCode()
         hashCode = 31 * hashCode + paymentProviderUserId.hashCode()
         hashCode = 31 * hashCode + paymentProvider.hashCode()
-        hashCode = 31 * hashCode + additionalPaymentOptions.contentDeepHashCode()
+        hashCode = 31 * hashCode + additionalPaymentOptions.hashCode()
         hashCode = 31 * hashCode + savedOrderInfo.hashCode()
-        hashCode = 31 * hashCode + savedCredentials.contentDeepHashCode()
+        hashCode = 31 * hashCode + savedCredentials.hashCode()
         hashCode = 31 * hashCode + canSaveCredentials.hashCode()
         hashCode = 31 * hashCode + needPassword.hashCode()
         return hashCode
@@ -109,17 +107,13 @@ public class PaymentFormTypeRegular public constructor(
             append(paymentProvider)
             append(", ")
             append("additionalPaymentOptions=")
-            additionalPaymentOptions
-                .contentDeepToString()
-                .also { append(it) }
+            append(additionalPaymentOptions)
             append(", ")
             append("savedOrderInfo=")
             append(savedOrderInfo)
             append(", ")
             append("savedCredentials=")
-            savedCredentials
-                .contentDeepToString()
-                .also { append(it) }
+            append(savedCredentials)
             append(", ")
             append("canSaveCredentials=")
             append(canSaveCredentials)

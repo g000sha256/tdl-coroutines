@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains models for on-device speech recognition.
@@ -30,7 +30,7 @@ import kotlin.String
  * @property voiceActivityDetectionModel The file with the model for voice activity detection; may be null if none.
  */
 public class SpeechRecognitionModels public constructor(
-    public val models: Array<SpeechRecognitionModel>,
+    public val models: List<SpeechRecognitionModel>,
     public val languageDetectionModel: Document?,
     public val voiceActivityDetectionModel: Document?,
 ) {
@@ -45,8 +45,7 @@ public class SpeechRecognitionModels public constructor(
             return false
         }
         other as SpeechRecognitionModels
-        val modelsEquals = other.models.contentDeepEquals(models)
-        if (!modelsEquals) {
+        if (other.models != models) {
             return false
         }
         if (other.languageDetectionModel != languageDetectionModel) {
@@ -57,7 +56,7 @@ public class SpeechRecognitionModels public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + models.contentDeepHashCode()
+        hashCode = 31 * hashCode + models.hashCode()
         hashCode = 31 * hashCode + languageDetectionModel.hashCode()
         hashCode = 31 * hashCode + voiceActivityDetectionModel.hashCode()
         return hashCode
@@ -68,9 +67,7 @@ public class SpeechRecognitionModels public constructor(
             append("SpeechRecognitionModels")
             append("(")
             append("models=")
-            models
-                .contentDeepToString()
-                .also { append(it) }
+            append(models)
             append(", ")
             append("languageDetectionModel=")
             append(languageDetectionModel)

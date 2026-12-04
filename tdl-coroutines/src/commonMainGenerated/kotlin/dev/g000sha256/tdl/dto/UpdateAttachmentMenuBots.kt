@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The list of bots added to the attachment or side menu has changed.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property bots The new list of bots. The bots must not be shown on the scheduled messages screen.
  */
 public class UpdateAttachmentMenuBots public constructor(
-    public val bots: Array<AttachmentMenuBot>,
+    public val bots: List<AttachmentMenuBot>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class UpdateAttachmentMenuBots public constructor(
             return false
         }
         other as UpdateAttachmentMenuBots
-        return other.bots.contentDeepEquals(bots)
+        return other.bots == bots
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + bots.contentDeepHashCode()
+        hashCode = 31 * hashCode + bots.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class UpdateAttachmentMenuBots public constructor(
             append("UpdateAttachmentMenuBots")
             append("(")
             append("bots=")
-            bots
-                .contentDeepToString()
-                .also { append(it) }
+            append(bots)
             append(")")
         }
     }

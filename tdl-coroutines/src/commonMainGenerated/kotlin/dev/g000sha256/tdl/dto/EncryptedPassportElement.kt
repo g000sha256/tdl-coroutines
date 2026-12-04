@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.ByteArray
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about an encrypted Telegram Passport element; for bots only.
@@ -42,8 +42,8 @@ public class EncryptedPassportElement public constructor(
     public val frontSide: DatedFile?,
     public val reverseSide: DatedFile?,
     public val selfie: DatedFile?,
-    public val translation: Array<DatedFile>,
-    public val files: Array<DatedFile>,
+    public val translation: List<DatedFile>,
+    public val files: List<DatedFile>,
     public val value: String,
     public val hash: String,
 ) {
@@ -74,12 +74,10 @@ public class EncryptedPassportElement public constructor(
         if (other.selfie != selfie) {
             return false
         }
-        val translationEquals = other.translation.contentDeepEquals(translation)
-        if (!translationEquals) {
+        if (other.translation != translation) {
             return false
         }
-        val filesEquals = other.files.contentDeepEquals(files)
-        if (!filesEquals) {
+        if (other.files != files) {
             return false
         }
         if (other.value != value) {
@@ -95,8 +93,8 @@ public class EncryptedPassportElement public constructor(
         hashCode = 31 * hashCode + frontSide.hashCode()
         hashCode = 31 * hashCode + reverseSide.hashCode()
         hashCode = 31 * hashCode + selfie.hashCode()
-        hashCode = 31 * hashCode + translation.contentDeepHashCode()
-        hashCode = 31 * hashCode + files.contentDeepHashCode()
+        hashCode = 31 * hashCode + translation.hashCode()
+        hashCode = 31 * hashCode + files.hashCode()
         hashCode = 31 * hashCode + value.hashCode()
         hashCode = 31 * hashCode + hash.hashCode()
         return hashCode
@@ -124,14 +122,10 @@ public class EncryptedPassportElement public constructor(
             append(selfie)
             append(", ")
             append("translation=")
-            translation
-                .contentDeepToString()
-                .also { append(it) }
+            append(translation)
             append(", ")
             append("files=")
-            files
-                .contentDeepToString()
-                .also { append(it) }
+            append(files)
             append(", ")
             append("value=")
             append(value)

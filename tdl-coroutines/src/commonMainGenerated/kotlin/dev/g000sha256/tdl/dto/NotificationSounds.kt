@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of notification sounds.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property notificationSounds A list of notification sounds.
  */
 public class NotificationSounds public constructor(
-    public val notificationSounds: Array<NotificationSound>,
+    public val notificationSounds: List<NotificationSound>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class NotificationSounds public constructor(
             return false
         }
         other as NotificationSounds
-        return other.notificationSounds.contentDeepEquals(notificationSounds)
+        return other.notificationSounds == notificationSounds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + notificationSounds.contentDeepHashCode()
+        hashCode = 31 * hashCode + notificationSounds.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class NotificationSounds public constructor(
             append("NotificationSounds")
             append("(")
             append("notificationSounds=")
-            notificationSounds
-                .contentDeepToString()
-                .also { append(it) }
+            append(notificationSounds)
             append(")")
         }
     }

@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes an option for creating a Telegram Star giveaway. Use telegramPaymentPurposeStarGiveaway for out-of-store payments.
@@ -41,7 +41,7 @@ public class StarGiveawayPaymentOption public constructor(
     public val starCount: Long,
     public val storeProductId: String,
     public val yearlyBoostCount: Int,
-    public val winnerOptions: Array<StarGiveawayWinnerOption>,
+    public val winnerOptions: List<StarGiveawayWinnerOption>,
     public val isDefault: Boolean,
     public val isAdditional: Boolean,
 ) {
@@ -71,8 +71,7 @@ public class StarGiveawayPaymentOption public constructor(
         if (other.yearlyBoostCount != yearlyBoostCount) {
             return false
         }
-        val winnerOptionsEquals = other.winnerOptions.contentDeepEquals(winnerOptions)
-        if (!winnerOptionsEquals) {
+        if (other.winnerOptions != winnerOptions) {
             return false
         }
         if (other.isDefault != isDefault) {
@@ -88,7 +87,7 @@ public class StarGiveawayPaymentOption public constructor(
         hashCode = 31 * hashCode + starCount.hashCode()
         hashCode = 31 * hashCode + storeProductId.hashCode()
         hashCode = 31 * hashCode + yearlyBoostCount.hashCode()
-        hashCode = 31 * hashCode + winnerOptions.contentDeepHashCode()
+        hashCode = 31 * hashCode + winnerOptions.hashCode()
         hashCode = 31 * hashCode + isDefault.hashCode()
         hashCode = 31 * hashCode + isAdditional.hashCode()
         return hashCode
@@ -114,9 +113,7 @@ public class StarGiveawayPaymentOption public constructor(
             append(yearlyBoostCount)
             append(", ")
             append("winnerOptions=")
-            winnerOptions
-                .contentDeepToString()
-                .also { append(it) }
+            append(winnerOptions)
             append(", ")
             append("isDefault=")
             append(isDefault)

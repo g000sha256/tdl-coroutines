@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes paid media to be sent.
@@ -36,7 +36,7 @@ public class InputPaidMedia public constructor(
     public val type: InputPaidMediaType,
     public val media: InputFile,
     public val thumbnail: InputThumbnail?,
-    public val addedStickerFileIds: IntArray,
+    public val addedStickerFileIds: List<Int>,
     public val width: Int,
     public val height: Int,
 ) {
@@ -60,8 +60,7 @@ public class InputPaidMedia public constructor(
         if (other.thumbnail != thumbnail) {
             return false
         }
-        val addedStickerFileIdsEquals = other.addedStickerFileIds.contentEquals(addedStickerFileIds)
-        if (!addedStickerFileIdsEquals) {
+        if (other.addedStickerFileIds != addedStickerFileIds) {
             return false
         }
         if (other.width != width) {
@@ -75,7 +74,7 @@ public class InputPaidMedia public constructor(
         hashCode = 31 * hashCode + type.hashCode()
         hashCode = 31 * hashCode + media.hashCode()
         hashCode = 31 * hashCode + thumbnail.hashCode()
-        hashCode = 31 * hashCode + addedStickerFileIds.contentHashCode()
+        hashCode = 31 * hashCode + addedStickerFileIds.hashCode()
         hashCode = 31 * hashCode + width.hashCode()
         hashCode = 31 * hashCode + height.hashCode()
         return hashCode
@@ -95,9 +94,7 @@ public class InputPaidMedia public constructor(
             append(thumbnail)
             append(", ")
             append("addedStickerFileIds=")
-            addedStickerFileIds
-                .contentToString()
-                .also { append(it) }
+            append(addedStickerFileIds)
             append(", ")
             append("width=")
             append(width)

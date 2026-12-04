@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of features available on the first chat boost levels.
@@ -37,7 +37,7 @@ import kotlin.String
  * @property minSponsoredMessageDisableBoostLevel The minimum boost level required to disable sponsored messages in the chat; for channel chats only.
  */
 public class ChatBoostFeatures public constructor(
-    public val features: Array<ChatBoostLevelFeatures>,
+    public val features: List<ChatBoostLevelFeatures>,
     public val minProfileBackgroundCustomEmojiBoostLevel: Int,
     public val minBackgroundCustomEmojiBoostLevel: Int,
     public val minEmojiStatusBoostLevel: Int,
@@ -59,8 +59,7 @@ public class ChatBoostFeatures public constructor(
             return false
         }
         other as ChatBoostFeatures
-        val featuresEquals = other.features.contentDeepEquals(features)
-        if (!featuresEquals) {
+        if (other.features != features) {
             return false
         }
         if (other.minProfileBackgroundCustomEmojiBoostLevel != minProfileBackgroundCustomEmojiBoostLevel) {
@@ -92,7 +91,7 @@ public class ChatBoostFeatures public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + features.contentDeepHashCode()
+        hashCode = 31 * hashCode + features.hashCode()
         hashCode = 31 * hashCode + minProfileBackgroundCustomEmojiBoostLevel.hashCode()
         hashCode = 31 * hashCode + minBackgroundCustomEmojiBoostLevel.hashCode()
         hashCode = 31 * hashCode + minEmojiStatusBoostLevel.hashCode()
@@ -110,9 +109,7 @@ public class ChatBoostFeatures public constructor(
             append("ChatBoostFeatures")
             append("(")
             append("features=")
-            features
-                .contentDeepToString()
-                .also { append(it) }
+            append(features)
             append(", ")
             append("minProfileBackgroundCustomEmojiBoostLevel=")
             append(minProfileBackgroundCustomEmojiBoostLevel)

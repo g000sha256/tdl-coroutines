@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a custom keyboard layout to quickly reply to bots.
@@ -34,7 +34,7 @@ import kotlin.String
  * @property inputFieldPlaceholder If non-empty, the placeholder to be shown in the input field when the keyboard is active; 0-64 characters.
  */
 public class ReplyMarkupShowKeyboard public constructor(
-    public val rows: Array<Array<KeyboardButton>>,
+    public val rows: List<List<KeyboardButton>>,
     public val isPersistent: Boolean,
     public val resizeKeyboard: Boolean,
     public val oneTime: Boolean,
@@ -53,8 +53,7 @@ public class ReplyMarkupShowKeyboard public constructor(
             return false
         }
         other as ReplyMarkupShowKeyboard
-        val rowsEquals = other.rows.contentDeepEquals(rows)
-        if (!rowsEquals) {
+        if (other.rows != rows) {
             return false
         }
         if (other.isPersistent != isPersistent) {
@@ -77,7 +76,7 @@ public class ReplyMarkupShowKeyboard public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + rows.contentDeepHashCode()
+        hashCode = 31 * hashCode + rows.hashCode()
         hashCode = 31 * hashCode + isPersistent.hashCode()
         hashCode = 31 * hashCode + resizeKeyboard.hashCode()
         hashCode = 31 * hashCode + oneTime.hashCode()
@@ -92,9 +91,7 @@ public class ReplyMarkupShowKeyboard public constructor(
             append("ReplyMarkupShowKeyboard")
             append("(")
             append("rows=")
-            rows
-                .contentDeepToString()
-                .also { append(it) }
+            append(rows)
             append(", ")
             append("isPersistent=")
             append(isPersistent)

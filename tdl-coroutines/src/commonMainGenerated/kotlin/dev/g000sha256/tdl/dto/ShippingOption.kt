@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * One shipping option.
@@ -32,7 +32,7 @@ import kotlin.String
 public class ShippingOption public constructor(
     public val id: String,
     public val title: String,
-    public val priceParts: Array<LabeledPricePart>,
+    public val priceParts: List<LabeledPricePart>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -51,14 +51,14 @@ public class ShippingOption public constructor(
         if (other.title != title) {
             return false
         }
-        return other.priceParts.contentDeepEquals(priceParts)
+        return other.priceParts == priceParts
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + id.hashCode()
         hashCode = 31 * hashCode + title.hashCode()
-        hashCode = 31 * hashCode + priceParts.contentDeepHashCode()
+        hashCode = 31 * hashCode + priceParts.hashCode()
         return hashCode
     }
 
@@ -73,9 +73,7 @@ public class ShippingOption public constructor(
             append(title)
             append(", ")
             append("priceParts=")
-            priceParts
-                .contentDeepToString()
-                .also { append(it) }
+            append(priceParts)
             append(")")
         }
     }

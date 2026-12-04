@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Only specific reactions are available in the chat.
@@ -29,7 +29,7 @@ import kotlin.String
  * @property maxReactionCount The maximum allowed number of reactions per message; 1-11.
  */
 public class ChatAvailableReactionsSome public constructor(
-    public val reactions: Array<ReactionType>,
+    public val reactions: List<ReactionType>,
     public val maxReactionCount: Int,
 ) : ChatAvailableReactions() {
     override fun equals(other: Any?): Boolean {
@@ -43,8 +43,7 @@ public class ChatAvailableReactionsSome public constructor(
             return false
         }
         other as ChatAvailableReactionsSome
-        val reactionsEquals = other.reactions.contentDeepEquals(reactions)
-        if (!reactionsEquals) {
+        if (other.reactions != reactions) {
             return false
         }
         return other.maxReactionCount == maxReactionCount
@@ -52,7 +51,7 @@ public class ChatAvailableReactionsSome public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + reactions.contentDeepHashCode()
+        hashCode = 31 * hashCode + reactions.hashCode()
         hashCode = 31 * hashCode + maxReactionCount.hashCode()
         return hashCode
     }
@@ -62,9 +61,7 @@ public class ChatAvailableReactionsSome public constructor(
             append("ChatAvailableReactionsSome")
             append("(")
             append("reactions=")
-            reactions
-                .contentDeepToString()
-                .also { append(it) }
+            append(reactions)
             append(", ")
             append("maxReactionCount=")
             append(maxReactionCount)

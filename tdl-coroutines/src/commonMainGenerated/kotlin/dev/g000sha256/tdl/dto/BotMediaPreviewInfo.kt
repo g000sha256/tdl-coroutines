@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of media previews of a bot for the given language and the list of languages for which the bot has dedicated previews.
@@ -29,8 +29,8 @@ import kotlin.String
  * @property languageCodes List of language codes for which the bot has dedicated previews.
  */
 public class BotMediaPreviewInfo public constructor(
-    public val previews: Array<BotMediaPreview>,
-    public val languageCodes: Array<String>,
+    public val previews: List<BotMediaPreview>,
+    public val languageCodes: List<String>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -43,17 +43,16 @@ public class BotMediaPreviewInfo public constructor(
             return false
         }
         other as BotMediaPreviewInfo
-        val previewsEquals = other.previews.contentDeepEquals(previews)
-        if (!previewsEquals) {
+        if (other.previews != previews) {
             return false
         }
-        return other.languageCodes.contentDeepEquals(languageCodes)
+        return other.languageCodes == languageCodes
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + previews.contentDeepHashCode()
-        hashCode = 31 * hashCode + languageCodes.contentDeepHashCode()
+        hashCode = 31 * hashCode + previews.hashCode()
+        hashCode = 31 * hashCode + languageCodes.hashCode()
         return hashCode
     }
 
@@ -62,14 +61,10 @@ public class BotMediaPreviewInfo public constructor(
             append("BotMediaPreviewInfo")
             append("(")
             append("previews=")
-            previews
-                .contentDeepToString()
-                .also { append(it) }
+            append(previews)
             append(", ")
             append("languageCodes=")
-            languageCodes
-                .contentDeepToString()
-                .also { append(it) }
+            append(languageCodes)
             append(")")
         }
     }

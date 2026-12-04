@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The levels of live story group call messages have changed.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property levels New description of the levels in decreasing order of groupCallMessageLevel.minStarCount.
  */
 public class UpdateGroupCallMessageLevels public constructor(
-    public val levels: Array<GroupCallMessageLevel>,
+    public val levels: List<GroupCallMessageLevel>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class UpdateGroupCallMessageLevels public constructor(
             return false
         }
         other as UpdateGroupCallMessageLevels
-        return other.levels.contentDeepEquals(levels)
+        return other.levels == levels
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + levels.contentDeepHashCode()
+        hashCode = 31 * hashCode + levels.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class UpdateGroupCallMessageLevels public constructor(
             append("UpdateGroupCallMessageLevels")
             append("(")
             append("levels=")
-            levels
-                .contentDeepToString()
-                .also { append(it) }
+            append(levels)
             append(")")
         }
     }

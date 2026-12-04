@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,10 +18,10 @@ package dev.g000sha256.tdl.function
 
 import kotlin.Boolean
 import kotlin.Long
-import kotlin.LongArray
+import kotlin.collections.List
 
 internal class DeleteMessages internal constructor(
     internal val chatId: Long,
-    internal val messageIds: LongArray,
+    internal val messageIds: List<Long>,
     internal val revoke: Boolean,
 )

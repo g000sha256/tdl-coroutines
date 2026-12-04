@@ -19,10 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.Long
-import kotlin.LongArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes state of the stake dice.
@@ -37,9 +36,9 @@ import kotlin.String
 public class StakeDiceState public constructor(
     public val stateHash: String,
     public val stakeGramAmount: Long,
-    public val suggestedStakeGramAmounts: LongArray,
+    public val suggestedStakeGramAmounts: List<Long>,
     public val currentStreak: Int,
-    public val prizePerMille: IntArray,
+    public val prizePerMille: List<Int>,
     public val streakPrizePerMille: Int,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -59,15 +58,13 @@ public class StakeDiceState public constructor(
         if (other.stakeGramAmount != stakeGramAmount) {
             return false
         }
-        val suggestedStakeGramAmountsEquals = other.suggestedStakeGramAmounts.contentEquals(suggestedStakeGramAmounts)
-        if (!suggestedStakeGramAmountsEquals) {
+        if (other.suggestedStakeGramAmounts != suggestedStakeGramAmounts) {
             return false
         }
         if (other.currentStreak != currentStreak) {
             return false
         }
-        val prizePerMilleEquals = other.prizePerMille.contentEquals(prizePerMille)
-        if (!prizePerMilleEquals) {
+        if (other.prizePerMille != prizePerMille) {
             return false
         }
         return other.streakPrizePerMille == streakPrizePerMille
@@ -77,9 +74,9 @@ public class StakeDiceState public constructor(
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + stateHash.hashCode()
         hashCode = 31 * hashCode + stakeGramAmount.hashCode()
-        hashCode = 31 * hashCode + suggestedStakeGramAmounts.contentHashCode()
+        hashCode = 31 * hashCode + suggestedStakeGramAmounts.hashCode()
         hashCode = 31 * hashCode + currentStreak.hashCode()
-        hashCode = 31 * hashCode + prizePerMille.contentHashCode()
+        hashCode = 31 * hashCode + prizePerMille.hashCode()
         hashCode = 31 * hashCode + streakPrizePerMille.hashCode()
         return hashCode
     }
@@ -95,17 +92,13 @@ public class StakeDiceState public constructor(
             append(stakeGramAmount)
             append(", ")
             append("suggestedStakeGramAmounts=")
-            suggestedStakeGramAmounts
-                .contentToString()
-                .also { append(it) }
+            append(suggestedStakeGramAmounts)
             append(", ")
             append("currentStreak=")
             append(currentStreak)
             append(", ")
             append("prizePerMille=")
-            prizePerMille
-                .contentToString()
-                .also { append(it) }
+            append(prizePerMille)
             append(", ")
             append("streakPrizePerMille=")
             append(streakPrizePerMille)

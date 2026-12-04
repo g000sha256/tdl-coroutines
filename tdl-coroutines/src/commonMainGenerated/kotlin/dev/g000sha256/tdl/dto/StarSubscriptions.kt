@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of Telegram Star subscriptions.
@@ -33,7 +33,7 @@ import kotlin.String
  */
 public class StarSubscriptions public constructor(
     public val starAmount: StarAmount,
-    public val subscriptions: Array<StarSubscription>,
+    public val subscriptions: List<StarSubscription>,
     public val requiredStarCount: Long,
     public val nextOffset: String,
 ) {
@@ -51,8 +51,7 @@ public class StarSubscriptions public constructor(
         if (other.starAmount != starAmount) {
             return false
         }
-        val subscriptionsEquals = other.subscriptions.contentDeepEquals(subscriptions)
-        if (!subscriptionsEquals) {
+        if (other.subscriptions != subscriptions) {
             return false
         }
         if (other.requiredStarCount != requiredStarCount) {
@@ -64,7 +63,7 @@ public class StarSubscriptions public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + starAmount.hashCode()
-        hashCode = 31 * hashCode + subscriptions.contentDeepHashCode()
+        hashCode = 31 * hashCode + subscriptions.hashCode()
         hashCode = 31 * hashCode + requiredStarCount.hashCode()
         hashCode = 31 * hashCode + nextOffset.hashCode()
         return hashCode
@@ -78,9 +77,7 @@ public class StarSubscriptions public constructor(
             append(starAmount)
             append(", ")
             append("subscriptions=")
-            subscriptions
-                .contentDeepToString()
-                .also { append(it) }
+            append(subscriptions)
             append(", ")
             append("requiredStarCount=")
             append(requiredStarCount)

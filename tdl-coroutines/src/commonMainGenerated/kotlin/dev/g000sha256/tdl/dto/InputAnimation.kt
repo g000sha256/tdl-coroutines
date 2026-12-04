@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * An animation to be sent.
@@ -35,7 +35,7 @@ import kotlin.String
 public class InputAnimation public constructor(
     public val animation: InputFile,
     public val thumbnail: InputThumbnail?,
-    public val addedStickerFileIds: IntArray,
+    public val addedStickerFileIds: List<Int>,
     public val duration: Int,
     public val width: Int,
     public val height: Int,
@@ -57,8 +57,7 @@ public class InputAnimation public constructor(
         if (other.thumbnail != thumbnail) {
             return false
         }
-        val addedStickerFileIdsEquals = other.addedStickerFileIds.contentEquals(addedStickerFileIds)
-        if (!addedStickerFileIdsEquals) {
+        if (other.addedStickerFileIds != addedStickerFileIds) {
             return false
         }
         if (other.duration != duration) {
@@ -74,7 +73,7 @@ public class InputAnimation public constructor(
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + animation.hashCode()
         hashCode = 31 * hashCode + thumbnail.hashCode()
-        hashCode = 31 * hashCode + addedStickerFileIds.contentHashCode()
+        hashCode = 31 * hashCode + addedStickerFileIds.hashCode()
         hashCode = 31 * hashCode + duration.hashCode()
         hashCode = 31 * hashCode + width.hashCode()
         hashCode = 31 * hashCode + height.hashCode()
@@ -92,9 +91,7 @@ public class InputAnimation public constructor(
             append(thumbnail)
             append(", ")
             append("addedStickerFileIds=")
-            addedStickerFileIds
-                .contentToString()
-                .also { append(it) }
+            append(addedStickerFileIds)
             append(", ")
             append("duration=")
             append(duration)

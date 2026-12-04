@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains the storage usage statistics for a specific chat.
@@ -35,7 +35,7 @@ public class StorageStatisticsByChat public constructor(
     public val chatId: Long,
     public val size: Long,
     public val count: Int,
-    public val byFileType: Array<StorageStatisticsByFileType>,
+    public val byFileType: List<StorageStatisticsByFileType>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -57,7 +57,7 @@ public class StorageStatisticsByChat public constructor(
         if (other.count != count) {
             return false
         }
-        return other.byFileType.contentDeepEquals(byFileType)
+        return other.byFileType == byFileType
     }
 
     override fun hashCode(): Int {
@@ -65,7 +65,7 @@ public class StorageStatisticsByChat public constructor(
         hashCode = 31 * hashCode + chatId.hashCode()
         hashCode = 31 * hashCode + size.hashCode()
         hashCode = 31 * hashCode + count.hashCode()
-        hashCode = 31 * hashCode + byFileType.contentDeepHashCode()
+        hashCode = 31 * hashCode + byFileType.hashCode()
         return hashCode
     }
 
@@ -83,9 +83,7 @@ public class StorageStatisticsByChat public constructor(
             append(count)
             append(", ")
             append("byFileType=")
-            byFileType
-                .contentDeepToString()
-                .also { append(it) }
+            append(byFileType)
             append(")")
         }
     }

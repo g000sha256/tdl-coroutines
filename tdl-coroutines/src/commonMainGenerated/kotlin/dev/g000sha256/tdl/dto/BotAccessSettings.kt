@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes users who have access to a bot.
@@ -30,7 +31,7 @@ import kotlin.String
  */
 public class BotAccessSettings public constructor(
     public val isRestricted: Boolean,
-    public val addedUserIds: LongArray,
+    public val addedUserIds: List<Long>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +47,13 @@ public class BotAccessSettings public constructor(
         if (other.isRestricted != isRestricted) {
             return false
         }
-        return other.addedUserIds.contentEquals(addedUserIds)
+        return other.addedUserIds == addedUserIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + isRestricted.hashCode()
-        hashCode = 31 * hashCode + addedUserIds.contentHashCode()
+        hashCode = 31 * hashCode + addedUserIds.hashCode()
         return hashCode
     }
 
@@ -64,9 +65,7 @@ public class BotAccessSettings public constructor(
             append(isRestricted)
             append(", ")
             append("addedUserIds=")
-            addedUserIds
-                .contentToString()
-                .also { append(it) }
+            append(addedUserIds)
             append(")")
         }
     }

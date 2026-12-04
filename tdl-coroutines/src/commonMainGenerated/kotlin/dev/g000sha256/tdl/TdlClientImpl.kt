@@ -1791,15 +1791,13 @@ import dev.g000sha256.tdl.function.ViewTrendingStickerSets
 import dev.g000sha256.tdl.function.ViewVideoMessageAdvertisement
 import dev.g000sha256.tdl.function.WithdrawGrams
 import dev.g000sha256.tdl.function.WriteGeneratedFilePart
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.ByteArray
 import kotlin.Double
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.Long
-import kotlin.LongArray
 import kotlin.String
+import kotlin.collections.List
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.filterIsInstance
 
@@ -2483,7 +2481,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun addChatFolderByInviteLink(inviteLink: String, chatIds: LongArray): TdlResult<Ok> {
+    override suspend fun addChatFolderByInviteLink(inviteLink: String, chatIds: List<Long>): TdlResult<Ok> {
         val function = AddChatFolderByInviteLink(
             inviteLink = inviteLink,
             chatIds = chatIds,
@@ -2504,7 +2502,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun addChatMembers(chatId: Long, userIds: LongArray): TdlResult<FailedToAddMembers> {
+    override suspend fun addChatMembers(chatId: Long, userIds: List<Long>): TdlResult<FailedToAddMembers> {
         val function = AddChatMembers(
             chatId = chatId,
             userIds = userIds,
@@ -2531,7 +2529,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun addChecklistTasks(
         chatId: Long,
         messageId: Long,
-        tasks: Array<InputChecklistTask>,
+        tasks: List<InputChecklistTask>,
     ): TdlResult<Ok> {
         val function = AddChecklistTasks(
             chatId = chatId,
@@ -2599,7 +2597,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun addGiftCollectionGifts(
         ownerId: MessageSender,
         collectionId: Int,
-        receivedGiftIds: Array<String>,
+        receivedGiftIds: List<String>,
     ): TdlResult<GiftCollection> {
         val function = AddGiftCollectionGifts(
             ownerId = ownerId,
@@ -2768,7 +2766,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun addQuickReplyShortcutMessageAlbum(
         shortcutName: String,
         replyToMessageId: Long,
-        inputMessageContents: Array<InputMessageContent>,
+        inputMessageContents: List<InputMessageContent>,
     ): TdlResult<QuickReplyMessages> {
         val function = AddQuickReplyShortcutMessageAlbum(
             shortcutName = shortcutName,
@@ -2823,7 +2821,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun addStoryAlbumStories(
         chatId: Long,
         storyAlbumId: Int,
-        storyIds: IntArray,
+        storyIds: List<Int>,
     ): TdlResult<StoryAlbum> {
         val function = AddStoryAlbumStories(
             chatId = chatId,
@@ -2913,7 +2911,7 @@ internal class TdlClientImpl internal constructor(
         inlineQueryId: Long,
         isPersonal: Boolean,
         button: InlineQueryResultsButton?,
-        results: Array<InputInlineQueryResult>,
+        results: List<InputInlineQueryResult>,
         cacheTime: Int,
         nextOffset: String,
     ): TdlResult<Ok> {
@@ -2938,7 +2936,7 @@ internal class TdlClientImpl internal constructor(
 
     override suspend fun answerShippingQuery(
         shippingQueryId: Long,
-        shippingOptions: Array<ShippingOption>,
+        shippingOptions: List<ShippingOption>,
         errorMessage: String,
     ): TdlResult<Ok> {
         val function = AnswerShippingQuery(
@@ -3031,7 +3029,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun banGroupCallParticipants(groupCallId: Int, userIds: LongArray): TdlResult<Ok> {
+    override suspend fun banGroupCallParticipants(groupCallId: Int, userIds: List<Long>): TdlResult<Ok> {
         val function = BanGroupCallParticipants(
             groupCallId = groupCallId,
             userIds = userIds,
@@ -3054,7 +3052,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun boostChat(chatId: Long, slotIds: IntArray): TdlResult<ChatBoostSlots> {
+    override suspend fun boostChat(chatId: Long, slotIds: List<Int>): TdlResult<ChatBoostSlots> {
         val function = BoostChat(
             chatId = chatId,
             slotIds = slotIds,
@@ -3148,7 +3146,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun changeImportedContacts(contacts: Array<ImportedContact>): TdlResult<ImportedContacts> {
+    override suspend fun changeImportedContacts(contacts: List<ImportedContact>): TdlResult<ImportedContacts> {
         val function = ChangeImportedContacts(
             contacts = contacts,
         )
@@ -3588,7 +3586,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun craftGift(receivedGiftIds: Array<String>): TdlResult<CraftGiftResult> {
+    override suspend fun craftGift(receivedGiftIds: List<String>): TdlResult<CraftGiftResult> {
         val function = CraftGift(
             receivedGiftIds = receivedGiftIds,
         )
@@ -3648,7 +3646,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun createChatFolderInviteLink(
         chatFolderId: Int,
         name: String,
-        chatIds: LongArray,
+        chatIds: List<Long>,
     ): TdlResult<ChatFolderInviteLink> {
         val function = CreateChatFolderInviteLink(
             chatFolderId = chatFolderId,
@@ -3719,7 +3717,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun createGiftCollection(
         ownerId: MessageSender,
         name: String,
-        receivedGiftIds: Array<String>,
+        receivedGiftIds: List<String>,
     ): TdlResult<GiftCollection> {
         val function = CreateGiftCollection(
             ownerId = ownerId,
@@ -3745,7 +3743,7 @@ internal class TdlClientImpl internal constructor(
     }
 
     override suspend fun createNewBasicGroupChat(
-        userIds: LongArray,
+        userIds: List<Long>,
         title: String,
         messageAutoDeleteTime: Int,
     ): TdlResult<CreatedBasicGroupChat> {
@@ -3770,7 +3768,7 @@ internal class TdlClientImpl internal constructor(
         name: String,
         stickerType: StickerType,
         needsRepainting: Boolean,
-        stickers: Array<NewSticker>,
+        stickers: List<NewSticker>,
         source: String,
     ): TdlResult<StickerSet> {
         val function = CreateNewStickerSet(
@@ -3866,7 +3864,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun createStoryAlbum(
         storyPosterChatId: Long,
         name: String,
-        storyIds: IntArray,
+        storyIds: List<Int>,
     ): TdlResult<StoryAlbum> {
         val function = CreateStoryAlbum(
             storyPosterChatId = storyPosterChatId,
@@ -4028,7 +4026,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun deleteBotMediaPreviews(
         botUserId: Long,
         languageCode: String,
-        fileIds: IntArray,
+        fileIds: List<Int>,
     ): TdlResult<Ok> {
         val function = DeleteBotMediaPreviews(
             botUserId = botUserId,
@@ -4059,7 +4057,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun deleteBusinessMessages(businessConnectionId: String, messageIds: LongArray): TdlResult<Ok> {
+    override suspend fun deleteBusinessMessages(businessConnectionId: String, messageIds: List<Long>): TdlResult<Ok> {
         val function = DeleteBusinessMessages(
             businessConnectionId = businessConnectionId,
             messageIds = messageIds,
@@ -4090,7 +4088,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun deleteChatFolder(chatFolderId: Int, leaveChatIds: LongArray): TdlResult<Ok> {
+    override suspend fun deleteChatFolder(chatFolderId: Int, leaveChatIds: List<Long>): TdlResult<Ok> {
         val function = DeleteChatFolder(
             chatFolderId = chatFolderId,
             leaveChatIds = leaveChatIds,
@@ -4249,7 +4247,7 @@ internal class TdlClientImpl internal constructor(
 
     override suspend fun deleteGroupCallMessages(
         groupCallId: Int,
-        messageIds: IntArray,
+        messageIds: List<Int>,
         reportSpam: Boolean,
     ): TdlResult<Ok> {
         val function = DeleteGroupCallMessages(
@@ -4303,7 +4301,7 @@ internal class TdlClientImpl internal constructor(
 
     override suspend fun deleteMessages(
         chatId: Long,
-        messageIds: LongArray,
+        messageIds: List<Long>,
         revoke: Boolean,
     ): TdlResult<Ok> {
         val function = DeleteMessages(
@@ -4348,7 +4346,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun deleteQuickReplyShortcutMessages(shortcutId: Int, messageIds: LongArray): TdlResult<Ok> {
+    override suspend fun deleteQuickReplyShortcutMessages(shortcutId: Int, messageIds: List<Long>): TdlResult<Ok> {
         val function = DeleteQuickReplyShortcutMessages(
             shortcutId = shortcutId,
             messageIds = messageIds,
@@ -4705,7 +4703,7 @@ internal class TdlClientImpl internal constructor(
         chatFolderId: Int,
         inviteLink: String,
         name: String,
-        chatIds: LongArray,
+        chatIds: List<Long>,
     ): TdlResult<ChatFolderInviteLink> {
         val function = EditChatFolderInviteLink(
             chatFolderId = chatFolderId,
@@ -5235,7 +5233,7 @@ internal class TdlClientImpl internal constructor(
         chatId: Long,
         topicId: MessageTopic?,
         fromChatId: Long,
-        messageIds: LongArray,
+        messageIds: List<Long>,
         options: MessageSendOptions?,
         sendCopy: Boolean,
         removeCaption: Boolean,
@@ -5635,7 +5633,7 @@ internal class TdlClientImpl internal constructor(
         fromEventId: Long,
         limit: Int,
         filters: ChatEventLogFilters?,
-        userIds: LongArray,
+        userIds: List<Long>,
     ): TdlResult<ChatEvents> {
         val function = GetChatEventLog(
             chatId = chatId,
@@ -5831,7 +5829,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun getChatMessageCounts(
         chatId: Long,
         topicId: MessageTopic?,
-        filters: Array<SearchMessagesFilter>,
+        filters: List<SearchMessagesFilter>,
         returnLocal: Boolean,
     ): TdlResult<ChatMessageCounts> {
         val function = GetChatMessageCounts(
@@ -6154,7 +6152,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun getCustomEmojiStickers(customEmojiIds: LongArray): TdlResult<Stickers> {
+    override suspend fun getCustomEmojiStickers(customEmojiIds: List<Long>): TdlResult<Stickers> {
         val function = GetCustomEmojiStickers(
             customEmojiIds = customEmojiIds,
         )
@@ -6681,7 +6679,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun getKeywordEmojis(text: String, inputLanguageCodes: Array<String>): TdlResult<Emojis> {
+    override suspend fun getKeywordEmojis(text: String, inputLanguageCodes: List<String>): TdlResult<Emojis> {
         val function = GetKeywordEmojis(
             text = text,
             inputLanguageCodes = inputLanguageCodes,
@@ -6711,7 +6709,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun getLanguagePackStrings(languagePackId: String, keys: Array<String>): TdlResult<LanguagePackStrings> {
+    override suspend fun getLanguagePackStrings(languagePackId: String, keys: List<String>): TdlResult<LanguagePackStrings> {
         val function = GetLanguagePackStrings(
             languagePackId = languagePackId,
             keys = keys,
@@ -7085,7 +7083,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun getMessages(chatId: Long, messageIds: LongArray): TdlResult<Messages> {
+    override suspend fun getMessages(chatId: Long, messageIds: List<Long>): TdlResult<Messages> {
         val function = GetMessages(
             chatId = chatId,
             messageIds = messageIds,
@@ -8239,7 +8237,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun getUserTonWalletAddresses(userIds: LongArray): TdlResult<UserTonWalletAddresses> {
+    override suspend fun getUserTonWalletAddresses(userIds: List<Long>): TdlResult<UserTonWalletAddresses> {
         val function = GetUserTonWalletAddresses(
             userIds = userIds,
         )
@@ -8373,7 +8371,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun importContacts(contacts: Array<ImportedContact>): TdlResult<ImportedContacts> {
+    override suspend fun importContacts(contacts: List<ImportedContact>): TdlResult<ImportedContacts> {
         val function = ImportContacts(
             contacts = contacts,
         )
@@ -8383,7 +8381,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun importMessages(
         chatId: Long,
         messageFile: InputFile,
-        attachedFiles: Array<InputFile>,
+        attachedFiles: List<InputFile>,
     ): TdlResult<Ok> {
         val function = ImportMessages(
             chatId = chatId,
@@ -8414,7 +8412,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun inviteUsersToBot(botUserId: Long, userIds: LongArray): TdlResult<Ok> {
+    override suspend fun inviteUsersToBot(botUserId: Long, userIds: List<Long>): TdlResult<Ok> {
         val function = InviteUsersToBot(
             botUserId = botUserId,
             userIds = userIds,
@@ -8422,7 +8420,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun inviteVideoChatParticipants(groupCallId: Int, userIds: LongArray): TdlResult<Ok> {
+    override suspend fun inviteVideoChatParticipants(groupCallId: Int, userIds: List<Long>): TdlResult<Ok> {
         val function = InviteVideoChatParticipants(
             groupCallId = groupCallId,
             userIds = userIds,
@@ -8599,8 +8597,8 @@ internal class TdlClientImpl internal constructor(
     override suspend fun markChecklistTasksAsDone(
         chatId: Long,
         messageId: Long,
-        markedAsDoneTaskIds: IntArray,
-        markedAsNotDoneTaskIds: IntArray,
+        markedAsDoneTaskIds: List<Int>,
+        markedAsNotDoneTaskIds: List<Int>,
     ): TdlResult<Ok> {
         val function = MarkChecklistTasksAsDone(
             chatId = chatId,
@@ -8696,9 +8694,9 @@ internal class TdlClientImpl internal constructor(
         ttl: Int,
         count: Int,
         immunityDelay: Int,
-        fileTypes: Array<FileType>,
-        chatIds: LongArray,
-        excludeChatIds: LongArray,
+        fileTypes: List<FileType>,
+        chatIds: List<Long>,
+        excludeChatIds: List<Long>,
         returnDeletedFileStatistics: Boolean,
         chatLimit: Int,
     ): TdlResult<StorageStatistics> {
@@ -8777,7 +8775,7 @@ internal class TdlClientImpl internal constructor(
         caption: FormattedText?,
         music: InputAudio?,
         privacySettings: StoryPrivacySettings,
-        albumIds: IntArray,
+        albumIds: List<Int>,
         activePeriod: Int,
         fromStoryFullId: StoryFullId?,
         isPostedToChatPage: Boolean,
@@ -8812,7 +8810,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun processChatFolderNewChats(chatFolderId: Int, addedChatIds: LongArray): TdlResult<Ok> {
+    override suspend fun processChatFolderNewChats(chatFolderId: Int, addedChatIds: List<Long>): TdlResult<Ok> {
         val function = ProcessChatFolderNewChats(
             chatFolderId = chatFolderId,
             addedChatIds = addedChatIds,
@@ -9002,7 +9000,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun readdQuickReplyShortcutMessages(shortcutName: String, messageIds: LongArray): TdlResult<QuickReplyMessages> {
+    override suspend fun readdQuickReplyShortcutMessages(shortcutName: String, messageIds: List<Long>): TdlResult<QuickReplyMessages> {
         val function = ReaddQuickReplyShortcutMessages(
             shortcutName = shortcutName,
             messageIds = messageIds,
@@ -9060,7 +9058,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun registerDevice(deviceToken: DeviceToken, otherUserIds: LongArray): TdlResult<PushReceiverId> {
+    override suspend fun registerDevice(deviceToken: DeviceToken, otherUserIds: List<Long>): TdlResult<PushReceiverId> {
         val function = RegisterDevice(
             deviceToken = deviceToken,
             otherUserIds = otherUserIds,
@@ -9121,7 +9119,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun removeContacts(userIds: LongArray): TdlResult<Ok> {
+    override suspend fun removeContacts(userIds: List<Long>): TdlResult<Ok> {
         val function = RemoveContacts(
             userIds = userIds,
         )
@@ -9146,7 +9144,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun removeGiftCollectionGifts(
         ownerId: MessageSender,
         collectionId: Int,
-        receivedGiftIds: Array<String>,
+        receivedGiftIds: List<String>,
     ): TdlResult<GiftCollection> {
         val function = RemoveGiftCollectionGifts(
             ownerId = ownerId,
@@ -9289,7 +9287,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun removeStoryAlbumStories(
         chatId: Long,
         storyAlbumId: Int,
-        storyIds: IntArray,
+        storyIds: List<Int>,
     ): TdlResult<StoryAlbum> {
         val function = RemoveStoryAlbumStories(
             chatId = chatId,
@@ -9321,14 +9319,14 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun reorderActiveUsernames(usernames: Array<String>): TdlResult<Ok> {
+    override suspend fun reorderActiveUsernames(usernames: List<String>): TdlResult<Ok> {
         val function = ReorderActiveUsernames(
             usernames = usernames,
         )
         return repository.send(function = function)
     }
 
-    override suspend fun reorderBotActiveUsernames(botUserId: Long, usernames: Array<String>): TdlResult<Ok> {
+    override suspend fun reorderBotActiveUsernames(botUserId: Long, usernames: List<String>): TdlResult<Ok> {
         val function = ReorderBotActiveUsernames(
             botUserId = botUserId,
             usernames = usernames,
@@ -9339,7 +9337,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun reorderBotMediaPreviews(
         botUserId: Long,
         languageCode: String,
-        fileIds: IntArray,
+        fileIds: List<Int>,
     ): TdlResult<Ok> {
         val function = ReorderBotMediaPreviews(
             botUserId = botUserId,
@@ -9349,7 +9347,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun reorderChatFolders(chatFolderIds: IntArray, mainChatListPosition: Int): TdlResult<Ok> {
+    override suspend fun reorderChatFolders(chatFolderIds: List<Int>, mainChatListPosition: Int): TdlResult<Ok> {
         val function = ReorderChatFolders(
             chatFolderIds = chatFolderIds,
             mainChatListPosition = mainChatListPosition,
@@ -9360,7 +9358,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun reorderGiftCollectionGifts(
         ownerId: MessageSender,
         collectionId: Int,
-        receivedGiftIds: Array<String>,
+        receivedGiftIds: List<String>,
     ): TdlResult<GiftCollection> {
         val function = ReorderGiftCollectionGifts(
             ownerId = ownerId,
@@ -9370,7 +9368,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun reorderGiftCollections(ownerId: MessageSender, collectionIds: IntArray): TdlResult<Ok> {
+    override suspend fun reorderGiftCollections(ownerId: MessageSender, collectionIds: List<Int>): TdlResult<Ok> {
         val function = ReorderGiftCollections(
             ownerId = ownerId,
             collectionIds = collectionIds,
@@ -9378,7 +9376,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun reorderInstalledStickerSets(stickerType: StickerType, stickerSetIds: LongArray): TdlResult<Ok> {
+    override suspend fun reorderInstalledStickerSets(stickerType: StickerType, stickerSetIds: List<Long>): TdlResult<Ok> {
         val function = ReorderInstalledStickerSets(
             stickerType = stickerType,
             stickerSetIds = stickerSetIds,
@@ -9386,7 +9384,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun reorderQuickReplyShortcuts(shortcutIds: IntArray): TdlResult<Ok> {
+    override suspend fun reorderQuickReplyShortcuts(shortcutIds: List<Int>): TdlResult<Ok> {
         val function = ReorderQuickReplyShortcuts(
             shortcutIds = shortcutIds,
         )
@@ -9396,7 +9394,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun reorderStoryAlbumStories(
         chatId: Long,
         storyAlbumId: Int,
-        storyIds: IntArray,
+        storyIds: List<Int>,
     ): TdlResult<StoryAlbum> {
         val function = ReorderStoryAlbumStories(
             chatId = chatId,
@@ -9406,7 +9404,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun reorderStoryAlbums(chatId: Long, storyAlbumIds: IntArray): TdlResult<Ok> {
+    override suspend fun reorderStoryAlbums(chatId: Long, storyAlbumIds: List<Int>): TdlResult<Ok> {
         val function = ReorderStoryAlbums(
             chatId = chatId,
             storyAlbumIds = storyAlbumIds,
@@ -9414,7 +9412,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun reorderSupergroupActiveUsernames(supergroupId: Long, usernames: Array<String>): TdlResult<Ok> {
+    override suspend fun reorderSupergroupActiveUsernames(supergroupId: Long, usernames: List<String>): TdlResult<Ok> {
         val function = ReorderSupergroupActiveUsernames(
             supergroupId = supergroupId,
             usernames = usernames,
@@ -9498,7 +9496,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun reportChat(
         chatId: Long,
         optionId: ByteArray,
-        messageIds: LongArray,
+        messageIds: List<Long>,
         text: String,
     ): TdlResult<ReportChatResult> {
         val function = ReportChat(
@@ -9589,7 +9587,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun reportSupergroupSpam(supergroupId: Long, messageIds: LongArray): TdlResult<Ok> {
+    override suspend fun reportSupergroupSpam(supergroupId: Long, messageIds: List<Long>): TdlResult<Ok> {
         val function = ReportSupergroupSpam(
             supergroupId = supergroupId,
             messageIds = messageIds,
@@ -9623,7 +9621,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun requestQrCodeAuthentication(otherUserIds: LongArray): TdlResult<Ok> {
+    override suspend fun requestQrCodeAuthentication(otherUserIds: List<Long>): TdlResult<Ok> {
         val function = RequestQrCodeAuthentication(
             otherUserIds = otherUserIds,
         )
@@ -9649,7 +9647,7 @@ internal class TdlClientImpl internal constructor(
 
     override suspend fun resendMessages(
         chatId: Long,
-        messageIds: LongArray,
+        messageIds: List<Long>,
         quote: InputTextQuote?,
         paidMessageStarCount: Long,
     ): TdlResult<Messages> {
@@ -9878,7 +9876,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun searchEmojis(text: String, inputLanguageCodes: Array<String>): TdlResult<EmojiKeywords> {
+    override suspend fun searchEmojis(text: String, inputLanguageCodes: List<String>): TdlResult<EmojiKeywords> {
         val function = SearchEmojis(
             text = text,
             inputLanguageCodes = inputLanguageCodes,
@@ -9910,7 +9908,7 @@ internal class TdlClientImpl internal constructor(
         forStars: Boolean,
         forGrams: Boolean,
         forFragment: Boolean,
-        attributes: Array<UpgradedGiftAttributeId>,
+        attributes: List<UpgradedGiftAttributeId>,
         offset: String,
         limit: Int,
     ): TdlResult<GiftsForResale> {
@@ -10148,7 +10146,7 @@ internal class TdlClientImpl internal constructor(
         stickerType: StickerType,
         emojis: String,
         query: String,
-        inputLanguageCodes: Array<String>,
+        inputLanguageCodes: List<String>,
         offset: Int,
         limit: Int,
     ): TdlResult<Stickers> {
@@ -10164,7 +10162,7 @@ internal class TdlClientImpl internal constructor(
     }
 
     override suspend fun searchStringsByPrefix(
-        strings: Array<String>,
+        strings: List<String>,
         query: String,
         limit: Int,
         returnNoneForEmptyQuery: Boolean,
@@ -10266,7 +10264,7 @@ internal class TdlClientImpl internal constructor(
         disableNotification: Boolean,
         protectContent: Boolean,
         effectId: Long,
-        inputMessageContents: Array<InputMessageContent>,
+        inputMessageContents: List<InputMessageContent>,
     ): TdlResult<BusinessMessages> {
         val function = SendBusinessMessageAlbum(
             businessConnectionId = businessConnectionId,
@@ -10300,7 +10298,7 @@ internal class TdlClientImpl internal constructor(
         callId: InputCall,
         rating: Int,
         comment: String,
-        problems: Array<CallProblem>,
+        problems: List<CallProblem>,
     ): TdlResult<Ok> {
         val function = SendCallRating(
             callId = callId,
@@ -10483,7 +10481,7 @@ internal class TdlClientImpl internal constructor(
         topicId: MessageTopic?,
         replyTo: InputMessageReplyTo?,
         options: MessageSendOptions?,
-        inputMessageContents: Array<InputMessageContent>,
+        inputMessageContents: List<InputMessageContent>,
     ): TdlResult<Messages> {
         val function = SendMessageAlbum(
             chatId = chatId,
@@ -10514,7 +10512,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun sendPassportAuthorizationForm(authorizationFormId: Int, types: Array<PassportElementType>): TdlResult<Ok> {
+    override suspend fun sendPassportAuthorizationForm(authorizationFormId: Int, types: List<PassportElementType>): TdlResult<Ok> {
         val function = SendPassportAuthorizationForm(
             authorizationFormId = authorizationFormId,
             types = types,
@@ -10857,7 +10855,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun setBotSettings(botUserId: Long, settings: Array<BotSetting>): TdlResult<Ok> {
+    override suspend fun setBotSettings(botUserId: Long, settings: List<BotSetting>): TdlResult<Ok> {
         val function = SetBotSettings(
             botUserId = botUserId,
             settings = settings,
@@ -11174,7 +11172,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun setChatPinnedStories(chatId: Long, storyIds: IntArray): TdlResult<Ok> {
+    override suspend fun setChatPinnedStories(chatId: Long, storyIds: List<Int>): TdlResult<Ok> {
         val function = SetChatPinnedStories(
             chatId = chatId,
             storyIds = storyIds,
@@ -11227,7 +11225,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun setCloseFriends(userIds: LongArray): TdlResult<Ok> {
+    override suspend fun setCloseFriends(userIds: List<Long>): TdlResult<Ok> {
         val function = SetCloseFriends(
             userIds = userIds,
         )
@@ -11237,7 +11235,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun setCommands(
         scope: BotCommandScope?,
         languageCode: String,
-        commands: Array<BotCommand>,
+        commands: List<BotCommand>,
     ): TdlResult<Ok> {
         val function = SetCommands(
             scope = scope,
@@ -11287,7 +11285,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun setCustomLanguagePack(info: LanguagePackInfo, strings: Array<LanguagePackString>): TdlResult<Ok> {
+    override suspend fun setCustomLanguagePack(info: LanguagePackInfo, strings: List<LanguagePackString>): TdlResult<Ok> {
         val function = SetCustomLanguagePack(
             info = info,
             strings = strings,
@@ -11578,7 +11576,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun setMessageReactions(
         chatId: Long,
         messageId: Long,
-        reactionTypes: Array<ReactionType>,
+        reactionTypes: List<ReactionType>,
         isBig: Boolean,
     ): TdlResult<Ok> {
         val function = SetMessageReactions(
@@ -11662,7 +11660,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun setPassportElementErrors(userId: Long, errors: Array<InputPassportElementError>): TdlResult<Ok> {
+    override suspend fun setPassportElementErrors(userId: Long, errors: List<InputPassportElementError>): TdlResult<Ok> {
         val function = SetPassportElementErrors(
             userId = userId,
             errors = errors,
@@ -11694,7 +11692,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun setPinnedChats(chatList: ChatList, chatIds: LongArray): TdlResult<Ok> {
+    override suspend fun setPinnedChats(chatList: ChatList, chatIds: List<Long>): TdlResult<Ok> {
         val function = SetPinnedChats(
             chatList = chatList,
             chatIds = chatIds,
@@ -11702,7 +11700,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun setPinnedForumTopics(chatId: Long, forumTopicIds: IntArray): TdlResult<Ok> {
+    override suspend fun setPinnedForumTopics(chatId: Long, forumTopicIds: List<Int>): TdlResult<Ok> {
         val function = SetPinnedForumTopics(
             chatId = chatId,
             forumTopicIds = forumTopicIds,
@@ -11710,7 +11708,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun setPinnedGifts(ownerId: MessageSender, receivedGiftIds: Array<String>): TdlResult<Ok> {
+    override suspend fun setPinnedGifts(ownerId: MessageSender, receivedGiftIds: List<String>): TdlResult<Ok> {
         val function = SetPinnedGifts(
             ownerId = ownerId,
             receivedGiftIds = receivedGiftIds,
@@ -11718,7 +11716,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun setPinnedSavedMessagesTopics(savedMessagesTopicIds: LongArray): TdlResult<Ok> {
+    override suspend fun setPinnedSavedMessagesTopics(savedMessagesTopicIds: List<Long>): TdlResult<Ok> {
         val function = SetPinnedSavedMessagesTopics(
             savedMessagesTopicIds = savedMessagesTopicIds,
         )
@@ -11728,7 +11726,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun setPollAnswer(
         chatId: Long,
         messageId: Long,
-        optionIds: IntArray,
+        optionIds: List<Int>,
     ): TdlResult<Ok> {
         val function = SetPollAnswer(
             chatId = chatId,
@@ -11824,7 +11822,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun setStickerKeywords(sticker: InputFile, keywords: Array<String>): TdlResult<Ok> {
+    override suspend fun setStickerKeywords(sticker: InputFile, keywords: List<String>): TdlResult<Ok> {
         val function = SetStickerKeywords(
             sticker = sticker,
             keywords = keywords,
@@ -11990,7 +11988,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun setTonWalletCardStickers(stickers: Array<InputTonWalletCardSticker>, backgroundNftAddress: String): TdlResult<TonWalletCard> {
+    override suspend fun setTonWalletCardStickers(stickers: List<InputTonWalletCardSticker>, backgroundNftAddress: String): TdlResult<TonWalletCard> {
         val function = SetTonWalletCardStickers(
             stickers = stickers,
             backgroundNftAddress = backgroundNftAddress,
@@ -12093,7 +12091,7 @@ internal class TdlClientImpl internal constructor(
     override suspend fun shareUsersWithBot(
         source: KeyboardButtonSource,
         buttonId: Int,
-        sharedUserIds: LongArray,
+        sharedUserIds: List<Long>,
         onlyCheck: Boolean,
     ): TdlResult<Ok> {
         val function = ShareUsersWithBot(
@@ -12269,28 +12267,28 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun testCallVectorInt(x: IntArray): TdlResult<TestVectorInt> {
+    override suspend fun testCallVectorInt(x: List<Int>): TdlResult<TestVectorInt> {
         val function = TestCallVectorInt(
             x = x,
         )
         return repository.send(function = function)
     }
 
-    override suspend fun testCallVectorIntObject(x: Array<TestInt>): TdlResult<TestVectorIntObject> {
+    override suspend fun testCallVectorIntObject(x: List<TestInt>): TdlResult<TestVectorIntObject> {
         val function = TestCallVectorIntObject(
             x = x,
         )
         return repository.send(function = function)
     }
 
-    override suspend fun testCallVectorString(x: Array<String>): TdlResult<TestVectorString> {
+    override suspend fun testCallVectorString(x: List<String>): TdlResult<TestVectorString> {
         val function = TestCallVectorString(
             x = x,
         )
         return repository.send(function = function)
     }
 
-    override suspend fun testCallVectorStringObject(x: Array<TestString>): TdlResult<TestVectorStringObject> {
+    override suspend fun testCallVectorStringObject(x: List<TestString>): TdlResult<TestVectorStringObject> {
         val function = TestCallVectorStringObject(
             x = x,
         )
@@ -12952,7 +12950,7 @@ internal class TdlClientImpl internal constructor(
 
     override suspend fun viewMessages(
         chatId: Long,
-        messageIds: LongArray,
+        messageIds: List<Long>,
         source: MessageSource?,
         forceRead: Boolean,
     ): TdlResult<Ok> {
@@ -12979,7 +12977,7 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun viewTrendingStickerSets(stickerSetIds: LongArray): TdlResult<Ok> {
+    override suspend fun viewTrendingStickerSets(stickerSetIds: List<Long>): TdlResult<Ok> {
         val function = ViewTrendingStickerSets(
             stickerSetIds = stickerSetIds,
         )

@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The link is a link to a cloud theme. TDLib has no theme support yet.
@@ -29,7 +29,7 @@ import kotlin.String
  * @property settings Settings for the cloud theme; may be null if unknown.
  */
 public class LinkPreviewTypeTheme public constructor(
-    public val documents: Array<Document>,
+    public val documents: List<Document>,
     public val settings: ThemeSettings?,
 ) : LinkPreviewType() {
     override fun equals(other: Any?): Boolean {
@@ -43,8 +43,7 @@ public class LinkPreviewTypeTheme public constructor(
             return false
         }
         other as LinkPreviewTypeTheme
-        val documentsEquals = other.documents.contentDeepEquals(documents)
-        if (!documentsEquals) {
+        if (other.documents != documents) {
             return false
         }
         return other.settings == settings
@@ -52,7 +51,7 @@ public class LinkPreviewTypeTheme public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + documents.contentDeepHashCode()
+        hashCode = 31 * hashCode + documents.hashCode()
         hashCode = 31 * hashCode + settings.hashCode()
         return hashCode
     }
@@ -62,9 +61,7 @@ public class LinkPreviewTypeTheme public constructor(
             append("LinkPreviewTypeTheme")
             append("(")
             append("documents=")
-            documents
-                .contentDeepToString()
-                .also { append(it) }
+            append(documents)
             append(", ")
             append("settings=")
             append(settings)

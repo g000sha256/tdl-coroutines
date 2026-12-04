@@ -17,12 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes a poll.
@@ -49,17 +48,17 @@ import kotlin.String
 public class Poll public constructor(
     public val id: Long,
     public val question: FormattedText,
-    public val options: Array<PollOption>,
+    public val options: List<PollOption>,
     public val totalVoterCount: Int,
-    public val recentVoterIds: Array<MessageSender>,
+    public val recentVoterIds: List<MessageSender>,
     public val canGetVoters: Boolean,
     public val canSeeResults: Boolean,
     public val isAnonymous: Boolean,
     public val allowsMultipleAnswers: Boolean,
     public val allowsRevoting: Boolean,
     public val membersOnly: Boolean,
-    public val countryCodes: Array<String>,
-    public val optionOrder: IntArray,
+    public val countryCodes: List<String>,
+    public val optionOrder: List<Int>,
     public val type: PollType,
     public val openPeriod: Int,
     public val closeDate: Int,
@@ -83,15 +82,13 @@ public class Poll public constructor(
         if (other.question != question) {
             return false
         }
-        val optionsEquals = other.options.contentDeepEquals(options)
-        if (!optionsEquals) {
+        if (other.options != options) {
             return false
         }
         if (other.totalVoterCount != totalVoterCount) {
             return false
         }
-        val recentVoterIdsEquals = other.recentVoterIds.contentDeepEquals(recentVoterIds)
-        if (!recentVoterIdsEquals) {
+        if (other.recentVoterIds != recentVoterIds) {
             return false
         }
         if (other.canGetVoters != canGetVoters) {
@@ -112,12 +109,10 @@ public class Poll public constructor(
         if (other.membersOnly != membersOnly) {
             return false
         }
-        val countryCodesEquals = other.countryCodes.contentDeepEquals(countryCodes)
-        if (!countryCodesEquals) {
+        if (other.countryCodes != countryCodes) {
             return false
         }
-        val optionOrderEquals = other.optionOrder.contentEquals(optionOrder)
-        if (!optionOrderEquals) {
+        if (other.optionOrder != optionOrder) {
             return false
         }
         if (other.type != type) {
@@ -139,17 +134,17 @@ public class Poll public constructor(
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + id.hashCode()
         hashCode = 31 * hashCode + question.hashCode()
-        hashCode = 31 * hashCode + options.contentDeepHashCode()
+        hashCode = 31 * hashCode + options.hashCode()
         hashCode = 31 * hashCode + totalVoterCount.hashCode()
-        hashCode = 31 * hashCode + recentVoterIds.contentDeepHashCode()
+        hashCode = 31 * hashCode + recentVoterIds.hashCode()
         hashCode = 31 * hashCode + canGetVoters.hashCode()
         hashCode = 31 * hashCode + canSeeResults.hashCode()
         hashCode = 31 * hashCode + isAnonymous.hashCode()
         hashCode = 31 * hashCode + allowsMultipleAnswers.hashCode()
         hashCode = 31 * hashCode + allowsRevoting.hashCode()
         hashCode = 31 * hashCode + membersOnly.hashCode()
-        hashCode = 31 * hashCode + countryCodes.contentDeepHashCode()
-        hashCode = 31 * hashCode + optionOrder.contentHashCode()
+        hashCode = 31 * hashCode + countryCodes.hashCode()
+        hashCode = 31 * hashCode + optionOrder.hashCode()
         hashCode = 31 * hashCode + type.hashCode()
         hashCode = 31 * hashCode + openPeriod.hashCode()
         hashCode = 31 * hashCode + closeDate.hashCode()
@@ -169,17 +164,13 @@ public class Poll public constructor(
             append(question)
             append(", ")
             append("options=")
-            options
-                .contentDeepToString()
-                .also { append(it) }
+            append(options)
             append(", ")
             append("totalVoterCount=")
             append(totalVoterCount)
             append(", ")
             append("recentVoterIds=")
-            recentVoterIds
-                .contentDeepToString()
-                .also { append(it) }
+            append(recentVoterIds)
             append(", ")
             append("canGetVoters=")
             append(canGetVoters)
@@ -200,14 +191,10 @@ public class Poll public constructor(
             append(membersOnly)
             append(", ")
             append("countryCodes=")
-            countryCodes
-                .contentDeepToString()
-                .also { append(it) }
+            append(countryCodes)
             append(", ")
             append("optionOrder=")
-            optionOrder
-                .contentToString()
-                .also { append(it) }
+            append(optionOrder)
             append(", ")
             append("type=")
             append(type)

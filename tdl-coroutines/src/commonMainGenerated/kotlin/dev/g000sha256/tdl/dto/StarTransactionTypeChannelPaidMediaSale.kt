@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The transaction is a sale of paid media by the channel chat; relevant for channel chats only.
@@ -33,7 +33,7 @@ import kotlin.String
 public class StarTransactionTypeChannelPaidMediaSale public constructor(
     public val userId: Long,
     public val messageId: Long,
-    public val media: Array<PaidMedia>,
+    public val media: List<PaidMedia>,
 ) : StarTransactionType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -52,14 +52,14 @@ public class StarTransactionTypeChannelPaidMediaSale public constructor(
         if (other.messageId != messageId) {
             return false
         }
-        return other.media.contentDeepEquals(media)
+        return other.media == media
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + userId.hashCode()
         hashCode = 31 * hashCode + messageId.hashCode()
-        hashCode = 31 * hashCode + media.contentDeepHashCode()
+        hashCode = 31 * hashCode + media.hashCode()
         return hashCode
     }
 
@@ -74,9 +74,7 @@ public class StarTransactionTypeChannelPaidMediaSale public constructor(
             append(messageId)
             append(", ")
             append("media=")
-            media
-                .contentDeepToString()
-                .also { append(it) }
+            append(media)
             append(")")
         }
     }

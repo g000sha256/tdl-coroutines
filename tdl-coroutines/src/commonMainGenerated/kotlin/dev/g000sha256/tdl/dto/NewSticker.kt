@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A sticker to be added to a sticker set.
@@ -36,7 +36,7 @@ public class NewSticker public constructor(
     public val format: StickerFormat,
     public val emojis: String,
     public val maskPosition: MaskPosition?,
-    public val keywords: Array<String>,
+    public val keywords: List<String>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -61,7 +61,7 @@ public class NewSticker public constructor(
         if (other.maskPosition != maskPosition) {
             return false
         }
-        return other.keywords.contentDeepEquals(keywords)
+        return other.keywords == keywords
     }
 
     override fun hashCode(): Int {
@@ -70,7 +70,7 @@ public class NewSticker public constructor(
         hashCode = 31 * hashCode + format.hashCode()
         hashCode = 31 * hashCode + emojis.hashCode()
         hashCode = 31 * hashCode + maskPosition.hashCode()
-        hashCode = 31 * hashCode + keywords.contentDeepHashCode()
+        hashCode = 31 * hashCode + keywords.hashCode()
         return hashCode
     }
 
@@ -91,9 +91,7 @@ public class NewSticker public constructor(
             append(maskPosition)
             append(", ")
             append("keywords=")
-            keywords
-                .contentDeepToString()
-                .also { append(it) }
+            append(keywords)
             append(")")
         }
     }

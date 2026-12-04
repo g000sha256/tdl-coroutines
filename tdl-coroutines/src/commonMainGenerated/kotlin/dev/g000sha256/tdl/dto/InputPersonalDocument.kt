@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A personal document to be saved to Telegram Passport.
@@ -29,8 +29,8 @@ import kotlin.String
  * @property translation List of files containing a certified English translation of the document.
  */
 public class InputPersonalDocument public constructor(
-    public val files: Array<InputFile>,
-    public val translation: Array<InputFile>,
+    public val files: List<InputFile>,
+    public val translation: List<InputFile>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -43,17 +43,16 @@ public class InputPersonalDocument public constructor(
             return false
         }
         other as InputPersonalDocument
-        val filesEquals = other.files.contentDeepEquals(files)
-        if (!filesEquals) {
+        if (other.files != files) {
             return false
         }
-        return other.translation.contentDeepEquals(translation)
+        return other.translation == translation
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + files.contentDeepHashCode()
-        hashCode = 31 * hashCode + translation.contentDeepHashCode()
+        hashCode = 31 * hashCode + files.hashCode()
+        hashCode = 31 * hashCode + translation.hashCode()
         return hashCode
     }
 
@@ -62,14 +61,10 @@ public class InputPersonalDocument public constructor(
             append("InputPersonalDocument")
             append("(")
             append("files=")
-            files
-                .contentDeepToString()
-                .also { append(it) }
+            append(files)
             append(", ")
             append("translation=")
-            translation
-                .contentDeepToString()
-                .also { append(it) }
+            append(translation)
             append(")")
         }
     }

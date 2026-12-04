@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The user must choose an option to report the chat and repeat the request with the chosen option.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class ReportChatResultOptionRequired public constructor(
     public val title: String,
-    public val options: Array<ReportOption>,
+    public val options: List<ReportOption>,
 ) : ReportChatResult() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class ReportChatResultOptionRequired public constructor(
         if (other.title != title) {
             return false
         }
-        return other.options.contentDeepEquals(options)
+        return other.options == options
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + title.hashCode()
-        hashCode = 31 * hashCode + options.contentDeepHashCode()
+        hashCode = 31 * hashCode + options.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class ReportChatResultOptionRequired public constructor(
             append(title)
             append(", ")
             append("options=")
-            options
-                .contentDeepToString()
-                .also { append(it) }
+            append(options)
             append(")")
         }
     }

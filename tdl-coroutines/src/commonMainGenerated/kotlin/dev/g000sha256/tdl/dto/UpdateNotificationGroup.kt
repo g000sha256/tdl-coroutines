@@ -17,12 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A list of active notifications in a notification group has changed.
@@ -43,8 +42,8 @@ public class UpdateNotificationGroup public constructor(
     public val notificationSettingsChatId: Long,
     public val notificationSoundId: Long,
     public val totalCount: Int,
-    public val addedNotifications: Array<Notification>,
-    public val removedNotificationIds: IntArray,
+    public val addedNotifications: List<Notification>,
+    public val removedNotificationIds: List<Int>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -75,11 +74,10 @@ public class UpdateNotificationGroup public constructor(
         if (other.totalCount != totalCount) {
             return false
         }
-        val addedNotificationsEquals = other.addedNotifications.contentDeepEquals(addedNotifications)
-        if (!addedNotificationsEquals) {
+        if (other.addedNotifications != addedNotifications) {
             return false
         }
-        return other.removedNotificationIds.contentEquals(removedNotificationIds)
+        return other.removedNotificationIds == removedNotificationIds
     }
 
     override fun hashCode(): Int {
@@ -90,8 +88,8 @@ public class UpdateNotificationGroup public constructor(
         hashCode = 31 * hashCode + notificationSettingsChatId.hashCode()
         hashCode = 31 * hashCode + notificationSoundId.hashCode()
         hashCode = 31 * hashCode + totalCount.hashCode()
-        hashCode = 31 * hashCode + addedNotifications.contentDeepHashCode()
-        hashCode = 31 * hashCode + removedNotificationIds.contentHashCode()
+        hashCode = 31 * hashCode + addedNotifications.hashCode()
+        hashCode = 31 * hashCode + removedNotificationIds.hashCode()
         return hashCode
     }
 
@@ -118,14 +116,10 @@ public class UpdateNotificationGroup public constructor(
             append(totalCount)
             append(", ")
             append("addedNotifications=")
-            addedNotifications
-                .contentDeepToString()
-                .also { append(it) }
+            append(addedNotifications)
             append(", ")
             append("removedNotificationIds=")
-            removedNotificationIds
-                .contentToString()
-                .also { append(it) }
+            append(removedNotificationIds)
             append(")")
         }
     }

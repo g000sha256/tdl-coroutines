@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about features available to Premium users.
@@ -30,8 +30,8 @@ import kotlin.String
  * @property paymentLink An internal link to be opened to pay for Telegram Premium if store payment isn't possible; may be null if direct payment isn't available.
  */
 public class PremiumFeatures public constructor(
-    public val features: Array<PremiumFeature>,
-    public val limits: Array<PremiumLimit>,
+    public val features: List<PremiumFeature>,
+    public val limits: List<PremiumLimit>,
     public val paymentLink: InternalLinkType?,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -45,12 +45,10 @@ public class PremiumFeatures public constructor(
             return false
         }
         other as PremiumFeatures
-        val featuresEquals = other.features.contentDeepEquals(features)
-        if (!featuresEquals) {
+        if (other.features != features) {
             return false
         }
-        val limitsEquals = other.limits.contentDeepEquals(limits)
-        if (!limitsEquals) {
+        if (other.limits != limits) {
             return false
         }
         return other.paymentLink == paymentLink
@@ -58,8 +56,8 @@ public class PremiumFeatures public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + features.contentDeepHashCode()
-        hashCode = 31 * hashCode + limits.contentDeepHashCode()
+        hashCode = 31 * hashCode + features.hashCode()
+        hashCode = 31 * hashCode + limits.hashCode()
         hashCode = 31 * hashCode + paymentLink.hashCode()
         return hashCode
     }
@@ -69,14 +67,10 @@ public class PremiumFeatures public constructor(
             append("PremiumFeatures")
             append("(")
             append("features=")
-            features
-                .contentDeepToString()
-                .also { append(it) }
+            append(features)
             append(", ")
             append("limits=")
-            limits
-                .contentDeepToString()
-                .also { append(it) }
+            append(limits)
             append(", ")
             append("paymentLink=")
             append(paymentLink)

@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of requests to add chats to a community.
@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class CommunityAddChatRequests public constructor(
     public val totalCount: Int,
-    public val requests: Array<CommunityAddChatRequest>,
+    public val requests: List<CommunityAddChatRequest>,
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -48,8 +48,7 @@ public class CommunityAddChatRequests public constructor(
         if (other.totalCount != totalCount) {
             return false
         }
-        val requestsEquals = other.requests.contentDeepEquals(requests)
-        if (!requestsEquals) {
+        if (other.requests != requests) {
             return false
         }
         return other.nextOffset == nextOffset
@@ -58,7 +57,7 @@ public class CommunityAddChatRequests public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + totalCount.hashCode()
-        hashCode = 31 * hashCode + requests.contentDeepHashCode()
+        hashCode = 31 * hashCode + requests.hashCode()
         hashCode = 31 * hashCode + nextOffset.hashCode()
         return hashCode
     }
@@ -71,9 +70,7 @@ public class CommunityAddChatRequests public constructor(
             append(totalCount)
             append(", ")
             append("requests=")
-            requests
-                .contentDeepToString()
-                .also { append(it) }
+            append(requests)
             append(", ")
             append("nextOffset=")
             append(nextOffset)

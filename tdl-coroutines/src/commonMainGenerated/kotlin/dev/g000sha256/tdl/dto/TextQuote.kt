@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes manually or automatically chosen quote from another message.
@@ -32,7 +32,7 @@ import kotlin.String
  */
 public class TextQuote public constructor(
     public val text: FormattedText,
-    public val richTexts: Array<RichText>,
+    public val richTexts: List<RichText>,
     public val position: Int,
     public val isManual: Boolean,
 ) {
@@ -50,8 +50,7 @@ public class TextQuote public constructor(
         if (other.text != text) {
             return false
         }
-        val richTextsEquals = other.richTexts.contentDeepEquals(richTexts)
-        if (!richTextsEquals) {
+        if (other.richTexts != richTexts) {
             return false
         }
         if (other.position != position) {
@@ -63,7 +62,7 @@ public class TextQuote public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + text.hashCode()
-        hashCode = 31 * hashCode + richTexts.contentDeepHashCode()
+        hashCode = 31 * hashCode + richTexts.hashCode()
         hashCode = 31 * hashCode + position.hashCode()
         hashCode = 31 * hashCode + isManual.hashCode()
         return hashCode
@@ -77,9 +76,7 @@ public class TextQuote public constructor(
             append(text)
             append(", ")
             append("richTexts=")
-            richTexts
-                .contentDeepToString()
-                .also { append(it) }
+            append(richTexts)
             append(", ")
             append("position=")
             append(position)

@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of story areas to be added.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property areas List of input story areas. Currently, a story can have up to 10 inputStoryAreaTypeLocation and inputStoryAreaTypePreviousVenue areas, up to getOption(&quot;story&#95;suggested&#95;reaction&#95;area&#95;count&#95;max&quot;) inputStoryAreaTypeSuggestedReaction areas, up to 1 inputStoryAreaTypeMessage area, up to getOption(&quot;story&#95;link&#95;area&#95;count&#95;max&quot;) inputStoryAreaTypeLink areas if the current user is a Telegram Premium user, up to 3 inputStoryAreaTypeWeather areas, and up to 1 inputStoryAreaTypeUpgradedGift area.
  */
 public class InputStoryAreas public constructor(
-    public val areas: Array<InputStoryArea>,
+    public val areas: List<InputStoryArea>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class InputStoryAreas public constructor(
             return false
         }
         other as InputStoryAreas
-        return other.areas.contentDeepEquals(areas)
+        return other.areas == areas
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + areas.contentDeepHashCode()
+        hashCode = 31 * hashCode + areas.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class InputStoryAreas public constructor(
             append("InputStoryAreas")
             append("(")
             append("areas=")
-            areas
-                .contentDeepToString()
-                .also { append(it) }
+            append(areas)
             append(")")
         }
     }

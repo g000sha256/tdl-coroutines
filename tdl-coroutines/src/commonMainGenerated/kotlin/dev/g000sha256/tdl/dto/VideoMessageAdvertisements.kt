@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of advertisements to be shown while a video from a message is watched.
@@ -30,7 +30,7 @@ import kotlin.String
  * @property betweenDelay Delay between consecutive advertisements, in seconds.
  */
 public class VideoMessageAdvertisements public constructor(
-    public val advertisements: Array<VideoMessageAdvertisement>,
+    public val advertisements: List<VideoMessageAdvertisement>,
     public val startDelay: Int,
     public val betweenDelay: Int,
 ) {
@@ -45,8 +45,7 @@ public class VideoMessageAdvertisements public constructor(
             return false
         }
         other as VideoMessageAdvertisements
-        val advertisementsEquals = other.advertisements.contentDeepEquals(advertisements)
-        if (!advertisementsEquals) {
+        if (other.advertisements != advertisements) {
             return false
         }
         if (other.startDelay != startDelay) {
@@ -57,7 +56,7 @@ public class VideoMessageAdvertisements public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + advertisements.contentDeepHashCode()
+        hashCode = 31 * hashCode + advertisements.hashCode()
         hashCode = 31 * hashCode + startDelay.hashCode()
         hashCode = 31 * hashCode + betweenDelay.hashCode()
         return hashCode
@@ -68,9 +67,7 @@ public class VideoMessageAdvertisements public constructor(
             append("VideoMessageAdvertisements")
             append("(")
             append("advertisements=")
-            advertisements
-                .contentDeepToString()
-                .also { append(it) }
+            append(advertisements)
             append(", ")
             append("startDelay=")
             append(startDelay)

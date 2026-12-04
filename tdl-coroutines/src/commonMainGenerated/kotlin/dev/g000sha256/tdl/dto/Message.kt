@@ -17,12 +17,12 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Double
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes a message.
@@ -95,7 +95,7 @@ public class Message public constructor(
     public val forwardInfo: MessageForwardInfo?,
     public val importInfo: MessageImportInfo?,
     public val interactionInfo: MessageInteractionInfo?,
-    public val unreadReactions: Array<UnreadReaction>,
+    public val unreadReactions: List<UnreadReaction>,
     public val factCheck: FactCheck?,
     public val suggestedPostInfo: SuggestedPostInfo?,
     public val replyTo: MessageReplyTo?,
@@ -194,8 +194,7 @@ public class Message public constructor(
         if (other.interactionInfo != interactionInfo) {
             return false
         }
-        val unreadReactionsEquals = other.unreadReactions.contentDeepEquals(unreadReactions)
-        if (!unreadReactionsEquals) {
+        if (other.unreadReactions != unreadReactions) {
             return false
         }
         if (other.factCheck != factCheck) {
@@ -292,7 +291,7 @@ public class Message public constructor(
         hashCode = 31 * hashCode + forwardInfo.hashCode()
         hashCode = 31 * hashCode + importInfo.hashCode()
         hashCode = 31 * hashCode + interactionInfo.hashCode()
-        hashCode = 31 * hashCode + unreadReactions.contentDeepHashCode()
+        hashCode = 31 * hashCode + unreadReactions.hashCode()
         hashCode = 31 * hashCode + factCheck.hashCode()
         hashCode = 31 * hashCode + suggestedPostInfo.hashCode()
         hashCode = 31 * hashCode + replyTo.hashCode()
@@ -387,9 +386,7 @@ public class Message public constructor(
             append(interactionInfo)
             append(", ")
             append("unreadReactions=")
-            unreadReactions
-                .contentDeepToString()
-                .also { append(it) }
+            append(unreadReactions)
             append(", ")
             append("factCheck=")
             append(factCheck)

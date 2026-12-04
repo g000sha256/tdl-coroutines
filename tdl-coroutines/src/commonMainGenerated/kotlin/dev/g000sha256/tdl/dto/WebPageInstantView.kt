@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes an instant view page for a web page.
@@ -33,7 +33,7 @@ import kotlin.String
  * @property feedbackLink An internal link to be opened to leave feedback about the instant view.
  */
 public class WebPageInstantView public constructor(
-    public val blocks: Array<PageBlock>,
+    public val blocks: List<PageBlock>,
     public val viewCount: Int,
     public val version: Int,
     public val isRtl: Boolean,
@@ -51,8 +51,7 @@ public class WebPageInstantView public constructor(
             return false
         }
         other as WebPageInstantView
-        val blocksEquals = other.blocks.contentDeepEquals(blocks)
-        if (!blocksEquals) {
+        if (other.blocks != blocks) {
             return false
         }
         if (other.viewCount != viewCount) {
@@ -72,7 +71,7 @@ public class WebPageInstantView public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + blocks.contentDeepHashCode()
+        hashCode = 31 * hashCode + blocks.hashCode()
         hashCode = 31 * hashCode + viewCount.hashCode()
         hashCode = 31 * hashCode + version.hashCode()
         hashCode = 31 * hashCode + isRtl.hashCode()
@@ -86,9 +85,7 @@ public class WebPageInstantView public constructor(
             append("WebPageInstantView")
             append("(")
             append("blocks=")
-            blocks
-                .contentDeepToString()
-                .also { append(it) }
+            append(blocks)
             append(", ")
             append("viewCount=")
             append(viewCount)

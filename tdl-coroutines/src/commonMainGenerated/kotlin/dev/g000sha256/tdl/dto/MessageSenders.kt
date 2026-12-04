@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of message senders.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class MessageSenders public constructor(
     public val totalCount: Int,
-    public val senders: Array<MessageSender>,
+    public val senders: List<MessageSender>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class MessageSenders public constructor(
         if (other.totalCount != totalCount) {
             return false
         }
-        return other.senders.contentDeepEquals(senders)
+        return other.senders == senders
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + totalCount.hashCode()
-        hashCode = 31 * hashCode + senders.contentDeepHashCode()
+        hashCode = 31 * hashCode + senders.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class MessageSenders public constructor(
             append(totalCount)
             append(", ")
             append("senders=")
-            senders
-                .contentDeepToString()
-                .also { append(it) }
+            append(senders)
             append(")")
         }
     }

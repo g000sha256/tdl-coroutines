@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes a TON wallet card, which is shown on the profile page of a user to everyone.
@@ -34,7 +34,7 @@ import kotlin.String
 public class TonWalletCard public constructor(
     public val address: String,
     public val gramAmount: Long,
-    public val stickers: Array<TonWalletCardSticker>,
+    public val stickers: List<TonWalletCardSticker>,
     public val backgroundNftAddress: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -54,8 +54,7 @@ public class TonWalletCard public constructor(
         if (other.gramAmount != gramAmount) {
             return false
         }
-        val stickersEquals = other.stickers.contentDeepEquals(stickers)
-        if (!stickersEquals) {
+        if (other.stickers != stickers) {
             return false
         }
         return other.backgroundNftAddress == backgroundNftAddress
@@ -65,7 +64,7 @@ public class TonWalletCard public constructor(
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + address.hashCode()
         hashCode = 31 * hashCode + gramAmount.hashCode()
-        hashCode = 31 * hashCode + stickers.contentDeepHashCode()
+        hashCode = 31 * hashCode + stickers.hashCode()
         hashCode = 31 * hashCode + backgroundNftAddress.hashCode()
         return hashCode
     }
@@ -81,9 +80,7 @@ public class TonWalletCard public constructor(
             append(gramAmount)
             append(", ")
             append("stickers=")
-            stickers
-                .contentDeepToString()
-                .also { append(it) }
+            append(stickers)
             append(", ")
             append("backgroundNftAddress=")
             append(backgroundNftAddress)

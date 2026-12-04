@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The last message of a chat was changed.
@@ -33,7 +33,7 @@ import kotlin.String
 public class UpdateChatLastMessage public constructor(
     public val chatId: Long,
     public val lastMessage: Message?,
-    public val positions: Array<ChatPosition>,
+    public val positions: List<ChatPosition>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -52,14 +52,14 @@ public class UpdateChatLastMessage public constructor(
         if (other.lastMessage != lastMessage) {
             return false
         }
-        return other.positions.contentDeepEquals(positions)
+        return other.positions == positions
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + chatId.hashCode()
         hashCode = 31 * hashCode + lastMessage.hashCode()
-        hashCode = 31 * hashCode + positions.contentDeepHashCode()
+        hashCode = 31 * hashCode + positions.hashCode()
         return hashCode
     }
 
@@ -74,9 +74,7 @@ public class UpdateChatLastMessage public constructor(
             append(lastMessage)
             append(", ")
             append("positions=")
-            positions
-                .contentDeepToString()
-                .also { append(it) }
+            append(positions)
             append(")")
         }
     }

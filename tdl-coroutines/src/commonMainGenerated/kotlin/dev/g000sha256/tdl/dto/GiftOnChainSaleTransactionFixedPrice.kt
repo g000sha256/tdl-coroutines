@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The transaction for a gift sold on-chain using a fixed-price sale contract. All messages must be signed and sent in one transfer in the specified order. Use sendTonWalletTransaction with regularTransactionData and gaslessTransactionData created from messages and gaslessMessages respectively to send the transaction.
@@ -31,8 +31,8 @@ import kotlin.String
  */
 public class GiftOnChainSaleTransactionFixedPrice public constructor(
     public val saleAddress: String,
-    public val messages: Array<TonWalletMessage>,
-    public val gaslessMessages: Array<TonWalletMessage>,
+    public val messages: List<TonWalletMessage>,
+    public val gaslessMessages: List<TonWalletMessage>,
 ) : GiftOnChainSaleTransaction() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -48,18 +48,17 @@ public class GiftOnChainSaleTransactionFixedPrice public constructor(
         if (other.saleAddress != saleAddress) {
             return false
         }
-        val messagesEquals = other.messages.contentDeepEquals(messages)
-        if (!messagesEquals) {
+        if (other.messages != messages) {
             return false
         }
-        return other.gaslessMessages.contentDeepEquals(gaslessMessages)
+        return other.gaslessMessages == gaslessMessages
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + saleAddress.hashCode()
-        hashCode = 31 * hashCode + messages.contentDeepHashCode()
-        hashCode = 31 * hashCode + gaslessMessages.contentDeepHashCode()
+        hashCode = 31 * hashCode + messages.hashCode()
+        hashCode = 31 * hashCode + gaslessMessages.hashCode()
         return hashCode
     }
 
@@ -71,14 +70,10 @@ public class GiftOnChainSaleTransactionFixedPrice public constructor(
             append(saleAddress)
             append(", ")
             append("messages=")
-            messages
-                .contentDeepToString()
-                .also { append(it) }
+            append(messages)
             append(", ")
             append("gaslessMessages=")
-            gaslessMessages
-                .contentDeepToString()
-                .also { append(it) }
+            append(gaslessMessages)
             append(")")
         }
     }

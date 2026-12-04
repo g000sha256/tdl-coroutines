@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A message with a poll. Polls can't be sent to secret chats and channel direct messages chats. Polls can be sent to a private chat only if the chat is a chat with a bot or the Saved Messages chat.
@@ -43,14 +43,14 @@ import kotlin.String
  */
 public class InputMessagePoll public constructor(
     public val question: FormattedText,
-    public val options: Array<InputPollOption>,
+    public val options: List<InputPollOption>,
     public val description: FormattedText?,
     public val media: InputPollMedia?,
     public val isAnonymous: Boolean,
     public val allowsMultipleAnswers: Boolean,
     public val allowsRevoting: Boolean,
     public val membersOnly: Boolean,
-    public val countryCodes: Array<String>,
+    public val countryCodes: List<String>,
     public val shuffleOptions: Boolean,
     public val hideResultsUntilCloses: Boolean,
     public val type: InputPollType,
@@ -72,8 +72,7 @@ public class InputMessagePoll public constructor(
         if (other.question != question) {
             return false
         }
-        val optionsEquals = other.options.contentDeepEquals(options)
-        if (!optionsEquals) {
+        if (other.options != options) {
             return false
         }
         if (other.description != description) {
@@ -94,8 +93,7 @@ public class InputMessagePoll public constructor(
         if (other.membersOnly != membersOnly) {
             return false
         }
-        val countryCodesEquals = other.countryCodes.contentDeepEquals(countryCodes)
-        if (!countryCodesEquals) {
+        if (other.countryCodes != countryCodes) {
             return false
         }
         if (other.shuffleOptions != shuffleOptions) {
@@ -119,14 +117,14 @@ public class InputMessagePoll public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + question.hashCode()
-        hashCode = 31 * hashCode + options.contentDeepHashCode()
+        hashCode = 31 * hashCode + options.hashCode()
         hashCode = 31 * hashCode + description.hashCode()
         hashCode = 31 * hashCode + media.hashCode()
         hashCode = 31 * hashCode + isAnonymous.hashCode()
         hashCode = 31 * hashCode + allowsMultipleAnswers.hashCode()
         hashCode = 31 * hashCode + allowsRevoting.hashCode()
         hashCode = 31 * hashCode + membersOnly.hashCode()
-        hashCode = 31 * hashCode + countryCodes.contentDeepHashCode()
+        hashCode = 31 * hashCode + countryCodes.hashCode()
         hashCode = 31 * hashCode + shuffleOptions.hashCode()
         hashCode = 31 * hashCode + hideResultsUntilCloses.hashCode()
         hashCode = 31 * hashCode + type.hashCode()
@@ -144,9 +142,7 @@ public class InputMessagePoll public constructor(
             append(question)
             append(", ")
             append("options=")
-            options
-                .contentDeepToString()
-                .also { append(it) }
+            append(options)
             append(", ")
             append("description=")
             append(description)
@@ -167,9 +163,7 @@ public class InputMessagePoll public constructor(
             append(membersOnly)
             append(", ")
             append("countryCodes=")
-            countryCodes
-                .contentDeepToString()
-                .also { append(it) }
+            append(countryCodes)
             append(", ")
             append("shuffleOptions=")
             append(shuffleOptions)

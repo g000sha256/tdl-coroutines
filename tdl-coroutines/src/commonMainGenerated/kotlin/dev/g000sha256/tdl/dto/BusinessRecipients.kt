@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes private chats chosen for automatic interaction with a business.
@@ -34,8 +35,8 @@ import kotlin.String
  * @property excludeSelected If true, then all private chats except the selected are chosen. Otherwise, only the selected chats are chosen.
  */
 public class BusinessRecipients public constructor(
-    public val chatIds: LongArray,
-    public val excludedChatIds: LongArray,
+    public val chatIds: List<Long>,
+    public val excludedChatIds: List<Long>,
     public val selectExistingChats: Boolean,
     public val selectNewChats: Boolean,
     public val selectContacts: Boolean,
@@ -53,12 +54,10 @@ public class BusinessRecipients public constructor(
             return false
         }
         other as BusinessRecipients
-        val chatIdsEquals = other.chatIds.contentEquals(chatIds)
-        if (!chatIdsEquals) {
+        if (other.chatIds != chatIds) {
             return false
         }
-        val excludedChatIdsEquals = other.excludedChatIds.contentEquals(excludedChatIds)
-        if (!excludedChatIdsEquals) {
+        if (other.excludedChatIds != excludedChatIds) {
             return false
         }
         if (other.selectExistingChats != selectExistingChats) {
@@ -78,8 +77,8 @@ public class BusinessRecipients public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + chatIds.contentHashCode()
-        hashCode = 31 * hashCode + excludedChatIds.contentHashCode()
+        hashCode = 31 * hashCode + chatIds.hashCode()
+        hashCode = 31 * hashCode + excludedChatIds.hashCode()
         hashCode = 31 * hashCode + selectExistingChats.hashCode()
         hashCode = 31 * hashCode + selectNewChats.hashCode()
         hashCode = 31 * hashCode + selectContacts.hashCode()
@@ -93,14 +92,10 @@ public class BusinessRecipients public constructor(
             append("BusinessRecipients")
             append("(")
             append("chatIds=")
-            chatIds
-                .contentToString()
-                .also { append(it) }
+            append(chatIds)
             append(", ")
             append("excludedChatIds=")
-            excludedChatIds
-                .contentToString()
-                .also { append(it) }
+            append(excludedChatIds)
             append(", ")
             append("selectExistingChats=")
             append(selectExistingChats)

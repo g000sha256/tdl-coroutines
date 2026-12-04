@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about a supported accent color for user/chat name, background of empty chat photo, replies to messages, and link previews.
@@ -34,8 +34,8 @@ import kotlin.String
 public class AccentColor public constructor(
     public val id: Int,
     public val builtInAccentColorId: Int,
-    public val lightThemeColors: IntArray,
-    public val darkThemeColors: IntArray,
+    public val lightThemeColors: List<Int>,
+    public val darkThemeColors: List<Int>,
     public val minChannelChatBoostLevel: Int,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -55,12 +55,10 @@ public class AccentColor public constructor(
         if (other.builtInAccentColorId != builtInAccentColorId) {
             return false
         }
-        val lightThemeColorsEquals = other.lightThemeColors.contentEquals(lightThemeColors)
-        if (!lightThemeColorsEquals) {
+        if (other.lightThemeColors != lightThemeColors) {
             return false
         }
-        val darkThemeColorsEquals = other.darkThemeColors.contentEquals(darkThemeColors)
-        if (!darkThemeColorsEquals) {
+        if (other.darkThemeColors != darkThemeColors) {
             return false
         }
         return other.minChannelChatBoostLevel == minChannelChatBoostLevel
@@ -70,8 +68,8 @@ public class AccentColor public constructor(
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + id.hashCode()
         hashCode = 31 * hashCode + builtInAccentColorId.hashCode()
-        hashCode = 31 * hashCode + lightThemeColors.contentHashCode()
-        hashCode = 31 * hashCode + darkThemeColors.contentHashCode()
+        hashCode = 31 * hashCode + lightThemeColors.hashCode()
+        hashCode = 31 * hashCode + darkThemeColors.hashCode()
         hashCode = 31 * hashCode + minChannelChatBoostLevel.hashCode()
         return hashCode
     }
@@ -87,14 +85,10 @@ public class AccentColor public constructor(
             append(builtInAccentColorId)
             append(", ")
             append("lightThemeColors=")
-            lightThemeColors
-                .contentToString()
-                .also { append(it) }
+            append(lightThemeColors)
             append(", ")
             append("darkThemeColors=")
-            darkThemeColors
-                .contentToString()
-                .also { append(it) }
+            append(darkThemeColors)
             append(", ")
             append("minChannelChatBoostLevel=")
             append(minChannelChatBoostLevel)

@@ -17,12 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Double
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes current boost status of a chat.
@@ -40,7 +39,7 @@ import kotlin.String
  */
 public class ChatBoostStatus public constructor(
     public val boostUrl: String,
-    public val appliedSlotIds: IntArray,
+    public val appliedSlotIds: List<Int>,
     public val level: Int,
     public val giftCodeBoostCount: Int,
     public val boostCount: Int,
@@ -48,7 +47,7 @@ public class ChatBoostStatus public constructor(
     public val nextLevelBoostCount: Int,
     public val premiumMemberCount: Int,
     public val premiumMemberPercentage: Double,
-    public val prepaidGiveaways: Array<PrepaidGiveaway>,
+    public val prepaidGiveaways: List<PrepaidGiveaway>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -64,8 +63,7 @@ public class ChatBoostStatus public constructor(
         if (other.boostUrl != boostUrl) {
             return false
         }
-        val appliedSlotIdsEquals = other.appliedSlotIds.contentEquals(appliedSlotIds)
-        if (!appliedSlotIdsEquals) {
+        if (other.appliedSlotIds != appliedSlotIds) {
             return false
         }
         if (other.level != level) {
@@ -90,13 +88,13 @@ public class ChatBoostStatus public constructor(
         if (!premiumMemberPercentageEquals) {
             return false
         }
-        return other.prepaidGiveaways.contentDeepEquals(prepaidGiveaways)
+        return other.prepaidGiveaways == prepaidGiveaways
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + boostUrl.hashCode()
-        hashCode = 31 * hashCode + appliedSlotIds.contentHashCode()
+        hashCode = 31 * hashCode + appliedSlotIds.hashCode()
         hashCode = 31 * hashCode + level.hashCode()
         hashCode = 31 * hashCode + giftCodeBoostCount.hashCode()
         hashCode = 31 * hashCode + boostCount.hashCode()
@@ -104,7 +102,7 @@ public class ChatBoostStatus public constructor(
         hashCode = 31 * hashCode + nextLevelBoostCount.hashCode()
         hashCode = 31 * hashCode + premiumMemberCount.hashCode()
         hashCode = 31 * hashCode + premiumMemberPercentage.hashCode()
-        hashCode = 31 * hashCode + prepaidGiveaways.contentDeepHashCode()
+        hashCode = 31 * hashCode + prepaidGiveaways.hashCode()
         return hashCode
     }
 
@@ -116,9 +114,7 @@ public class ChatBoostStatus public constructor(
             append(boostUrl)
             append(", ")
             append("appliedSlotIds=")
-            appliedSlotIds
-                .contentToString()
-                .also { append(it) }
+            append(appliedSlotIds)
             append(", ")
             append("level=")
             append(level)
@@ -142,9 +138,7 @@ public class ChatBoostStatus public constructor(
             append(premiumMemberPercentage)
             append(", ")
             append("prepaidGiveaways=")
-            prepaidGiveaways
-                .contentDeepToString()
-                .also { append(it) }
+            append(prepaidGiveaways)
             append(")")
         }
     }

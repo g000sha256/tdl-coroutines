@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * An identity document to be saved to Telegram Passport.
@@ -38,7 +38,7 @@ public class InputIdentityDocument public constructor(
     public val frontSide: InputFile,
     public val reverseSide: InputFile?,
     public val selfie: InputFile?,
-    public val translation: Array<InputFile>,
+    public val translation: List<InputFile>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -66,7 +66,7 @@ public class InputIdentityDocument public constructor(
         if (other.selfie != selfie) {
             return false
         }
-        return other.translation.contentDeepEquals(translation)
+        return other.translation == translation
     }
 
     override fun hashCode(): Int {
@@ -76,7 +76,7 @@ public class InputIdentityDocument public constructor(
         hashCode = 31 * hashCode + frontSide.hashCode()
         hashCode = 31 * hashCode + reverseSide.hashCode()
         hashCode = 31 * hashCode + selfie.hashCode()
-        hashCode = 31 * hashCode + translation.contentDeepHashCode()
+        hashCode = 31 * hashCode + translation.hashCode()
         return hashCode
     }
 
@@ -100,9 +100,7 @@ public class InputIdentityDocument public constructor(
             append(selfie)
             append(", ")
             append("translation=")
-            translation
-                .contentDeepToString()
-                .also { append(it) }
+            append(translation)
             append(")")
         }
     }

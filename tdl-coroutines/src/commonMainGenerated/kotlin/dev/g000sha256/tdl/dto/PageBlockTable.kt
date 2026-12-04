@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A table.
@@ -33,7 +33,7 @@ import kotlin.String
  */
 public class PageBlockTable public constructor(
     public val caption: RichText?,
-    public val cells: Array<Array<PageBlockTableCell>>,
+    public val cells: List<List<PageBlockTableCell>>,
     public val isBordered: Boolean,
     public val isStriped: Boolean,
     public val isCompact: Boolean,
@@ -52,8 +52,7 @@ public class PageBlockTable public constructor(
         if (other.caption != caption) {
             return false
         }
-        val cellsEquals = other.cells.contentDeepEquals(cells)
-        if (!cellsEquals) {
+        if (other.cells != cells) {
             return false
         }
         if (other.isBordered != isBordered) {
@@ -68,7 +67,7 @@ public class PageBlockTable public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + caption.hashCode()
-        hashCode = 31 * hashCode + cells.contentDeepHashCode()
+        hashCode = 31 * hashCode + cells.hashCode()
         hashCode = 31 * hashCode + isBordered.hashCode()
         hashCode = 31 * hashCode + isStriped.hashCode()
         hashCode = 31 * hashCode + isCompact.hashCode()
@@ -83,9 +82,7 @@ public class PageBlockTable public constructor(
             append(caption)
             append(", ")
             append("cells=")
-            cells
-                .contentDeepToString()
-                .also { append(it) }
+            append(cells)
             append(", ")
             append("isBordered=")
             append(isBordered)

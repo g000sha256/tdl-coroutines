@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The transaction is a purchase of paid media from a channel by the current user; relevant for regular users only.
@@ -33,7 +33,7 @@ import kotlin.String
 public class StarTransactionTypeChannelPaidMediaPurchase public constructor(
     public val chatId: Long,
     public val messageId: Long,
-    public val media: Array<PaidMedia>,
+    public val media: List<PaidMedia>,
 ) : StarTransactionType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -52,14 +52,14 @@ public class StarTransactionTypeChannelPaidMediaPurchase public constructor(
         if (other.messageId != messageId) {
             return false
         }
-        return other.media.contentDeepEquals(media)
+        return other.media == media
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + chatId.hashCode()
         hashCode = 31 * hashCode + messageId.hashCode()
-        hashCode = 31 * hashCode + media.contentDeepHashCode()
+        hashCode = 31 * hashCode + media.hashCode()
         return hashCode
     }
 
@@ -74,9 +74,7 @@ public class StarTransactionTypeChannelPaidMediaPurchase public constructor(
             append(messageId)
             append(", ")
             append("media=")
-            media
-                .contentDeepToString()
-                .also { append(it) }
+            append(media)
             append(")")
         }
     }

@@ -45,18 +45,16 @@ internal fun JsonObject.getBytes(key: String): ByteArray {
     return Base64.decode(source = value.jsonPrimitive.content)
 }
 
-internal fun JsonObject.getBytesArray(key: String): Array<ByteArray> {
+internal fun JsonObject.getByteArrays(key: String): List<ByteArray> {
     val value = get(key = key)
     if (value == null || value == JsonNull) {
-        return emptyArray()
+        return emptyList()
     }
 
-    val jsonArray = value.jsonArray
-    return Array(size = jsonArray.size) { index ->
-        val jsonElement = jsonArray.get(index = index)
+    return value.jsonArray.mapIndexed { index, jsonElement ->
         require(value = jsonElement != JsonNull) { "Required value '$key[$index]' is null" }
 
-        return@Array Base64.decode(source = jsonElement.jsonPrimitive.content)
+        return@mapIndexed Base64.decode(source = jsonElement.jsonPrimitive.content)
     }
 }
 
@@ -78,18 +76,16 @@ internal fun JsonObject.getInt(key: String): Int {
     return value.jsonPrimitive.int
 }
 
-internal fun JsonObject.getInts(key: String): IntArray {
+internal fun JsonObject.getInts(key: String): List<Int> {
     val value = get(key = key)
     if (value == null || value == JsonNull) {
-        return intArrayOf()
+        return emptyList()
     }
 
-    val jsonArray = value.jsonArray
-    return IntArray(size = jsonArray.size) { index ->
-        val jsonElement = jsonArray.get(index = index)
+    return value.jsonArray.mapIndexed { index, jsonElement ->
         require(value = jsonElement != JsonNull) { "Required value '$key[$index]' is null" }
 
-        return@IntArray jsonElement.jsonPrimitive.int
+        return@mapIndexed jsonElement.jsonPrimitive.int
     }
 }
 
@@ -102,18 +98,16 @@ internal fun JsonObject.getLong(key: String): Long {
     return value.jsonPrimitive.long
 }
 
-internal fun JsonObject.getLongs(key: String): LongArray {
+internal fun JsonObject.getLongs(key: String): List<Long> {
     val value = get(key = key)
     if (value == null || value == JsonNull) {
-        return longArrayOf()
+        return emptyList()
     }
 
-    val jsonArray = value.jsonArray
-    return LongArray(size = jsonArray.size) { index ->
-        val jsonElement = jsonArray.get(index = index)
+    return value.jsonArray.mapIndexed { index, jsonElement ->
         require(value = jsonElement != JsonNull) { "Required value '$key[$index]' is null" }
 
-        return@LongArray jsonElement.jsonPrimitive.long
+        return@mapIndexed jsonElement.jsonPrimitive.long
     }
 }
 
@@ -134,58 +128,50 @@ internal fun <T> JsonObject.getObjectNullable(key: String, transformer: Transfor
     return transformer.transform(data = value.jsonObject)
 }
 
-internal inline fun <reified T> JsonObject.getObjects(key: String, transformer: Transformer<JsonObject, T>): Array<T> {
+internal fun <T> JsonObject.getObjects(key: String, transformer: Transformer<JsonObject, T>): List<T> {
     val value = get(key = key)
     if (value == null || value == JsonNull) {
-        return emptyArray()
+        return emptyList()
     }
 
-    val jsonArray = value.jsonArray
-    return Array(size = jsonArray.size) { index ->
-        val jsonElement = jsonArray.get(index = index)
+    return value.jsonArray.mapIndexed { index, jsonElement ->
         require(value = jsonElement != JsonNull) { "Required value '$key[$index]' is null" }
 
-        return@Array transformer.transform(data = jsonElement.jsonObject)
+        return@mapIndexed transformer.transform(data = jsonElement.jsonObject)
     }
 }
 
-internal inline fun <reified T> JsonObject.getObjectsNullable(key: String, transformer: Transformer<JsonObject, T>): Array<T?> {
+internal fun <T> JsonObject.getObjectsNullable(key: String, transformer: Transformer<JsonObject, T>): List<T?> {
     val value = get(key = key)
     if (value == null || value == JsonNull) {
-        return emptyArray()
+        return emptyList()
     }
 
-    val jsonArray = value.jsonArray
-    return Array(size = jsonArray.size) { index ->
-        val jsonElement = jsonArray.getOrNull(index = index)
-        if (jsonElement == null || jsonElement == JsonNull) {
-            return@Array null
+    return value.jsonArray.map { jsonElement ->
+        if (jsonElement == JsonNull) {
+            return@map null
         }
 
-        return@Array transformer.transform(data = jsonElement.jsonObject)
+        return@map transformer.transform(data = jsonElement.jsonObject)
     }
 }
 
-internal inline fun <reified T> JsonObject.getObjectsArray(
+internal fun <T> JsonObject.getObjectLists(
     key: String,
     transformer: Transformer<JsonObject, T>,
-): Array<Array<T>> {
+): List<List<T>> {
     val value = get(key = key)
     if (value == null || value == JsonNull) {
-        return emptyArray()
+        return emptyList()
     }
 
-    val outerJsonArray = value.jsonArray
-    return Array(size = outerJsonArray.size) outerArray@{ outerIndex ->
-        val jsonElement = outerJsonArray.get(index = outerIndex)
+    return value.jsonArray.mapIndexed { outerIndex, jsonElement ->
         require(value = jsonElement != JsonNull) { "Required value '$key[$outerIndex]' is null" }
 
-        val innerJsonArray = jsonElement.jsonArray
-        return@outerArray Array(size = innerJsonArray.size) innerArray@{ innerIndex ->
-            val innerJsonElement = innerJsonArray.get(index = innerIndex)
+        return@mapIndexed jsonElement.jsonArray.mapIndexed { innerIndex, innerJsonElement ->
             require(value = innerJsonElement != JsonNull) { "Required value '$key[$outerIndex][$innerIndex]' is null" }
 
-            return@innerArray transformer.transform(data = innerJsonElement.jsonObject)
+            return@mapIndexed transformer.transform(data = innerJsonElement.jsonObject)
         }
     }
 }
@@ -199,17 +185,15 @@ internal fun JsonObject.getString(key: String): String {
     return value.jsonPrimitive.content
 }
 
-internal fun JsonObject.getStrings(key: String): Array<String> {
+internal fun JsonObject.getStrings(key: String): List<String> {
     val value = get(key = key)
     if (value == null || value == JsonNull) {
-        return emptyArray()
+        return emptyList()
     }
 
-    val jsonArray = value.jsonArray
-    return Array(size = jsonArray.size) { index ->
-        val jsonElement = jsonArray.get(index = index)
+    return value.jsonArray.mapIndexed { index, jsonElement ->
         require(value = jsonElement != JsonNull) { "Required value '$key[$index]' is null" }
 
-        return@Array jsonElement.jsonPrimitive.content
+        return@mapIndexed jsonElement.jsonPrimitive.content
     }
 }

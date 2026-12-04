@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a JSON array.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property values The list of array elements.
  */
 public class JsonValueArray public constructor(
-    public val values: Array<JsonValue>,
+    public val values: List<JsonValue>,
 ) : JsonValue() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class JsonValueArray public constructor(
             return false
         }
         other as JsonValueArray
-        return other.values.contentDeepEquals(values)
+        return other.values == values
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + values.contentDeepHashCode()
+        hashCode = 31 * hashCode + values.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class JsonValueArray public constructor(
             append("JsonValueArray")
             append("(")
             append("values=")
-            values
-                .contentDeepToString()
-                .also { append(it) }
+            append(values)
             append(")")
         }
     }

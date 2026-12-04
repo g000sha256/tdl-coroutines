@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of t.me URLs.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property urls List of URLs.
  */
 public class TMeUrls public constructor(
-    public val urls: Array<TMeUrl>,
+    public val urls: List<TMeUrl>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class TMeUrls public constructor(
             return false
         }
         other as TMeUrls
-        return other.urls.contentDeepEquals(urls)
+        return other.urls == urls
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + urls.contentDeepHashCode()
+        hashCode = 31 * hashCode + urls.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class TMeUrls public constructor(
             append("TMeUrls")
             append("(")
             append("urls=")
-            urls
-                .contentDeepToString()
-                .also { append(it) }
+            append(urls)
             append(")")
         }
     }

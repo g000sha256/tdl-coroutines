@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of poll voters.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class PollVoters public constructor(
     public val totalCount: Int,
-    public val voters: Array<PollVoter>,
+    public val voters: List<PollVoter>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class PollVoters public constructor(
         if (other.totalCount != totalCount) {
             return false
         }
-        return other.voters.contentDeepEquals(voters)
+        return other.voters == voters
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + totalCount.hashCode()
-        hashCode = 31 * hashCode + voters.contentDeepHashCode()
+        hashCode = 31 * hashCode + voters.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class PollVoters public constructor(
             append(totalCount)
             append(", ")
             append("voters=")
-            voters
-                .contentDeepToString()
-                .also { append(it) }
+            append(voters)
             append(")")
         }
     }

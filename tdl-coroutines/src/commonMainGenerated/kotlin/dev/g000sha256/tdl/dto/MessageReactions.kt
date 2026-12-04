@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of reactions added to a message.
@@ -31,9 +31,9 @@ import kotlin.String
  * @property canGetAddedReactions True, if the list of added reactions is available using getMessageAddedReactions.
  */
 public class MessageReactions public constructor(
-    public val reactions: Array<MessageReaction>,
+    public val reactions: List<MessageReaction>,
     public val areTags: Boolean,
-    public val paidReactors: Array<PaidReactor>,
+    public val paidReactors: List<PaidReactor>,
     public val canGetAddedReactions: Boolean,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -47,15 +47,13 @@ public class MessageReactions public constructor(
             return false
         }
         other as MessageReactions
-        val reactionsEquals = other.reactions.contentDeepEquals(reactions)
-        if (!reactionsEquals) {
+        if (other.reactions != reactions) {
             return false
         }
         if (other.areTags != areTags) {
             return false
         }
-        val paidReactorsEquals = other.paidReactors.contentDeepEquals(paidReactors)
-        if (!paidReactorsEquals) {
+        if (other.paidReactors != paidReactors) {
             return false
         }
         return other.canGetAddedReactions == canGetAddedReactions
@@ -63,9 +61,9 @@ public class MessageReactions public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + reactions.contentDeepHashCode()
+        hashCode = 31 * hashCode + reactions.hashCode()
         hashCode = 31 * hashCode + areTags.hashCode()
-        hashCode = 31 * hashCode + paidReactors.contentDeepHashCode()
+        hashCode = 31 * hashCode + paidReactors.hashCode()
         hashCode = 31 * hashCode + canGetAddedReactions.hashCode()
         return hashCode
     }
@@ -75,17 +73,13 @@ public class MessageReactions public constructor(
             append("MessageReactions")
             append("(")
             append("reactions=")
-            reactions
-                .contentDeepToString()
-                .also { append(it) }
+            append(reactions)
             append(", ")
             append("areTags=")
             append(areTags)
             append(", ")
             append("paidReactors=")
-            paidReactors
-                .contentDeepToString()
-                .also { append(it) }
+            append(paidReactors)
             append(", ")
             append("canGetAddedReactions=")
             append(canGetAddedReactions)

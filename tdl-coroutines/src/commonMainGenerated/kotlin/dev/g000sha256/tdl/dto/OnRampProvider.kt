@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes an on-ramp provider.
@@ -35,7 +35,7 @@ import kotlin.String
 public class OnRampProvider public constructor(
     public val id: String,
     public val name: String,
-    public val cryptocurrencies: Array<String>,
+    public val cryptocurrencies: List<String>,
     public val supportsBaseCurrencies: Boolean,
     public val supportsLimits: Boolean,
     public val supportsQuote: Boolean,
@@ -57,8 +57,7 @@ public class OnRampProvider public constructor(
         if (other.name != name) {
             return false
         }
-        val cryptocurrenciesEquals = other.cryptocurrencies.contentDeepEquals(cryptocurrencies)
-        if (!cryptocurrenciesEquals) {
+        if (other.cryptocurrencies != cryptocurrencies) {
             return false
         }
         if (other.supportsBaseCurrencies != supportsBaseCurrencies) {
@@ -74,7 +73,7 @@ public class OnRampProvider public constructor(
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + id.hashCode()
         hashCode = 31 * hashCode + name.hashCode()
-        hashCode = 31 * hashCode + cryptocurrencies.contentDeepHashCode()
+        hashCode = 31 * hashCode + cryptocurrencies.hashCode()
         hashCode = 31 * hashCode + supportsBaseCurrencies.hashCode()
         hashCode = 31 * hashCode + supportsLimits.hashCode()
         hashCode = 31 * hashCode + supportsQuote.hashCode()
@@ -92,9 +91,7 @@ public class OnRampProvider public constructor(
             append(name)
             append(", ")
             append("cryptocurrencies=")
-            cryptocurrencies
-                .contentDeepToString()
-                .also { append(it) }
+            append(cryptocurrencies)
             append(", ")
             append("supportsBaseCurrencies=")
             append(supportsBaseCurrencies)

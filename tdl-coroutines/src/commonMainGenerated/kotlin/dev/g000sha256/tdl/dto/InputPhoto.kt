@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A photo to be sent.
@@ -36,7 +36,7 @@ public class InputPhoto public constructor(
     public val photo: InputFile,
     public val thumbnail: InputThumbnail?,
     public val video: InputFile?,
-    public val addedStickerFileIds: IntArray,
+    public val addedStickerFileIds: List<Int>,
     public val width: Int,
     public val height: Int,
 ) {
@@ -60,8 +60,7 @@ public class InputPhoto public constructor(
         if (other.video != video) {
             return false
         }
-        val addedStickerFileIdsEquals = other.addedStickerFileIds.contentEquals(addedStickerFileIds)
-        if (!addedStickerFileIdsEquals) {
+        if (other.addedStickerFileIds != addedStickerFileIds) {
             return false
         }
         if (other.width != width) {
@@ -75,7 +74,7 @@ public class InputPhoto public constructor(
         hashCode = 31 * hashCode + photo.hashCode()
         hashCode = 31 * hashCode + thumbnail.hashCode()
         hashCode = 31 * hashCode + video.hashCode()
-        hashCode = 31 * hashCode + addedStickerFileIds.contentHashCode()
+        hashCode = 31 * hashCode + addedStickerFileIds.hashCode()
         hashCode = 31 * hashCode + width.hashCode()
         hashCode = 31 * hashCode + height.hashCode()
         return hashCode
@@ -95,9 +94,7 @@ public class InputPhoto public constructor(
             append(video)
             append(", ")
             append("addedStickerFileIds=")
-            addedStickerFileIds
-                .contentToString()
-                .also { append(it) }
+            append(addedStickerFileIds)
             append(", ")
             append("width=")
             append(width)

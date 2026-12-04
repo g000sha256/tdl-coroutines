@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The list of chat folders or a chat folder has changed.
@@ -30,7 +30,7 @@ import kotlin.String
  * @property areTagsEnabled True, if folder tags are enabled.
  */
 public class UpdateChatFolders public constructor(
-    public val chatFolders: Array<ChatFolderInfo>,
+    public val chatFolders: List<ChatFolderInfo>,
     public val mainChatListPosition: Int,
     public val areTagsEnabled: Boolean,
 ) : Update() {
@@ -45,8 +45,7 @@ public class UpdateChatFolders public constructor(
             return false
         }
         other as UpdateChatFolders
-        val chatFoldersEquals = other.chatFolders.contentDeepEquals(chatFolders)
-        if (!chatFoldersEquals) {
+        if (other.chatFolders != chatFolders) {
             return false
         }
         if (other.mainChatListPosition != mainChatListPosition) {
@@ -57,7 +56,7 @@ public class UpdateChatFolders public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + chatFolders.contentDeepHashCode()
+        hashCode = 31 * hashCode + chatFolders.hashCode()
         hashCode = 31 * hashCode + mainChatListPosition.hashCode()
         hashCode = 31 * hashCode + areTagsEnabled.hashCode()
         return hashCode
@@ -68,9 +67,7 @@ public class UpdateChatFolders public constructor(
             append("UpdateChatFolders")
             append("(")
             append("chatFolders=")
-            chatFolders
-                .contentDeepToString()
-                .also { append(it) }
+            append(chatFolders)
             append(", ")
             append("mainChatListPosition=")
             append(mainChatListPosition)

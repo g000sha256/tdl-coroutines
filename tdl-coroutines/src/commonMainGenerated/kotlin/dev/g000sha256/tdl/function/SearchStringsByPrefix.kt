@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,13 +16,13 @@
 
 package dev.g000sha256.tdl.function
 
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 internal class SearchStringsByPrefix internal constructor(
-    internal val strings: Array<String>,
+    internal val strings: List<String>,
     internal val query: String,
     internal val limit: Int,
     internal val returnNoneForEmptyQuery: Boolean,

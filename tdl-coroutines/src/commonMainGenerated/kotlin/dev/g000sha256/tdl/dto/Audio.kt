@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes an audio file. Audio is usually in MP3 or M4A format.
@@ -43,7 +43,7 @@ public class Audio public constructor(
     public val mimeType: String,
     public val albumCoverMinithumbnail: Minithumbnail?,
     public val albumCoverThumbnail: Thumbnail?,
-    public val externalAlbumCovers: Array<Thumbnail>,
+    public val externalAlbumCovers: List<Thumbnail>,
     public val audio: File,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -78,8 +78,7 @@ public class Audio public constructor(
         if (other.albumCoverThumbnail != albumCoverThumbnail) {
             return false
         }
-        val externalAlbumCoversEquals = other.externalAlbumCovers.contentDeepEquals(externalAlbumCovers)
-        if (!externalAlbumCoversEquals) {
+        if (other.externalAlbumCovers != externalAlbumCovers) {
             return false
         }
         return other.audio == audio
@@ -94,7 +93,7 @@ public class Audio public constructor(
         hashCode = 31 * hashCode + mimeType.hashCode()
         hashCode = 31 * hashCode + albumCoverMinithumbnail.hashCode()
         hashCode = 31 * hashCode + albumCoverThumbnail.hashCode()
-        hashCode = 31 * hashCode + externalAlbumCovers.contentDeepHashCode()
+        hashCode = 31 * hashCode + externalAlbumCovers.hashCode()
         hashCode = 31 * hashCode + audio.hashCode()
         return hashCode
     }
@@ -125,9 +124,7 @@ public class Audio public constructor(
             append(albumCoverThumbnail)
             append(", ")
             append("externalAlbumCovers=")
-            externalAlbumCovers
-                .contentDeepToString()
-                .also { append(it) }
+            append(externalAlbumCovers)
             append(", ")
             append("audio=")
             append(audio)

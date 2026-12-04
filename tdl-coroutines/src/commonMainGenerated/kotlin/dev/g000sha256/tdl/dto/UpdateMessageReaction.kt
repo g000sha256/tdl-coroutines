@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A user changed their reactions on a message with public reactions; for bots only.
@@ -38,8 +38,8 @@ public class UpdateMessageReaction public constructor(
     public val messageId: Long,
     public val actorId: MessageSender,
     public val date: Int,
-    public val oldReactionTypes: Array<ReactionType>,
-    public val newReactionTypes: Array<ReactionType>,
+    public val oldReactionTypes: List<ReactionType>,
+    public val newReactionTypes: List<ReactionType>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -64,11 +64,10 @@ public class UpdateMessageReaction public constructor(
         if (other.date != date) {
             return false
         }
-        val oldReactionTypesEquals = other.oldReactionTypes.contentDeepEquals(oldReactionTypes)
-        if (!oldReactionTypesEquals) {
+        if (other.oldReactionTypes != oldReactionTypes) {
             return false
         }
-        return other.newReactionTypes.contentDeepEquals(newReactionTypes)
+        return other.newReactionTypes == newReactionTypes
     }
 
     override fun hashCode(): Int {
@@ -77,8 +76,8 @@ public class UpdateMessageReaction public constructor(
         hashCode = 31 * hashCode + messageId.hashCode()
         hashCode = 31 * hashCode + actorId.hashCode()
         hashCode = 31 * hashCode + date.hashCode()
-        hashCode = 31 * hashCode + oldReactionTypes.contentDeepHashCode()
-        hashCode = 31 * hashCode + newReactionTypes.contentDeepHashCode()
+        hashCode = 31 * hashCode + oldReactionTypes.hashCode()
+        hashCode = 31 * hashCode + newReactionTypes.hashCode()
         return hashCode
     }
 
@@ -99,14 +98,10 @@ public class UpdateMessageReaction public constructor(
             append(date)
             append(", ")
             append("oldReactionTypes=")
-            oldReactionTypes
-                .contentDeepToString()
-                .also { append(it) }
+            append(oldReactionTypes)
             append(", ")
             append("newReactionTypes=")
-            newReactionTypes
-                .contentDeepToString()
-                .also { append(it) }
+            append(newReactionTypes)
             append(")")
         }
     }

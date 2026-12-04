@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a folder for user chats.
@@ -46,9 +47,9 @@ public class ChatFolder public constructor(
     public val icon: ChatFolderIcon?,
     public val colorId: Int,
     public val isShareable: Boolean,
-    public val pinnedChatIds: LongArray,
-    public val includedChatIds: LongArray,
-    public val excludedChatIds: LongArray,
+    public val pinnedChatIds: List<Long>,
+    public val includedChatIds: List<Long>,
+    public val excludedChatIds: List<Long>,
     public val excludeMuted: Boolean,
     public val excludeRead: Boolean,
     public val excludeArchived: Boolean,
@@ -81,16 +82,13 @@ public class ChatFolder public constructor(
         if (other.isShareable != isShareable) {
             return false
         }
-        val pinnedChatIdsEquals = other.pinnedChatIds.contentEquals(pinnedChatIds)
-        if (!pinnedChatIdsEquals) {
+        if (other.pinnedChatIds != pinnedChatIds) {
             return false
         }
-        val includedChatIdsEquals = other.includedChatIds.contentEquals(includedChatIds)
-        if (!includedChatIdsEquals) {
+        if (other.includedChatIds != includedChatIds) {
             return false
         }
-        val excludedChatIdsEquals = other.excludedChatIds.contentEquals(excludedChatIds)
-        if (!excludedChatIdsEquals) {
+        if (other.excludedChatIds != excludedChatIds) {
             return false
         }
         if (other.excludeMuted != excludeMuted) {
@@ -123,9 +121,9 @@ public class ChatFolder public constructor(
         hashCode = 31 * hashCode + icon.hashCode()
         hashCode = 31 * hashCode + colorId.hashCode()
         hashCode = 31 * hashCode + isShareable.hashCode()
-        hashCode = 31 * hashCode + pinnedChatIds.contentHashCode()
-        hashCode = 31 * hashCode + includedChatIds.contentHashCode()
-        hashCode = 31 * hashCode + excludedChatIds.contentHashCode()
+        hashCode = 31 * hashCode + pinnedChatIds.hashCode()
+        hashCode = 31 * hashCode + includedChatIds.hashCode()
+        hashCode = 31 * hashCode + excludedChatIds.hashCode()
         hashCode = 31 * hashCode + excludeMuted.hashCode()
         hashCode = 31 * hashCode + excludeRead.hashCode()
         hashCode = 31 * hashCode + excludeArchived.hashCode()
@@ -154,19 +152,13 @@ public class ChatFolder public constructor(
             append(isShareable)
             append(", ")
             append("pinnedChatIds=")
-            pinnedChatIds
-                .contentToString()
-                .also { append(it) }
+            append(pinnedChatIds)
             append(", ")
             append("includedChatIds=")
-            includedChatIds
-                .contentToString()
-                .also { append(it) }
+            append(includedChatIds)
             append(", ")
             append("excludedChatIds=")
-            excludedChatIds
-                .contentToString()
-                .also { append(it) }
+            append(excludedChatIds)
             append(", ")
             append("excludeMuted=")
             append(excludeMuted)

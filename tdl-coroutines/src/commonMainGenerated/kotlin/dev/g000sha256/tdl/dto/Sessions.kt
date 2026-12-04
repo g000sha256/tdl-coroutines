@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of sessions.
@@ -29,7 +29,7 @@ import kotlin.String
  * @property inactiveSessionTtlDays Number of days of inactivity before sessions will automatically be terminated; 1-366 days.
  */
 public class Sessions public constructor(
-    public val sessions: Array<Session>,
+    public val sessions: List<Session>,
     public val inactiveSessionTtlDays: Int,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -43,8 +43,7 @@ public class Sessions public constructor(
             return false
         }
         other as Sessions
-        val sessionsEquals = other.sessions.contentDeepEquals(sessions)
-        if (!sessionsEquals) {
+        if (other.sessions != sessions) {
             return false
         }
         return other.inactiveSessionTtlDays == inactiveSessionTtlDays
@@ -52,7 +51,7 @@ public class Sessions public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + sessions.contentDeepHashCode()
+        hashCode = 31 * hashCode + sessions.hashCode()
         hashCode = 31 * hashCode + inactiveSessionTtlDays.hashCode()
         return hashCode
     }
@@ -62,9 +61,7 @@ public class Sessions public constructor(
             append("Sessions")
             append("(")
             append("sessions=")
-            sessions
-                .contentDeepToString()
-                .also { append(it) }
+            append(sessions)
             append(", ")
             append("inactiveSessionTtlDays=")
             append(inactiveSessionTtlDays)

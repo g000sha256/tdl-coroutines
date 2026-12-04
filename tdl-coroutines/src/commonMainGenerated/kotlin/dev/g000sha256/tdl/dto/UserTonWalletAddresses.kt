@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of TON wallet addresses of users.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property addresses A list of TON wallet addresses.
  */
 public class UserTonWalletAddresses public constructor(
-    public val addresses: Array<UserTonWalletAddress>,
+    public val addresses: List<UserTonWalletAddress>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class UserTonWalletAddresses public constructor(
             return false
         }
         other as UserTonWalletAddresses
-        return other.addresses.contentDeepEquals(addresses)
+        return other.addresses == addresses
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + addresses.contentDeepHashCode()
+        hashCode = 31 * hashCode + addresses.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class UserTonWalletAddresses public constructor(
             append("UserTonWalletAddresses")
             append("(")
             append("addresses=")
-            addresses
-                .contentDeepToString()
-                .also { append(it) }
+            append(addresses)
             append(")")
         }
     }

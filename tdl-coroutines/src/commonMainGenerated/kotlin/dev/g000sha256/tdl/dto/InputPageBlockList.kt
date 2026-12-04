@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A list of data blocks.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property items The items of the list.
  */
 public class InputPageBlockList public constructor(
-    public val items: Array<InputPageBlockListItem>,
+    public val items: List<InputPageBlockListItem>,
 ) : InputPageBlock() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class InputPageBlockList public constructor(
             return false
         }
         other as InputPageBlockList
-        return other.items.contentDeepEquals(items)
+        return other.items == items
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + items.contentDeepHashCode()
+        hashCode = 31 * hashCode + items.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class InputPageBlockList public constructor(
             append("InputPageBlockList")
             append("(")
             append("items=")
-            items
-                .contentDeepToString()
-                .also { append(it) }
+            append(items)
             append(")")
         }
     }

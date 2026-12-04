@@ -19,9 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents the result of an importContacts request.
@@ -30,8 +30,8 @@ import kotlin.String
  * @property importerCount The number of users who imported the corresponding contact; 0 for already registered users or if unavailable.
  */
 public class ImportedContacts public constructor(
-    public val userIds: LongArray,
-    public val importerCount: IntArray,
+    public val userIds: List<Long>,
+    public val importerCount: List<Int>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -44,17 +44,16 @@ public class ImportedContacts public constructor(
             return false
         }
         other as ImportedContacts
-        val userIdsEquals = other.userIds.contentEquals(userIds)
-        if (!userIdsEquals) {
+        if (other.userIds != userIds) {
             return false
         }
-        return other.importerCount.contentEquals(importerCount)
+        return other.importerCount == importerCount
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + userIds.contentHashCode()
-        hashCode = 31 * hashCode + importerCount.contentHashCode()
+        hashCode = 31 * hashCode + userIds.hashCode()
+        hashCode = 31 * hashCode + importerCount.hashCode()
         return hashCode
     }
 
@@ -63,14 +62,10 @@ public class ImportedContacts public constructor(
             append("ImportedContacts")
             append("(")
             append("userIds=")
-            userIds
-                .contentToString()
-                .also { append(it) }
+            append(userIds)
             append(", ")
             append("importerCount=")
-            importerCount
-                .contentToString()
-                .also { append(it) }
+            append(importerCount)
             append(")")
         }
     }

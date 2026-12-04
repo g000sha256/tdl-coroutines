@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of options for buying Telegram Stars.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property options The list of options.
  */
 public class StarPaymentOptions public constructor(
-    public val options: Array<StarPaymentOption>,
+    public val options: List<StarPaymentOption>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class StarPaymentOptions public constructor(
             return false
         }
         other as StarPaymentOptions
-        return other.options.contentDeepEquals(options)
+        return other.options == options
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + options.contentDeepHashCode()
+        hashCode = 31 * hashCode + options.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class StarPaymentOptions public constructor(
             append("StarPaymentOptions")
             append("(")
             append("options=")
-            options
-                .contentDeepToString()
-                .also { append(it) }
+            append(options)
             append(")")
         }
     }

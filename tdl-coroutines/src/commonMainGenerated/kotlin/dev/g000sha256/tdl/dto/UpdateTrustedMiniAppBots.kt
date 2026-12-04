@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Lists of bots whose Mini Apps must be allowed to read text from the clipboard and must be opened without a warning.
@@ -28,7 +29,7 @@ import kotlin.String
  * @property botUserIds List of user identifiers of the bots; the corresponding users may not be sent using updateUser updates and may not be accessible.
  */
 public class UpdateTrustedMiniAppBots public constructor(
-    public val botUserIds: LongArray,
+    public val botUserIds: List<Long>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +42,12 @@ public class UpdateTrustedMiniAppBots public constructor(
             return false
         }
         other as UpdateTrustedMiniAppBots
-        return other.botUserIds.contentEquals(botUserIds)
+        return other.botUserIds == botUserIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + botUserIds.contentHashCode()
+        hashCode = 31 * hashCode + botUserIds.hashCode()
         return hashCode
     }
 
@@ -55,9 +56,7 @@ public class UpdateTrustedMiniAppBots public constructor(
             append("UpdateTrustedMiniAppBots")
             append("(")
             append("botUserIds=")
-            botUserIds
-                .contentToString()
-                .also { append(it) }
+            append(botUserIds)
             append(")")
         }
     }

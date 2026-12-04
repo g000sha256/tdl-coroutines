@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of stories found by a search.
@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class FoundStories public constructor(
     public val totalCount: Int,
-    public val stories: Array<Story>,
+    public val stories: List<Story>,
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -48,8 +48,7 @@ public class FoundStories public constructor(
         if (other.totalCount != totalCount) {
             return false
         }
-        val storiesEquals = other.stories.contentDeepEquals(stories)
-        if (!storiesEquals) {
+        if (other.stories != stories) {
             return false
         }
         return other.nextOffset == nextOffset
@@ -58,7 +57,7 @@ public class FoundStories public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + totalCount.hashCode()
-        hashCode = 31 * hashCode + stories.contentDeepHashCode()
+        hashCode = 31 * hashCode + stories.hashCode()
         hashCode = 31 * hashCode + nextOffset.hashCode()
         return hashCode
     }
@@ -71,9 +70,7 @@ public class FoundStories public constructor(
             append(totalCount)
             append(", ")
             append("stories=")
-            stories
-                .contentDeepToString()
-                .also { append(it) }
+            append(stories)
             append(", ")
             append("nextOffset=")
             append(nextOffset)

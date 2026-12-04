@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The list of actions suggested to the user has changed.
@@ -29,8 +29,8 @@ import kotlin.String
  * @property removedActions Removed suggested actions.
  */
 public class UpdateSuggestedActions public constructor(
-    public val addedActions: Array<SuggestedAction>,
-    public val removedActions: Array<SuggestedAction>,
+    public val addedActions: List<SuggestedAction>,
+    public val removedActions: List<SuggestedAction>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -43,17 +43,16 @@ public class UpdateSuggestedActions public constructor(
             return false
         }
         other as UpdateSuggestedActions
-        val addedActionsEquals = other.addedActions.contentDeepEquals(addedActions)
-        if (!addedActionsEquals) {
+        if (other.addedActions != addedActions) {
             return false
         }
-        return other.removedActions.contentDeepEquals(removedActions)
+        return other.removedActions == removedActions
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + addedActions.contentDeepHashCode()
-        hashCode = 31 * hashCode + removedActions.contentDeepHashCode()
+        hashCode = 31 * hashCode + addedActions.hashCode()
+        hashCode = 31 * hashCode + removedActions.hashCode()
         return hashCode
     }
 
@@ -62,14 +61,10 @@ public class UpdateSuggestedActions public constructor(
             append("UpdateSuggestedActions")
             append("(")
             append("addedActions=")
-            addedActions
-                .contentDeepToString()
-                .also { append(it) }
+            append(addedActions)
             append(", ")
             append("removedActions=")
-            removedActions
-                .contentDeepToString()
-                .also { append(it) }
+            append(removedActions)
             append(")")
         }
     }

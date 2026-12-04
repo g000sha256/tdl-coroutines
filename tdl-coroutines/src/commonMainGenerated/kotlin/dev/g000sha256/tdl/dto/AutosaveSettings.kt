@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes autosave settings.
@@ -34,7 +34,7 @@ public class AutosaveSettings public constructor(
     public val privateChatSettings: ScopeAutosaveSettings,
     public val groupSettings: ScopeAutosaveSettings,
     public val channelSettings: ScopeAutosaveSettings,
-    public val exceptions: Array<AutosaveSettingsException>,
+    public val exceptions: List<AutosaveSettingsException>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -56,7 +56,7 @@ public class AutosaveSettings public constructor(
         if (other.channelSettings != channelSettings) {
             return false
         }
-        return other.exceptions.contentDeepEquals(exceptions)
+        return other.exceptions == exceptions
     }
 
     override fun hashCode(): Int {
@@ -64,7 +64,7 @@ public class AutosaveSettings public constructor(
         hashCode = 31 * hashCode + privateChatSettings.hashCode()
         hashCode = 31 * hashCode + groupSettings.hashCode()
         hashCode = 31 * hashCode + channelSettings.hashCode()
-        hashCode = 31 * hashCode + exceptions.contentDeepHashCode()
+        hashCode = 31 * hashCode + exceptions.hashCode()
         return hashCode
     }
 
@@ -82,9 +82,7 @@ public class AutosaveSettings public constructor(
             append(channelSettings)
             append(", ")
             append("exceptions=")
-            exceptions
-                .contentDeepToString()
-                .also { append(it) }
+            append(exceptions)
             append(")")
         }
     }

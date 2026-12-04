@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A message with information about a group call not bound to a chat. If the message is incoming, the call isn't active, isn't missed, and has no duration, and getOption(&quot;can&#95;accept&#95;calls&quot;) is true, then the incoming call screen must be shown to the user. Use getGroupCallParticipants to show current group call participants on the screen. Use joinGroupCall to accept the call or declineGroupCallInvitation to decline it. If the call becomes active or missed, then the call screen must be hidden.
@@ -39,7 +39,7 @@ public class MessageGroupCall public constructor(
     public val wasMissed: Boolean,
     public val isVideo: Boolean,
     public val duration: Int,
-    public val otherParticipantIds: Array<MessageSender>,
+    public val otherParticipantIds: List<MessageSender>,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -67,7 +67,7 @@ public class MessageGroupCall public constructor(
         if (other.duration != duration) {
             return false
         }
-        return other.otherParticipantIds.contentDeepEquals(otherParticipantIds)
+        return other.otherParticipantIds == otherParticipantIds
     }
 
     override fun hashCode(): Int {
@@ -77,7 +77,7 @@ public class MessageGroupCall public constructor(
         hashCode = 31 * hashCode + wasMissed.hashCode()
         hashCode = 31 * hashCode + isVideo.hashCode()
         hashCode = 31 * hashCode + duration.hashCode()
-        hashCode = 31 * hashCode + otherParticipantIds.contentDeepHashCode()
+        hashCode = 31 * hashCode + otherParticipantIds.hashCode()
         return hashCode
     }
 
@@ -101,9 +101,7 @@ public class MessageGroupCall public constructor(
             append(duration)
             append(", ")
             append("otherParticipantIds=")
-            otherParticipantIds
-                .contentDeepToString()
-                .also { append(it) }
+            append(otherParticipantIds)
             append(")")
         }
     }

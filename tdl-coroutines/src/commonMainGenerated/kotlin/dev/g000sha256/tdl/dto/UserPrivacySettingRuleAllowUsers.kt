@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A rule to allow certain specified users to do something.
@@ -28,7 +29,7 @@ import kotlin.String
  * @property userIds The user identifiers; the total number of users in all rules must not exceed 1000.
  */
 public class UserPrivacySettingRuleAllowUsers public constructor(
-    public val userIds: LongArray,
+    public val userIds: List<Long>,
 ) : UserPrivacySettingRule() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +42,12 @@ public class UserPrivacySettingRuleAllowUsers public constructor(
             return false
         }
         other as UserPrivacySettingRuleAllowUsers
-        return other.userIds.contentEquals(userIds)
+        return other.userIds == userIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + userIds.contentHashCode()
+        hashCode = 31 * hashCode + userIds.hashCode()
         return hashCode
     }
 
@@ -55,9 +56,7 @@ public class UserPrivacySettingRuleAllowUsers public constructor(
             append("UserPrivacySettingRuleAllowUsers")
             append("(")
             append("userIds=")
-            userIds
-                .contentToString()
-                .also { append(it) }
+            append(userIds)
             append(")")
         }
     }

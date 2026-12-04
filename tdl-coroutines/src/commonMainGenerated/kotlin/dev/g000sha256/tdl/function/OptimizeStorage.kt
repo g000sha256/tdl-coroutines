@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,20 +17,19 @@
 package dev.g000sha256.tdl.function
 
 import dev.g000sha256.tdl.dto.FileType
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
-import kotlin.LongArray
+import kotlin.collections.List
 
 internal class OptimizeStorage internal constructor(
     internal val size: Long,
     internal val ttl: Int,
     internal val count: Int,
     internal val immunityDelay: Int,
-    internal val fileTypes: Array<FileType>,
-    internal val chatIds: LongArray,
-    internal val excludeChatIds: LongArray,
+    internal val fileTypes: List<FileType>,
+    internal val chatIds: List<Long>,
+    internal val excludeChatIds: List<Long>,
     internal val returnDeletedFileStatistics: Boolean,
     internal val chatLimit: Int,
 )

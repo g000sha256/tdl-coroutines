@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * TON Connect sessions must be disconnected in a regular way.
@@ -28,7 +29,7 @@ import kotlin.String
  * @property sessionIds Identifiers of the sessions.
  */
 public class UpdateTonWalletTonConnectSessionDisconnectRequired public constructor(
-    public val sessionIds: LongArray,
+    public val sessionIds: List<Long>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +42,12 @@ public class UpdateTonWalletTonConnectSessionDisconnectRequired public construct
             return false
         }
         other as UpdateTonWalletTonConnectSessionDisconnectRequired
-        return other.sessionIds.contentEquals(sessionIds)
+        return other.sessionIds == sessionIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + sessionIds.contentHashCode()
+        hashCode = 31 * hashCode + sessionIds.hashCode()
         return hashCode
     }
 
@@ -55,9 +56,7 @@ public class UpdateTonWalletTonConnectSessionDisconnectRequired public construct
             append("UpdateTonWalletTonConnectSessionDisconnectRequired")
             append("(")
             append("sessionIds=")
-            sessionIds
-                .contentToString()
-                .also { append(it) }
+            append(sessionIds)
             append(")")
         }
     }

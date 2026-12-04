@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -20,8 +20,8 @@ import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
-import kotlin.LongArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Some messages were deleted.
@@ -33,7 +33,7 @@ import kotlin.String
  */
 public class UpdateDeleteMessages public constructor(
     public val chatId: Long,
-    public val messageIds: LongArray,
+    public val messageIds: List<Long>,
     public val isPermanent: Boolean,
     public val fromCache: Boolean,
 ) : Update() {
@@ -51,8 +51,7 @@ public class UpdateDeleteMessages public constructor(
         if (other.chatId != chatId) {
             return false
         }
-        val messageIdsEquals = other.messageIds.contentEquals(messageIds)
-        if (!messageIdsEquals) {
+        if (other.messageIds != messageIds) {
             return false
         }
         if (other.isPermanent != isPermanent) {
@@ -64,7 +63,7 @@ public class UpdateDeleteMessages public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + chatId.hashCode()
-        hashCode = 31 * hashCode + messageIds.contentHashCode()
+        hashCode = 31 * hashCode + messageIds.hashCode()
         hashCode = 31 * hashCode + isPermanent.hashCode()
         hashCode = 31 * hashCode + fromCache.hashCode()
         return hashCode
@@ -78,9 +77,7 @@ public class UpdateDeleteMessages public constructor(
             append(chatId)
             append(", ")
             append("messageIds=")
-            messageIds
-                .contentToString()
-                .also { append(it) }
+            append(messageIds)
             append(", ")
             append("isPermanent=")
             append(isPermanent)

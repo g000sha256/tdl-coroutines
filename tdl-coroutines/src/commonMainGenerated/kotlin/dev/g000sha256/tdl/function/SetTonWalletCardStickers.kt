@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.function
 
 import dev.g000sha256.tdl.dto.InputTonWalletCardSticker
-import kotlin.Array
 import kotlin.String
+import kotlin.collections.List
 
 internal class SetTonWalletCardStickers internal constructor(
-    internal val stickers: Array<InputTonWalletCardSticker>,
+    internal val stickers: List<InputTonWalletCardSticker>,
     internal val backgroundNftAddress: String,
 )

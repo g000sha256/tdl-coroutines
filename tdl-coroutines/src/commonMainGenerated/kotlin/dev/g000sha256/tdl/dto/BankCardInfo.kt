@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Information about a bank card.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class BankCardInfo public constructor(
     public val title: String,
-    public val actions: Array<BankCardActionOpenUrl>,
+    public val actions: List<BankCardActionOpenUrl>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class BankCardInfo public constructor(
         if (other.title != title) {
             return false
         }
-        return other.actions.contentDeepEquals(actions)
+        return other.actions == actions
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + title.hashCode()
-        hashCode = 31 * hashCode + actions.contentDeepHashCode()
+        hashCode = 31 * hashCode + actions.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class BankCardInfo public constructor(
             append(title)
             append(", ")
             append("actions=")
-            actions
-                .contentDeepToString()
-                .also { append(it) }
+            append(actions)
             append(")")
         }
     }

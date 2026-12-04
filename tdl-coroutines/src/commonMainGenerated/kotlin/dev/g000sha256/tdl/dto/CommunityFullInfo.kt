@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains full information about a community.
@@ -34,7 +34,7 @@ import kotlin.String
  */
 public class CommunityFullInfo public constructor(
     public val photo: ChatPhoto,
-    public val chats: Array<CommunityChat>,
+    public val chats: List<CommunityChat>,
     public val administratorCount: Int,
     public val bannedCount: Int,
     public val addChatRequestCount: Int,
@@ -54,8 +54,7 @@ public class CommunityFullInfo public constructor(
         if (other.photo != photo) {
             return false
         }
-        val chatsEquals = other.chats.contentDeepEquals(chats)
-        if (!chatsEquals) {
+        if (other.chats != chats) {
             return false
         }
         if (other.administratorCount != administratorCount) {
@@ -73,7 +72,7 @@ public class CommunityFullInfo public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + photo.hashCode()
-        hashCode = 31 * hashCode + chats.contentDeepHashCode()
+        hashCode = 31 * hashCode + chats.hashCode()
         hashCode = 31 * hashCode + administratorCount.hashCode()
         hashCode = 31 * hashCode + bannedCount.hashCode()
         hashCode = 31 * hashCode + addChatRequestCount.hashCode()
@@ -89,9 +88,7 @@ public class CommunityFullInfo public constructor(
             append(photo)
             append(", ")
             append("chats=")
-            chats
-                .contentDeepToString()
-                .also { append(it) }
+            append(chats)
             append(", ")
             append("administratorCount=")
             append(administratorCount)

@@ -16,8 +16,9 @@
 
 package dev.g000sha256.tdl.function
 
-import kotlin.LongArray
+import kotlin.Long
+import kotlin.collections.List
 
 internal class GetUserTonWalletAddresses internal constructor(
-    internal val userIds: LongArray,
+    internal val userIds: List<Long>,
 )

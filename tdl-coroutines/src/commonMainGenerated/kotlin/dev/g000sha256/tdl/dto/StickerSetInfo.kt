@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents short information about a sticker set.
@@ -57,7 +57,7 @@ public class StickerSetInfo public constructor(
     public val isAllowedAsChatEmojiStatus: Boolean,
     public val isViewed: Boolean,
     public val size: Int,
-    public val covers: Array<Sticker>,
+    public val covers: List<Sticker>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -112,7 +112,7 @@ public class StickerSetInfo public constructor(
         if (other.size != size) {
             return false
         }
-        return other.covers.contentDeepEquals(covers)
+        return other.covers == covers
     }
 
     override fun hashCode(): Int {
@@ -131,7 +131,7 @@ public class StickerSetInfo public constructor(
         hashCode = 31 * hashCode + isAllowedAsChatEmojiStatus.hashCode()
         hashCode = 31 * hashCode + isViewed.hashCode()
         hashCode = 31 * hashCode + size.hashCode()
-        hashCode = 31 * hashCode + covers.contentDeepHashCode()
+        hashCode = 31 * hashCode + covers.hashCode()
         return hashCode
     }
 
@@ -182,9 +182,7 @@ public class StickerSetInfo public constructor(
             append(size)
             append(", ")
             append("covers=")
-            covers
-                .contentDeepToString()
-                .also { append(it) }
+            append(covers)
             append(")")
         }
     }

@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of chat revenue transactions.
@@ -32,7 +32,7 @@ import kotlin.String
  */
 public class ChatRevenueTransactions public constructor(
     public val gramAmount: Long,
-    public val transactions: Array<ChatRevenueTransaction>,
+    public val transactions: List<ChatRevenueTransaction>,
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -49,8 +49,7 @@ public class ChatRevenueTransactions public constructor(
         if (other.gramAmount != gramAmount) {
             return false
         }
-        val transactionsEquals = other.transactions.contentDeepEquals(transactions)
-        if (!transactionsEquals) {
+        if (other.transactions != transactions) {
             return false
         }
         return other.nextOffset == nextOffset
@@ -59,7 +58,7 @@ public class ChatRevenueTransactions public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + gramAmount.hashCode()
-        hashCode = 31 * hashCode + transactions.contentDeepHashCode()
+        hashCode = 31 * hashCode + transactions.hashCode()
         hashCode = 31 * hashCode + nextOffset.hashCode()
         return hashCode
     }
@@ -72,9 +71,7 @@ public class ChatRevenueTransactions public constructor(
             append(gramAmount)
             append(", ")
             append("transactions=")
-            transactions
-                .contentDeepToString()
-                .also { append(it) }
+            append(transactions)
             append(", ")
             append("nextOffset=")
             append(nextOffset)

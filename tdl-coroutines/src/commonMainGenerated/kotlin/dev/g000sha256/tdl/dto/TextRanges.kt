@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of text parts.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property ranges List of text parts.
  */
 public class TextRanges public constructor(
-    public val ranges: Array<TextRange>,
+    public val ranges: List<TextRange>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class TextRanges public constructor(
             return false
         }
         other as TextRanges
-        return other.ranges.contentDeepEquals(ranges)
+        return other.ranges == ranges
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + ranges.contentDeepHashCode()
+        hashCode = 31 * hashCode + ranges.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class TextRanges public constructor(
             append("TextRanges")
             append("(")
             append("ranges=")
-            ranges
-                .contentDeepToString()
-                .also { append(it) }
+            append(ranges)
             append(")")
         }
     }

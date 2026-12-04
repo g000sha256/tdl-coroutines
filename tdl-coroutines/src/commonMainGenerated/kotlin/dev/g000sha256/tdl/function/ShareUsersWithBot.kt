@@ -19,11 +19,12 @@ package dev.g000sha256.tdl.function
 import dev.g000sha256.tdl.dto.KeyboardButtonSource
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
+import kotlin.collections.List
 
 internal class ShareUsersWithBot internal constructor(
     internal val source: KeyboardButtonSource,
     internal val buttonId: Int,
-    internal val sharedUserIds: LongArray,
+    internal val sharedUserIds: List<Long>,
     internal val onlyCheck: Boolean,
 )

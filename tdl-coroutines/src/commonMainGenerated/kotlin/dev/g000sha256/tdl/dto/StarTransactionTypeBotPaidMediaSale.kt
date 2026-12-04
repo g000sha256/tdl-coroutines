@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The transaction is a sale of paid media by the bot or a business account managed by the bot; relevant for bots only.
@@ -33,7 +33,7 @@ import kotlin.String
  */
 public class StarTransactionTypeBotPaidMediaSale public constructor(
     public val userId: Long,
-    public val media: Array<PaidMedia>,
+    public val media: List<PaidMedia>,
     public val payload: String,
     public val affiliate: AffiliateInfo?,
 ) : StarTransactionType() {
@@ -51,8 +51,7 @@ public class StarTransactionTypeBotPaidMediaSale public constructor(
         if (other.userId != userId) {
             return false
         }
-        val mediaEquals = other.media.contentDeepEquals(media)
-        if (!mediaEquals) {
+        if (other.media != media) {
             return false
         }
         if (other.payload != payload) {
@@ -64,7 +63,7 @@ public class StarTransactionTypeBotPaidMediaSale public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + userId.hashCode()
-        hashCode = 31 * hashCode + media.contentDeepHashCode()
+        hashCode = 31 * hashCode + media.hashCode()
         hashCode = 31 * hashCode + payload.hashCode()
         hashCode = 31 * hashCode + affiliate.hashCode()
         return hashCode
@@ -78,9 +77,7 @@ public class StarTransactionTypeBotPaidMediaSale public constructor(
             append(userId)
             append(", ")
             append("media=")
-            media
-                .contentDeepToString()
-                .also { append(it) }
+            append(media)
             append(", ")
             append("payload=")
             append(payload)

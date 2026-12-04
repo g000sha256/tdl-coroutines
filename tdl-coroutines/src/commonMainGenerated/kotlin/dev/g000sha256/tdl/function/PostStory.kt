@@ -24,8 +24,8 @@ import dev.g000sha256.tdl.dto.StoryFullId
 import dev.g000sha256.tdl.dto.StoryPrivacySettings
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.Long
+import kotlin.collections.List
 
 internal class PostStory internal constructor(
     internal val chatId: Long,
@@ -34,7 +34,7 @@ internal class PostStory internal constructor(
     internal val caption: FormattedText?,
     internal val music: InputAudio?,
     internal val privacySettings: StoryPrivacySettings,
-    internal val albumIds: IntArray,
+    internal val albumIds: List<Int>,
     internal val activePeriod: Int,
     internal val fromStoryFullId: StoryFullId?,
     internal val isPostedToChatPage: Boolean,

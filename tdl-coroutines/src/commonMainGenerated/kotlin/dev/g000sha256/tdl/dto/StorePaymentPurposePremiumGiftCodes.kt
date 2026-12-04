@@ -20,8 +20,8 @@ import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
-import kotlin.LongArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The user boosting a chat by creating Telegram Premium gift codes for other users.
@@ -36,7 +36,7 @@ public class StorePaymentPurposePremiumGiftCodes public constructor(
     public val boostedChatId: Long,
     public val currency: String,
     public val amount: Long,
-    public val userIds: LongArray,
+    public val userIds: List<Long>,
     public val text: FormattedText,
 ) : StorePaymentPurpose() {
     override fun equals(other: Any?): Boolean {
@@ -59,8 +59,7 @@ public class StorePaymentPurposePremiumGiftCodes public constructor(
         if (other.amount != amount) {
             return false
         }
-        val userIdsEquals = other.userIds.contentEquals(userIds)
-        if (!userIdsEquals) {
+        if (other.userIds != userIds) {
             return false
         }
         return other.text == text
@@ -71,7 +70,7 @@ public class StorePaymentPurposePremiumGiftCodes public constructor(
         hashCode = 31 * hashCode + boostedChatId.hashCode()
         hashCode = 31 * hashCode + currency.hashCode()
         hashCode = 31 * hashCode + amount.hashCode()
-        hashCode = 31 * hashCode + userIds.contentHashCode()
+        hashCode = 31 * hashCode + userIds.hashCode()
         hashCode = 31 * hashCode + text.hashCode()
         return hashCode
     }
@@ -90,9 +89,7 @@ public class StorePaymentPurposePremiumGiftCodes public constructor(
             append(amount)
             append(", ")
             append("userIds=")
-            userIds
-                .contentToString()
-                .also { append(it) }
+            append(userIds)
             append(", ")
             append("text=")
             append(text)

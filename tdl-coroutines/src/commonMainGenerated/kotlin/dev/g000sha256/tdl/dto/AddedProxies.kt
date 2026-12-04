@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of added proxy servers.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property proxies List of proxy servers.
  */
 public class AddedProxies public constructor(
-    public val proxies: Array<AddedProxy>,
+    public val proxies: List<AddedProxy>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class AddedProxies public constructor(
             return false
         }
         other as AddedProxies
-        return other.proxies.contentDeepEquals(proxies)
+        return other.proxies == proxies
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + proxies.contentDeepHashCode()
+        hashCode = 31 * hashCode + proxies.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class AddedProxies public constructor(
             append("AddedProxies")
             append("(")
             append("proxies=")
-            proxies
-                .contentDeepToString()
-                .also { append(it) }
+            append(proxies)
             append(")")
         }
     }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The list of available emoji chat themes has changed.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property chatThemes The new list of emoji chat themes.
  */
 public class UpdateEmojiChatThemes public constructor(
-    public val chatThemes: Array<EmojiChatTheme>,
+    public val chatThemes: List<EmojiChatTheme>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class UpdateEmojiChatThemes public constructor(
             return false
         }
         other as UpdateEmojiChatThemes
-        return other.chatThemes.contentDeepEquals(chatThemes)
+        return other.chatThemes == chatThemes
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + chatThemes.contentDeepHashCode()
+        hashCode = 31 * hashCode + chatThemes.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class UpdateEmojiChatThemes public constructor(
             append("UpdateEmojiChatThemes")
             append("(")
             append("chatThemes=")
-            chatThemes
-                .contentDeepToString()
-                .also { append(it) }
+            append(chatThemes)
             append(")")
         }
     }

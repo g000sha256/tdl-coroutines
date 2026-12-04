@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A text with some entities.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class FormattedText public constructor(
     public val text: String,
-    public val entities: Array<TextEntity>,
+    public val entities: List<TextEntity>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class FormattedText public constructor(
         if (other.text != text) {
             return false
         }
-        return other.entities.contentDeepEquals(entities)
+        return other.entities == entities
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + text.hashCode()
-        hashCode = 31 * hashCode + entities.contentDeepHashCode()
+        hashCode = 31 * hashCode + entities.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class FormattedText public constructor(
             append(text)
             append(", ")
             append("entities=")
-            entities
-                .contentDeepToString()
-                .also { append(it) }
+            append(entities)
             append(")")
         }
     }

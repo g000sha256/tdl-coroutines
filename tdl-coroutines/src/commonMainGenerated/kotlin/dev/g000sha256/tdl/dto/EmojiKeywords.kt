@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of emojis with their keywords.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property emojiKeywords List of emojis with their keywords.
  */
 public class EmojiKeywords public constructor(
-    public val emojiKeywords: Array<EmojiKeyword>,
+    public val emojiKeywords: List<EmojiKeyword>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class EmojiKeywords public constructor(
             return false
         }
         other as EmojiKeywords
-        return other.emojiKeywords.contentDeepEquals(emojiKeywords)
+        return other.emojiKeywords == emojiKeywords
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + emojiKeywords.contentDeepHashCode()
+        hashCode = 31 * hashCode + emojiKeywords.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class EmojiKeywords public constructor(
             append("EmojiKeywords")
             append("(")
             append("emojiKeywords=")
-            emojiKeywords
-                .contentDeepToString()
-                .also { append(it) }
+            append(emojiKeywords)
             append(")")
         }
     }

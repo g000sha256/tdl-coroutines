@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about the current localization target.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property languagePacks List of available language packs for this application.
  */
 public class LocalizationTargetInfo public constructor(
-    public val languagePacks: Array<LanguagePackInfo>,
+    public val languagePacks: List<LanguagePackInfo>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class LocalizationTargetInfo public constructor(
             return false
         }
         other as LocalizationTargetInfo
-        return other.languagePacks.contentDeepEquals(languagePacks)
+        return other.languagePacks == languagePacks
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + languagePacks.contentDeepHashCode()
+        hashCode = 31 * hashCode + languagePacks.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class LocalizationTargetInfo public constructor(
             append("LocalizationTargetInfo")
             append("(")
             append("languagePacks=")
-            languagePacks
-                .contentDeepToString()
-                .also { append(it) }
+            append(languagePacks)
             append(")")
         }
     }

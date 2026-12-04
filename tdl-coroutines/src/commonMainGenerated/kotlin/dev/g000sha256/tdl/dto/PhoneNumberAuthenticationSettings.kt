@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains settings for the authentication of the user's phone number.
@@ -40,7 +40,7 @@ public class PhoneNumberAuthenticationSettings public constructor(
     public val hasUnknownPhoneNumber: Boolean,
     public val allowSmsRetrieverApi: Boolean,
     public val firebaseAuthenticationSettings: FirebaseAuthenticationSettings?,
-    public val authenticationTokens: Array<String>,
+    public val authenticationTokens: List<String>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -71,7 +71,7 @@ public class PhoneNumberAuthenticationSettings public constructor(
         if (other.firebaseAuthenticationSettings != firebaseAuthenticationSettings) {
             return false
         }
-        return other.authenticationTokens.contentDeepEquals(authenticationTokens)
+        return other.authenticationTokens == authenticationTokens
     }
 
     override fun hashCode(): Int {
@@ -82,7 +82,7 @@ public class PhoneNumberAuthenticationSettings public constructor(
         hashCode = 31 * hashCode + hasUnknownPhoneNumber.hashCode()
         hashCode = 31 * hashCode + allowSmsRetrieverApi.hashCode()
         hashCode = 31 * hashCode + firebaseAuthenticationSettings.hashCode()
-        hashCode = 31 * hashCode + authenticationTokens.contentDeepHashCode()
+        hashCode = 31 * hashCode + authenticationTokens.hashCode()
         return hashCode
     }
 
@@ -109,9 +109,7 @@ public class PhoneNumberAuthenticationSettings public constructor(
             append(firebaseAuthenticationSettings)
             append(", ")
             append("authenticationTokens=")
-            authenticationTokens
-                .contentDeepToString()
-                .also { append(it) }
+            append(authenticationTokens)
             append(")")
         }
     }

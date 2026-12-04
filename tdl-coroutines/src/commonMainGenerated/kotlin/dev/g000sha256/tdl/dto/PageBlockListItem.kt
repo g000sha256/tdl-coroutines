@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes an item of a list page block.
@@ -34,7 +34,7 @@ import kotlin.String
  */
 public class PageBlockListItem public constructor(
     public val label: String,
-    public val blocks: Array<PageBlock>,
+    public val blocks: List<PageBlock>,
     public val hasCheckbox: Boolean,
     public val isChecked: Boolean,
     public val value: Int,
@@ -54,8 +54,7 @@ public class PageBlockListItem public constructor(
         if (other.label != label) {
             return false
         }
-        val blocksEquals = other.blocks.contentDeepEquals(blocks)
-        if (!blocksEquals) {
+        if (other.blocks != blocks) {
             return false
         }
         if (other.hasCheckbox != hasCheckbox) {
@@ -73,7 +72,7 @@ public class PageBlockListItem public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + label.hashCode()
-        hashCode = 31 * hashCode + blocks.contentDeepHashCode()
+        hashCode = 31 * hashCode + blocks.hashCode()
         hashCode = 31 * hashCode + hasCheckbox.hashCode()
         hashCode = 31 * hashCode + isChecked.hashCode()
         hashCode = 31 * hashCode + value.hashCode()
@@ -89,9 +88,7 @@ public class PageBlockListItem public constructor(
             append(label)
             append(", ")
             append("blocks=")
-            blocks
-                .contentDeepToString()
-                .also { append(it) }
+            append(blocks)
             append(", ")
             append("hasCheckbox=")
             append(hasCheckbox)

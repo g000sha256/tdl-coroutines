@@ -20,8 +20,8 @@ import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
-import kotlin.LongArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A giveaway with public winners has been completed for the chat.
@@ -48,7 +48,7 @@ public class MessageGiveawayWinners public constructor(
     public val prize: GiveawayPrize,
     public val prizeDescription: String,
     public val winnerCount: Int,
-    public val winnerUserIds: LongArray,
+    public val winnerUserIds: List<Long>,
     public val unclaimedPrizeCount: Int,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {
@@ -89,8 +89,7 @@ public class MessageGiveawayWinners public constructor(
         if (other.winnerCount != winnerCount) {
             return false
         }
-        val winnerUserIdsEquals = other.winnerUserIds.contentEquals(winnerUserIds)
-        if (!winnerUserIdsEquals) {
+        if (other.winnerUserIds != winnerUserIds) {
             return false
         }
         return other.unclaimedPrizeCount == unclaimedPrizeCount
@@ -107,7 +106,7 @@ public class MessageGiveawayWinners public constructor(
         hashCode = 31 * hashCode + prize.hashCode()
         hashCode = 31 * hashCode + prizeDescription.hashCode()
         hashCode = 31 * hashCode + winnerCount.hashCode()
-        hashCode = 31 * hashCode + winnerUserIds.contentHashCode()
+        hashCode = 31 * hashCode + winnerUserIds.hashCode()
         hashCode = 31 * hashCode + unclaimedPrizeCount.hashCode()
         return hashCode
     }
@@ -144,9 +143,7 @@ public class MessageGiveawayWinners public constructor(
             append(winnerCount)
             append(", ")
             append("winnerUserIds=")
-            winnerUserIds
-                .contentToString()
-                .also { append(it) }
+            append(winnerUserIds)
             append(", ")
             append("unclaimedPrizeCount=")
             append(unclaimedPrizeCount)

@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about an invite link to a chat folder.
@@ -31,8 +32,8 @@ import kotlin.String
  */
 public class ChatFolderInviteLinkInfo public constructor(
     public val chatFolderInfo: ChatFolderInfo,
-    public val missingChatIds: LongArray,
-    public val addedChatIds: LongArray,
+    public val missingChatIds: List<Long>,
+    public val addedChatIds: List<Long>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -48,18 +49,17 @@ public class ChatFolderInviteLinkInfo public constructor(
         if (other.chatFolderInfo != chatFolderInfo) {
             return false
         }
-        val missingChatIdsEquals = other.missingChatIds.contentEquals(missingChatIds)
-        if (!missingChatIdsEquals) {
+        if (other.missingChatIds != missingChatIds) {
             return false
         }
-        return other.addedChatIds.contentEquals(addedChatIds)
+        return other.addedChatIds == addedChatIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + chatFolderInfo.hashCode()
-        hashCode = 31 * hashCode + missingChatIds.contentHashCode()
-        hashCode = 31 * hashCode + addedChatIds.contentHashCode()
+        hashCode = 31 * hashCode + missingChatIds.hashCode()
+        hashCode = 31 * hashCode + addedChatIds.hashCode()
         return hashCode
     }
 
@@ -71,14 +71,10 @@ public class ChatFolderInviteLinkInfo public constructor(
             append(chatFolderInfo)
             append(", ")
             append("missingChatIds=")
-            missingChatIds
-                .contentToString()
-                .also { append(it) }
+            append(missingChatIds)
             append(", ")
             append("addedChatIds=")
-            addedChatIds
-                .contentToString()
-                .also { append(it) }
+            append(addedChatIds)
             append(")")
         }
     }

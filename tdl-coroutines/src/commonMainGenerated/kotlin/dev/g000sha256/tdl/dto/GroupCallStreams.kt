@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of group call streams.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property streams A list of group call streams.
  */
 public class GroupCallStreams public constructor(
-    public val streams: Array<GroupCallStream>,
+    public val streams: List<GroupCallStream>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class GroupCallStreams public constructor(
             return false
         }
         other as GroupCallStreams
-        return other.streams.contentDeepEquals(streams)
+        return other.streams == streams
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + streams.contentDeepHashCode()
+        hashCode = 31 * hashCode + streams.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class GroupCallStreams public constructor(
             append("GroupCallStreams")
             append("(")
             append("streams=")
-            streams
-                .contentDeepToString()
-                .also { append(it) }
+            append(streams)
             append(")")
         }
     }

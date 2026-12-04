@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes an image in JPEG format.
@@ -36,7 +36,7 @@ public class PhotoSize public constructor(
     public val photo: File,
     public val width: Int,
     public val height: Int,
-    public val progressiveSizes: IntArray,
+    public val progressiveSizes: List<Int>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -61,7 +61,7 @@ public class PhotoSize public constructor(
         if (other.height != height) {
             return false
         }
-        return other.progressiveSizes.contentEquals(progressiveSizes)
+        return other.progressiveSizes == progressiveSizes
     }
 
     override fun hashCode(): Int {
@@ -70,7 +70,7 @@ public class PhotoSize public constructor(
         hashCode = 31 * hashCode + photo.hashCode()
         hashCode = 31 * hashCode + width.hashCode()
         hashCode = 31 * hashCode + height.hashCode()
-        hashCode = 31 * hashCode + progressiveSizes.contentHashCode()
+        hashCode = 31 * hashCode + progressiveSizes.hashCode()
         return hashCode
     }
 
@@ -91,9 +91,7 @@ public class PhotoSize public constructor(
             append(height)
             append(", ")
             append("progressiveSizes=")
-            progressiveSizes
-                .contentToString()
-                .also { append(it) }
+            append(progressiveSizes)
             append(")")
         }
     }

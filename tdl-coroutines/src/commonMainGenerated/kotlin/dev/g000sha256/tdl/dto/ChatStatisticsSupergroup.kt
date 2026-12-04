@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Detailed statistics about a supergroup chat.
@@ -56,9 +56,9 @@ public class ChatStatisticsSupergroup public constructor(
     public val actionGraph: StatisticalGraph,
     public val dayGraph: StatisticalGraph,
     public val weekGraph: StatisticalGraph,
-    public val topSenders: Array<ChatStatisticsMessageSenderInfo>,
-    public val topAdministrators: Array<ChatStatisticsAdministratorActionsInfo>,
-    public val topInviters: Array<ChatStatisticsInviterInfo>,
+    public val topSenders: List<ChatStatisticsMessageSenderInfo>,
+    public val topAdministrators: List<ChatStatisticsAdministratorActionsInfo>,
+    public val topInviters: List<ChatStatisticsInviterInfo>,
 ) : ChatStatistics() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -110,15 +110,13 @@ public class ChatStatisticsSupergroup public constructor(
         if (other.weekGraph != weekGraph) {
             return false
         }
-        val topSendersEquals = other.topSenders.contentDeepEquals(topSenders)
-        if (!topSendersEquals) {
+        if (other.topSenders != topSenders) {
             return false
         }
-        val topAdministratorsEquals = other.topAdministrators.contentDeepEquals(topAdministrators)
-        if (!topAdministratorsEquals) {
+        if (other.topAdministrators != topAdministrators) {
             return false
         }
-        return other.topInviters.contentDeepEquals(topInviters)
+        return other.topInviters == topInviters
     }
 
     override fun hashCode(): Int {
@@ -136,9 +134,9 @@ public class ChatStatisticsSupergroup public constructor(
         hashCode = 31 * hashCode + actionGraph.hashCode()
         hashCode = 31 * hashCode + dayGraph.hashCode()
         hashCode = 31 * hashCode + weekGraph.hashCode()
-        hashCode = 31 * hashCode + topSenders.contentDeepHashCode()
-        hashCode = 31 * hashCode + topAdministrators.contentDeepHashCode()
-        hashCode = 31 * hashCode + topInviters.contentDeepHashCode()
+        hashCode = 31 * hashCode + topSenders.hashCode()
+        hashCode = 31 * hashCode + topAdministrators.hashCode()
+        hashCode = 31 * hashCode + topInviters.hashCode()
         return hashCode
     }
 
@@ -186,19 +184,13 @@ public class ChatStatisticsSupergroup public constructor(
             append(weekGraph)
             append(", ")
             append("topSenders=")
-            topSenders
-                .contentDeepToString()
-                .also { append(it) }
+            append(topSenders)
             append(", ")
             append("topAdministrators=")
-            topAdministrators
-                .contentDeepToString()
-                .also { append(it) }
+            append(topAdministrators)
             append(", ")
             append("topInviters=")
-            topInviters
-                .contentDeepToString()
-                .also { append(it) }
+            append(topInviters)
             append(")")
         }
     }

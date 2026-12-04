@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * An HTML-formatted rich message; for bots only.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class RichMessageSourceHtml public constructor(
     public val text: String,
-    public val media: Array<InputRichMessageMedia>,
+    public val media: List<InputRichMessageMedia>,
 ) : RichMessageSource() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class RichMessageSourceHtml public constructor(
         if (other.text != text) {
             return false
         }
-        return other.media.contentDeepEquals(media)
+        return other.media == media
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + text.hashCode()
-        hashCode = 31 * hashCode + media.contentDeepHashCode()
+        hashCode = 31 * hashCode + media.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class RichMessageSourceHtml public constructor(
             append(text)
             append(", ")
             append("media=")
-            media
-                .contentDeepToString()
-                .also { append(it) }
+            append(media)
             append(")")
         }
     }

@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A message with paid media; can be used only in channel chats with supergroupFullInfo.hasPaidMediaAllowed.
@@ -34,7 +34,7 @@ import kotlin.String
  */
 public class InputMessagePaidMedia public constructor(
     public val starCount: Long,
-    public val paidMedia: Array<InputPaidMedia>,
+    public val paidMedia: List<InputPaidMedia>,
     public val caption: FormattedText?,
     public val showCaptionAboveMedia: Boolean,
     public val payload: String,
@@ -53,8 +53,7 @@ public class InputMessagePaidMedia public constructor(
         if (other.starCount != starCount) {
             return false
         }
-        val paidMediaEquals = other.paidMedia.contentDeepEquals(paidMedia)
-        if (!paidMediaEquals) {
+        if (other.paidMedia != paidMedia) {
             return false
         }
         if (other.caption != caption) {
@@ -69,7 +68,7 @@ public class InputMessagePaidMedia public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + starCount.hashCode()
-        hashCode = 31 * hashCode + paidMedia.contentDeepHashCode()
+        hashCode = 31 * hashCode + paidMedia.hashCode()
         hashCode = 31 * hashCode + caption.hashCode()
         hashCode = 31 * hashCode + showCaptionAboveMedia.hashCode()
         hashCode = 31 * hashCode + payload.hashCode()
@@ -84,9 +83,7 @@ public class InputMessagePaidMedia public constructor(
             append(starCount)
             append(", ")
             append("paidMedia=")
-            paidMedia
-                .contentDeepToString()
-                .also { append(it) }
+            append(paidMedia)
             append(", ")
             append("caption=")
             append(caption)

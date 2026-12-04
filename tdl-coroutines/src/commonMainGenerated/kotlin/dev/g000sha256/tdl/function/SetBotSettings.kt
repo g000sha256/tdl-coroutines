@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.function
 
 import dev.g000sha256.tdl.dto.BotSetting
-import kotlin.Array
 import kotlin.Long
+import kotlin.collections.List
 
 internal class SetBotSettings internal constructor(
     internal val botUserId: Long,
-    internal val settings: Array<BotSetting>,
+    internal val settings: List<BotSetting>,
 )

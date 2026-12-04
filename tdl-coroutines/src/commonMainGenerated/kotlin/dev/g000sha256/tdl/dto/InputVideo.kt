@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A video to be sent.
@@ -40,7 +40,7 @@ public class InputVideo public constructor(
     public val thumbnail: InputThumbnail?,
     public val cover: InputFile?,
     public val startTimestamp: Int,
-    public val addedStickerFileIds: IntArray,
+    public val addedStickerFileIds: List<Int>,
     public val duration: Int,
     public val width: Int,
     public val height: Int,
@@ -69,8 +69,7 @@ public class InputVideo public constructor(
         if (other.startTimestamp != startTimestamp) {
             return false
         }
-        val addedStickerFileIdsEquals = other.addedStickerFileIds.contentEquals(addedStickerFileIds)
-        if (!addedStickerFileIdsEquals) {
+        if (other.addedStickerFileIds != addedStickerFileIds) {
             return false
         }
         if (other.duration != duration) {
@@ -91,7 +90,7 @@ public class InputVideo public constructor(
         hashCode = 31 * hashCode + thumbnail.hashCode()
         hashCode = 31 * hashCode + cover.hashCode()
         hashCode = 31 * hashCode + startTimestamp.hashCode()
-        hashCode = 31 * hashCode + addedStickerFileIds.contentHashCode()
+        hashCode = 31 * hashCode + addedStickerFileIds.hashCode()
         hashCode = 31 * hashCode + duration.hashCode()
         hashCode = 31 * hashCode + width.hashCode()
         hashCode = 31 * hashCode + height.hashCode()
@@ -116,9 +115,7 @@ public class InputVideo public constructor(
             append(startTimestamp)
             append(", ")
             append("addedStickerFileIds=")
-            addedStickerFileIds
-                .contentToString()
-                .also { append(it) }
+            append(addedStickerFileIds)
             append(", ")
             append("duration=")
             append(duration)

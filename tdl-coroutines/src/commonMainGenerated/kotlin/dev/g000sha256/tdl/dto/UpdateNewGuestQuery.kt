@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A new incoming guest query; for bots only.
@@ -33,7 +33,7 @@ import kotlin.String
 public class UpdateNewGuestQuery public constructor(
     public val id: Long,
     public val message: Message,
-    public val referenceMessages: Array<Message>,
+    public val referenceMessages: List<Message>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -52,14 +52,14 @@ public class UpdateNewGuestQuery public constructor(
         if (other.message != message) {
             return false
         }
-        return other.referenceMessages.contentDeepEquals(referenceMessages)
+        return other.referenceMessages == referenceMessages
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + id.hashCode()
         hashCode = 31 * hashCode + message.hashCode()
-        hashCode = 31 * hashCode + referenceMessages.contentDeepHashCode()
+        hashCode = 31 * hashCode + referenceMessages.hashCode()
         return hashCode
     }
 
@@ -74,9 +74,7 @@ public class UpdateNewGuestQuery public constructor(
             append(message)
             append(", ")
             append("referenceMessages=")
-            referenceMessages
-                .contentDeepToString()
-                .also { append(it) }
+            append(referenceMessages)
             append(")")
         }
     }

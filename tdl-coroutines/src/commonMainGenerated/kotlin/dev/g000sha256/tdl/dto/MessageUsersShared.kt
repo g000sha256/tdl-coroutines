@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The current user shared users who were requested by the bot.
@@ -29,7 +29,7 @@ import kotlin.String
  * @property buttonId Identifier of the keyboard button with the request.
  */
 public class MessageUsersShared public constructor(
-    public val users: Array<SharedUser>,
+    public val users: List<SharedUser>,
     public val buttonId: Int,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {
@@ -43,8 +43,7 @@ public class MessageUsersShared public constructor(
             return false
         }
         other as MessageUsersShared
-        val usersEquals = other.users.contentDeepEquals(users)
-        if (!usersEquals) {
+        if (other.users != users) {
             return false
         }
         return other.buttonId == buttonId
@@ -52,7 +51,7 @@ public class MessageUsersShared public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + users.contentDeepHashCode()
+        hashCode = 31 * hashCode + users.hashCode()
         hashCode = 31 * hashCode + buttonId.hashCode()
         return hashCode
     }
@@ -62,9 +61,7 @@ public class MessageUsersShared public constructor(
             append("MessageUsersShared")
             append("(")
             append("users=")
-            users
-                .contentDeepToString()
-                .also { append(it) }
+            append(users)
             append(", ")
             append("buttonId=")
             append(buttonId)

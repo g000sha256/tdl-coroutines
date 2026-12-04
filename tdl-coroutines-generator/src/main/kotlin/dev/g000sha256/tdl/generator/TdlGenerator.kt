@@ -32,6 +32,7 @@ import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.INT
 import com.squareup.kotlinpoet.INT_ARRAY
 import com.squareup.kotlinpoet.KModifier
+import com.squareup.kotlinpoet.LIST
 import com.squareup.kotlinpoet.LONG
 import com.squareup.kotlinpoet.LONG_ARRAY
 import com.squareup.kotlinpoet.ParameterSpec
@@ -1088,19 +1089,24 @@ private fun createTypeName(type: String, isNullable: Boolean): TypeName {
             when (arrayTypeName) {
                 INT -> {
                     require(value = !isNullable)
-                    return INT_ARRAY
+
+                    return LIST.plusParameter(typeArgument = INT)
                 }
+
                 LONG -> {
                     require(value = !isNullable)
-                    return LONG_ARRAY
+
+                    return LIST.plusParameter(typeArgument = LONG)
                 }
+
                 else -> {
                     if (isNullable) {
                         return arrayTypeName
                             .copy(nullable = true)
-                            .let { ARRAY.plusParameter(typeArgument = it) }
+                            .let { LIST.plusParameter(typeArgument = it) }
                     }
-                    return ARRAY.plusParameter(typeArgument = arrayTypeName)
+
+                    return LIST.plusParameter(typeArgument = arrayTypeName)
                 }
             }
         }
@@ -1392,14 +1398,7 @@ private fun writeDeserializer(dtoCommonElements: List<CommonElement>) {
                                                     nameSnakeCase,
                                                 )
                                             }
-                                            INT_ARRAY -> {
-                                                addStatement(
-                                                    format = """    %L = jsonObject.%T(key = "%L"),""",
-                                                    name,
-                                                    utilTypeName(simpleName = "getInts"),
-                                                    nameSnakeCase,
-                                                )
-                                            }
+
                                             LONG -> {
                                                 addStatement(
                                                     format = """    %L = jsonObject.%T(key = "%L"),""",
@@ -1408,14 +1407,7 @@ private fun writeDeserializer(dtoCommonElements: List<CommonElement>) {
                                                     nameSnakeCase,
                                                 )
                                             }
-                                            LONG_ARRAY -> {
-                                                addStatement(
-                                                    format = """    %L = jsonObject.%T(key = "%L"),""",
-                                                    name,
-                                                    utilTypeName(simpleName = "getLongs"),
-                                                    nameSnakeCase,
-                                                )
-                                            }
+
                                             STRING -> {
                                                 addStatement(
                                                     format = """    %L = jsonObject.%T(key = "%L"),""",
@@ -1436,6 +1428,25 @@ private fun writeDeserializer(dtoCommonElements: List<CommonElement>) {
                                                                 nameSnakeCase,
                                                             )
                                                         }
+
+                                                        INT -> {
+                                                            addStatement(
+                                                                format = """    %L = jsonObject.%T(key = "%L"),""",
+                                                                name,
+                                                                utilTypeName(simpleName = "getInts"),
+                                                                nameSnakeCase,
+                                                            )
+                                                        }
+
+                                                        LONG -> {
+                                                            addStatement(
+                                                                format = """    %L = jsonObject.%T(key = "%L"),""",
+                                                                name,
+                                                                utilTypeName(simpleName = "getLongs"),
+                                                                nameSnakeCase,
+                                                            )
+                                                        }
+
                                                         STRING -> {
                                                             addStatement(
                                                                 format = """    %L = jsonObject.%T(key = "%L"),""",
@@ -1771,15 +1782,7 @@ private fun FunSpec.Builder.addSerializerProperties(properties: List<Property>, 
                     name,
                 )
             }
-            INT_ARRAY -> {
-                addStatement(
-                    format = "%T(key = \"%L\", ints = %L.%L)",
-                    utilTypeName(simpleName = "put"),
-                    nameSnakeCase,
-                    objectName,
-                    name,
-                )
-            }
+
             LONG -> {
                 addStatement(
                     format = "%T(key = \"%L\", long = %L.%L)",
@@ -1789,15 +1792,7 @@ private fun FunSpec.Builder.addSerializerProperties(properties: List<Property>, 
                     name,
                 )
             }
-            LONG_ARRAY -> {
-                addStatement(
-                    format = "%T(key = \"%L\", longs = %L.%L)",
-                    utilTypeName(simpleName = "put"),
-                    nameSnakeCase,
-                    objectName,
-                    name,
-                )
-            }
+
             STRING -> {
                 addStatement(
                     format = "%T(key = \"%L\", string = %L.%L)",
@@ -1820,6 +1815,27 @@ private fun FunSpec.Builder.addSerializerProperties(properties: List<Property>, 
                                 name,
                             )
                         }
+
+                        INT -> {
+                            addStatement(
+                                format = "%T(key = \"%L\", ints = %L.%L)",
+                                utilTypeName(simpleName = "put"),
+                                nameSnakeCase,
+                                objectName,
+                                name,
+                            )
+                        }
+
+                        LONG -> {
+                            addStatement(
+                                format = "%T(key = \"%L\", longs = %L.%L)",
+                                utilTypeName(simpleName = "put"),
+                                nameSnakeCase,
+                                objectName,
+                                name,
+                            )
+                        }
+
                         STRING -> {
                             addStatement(
                                 format = "%T(key = \"%L\", strings = %L.%L)",

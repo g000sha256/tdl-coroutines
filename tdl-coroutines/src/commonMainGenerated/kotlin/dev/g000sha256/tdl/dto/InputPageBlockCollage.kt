@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A collage.
@@ -29,7 +29,7 @@ import kotlin.String
  * @property caption Block caption; pass null if none.
  */
 public class InputPageBlockCollage public constructor(
-    public val blocks: Array<InputPageBlock>,
+    public val blocks: List<InputPageBlock>,
     public val caption: PageBlockCaption?,
 ) : InputPageBlock() {
     override fun equals(other: Any?): Boolean {
@@ -43,8 +43,7 @@ public class InputPageBlockCollage public constructor(
             return false
         }
         other as InputPageBlockCollage
-        val blocksEquals = other.blocks.contentDeepEquals(blocks)
-        if (!blocksEquals) {
+        if (other.blocks != blocks) {
             return false
         }
         return other.caption == caption
@@ -52,7 +51,7 @@ public class InputPageBlockCollage public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + blocks.contentDeepHashCode()
+        hashCode = 31 * hashCode + blocks.hashCode()
         hashCode = 31 * hashCode + caption.hashCode()
         return hashCode
     }
@@ -62,9 +61,7 @@ public class InputPageBlockCollage public constructor(
             append("InputPageBlockCollage")
             append("(")
             append("blocks=")
-            blocks
-                .contentDeepToString()
-                .also { append(it) }
+            append(blocks)
             append(", ")
             append("caption=")
             append(caption)

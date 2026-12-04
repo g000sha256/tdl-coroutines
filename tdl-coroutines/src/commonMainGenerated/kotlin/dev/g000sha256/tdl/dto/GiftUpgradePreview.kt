@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains examples of possible upgraded gifts for the given regular gift.
@@ -32,11 +32,11 @@ import kotlin.String
  * @property nextPrices Next changes for the price for gift upgrade with more granularity than in prices.
  */
 public class GiftUpgradePreview public constructor(
-    public val models: Array<UpgradedGiftModel>,
-    public val symbols: Array<UpgradedGiftSymbol>,
-    public val backdrops: Array<UpgradedGiftBackdrop>,
-    public val prices: Array<GiftUpgradePrice>,
-    public val nextPrices: Array<GiftUpgradePrice>,
+    public val models: List<UpgradedGiftModel>,
+    public val symbols: List<UpgradedGiftSymbol>,
+    public val backdrops: List<UpgradedGiftBackdrop>,
+    public val prices: List<GiftUpgradePrice>,
+    public val nextPrices: List<GiftUpgradePrice>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -49,32 +49,28 @@ public class GiftUpgradePreview public constructor(
             return false
         }
         other as GiftUpgradePreview
-        val modelsEquals = other.models.contentDeepEquals(models)
-        if (!modelsEquals) {
+        if (other.models != models) {
             return false
         }
-        val symbolsEquals = other.symbols.contentDeepEquals(symbols)
-        if (!symbolsEquals) {
+        if (other.symbols != symbols) {
             return false
         }
-        val backdropsEquals = other.backdrops.contentDeepEquals(backdrops)
-        if (!backdropsEquals) {
+        if (other.backdrops != backdrops) {
             return false
         }
-        val pricesEquals = other.prices.contentDeepEquals(prices)
-        if (!pricesEquals) {
+        if (other.prices != prices) {
             return false
         }
-        return other.nextPrices.contentDeepEquals(nextPrices)
+        return other.nextPrices == nextPrices
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + models.contentDeepHashCode()
-        hashCode = 31 * hashCode + symbols.contentDeepHashCode()
-        hashCode = 31 * hashCode + backdrops.contentDeepHashCode()
-        hashCode = 31 * hashCode + prices.contentDeepHashCode()
-        hashCode = 31 * hashCode + nextPrices.contentDeepHashCode()
+        hashCode = 31 * hashCode + models.hashCode()
+        hashCode = 31 * hashCode + symbols.hashCode()
+        hashCode = 31 * hashCode + backdrops.hashCode()
+        hashCode = 31 * hashCode + prices.hashCode()
+        hashCode = 31 * hashCode + nextPrices.hashCode()
         return hashCode
     }
 
@@ -83,29 +79,19 @@ public class GiftUpgradePreview public constructor(
             append("GiftUpgradePreview")
             append("(")
             append("models=")
-            models
-                .contentDeepToString()
-                .also { append(it) }
+            append(models)
             append(", ")
             append("symbols=")
-            symbols
-                .contentDeepToString()
-                .also { append(it) }
+            append(symbols)
             append(", ")
             append("backdrops=")
-            backdrops
-                .contentDeepToString()
-                .also { append(it) }
+            append(backdrops)
             append(", ")
             append("prices=")
-            prices
-                .contentDeepToString()
-                .also { append(it) }
+            append(prices)
             append(", ")
             append("nextPrices=")
-            nextPrices
-                .contentDeepToString()
-                .also { append(it) }
+            append(nextPrices)
             append(")")
         }
     }

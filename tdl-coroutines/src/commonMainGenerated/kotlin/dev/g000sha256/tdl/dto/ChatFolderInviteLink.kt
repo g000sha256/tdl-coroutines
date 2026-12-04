@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a chat folder invite link.
@@ -32,7 +33,7 @@ import kotlin.String
 public class ChatFolderInviteLink public constructor(
     public val inviteLink: String,
     public val name: String,
-    public val chatIds: LongArray,
+    public val chatIds: List<Long>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -51,14 +52,14 @@ public class ChatFolderInviteLink public constructor(
         if (other.name != name) {
             return false
         }
-        return other.chatIds.contentEquals(chatIds)
+        return other.chatIds == chatIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + inviteLink.hashCode()
         hashCode = 31 * hashCode + name.hashCode()
-        hashCode = 31 * hashCode + chatIds.contentHashCode()
+        hashCode = 31 * hashCode + chatIds.hashCode()
         return hashCode
     }
 
@@ -73,9 +74,7 @@ public class ChatFolderInviteLink public constructor(
             append(name)
             append(", ")
             append("chatIds=")
-            chatIds
-                .contentToString()
-                .also { append(it) }
+            append(chatIds)
             append(")")
         }
     }

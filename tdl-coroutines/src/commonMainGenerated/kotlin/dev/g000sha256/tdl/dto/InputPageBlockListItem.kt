@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes an item of a list page block to be sent.
@@ -32,7 +32,7 @@ import kotlin.String
  * @property type Type of item numbering; pass &quot;a&quot; for lowercase letters, &quot;A&quot; for uppercase letters, &quot;i&quot; for lowercase Roman numerals, &quot;I&quot; for uppercase Roman numerals, &quot;1&quot; for decimal numbers, or an empty string for unordered lists.
  */
 public class InputPageBlockListItem public constructor(
-    public val blocks: Array<InputPageBlock>,
+    public val blocks: List<InputPageBlock>,
     public val hasCheckbox: Boolean,
     public val isChecked: Boolean,
     public val value: Int,
@@ -49,8 +49,7 @@ public class InputPageBlockListItem public constructor(
             return false
         }
         other as InputPageBlockListItem
-        val blocksEquals = other.blocks.contentDeepEquals(blocks)
-        if (!blocksEquals) {
+        if (other.blocks != blocks) {
             return false
         }
         if (other.hasCheckbox != hasCheckbox) {
@@ -67,7 +66,7 @@ public class InputPageBlockListItem public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + blocks.contentDeepHashCode()
+        hashCode = 31 * hashCode + blocks.hashCode()
         hashCode = 31 * hashCode + hasCheckbox.hashCode()
         hashCode = 31 * hashCode + isChecked.hashCode()
         hashCode = 31 * hashCode + value.hashCode()
@@ -80,9 +79,7 @@ public class InputPageBlockListItem public constructor(
             append("InputPageBlockListItem")
             append("(")
             append("blocks=")
-            blocks
-                .contentDeepToString()
-                .also { append(it) }
+            append(blocks)
             append(", ")
             append("hasCheckbox=")
             append(hasCheckbox)

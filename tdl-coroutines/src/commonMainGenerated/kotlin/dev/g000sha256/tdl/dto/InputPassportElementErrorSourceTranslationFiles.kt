@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.ByteArray
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The translation of the document contains an error. The error is considered resolved when the list of files changes.
@@ -29,7 +29,7 @@ import kotlin.String
  * @property fileHashes Current hashes of all files with the translation.
  */
 public class InputPassportElementErrorSourceTranslationFiles public constructor(
-    public val fileHashes: Array<ByteArray>,
+    public val fileHashes: List<ByteArray>,
 ) : InputPassportElementErrorSource() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -42,12 +42,12 @@ public class InputPassportElementErrorSourceTranslationFiles public constructor(
             return false
         }
         other as InputPassportElementErrorSourceTranslationFiles
-        return other.fileHashes.contentDeepEquals(fileHashes)
+        return other.fileHashes == fileHashes
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + fileHashes.contentDeepHashCode()
+        hashCode = 31 * hashCode + fileHashes.hashCode()
         return hashCode
     }
 
@@ -56,9 +56,7 @@ public class InputPassportElementErrorSourceTranslationFiles public constructor(
             append("InputPassportElementErrorSourceTranslationFiles")
             append("(")
             append("fileHashes=")
-            fileHashes
-                .contentDeepToString()
-                .also { append(it) }
+            append(fileHashes)
             append(")")
         }
     }

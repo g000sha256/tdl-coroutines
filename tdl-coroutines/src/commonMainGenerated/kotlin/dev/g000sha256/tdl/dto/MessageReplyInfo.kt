@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about replies to a message.
@@ -34,7 +34,7 @@ import kotlin.String
  */
 public class MessageReplyInfo public constructor(
     public val replyCount: Int,
-    public val recentReplierIds: Array<MessageSender>,
+    public val recentReplierIds: List<MessageSender>,
     public val lastReadInboxMessageId: Long,
     public val lastReadOutboxMessageId: Long,
     public val lastMessageId: Long,
@@ -53,8 +53,7 @@ public class MessageReplyInfo public constructor(
         if (other.replyCount != replyCount) {
             return false
         }
-        val recentReplierIdsEquals = other.recentReplierIds.contentDeepEquals(recentReplierIds)
-        if (!recentReplierIdsEquals) {
+        if (other.recentReplierIds != recentReplierIds) {
             return false
         }
         if (other.lastReadInboxMessageId != lastReadInboxMessageId) {
@@ -69,7 +68,7 @@ public class MessageReplyInfo public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + replyCount.hashCode()
-        hashCode = 31 * hashCode + recentReplierIds.contentDeepHashCode()
+        hashCode = 31 * hashCode + recentReplierIds.hashCode()
         hashCode = 31 * hashCode + lastReadInboxMessageId.hashCode()
         hashCode = 31 * hashCode + lastReadOutboxMessageId.hashCode()
         hashCode = 31 * hashCode + lastMessageId.hashCode()
@@ -84,9 +83,7 @@ public class MessageReplyInfo public constructor(
             append(replyCount)
             append(", ")
             append("recentReplierIds=")
-            recentReplierIds
-                .contentDeepToString()
-                .also { append(it) }
+            append(recentReplierIds)
             append(", ")
             append("lastReadInboxMessageId=")
             append(lastReadInboxMessageId)

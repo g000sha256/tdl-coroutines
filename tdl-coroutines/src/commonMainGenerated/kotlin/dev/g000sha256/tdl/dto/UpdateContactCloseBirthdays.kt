@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The list of contacts who had birthdays recently or will have a birthday soon has changed.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property closeBirthdayUsers List of contact users with close birthdays.
  */
 public class UpdateContactCloseBirthdays public constructor(
-    public val closeBirthdayUsers: Array<CloseBirthdayUser>,
+    public val closeBirthdayUsers: List<CloseBirthdayUser>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class UpdateContactCloseBirthdays public constructor(
             return false
         }
         other as UpdateContactCloseBirthdays
-        return other.closeBirthdayUsers.contentDeepEquals(closeBirthdayUsers)
+        return other.closeBirthdayUsers == closeBirthdayUsers
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + closeBirthdayUsers.contentDeepHashCode()
+        hashCode = 31 * hashCode + closeBirthdayUsers.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class UpdateContactCloseBirthdays public constructor(
             append("UpdateContactCloseBirthdays")
             append("(")
             append("closeBirthdayUsers=")
-            closeBirthdayUsers
-                .contentDeepToString()
-                .also { append(it) }
+            append(closeBirthdayUsers)
             append(")")
         }
     }

@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of backdrops that can be used as a background of a theme of the screen for sharing a link to a user or a chat.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property backdrops The list of backdrops.
  */
 public class ProfileShareThemeBackdrops public constructor(
-    public val backdrops: Array<ProfileShareThemeBackdrop>,
+    public val backdrops: List<ProfileShareThemeBackdrop>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class ProfileShareThemeBackdrops public constructor(
             return false
         }
         other as ProfileShareThemeBackdrops
-        return other.backdrops.contentDeepEquals(backdrops)
+        return other.backdrops == backdrops
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + backdrops.contentDeepHashCode()
+        hashCode = 31 * hashCode + backdrops.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class ProfileShareThemeBackdrops public constructor(
             append("ProfileShareThemeBackdrops")
             append("(")
             append("backdrops=")
-            backdrops
-                .contentDeepToString()
-                .also { append(it) }
+            append(backdrops)
             append(")")
         }
     }

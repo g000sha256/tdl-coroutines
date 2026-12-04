@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.ByteArray
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The call is ready to use.
@@ -37,10 +37,10 @@ import kotlin.String
  */
 public class CallStateReady public constructor(
     public val protocol: CallProtocol,
-    public val servers: Array<CallServer>,
+    public val servers: List<CallServer>,
     public val config: String,
     public val encryptionKey: ByteArray,
-    public val emojis: Array<String>,
+    public val emojis: List<String>,
     public val allowP2p: Boolean,
     public val isGroupCallSupported: Boolean,
     public val customParameters: String,
@@ -59,8 +59,7 @@ public class CallStateReady public constructor(
         if (other.protocol != protocol) {
             return false
         }
-        val serversEquals = other.servers.contentDeepEquals(servers)
-        if (!serversEquals) {
+        if (other.servers != servers) {
             return false
         }
         if (other.config != config) {
@@ -70,8 +69,7 @@ public class CallStateReady public constructor(
         if (!encryptionKeyEquals) {
             return false
         }
-        val emojisEquals = other.emojis.contentDeepEquals(emojis)
-        if (!emojisEquals) {
+        if (other.emojis != emojis) {
             return false
         }
         if (other.allowP2p != allowP2p) {
@@ -86,10 +84,10 @@ public class CallStateReady public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + protocol.hashCode()
-        hashCode = 31 * hashCode + servers.contentDeepHashCode()
+        hashCode = 31 * hashCode + servers.hashCode()
         hashCode = 31 * hashCode + config.hashCode()
         hashCode = 31 * hashCode + encryptionKey.contentHashCode()
-        hashCode = 31 * hashCode + emojis.contentDeepHashCode()
+        hashCode = 31 * hashCode + emojis.hashCode()
         hashCode = 31 * hashCode + allowP2p.hashCode()
         hashCode = 31 * hashCode + isGroupCallSupported.hashCode()
         hashCode = 31 * hashCode + customParameters.hashCode()
@@ -104,9 +102,7 @@ public class CallStateReady public constructor(
             append(protocol)
             append(", ")
             append("servers=")
-            servers
-                .contentDeepToString()
-                .also { append(it) }
+            append(servers)
             append(", ")
             append("config=")
             append(config)
@@ -117,9 +113,7 @@ public class CallStateReady public constructor(
                 .also { append(it) }
             append(", ")
             append("emojis=")
-            emojis
-                .contentDeepToString()
-                .also { append(it) }
+            append(emojis)
             append(", ")
             append("allowP2p=")
             append(allowP2p)

@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about pending join requests for a chat.
@@ -30,7 +31,7 @@ import kotlin.String
  */
 public class ChatJoinRequestsInfo public constructor(
     public val totalCount: Int,
-    public val userIds: LongArray,
+    public val userIds: List<Long>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +47,13 @@ public class ChatJoinRequestsInfo public constructor(
         if (other.totalCount != totalCount) {
             return false
         }
-        return other.userIds.contentEquals(userIds)
+        return other.userIds == userIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + totalCount.hashCode()
-        hashCode = 31 * hashCode + userIds.contentHashCode()
+        hashCode = 31 * hashCode + userIds.hashCode()
         return hashCode
     }
 
@@ -64,9 +65,7 @@ public class ChatJoinRequestsInfo public constructor(
             append(totalCount)
             append(", ")
             append("userIds=")
-            userIds
-                .contentToString()
-                .also { append(it) }
+            append(userIds)
             append(")")
         }
     }

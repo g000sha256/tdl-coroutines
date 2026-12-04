@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of emoji categories.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property categories List of categories.
  */
 public class EmojiCategories public constructor(
-    public val categories: Array<EmojiCategory>,
+    public val categories: List<EmojiCategory>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class EmojiCategories public constructor(
             return false
         }
         other as EmojiCategories
-        return other.categories.contentDeepEquals(categories)
+        return other.categories == categories
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + categories.contentDeepHashCode()
+        hashCode = 31 * hashCode + categories.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class EmojiCategories public constructor(
             append("EmojiCategories")
             append("(")
             append("categories=")
-            categories
-                .contentDeepToString()
-                .also { append(it) }
+            append(categories)
             append(")")
         }
     }

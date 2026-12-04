@@ -17,12 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
-import kotlin.LongArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes parameters of a giveaway.
@@ -37,11 +36,11 @@ import kotlin.String
  */
 public class GiveawayParameters public constructor(
     public val boostedChatId: Long,
-    public val additionalChatIds: LongArray,
+    public val additionalChatIds: List<Long>,
     public val winnersSelectionDate: Int,
     public val onlyNewMembers: Boolean,
     public val hasPublicWinners: Boolean,
-    public val countryCodes: Array<String>,
+    public val countryCodes: List<String>,
     public val prizeDescription: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -58,8 +57,7 @@ public class GiveawayParameters public constructor(
         if (other.boostedChatId != boostedChatId) {
             return false
         }
-        val additionalChatIdsEquals = other.additionalChatIds.contentEquals(additionalChatIds)
-        if (!additionalChatIdsEquals) {
+        if (other.additionalChatIds != additionalChatIds) {
             return false
         }
         if (other.winnersSelectionDate != winnersSelectionDate) {
@@ -71,8 +69,7 @@ public class GiveawayParameters public constructor(
         if (other.hasPublicWinners != hasPublicWinners) {
             return false
         }
-        val countryCodesEquals = other.countryCodes.contentDeepEquals(countryCodes)
-        if (!countryCodesEquals) {
+        if (other.countryCodes != countryCodes) {
             return false
         }
         return other.prizeDescription == prizeDescription
@@ -81,11 +78,11 @@ public class GiveawayParameters public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + boostedChatId.hashCode()
-        hashCode = 31 * hashCode + additionalChatIds.contentHashCode()
+        hashCode = 31 * hashCode + additionalChatIds.hashCode()
         hashCode = 31 * hashCode + winnersSelectionDate.hashCode()
         hashCode = 31 * hashCode + onlyNewMembers.hashCode()
         hashCode = 31 * hashCode + hasPublicWinners.hashCode()
-        hashCode = 31 * hashCode + countryCodes.contentDeepHashCode()
+        hashCode = 31 * hashCode + countryCodes.hashCode()
         hashCode = 31 * hashCode + prizeDescription.hashCode()
         return hashCode
     }
@@ -98,9 +95,7 @@ public class GiveawayParameters public constructor(
             append(boostedChatId)
             append(", ")
             append("additionalChatIds=")
-            additionalChatIds
-                .contentToString()
-                .also { append(it) }
+            append(additionalChatIds)
             append(", ")
             append("winnersSelectionDate=")
             append(winnersSelectionDate)
@@ -112,9 +107,7 @@ public class GiveawayParameters public constructor(
             append(hasPublicWinners)
             append(", ")
             append("countryCodes=")
-            countryCodes
-                .contentDeepToString()
-                .also { append(it) }
+            append(countryCodes)
             append(", ")
             append("prizeDescription=")
             append(prizeDescription)

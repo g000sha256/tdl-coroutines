@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A photo story.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class InputStoryContentPhoto public constructor(
     public val photo: InputFile,
-    public val addedStickerFileIds: IntArray,
+    public val addedStickerFileIds: List<Int>,
 ) : InputStoryContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class InputStoryContentPhoto public constructor(
         if (other.photo != photo) {
             return false
         }
-        return other.addedStickerFileIds.contentEquals(addedStickerFileIds)
+        return other.addedStickerFileIds == addedStickerFileIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + photo.hashCode()
-        hashCode = 31 * hashCode + addedStickerFileIds.contentHashCode()
+        hashCode = 31 * hashCode + addedStickerFileIds.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class InputStoryContentPhoto public constructor(
             append(photo)
             append(", ")
             append("addedStickerFileIds=")
-            addedStickerFileIds
-                .contentToString()
-                .also { append(it) }
+            append(addedStickerFileIds)
             append(")")
         }
     }

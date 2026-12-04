@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of options for creating a Telegram Premium giveaway or manual distribution of Telegram Premium among chat members.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property options The list of options.
  */
 public class PremiumGiveawayPaymentOptions public constructor(
-    public val options: Array<PremiumGiveawayPaymentOption>,
+    public val options: List<PremiumGiveawayPaymentOption>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class PremiumGiveawayPaymentOptions public constructor(
             return false
         }
         other as PremiumGiveawayPaymentOptions
-        return other.options.contentDeepEquals(options)
+        return other.options == options
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + options.contentDeepHashCode()
+        hashCode = 31 * hashCode + options.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class PremiumGiveawayPaymentOptions public constructor(
             append("PremiumGiveawayPaymentOptions")
             append("(")
             append("options=")
-            options
-                .contentDeepToString()
-                .also { append(it) }
+            append(options)
             append(")")
         }
     }

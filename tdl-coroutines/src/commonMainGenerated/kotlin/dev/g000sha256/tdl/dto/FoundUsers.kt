@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of found users.
@@ -29,7 +30,7 @@ import kotlin.String
  * @property nextOffset The offset for the next request. If empty, then there are no more results.
  */
 public class FoundUsers public constructor(
-    public val userIds: LongArray,
+    public val userIds: List<Long>,
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {
@@ -43,8 +44,7 @@ public class FoundUsers public constructor(
             return false
         }
         other as FoundUsers
-        val userIdsEquals = other.userIds.contentEquals(userIds)
-        if (!userIdsEquals) {
+        if (other.userIds != userIds) {
             return false
         }
         return other.nextOffset == nextOffset
@@ -52,7 +52,7 @@ public class FoundUsers public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + userIds.contentHashCode()
+        hashCode = 31 * hashCode + userIds.hashCode()
         hashCode = 31 * hashCode + nextOffset.hashCode()
         return hashCode
     }
@@ -62,9 +62,7 @@ public class FoundUsers public constructor(
             append("FoundUsers")
             append("(")
             append("userIds=")
-            userIds
-                .contentToString()
-                .also { append(it) }
+            append(userIds)
             append(", ")
             append("nextOffset=")
             append(nextOffset)

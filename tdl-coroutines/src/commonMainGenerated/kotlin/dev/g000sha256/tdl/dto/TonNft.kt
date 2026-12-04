@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents an NFT on the TON blockchain.
@@ -50,7 +50,7 @@ public class TonNft public constructor(
     public val thumbnail: PhotoSize?,
     public val content: Document?,
     public val sticker: Sticker?,
-    public val attributes: Array<TonNftAttribute>,
+    public val attributes: List<TonNftAttribute>,
     public val extra: JsonValue?,
     public val gift: UpgradedGift?,
 ) {
@@ -95,8 +95,7 @@ public class TonNft public constructor(
         if (other.sticker != sticker) {
             return false
         }
-        val attributesEquals = other.attributes.contentDeepEquals(attributes)
-        if (!attributesEquals) {
+        if (other.attributes != attributes) {
             return false
         }
         if (other.extra != extra) {
@@ -117,7 +116,7 @@ public class TonNft public constructor(
         hashCode = 31 * hashCode + thumbnail.hashCode()
         hashCode = 31 * hashCode + content.hashCode()
         hashCode = 31 * hashCode + sticker.hashCode()
-        hashCode = 31 * hashCode + attributes.contentDeepHashCode()
+        hashCode = 31 * hashCode + attributes.hashCode()
         hashCode = 31 * hashCode + extra.hashCode()
         hashCode = 31 * hashCode + gift.hashCode()
         return hashCode
@@ -158,9 +157,7 @@ public class TonNft public constructor(
             append(sticker)
             append(", ")
             append("attributes=")
-            attributes
-                .contentDeepToString()
-                .also { append(it) }
+            append(attributes)
             append(", ")
             append("extra=")
             append(extra)

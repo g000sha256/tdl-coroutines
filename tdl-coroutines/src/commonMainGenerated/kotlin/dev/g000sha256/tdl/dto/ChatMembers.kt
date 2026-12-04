@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of chat members.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class ChatMembers public constructor(
     public val totalCount: Int,
-    public val members: Array<ChatMember>,
+    public val members: List<ChatMember>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class ChatMembers public constructor(
         if (other.totalCount != totalCount) {
             return false
         }
-        return other.members.contentDeepEquals(members)
+        return other.members == members
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + totalCount.hashCode()
-        hashCode = 31 * hashCode + members.contentDeepHashCode()
+        hashCode = 31 * hashCode + members.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class ChatMembers public constructor(
             append(totalCount)
             append(", ")
             append("members=")
-            members
-                .contentDeepToString()
-                .also { append(it) }
+            append(members)
             append(")")
         }
     }

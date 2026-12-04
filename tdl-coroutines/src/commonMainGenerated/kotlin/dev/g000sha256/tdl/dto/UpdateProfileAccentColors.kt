@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,11 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The list of supported accent colors for user profiles has changed.
@@ -30,8 +29,8 @@ import kotlin.String
  * @property availableAccentColorIds The list of accent color identifiers, which can be set through setProfileAccentColor and setChatProfileAccentColor. The colors must be shown in the specified order.
  */
 public class UpdateProfileAccentColors public constructor(
-    public val colors: Array<ProfileAccentColor>,
-    public val availableAccentColorIds: IntArray,
+    public val colors: List<ProfileAccentColor>,
+    public val availableAccentColorIds: List<Int>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -44,17 +43,16 @@ public class UpdateProfileAccentColors public constructor(
             return false
         }
         other as UpdateProfileAccentColors
-        val colorsEquals = other.colors.contentDeepEquals(colors)
-        if (!colorsEquals) {
+        if (other.colors != colors) {
             return false
         }
-        return other.availableAccentColorIds.contentEquals(availableAccentColorIds)
+        return other.availableAccentColorIds == availableAccentColorIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + colors.contentDeepHashCode()
-        hashCode = 31 * hashCode + availableAccentColorIds.contentHashCode()
+        hashCode = 31 * hashCode + colors.hashCode()
+        hashCode = 31 * hashCode + availableAccentColorIds.hashCode()
         return hashCode
     }
 
@@ -63,14 +61,10 @@ public class UpdateProfileAccentColors public constructor(
             append("UpdateProfileAccentColors")
             append("(")
             append("colors=")
-            colors
-                .contentDeepToString()
-                .also { append(it) }
+            append(colors)
             append(", ")
             append("availableAccentColorIds=")
-            availableAccentColorIds
-                .contentToString()
-                .also { append(it) }
+            append(availableAccentColorIds)
             append(")")
         }
     }

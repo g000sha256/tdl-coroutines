@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains active notifications that were shown on previous application launches. This update is sent only if the message database is used. In that case, it comes once before any updateNotification and updateNotificationGroup updates.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property groups Lists of active notification groups.
  */
 public class UpdateActiveNotifications public constructor(
-    public val groups: Array<NotificationGroup>,
+    public val groups: List<NotificationGroup>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class UpdateActiveNotifications public constructor(
             return false
         }
         other as UpdateActiveNotifications
-        return other.groups.contentDeepEquals(groups)
+        return other.groups == groups
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + groups.contentDeepHashCode()
+        hashCode = 31 * hashCode + groups.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class UpdateActiveNotifications public constructor(
             append("UpdateActiveNotifications")
             append("(")
             append("groups=")
-            groups
-                .contentDeepToString()
-                .also { append(it) }
+            append(groups)
             append(")")
         }
     }

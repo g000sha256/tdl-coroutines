@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Specifies the supported call protocols.
@@ -36,7 +36,7 @@ public class CallProtocol public constructor(
     public val udpReflector: Boolean,
     public val minLayer: Int,
     public val maxLayer: Int,
-    public val libraryVersions: Array<String>,
+    public val libraryVersions: List<String>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -61,7 +61,7 @@ public class CallProtocol public constructor(
         if (other.maxLayer != maxLayer) {
             return false
         }
-        return other.libraryVersions.contentDeepEquals(libraryVersions)
+        return other.libraryVersions == libraryVersions
     }
 
     override fun hashCode(): Int {
@@ -70,7 +70,7 @@ public class CallProtocol public constructor(
         hashCode = 31 * hashCode + udpReflector.hashCode()
         hashCode = 31 * hashCode + minLayer.hashCode()
         hashCode = 31 * hashCode + maxLayer.hashCode()
-        hashCode = 31 * hashCode + libraryVersions.contentDeepHashCode()
+        hashCode = 31 * hashCode + libraryVersions.hashCode()
         return hashCode
     }
 
@@ -91,9 +91,7 @@ public class CallProtocol public constructor(
             append(maxLayer)
             append(", ")
             append("libraryVersions=")
-            libraryVersions
-                .contentDeepToString()
-                .also { append(it) }
+            append(libraryVersions)
             append(")")
         }
     }

@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Describes a group of video synchronization source identifiers.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class GroupCallVideoSourceGroup public constructor(
     public val semantics: String,
-    public val sourceIds: IntArray,
+    public val sourceIds: List<Int>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -46,13 +46,13 @@ public class GroupCallVideoSourceGroup public constructor(
         if (other.semantics != semantics) {
             return false
         }
-        return other.sourceIds.contentEquals(sourceIds)
+        return other.sourceIds == sourceIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + semantics.hashCode()
-        hashCode = 31 * hashCode + sourceIds.contentHashCode()
+        hashCode = 31 * hashCode + sourceIds.hashCode()
         return hashCode
     }
 
@@ -64,9 +64,7 @@ public class GroupCallVideoSourceGroup public constructor(
             append(semantics)
             append(", ")
             append("sourceIds=")
-            sourceIds
-                .contentToString()
-                .also { append(it) }
+            append(sourceIds)
             append(")")
         }
     }

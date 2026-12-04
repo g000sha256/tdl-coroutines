@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about supported accent colors for user profile photo background in RGB format.
@@ -30,9 +30,9 @@ import kotlin.String
  * @property storyColors The list of 2 colors in RGB format, describing the colors of the gradient to be used for the unread active story indicator around the profile photo.
  */
 public class ProfileAccentColors public constructor(
-    public val paletteColors: IntArray,
-    public val backgroundColors: IntArray,
-    public val storyColors: IntArray,
+    public val paletteColors: List<Int>,
+    public val backgroundColors: List<Int>,
+    public val storyColors: List<Int>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -45,22 +45,20 @@ public class ProfileAccentColors public constructor(
             return false
         }
         other as ProfileAccentColors
-        val paletteColorsEquals = other.paletteColors.contentEquals(paletteColors)
-        if (!paletteColorsEquals) {
+        if (other.paletteColors != paletteColors) {
             return false
         }
-        val backgroundColorsEquals = other.backgroundColors.contentEquals(backgroundColors)
-        if (!backgroundColorsEquals) {
+        if (other.backgroundColors != backgroundColors) {
             return false
         }
-        return other.storyColors.contentEquals(storyColors)
+        return other.storyColors == storyColors
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + paletteColors.contentHashCode()
-        hashCode = 31 * hashCode + backgroundColors.contentHashCode()
-        hashCode = 31 * hashCode + storyColors.contentHashCode()
+        hashCode = 31 * hashCode + paletteColors.hashCode()
+        hashCode = 31 * hashCode + backgroundColors.hashCode()
+        hashCode = 31 * hashCode + storyColors.hashCode()
         return hashCode
     }
 
@@ -69,19 +67,13 @@ public class ProfileAccentColors public constructor(
             append("ProfileAccentColors")
             append("(")
             append("paletteColors=")
-            paletteColors
-                .contentToString()
-                .also { append(it) }
+            append(paletteColors)
             append(", ")
             append("backgroundColors=")
-            backgroundColors
-                .contentToString()
-                .also { append(it) }
+            append(backgroundColors)
             append(", ")
             append("storyColors=")
-            storyColors
-                .contentToString()
-                .also { append(it) }
+            append(storyColors)
             append(")")
         }
     }

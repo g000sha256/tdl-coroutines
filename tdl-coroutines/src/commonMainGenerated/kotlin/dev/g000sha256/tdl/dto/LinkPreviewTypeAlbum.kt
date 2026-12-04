@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The link is a link to a media album consisting of photos and videos.
@@ -29,7 +29,7 @@ import kotlin.String
  * @property caption Album caption.
  */
 public class LinkPreviewTypeAlbum public constructor(
-    public val media: Array<LinkPreviewAlbumMedia>,
+    public val media: List<LinkPreviewAlbumMedia>,
     public val caption: String,
 ) : LinkPreviewType() {
     override fun equals(other: Any?): Boolean {
@@ -43,8 +43,7 @@ public class LinkPreviewTypeAlbum public constructor(
             return false
         }
         other as LinkPreviewTypeAlbum
-        val mediaEquals = other.media.contentDeepEquals(media)
-        if (!mediaEquals) {
+        if (other.media != media) {
             return false
         }
         return other.caption == caption
@@ -52,7 +51,7 @@ public class LinkPreviewTypeAlbum public constructor(
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + media.contentDeepHashCode()
+        hashCode = 31 * hashCode + media.hashCode()
         hashCode = 31 * hashCode + caption.hashCode()
         return hashCode
     }
@@ -62,9 +61,7 @@ public class LinkPreviewTypeAlbum public constructor(
             append("LinkPreviewTypeAlbum")
             append("(")
             append("media=")
-            media
-                .contentDeepToString()
-                .also { append(it) }
+            append(media)
             append(", ")
             append("caption=")
             append(caption)

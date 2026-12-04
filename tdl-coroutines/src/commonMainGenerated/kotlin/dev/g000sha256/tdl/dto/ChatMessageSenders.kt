@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of message senders that can be used to send messages in a chat.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property senders List of available message senders.
  */
 public class ChatMessageSenders public constructor(
-    public val senders: Array<ChatMessageSender>,
+    public val senders: List<ChatMessageSender>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class ChatMessageSenders public constructor(
             return false
         }
         other as ChatMessageSenders
-        return other.senders.contentDeepEquals(senders)
+        return other.senders == senders
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + senders.contentDeepHashCode()
+        hashCode = 31 * hashCode + senders.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class ChatMessageSenders public constructor(
             append("ChatMessageSenders")
             append("(")
             append("senders=")
-            senders
-                .contentDeepToString()
-                .also { append(it) }
+            append(senders)
             append(")")
         }
     }

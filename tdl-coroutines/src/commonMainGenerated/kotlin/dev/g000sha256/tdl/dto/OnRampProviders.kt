@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a list of on-ramp providers.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property providers A list of providers.
  */
 public class OnRampProviders public constructor(
-    public val providers: Array<OnRampProvider>,
+    public val providers: List<OnRampProvider>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class OnRampProviders public constructor(
             return false
         }
         other as OnRampProviders
-        return other.providers.contentDeepEquals(providers)
+        return other.providers == providers
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + providers.contentDeepHashCode()
+        hashCode = 31 * hashCode + providers.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class OnRampProviders public constructor(
             append("OnRampProviders")
             append("(")
             append("providers=")
-            providers
-                .contentDeepToString()
-                .also { append(it) }
+            append(providers)
             append(")")
         }
     }

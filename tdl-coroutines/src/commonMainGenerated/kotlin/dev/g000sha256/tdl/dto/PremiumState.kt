@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains state of Telegram Premium subscription and promotion videos for Premium features.
@@ -32,9 +32,9 @@ import kotlin.String
  */
 public class PremiumState public constructor(
     public val state: FormattedText,
-    public val paymentOptions: Array<PremiumStatePaymentOption>,
-    public val animations: Array<PremiumFeaturePromotionAnimation>,
-    public val businessAnimations: Array<BusinessFeaturePromotionAnimation>,
+    public val paymentOptions: List<PremiumStatePaymentOption>,
+    public val animations: List<PremiumFeaturePromotionAnimation>,
+    public val businessAnimations: List<BusinessFeaturePromotionAnimation>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -50,23 +50,21 @@ public class PremiumState public constructor(
         if (other.state != state) {
             return false
         }
-        val paymentOptionsEquals = other.paymentOptions.contentDeepEquals(paymentOptions)
-        if (!paymentOptionsEquals) {
+        if (other.paymentOptions != paymentOptions) {
             return false
         }
-        val animationsEquals = other.animations.contentDeepEquals(animations)
-        if (!animationsEquals) {
+        if (other.animations != animations) {
             return false
         }
-        return other.businessAnimations.contentDeepEquals(businessAnimations)
+        return other.businessAnimations == businessAnimations
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + state.hashCode()
-        hashCode = 31 * hashCode + paymentOptions.contentDeepHashCode()
-        hashCode = 31 * hashCode + animations.contentDeepHashCode()
-        hashCode = 31 * hashCode + businessAnimations.contentDeepHashCode()
+        hashCode = 31 * hashCode + paymentOptions.hashCode()
+        hashCode = 31 * hashCode + animations.hashCode()
+        hashCode = 31 * hashCode + businessAnimations.hashCode()
         return hashCode
     }
 
@@ -78,19 +76,13 @@ public class PremiumState public constructor(
             append(state)
             append(", ")
             append("paymentOptions=")
-            paymentOptions
-                .contentDeepToString()
-                .also { append(it) }
+            append(paymentOptions)
             append(", ")
             append("animations=")
-            animations
-                .contentDeepToString()
-                .also { append(it) }
+            append(animations)
             append(", ")
             append("businessAnimations=")
-            businessAnimations
-                .contentDeepToString()
-                .also { append(it) }
+            append(businessAnimations)
             append(")")
         }
     }

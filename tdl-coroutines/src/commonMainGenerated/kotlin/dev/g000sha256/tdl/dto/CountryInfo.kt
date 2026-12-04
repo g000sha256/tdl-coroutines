@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about a country.
@@ -38,7 +38,7 @@ public class CountryInfo public constructor(
     public val englishName: String,
     public val flagEmoji: String,
     public val isHidden: Boolean,
-    public val callingCodes: Array<String>,
+    public val callingCodes: List<String>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -66,7 +66,7 @@ public class CountryInfo public constructor(
         if (other.isHidden != isHidden) {
             return false
         }
-        return other.callingCodes.contentDeepEquals(callingCodes)
+        return other.callingCodes == callingCodes
     }
 
     override fun hashCode(): Int {
@@ -76,7 +76,7 @@ public class CountryInfo public constructor(
         hashCode = 31 * hashCode + englishName.hashCode()
         hashCode = 31 * hashCode + flagEmoji.hashCode()
         hashCode = 31 * hashCode + isHidden.hashCode()
-        hashCode = 31 * hashCode + callingCodes.contentDeepHashCode()
+        hashCode = 31 * hashCode + callingCodes.hashCode()
         return hashCode
     }
 
@@ -100,9 +100,7 @@ public class CountryInfo public constructor(
             append(isHidden)
             append(", ")
             append("callingCodes=")
-            callingCodes
-                .contentDeepToString()
-                .also { append(it) }
+            append(callingCodes)
             append(")")
         }
     }

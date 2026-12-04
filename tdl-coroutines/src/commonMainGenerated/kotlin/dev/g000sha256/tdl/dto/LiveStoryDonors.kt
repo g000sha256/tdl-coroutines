@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains a list of users and chats that spend the most money on paid messages and reactions in a live story.
@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class LiveStoryDonors public constructor(
     public val totalStarCount: Long,
-    public val topDonors: Array<PaidReactor>,
+    public val topDonors: List<PaidReactor>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -47,13 +47,13 @@ public class LiveStoryDonors public constructor(
         if (other.totalStarCount != totalStarCount) {
             return false
         }
-        return other.topDonors.contentDeepEquals(topDonors)
+        return other.topDonors == topDonors
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + totalStarCount.hashCode()
-        hashCode = 31 * hashCode + topDonors.contentDeepHashCode()
+        hashCode = 31 * hashCode + topDonors.hashCode()
         return hashCode
     }
 
@@ -65,9 +65,7 @@ public class LiveStoryDonors public constructor(
             append(totalStarCount)
             append(", ")
             append("topDonors=")
-            topDonors
-                .contentDeepToString()
-                .also { append(it) }
+            append(topDonors)
             append(")")
         }
     }

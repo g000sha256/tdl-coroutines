@@ -17,12 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Represents a story.
@@ -81,10 +80,10 @@ public class Story public constructor(
     public val chosenReactionType: ReactionType?,
     public val privacySettings: StoryPrivacySettings,
     public val content: StoryContent,
-    public val areas: Array<StoryArea>,
+    public val areas: List<StoryArea>,
     public val caption: FormattedText,
     public val music: Audio?,
-    public val albumIds: IntArray,
+    public val albumIds: List<Int>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -169,8 +168,7 @@ public class Story public constructor(
         if (other.content != content) {
             return false
         }
-        val areasEquals = other.areas.contentDeepEquals(areas)
-        if (!areasEquals) {
+        if (other.areas != areas) {
             return false
         }
         if (other.caption != caption) {
@@ -179,7 +177,7 @@ public class Story public constructor(
         if (other.music != music) {
             return false
         }
-        return other.albumIds.contentEquals(albumIds)
+        return other.albumIds == albumIds
     }
 
     override fun hashCode(): Int {
@@ -208,10 +206,10 @@ public class Story public constructor(
         hashCode = 31 * hashCode + chosenReactionType.hashCode()
         hashCode = 31 * hashCode + privacySettings.hashCode()
         hashCode = 31 * hashCode + content.hashCode()
-        hashCode = 31 * hashCode + areas.contentDeepHashCode()
+        hashCode = 31 * hashCode + areas.hashCode()
         hashCode = 31 * hashCode + caption.hashCode()
         hashCode = 31 * hashCode + music.hashCode()
-        hashCode = 31 * hashCode + albumIds.contentHashCode()
+        hashCode = 31 * hashCode + albumIds.hashCode()
         return hashCode
     }
 
@@ -292,9 +290,7 @@ public class Story public constructor(
             append(content)
             append(", ")
             append("areas=")
-            areas
-                .contentDeepToString()
-                .also { append(it) }
+            append(areas)
             append(", ")
             append("caption=")
             append(caption)
@@ -303,9 +299,7 @@ public class Story public constructor(
             append(music)
             append(", ")
             append("albumIds=")
-            albumIds
-                .contentToString()
-                .also { append(it) }
+            append(albumIds)
             append(")")
         }
     }

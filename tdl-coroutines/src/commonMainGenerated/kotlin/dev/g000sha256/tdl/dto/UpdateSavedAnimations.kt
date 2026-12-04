@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The list of saved animations was updated.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property animationIds The new list of file identifiers of saved animations.
  */
 public class UpdateSavedAnimations public constructor(
-    public val animationIds: IntArray,
+    public val animationIds: List<Int>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class UpdateSavedAnimations public constructor(
             return false
         }
         other as UpdateSavedAnimations
-        return other.animationIds.contentEquals(animationIds)
+        return other.animationIds == animationIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + animationIds.contentHashCode()
+        hashCode = 31 * hashCode + animationIds.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class UpdateSavedAnimations public constructor(
             append("UpdateSavedAnimations")
             append("(")
             append("animationIds=")
-            animationIds
-                .contentToString()
-                .also { append(it) }
+            append(animationIds)
             append(")")
         }
     }

@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * The styles supported for text composition have changed.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property styles The new list of supported styles.
  */
 public class UpdateTextCompositionStyles public constructor(
-    public val styles: Array<TextCompositionStyle>,
+    public val styles: List<TextCompositionStyle>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class UpdateTextCompositionStyles public constructor(
             return false
         }
         other as UpdateTextCompositionStyles
-        return other.styles.contentDeepEquals(styles)
+        return other.styles == styles
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + styles.contentDeepHashCode()
+        hashCode = 31 * hashCode + styles.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class UpdateTextCompositionStyles public constructor(
             append("UpdateTextCompositionStyles")
             append("(")
             append("styles=")
-            styles
-                .contentDeepToString()
-                .also { append(it) }
+            append(styles)
             append(")")
         }
     }

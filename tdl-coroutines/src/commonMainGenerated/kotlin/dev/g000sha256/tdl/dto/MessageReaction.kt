@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about a reaction to a message.
@@ -36,7 +36,7 @@ public class MessageReaction public constructor(
     public val totalCount: Int,
     public val isChosen: Boolean,
     public val usedSenderId: MessageSender?,
-    public val recentSenderIds: Array<MessageSender>,
+    public val recentSenderIds: List<MessageSender>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -61,7 +61,7 @@ public class MessageReaction public constructor(
         if (other.usedSenderId != usedSenderId) {
             return false
         }
-        return other.recentSenderIds.contentDeepEquals(recentSenderIds)
+        return other.recentSenderIds == recentSenderIds
     }
 
     override fun hashCode(): Int {
@@ -70,7 +70,7 @@ public class MessageReaction public constructor(
         hashCode = 31 * hashCode + totalCount.hashCode()
         hashCode = 31 * hashCode + isChosen.hashCode()
         hashCode = 31 * hashCode + usedSenderId.hashCode()
-        hashCode = 31 * hashCode + recentSenderIds.contentDeepHashCode()
+        hashCode = 31 * hashCode + recentSenderIds.hashCode()
         return hashCode
     }
 
@@ -91,9 +91,7 @@ public class MessageReaction public constructor(
             append(usedSenderId)
             append(", ")
             append("recentSenderIds=")
-            recentSenderIds
-                .contentDeepToString()
-                .also { append(it) }
+            append(recentSenderIds)
             append(")")
         }
     }

@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Contains information about chats in a community that are joined or owned by a member of the community.
@@ -29,8 +30,8 @@ import kotlin.String
  * @property joinedChatIds Identifiers of the non-owned chats joined by the member.
  */
 public class CommunityMemberChats public constructor(
-    public val ownedChatIds: LongArray,
-    public val joinedChatIds: LongArray,
+    public val ownedChatIds: List<Long>,
+    public val joinedChatIds: List<Long>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -43,17 +44,16 @@ public class CommunityMemberChats public constructor(
             return false
         }
         other as CommunityMemberChats
-        val ownedChatIdsEquals = other.ownedChatIds.contentEquals(ownedChatIds)
-        if (!ownedChatIdsEquals) {
+        if (other.ownedChatIds != ownedChatIds) {
             return false
         }
-        return other.joinedChatIds.contentEquals(joinedChatIds)
+        return other.joinedChatIds == joinedChatIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + ownedChatIds.contentHashCode()
-        hashCode = 31 * hashCode + joinedChatIds.contentHashCode()
+        hashCode = 31 * hashCode + ownedChatIds.hashCode()
+        hashCode = 31 * hashCode + joinedChatIds.hashCode()
         return hashCode
     }
 
@@ -62,14 +62,10 @@ public class CommunityMemberChats public constructor(
             append("CommunityMemberChats")
             append("(")
             append("ownedChatIds=")
-            ownedChatIds
-                .contentToString()
-                .also { append(it) }
+            append(ownedChatIds)
             append(", ")
             append("joinedChatIds=")
-            joinedChatIds
-                .contentToString()
-                .also { append(it) }
+            append(joinedChatIds)
             append(")")
         }
     }

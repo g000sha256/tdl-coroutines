@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,10 +17,10 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * Some language pack strings have been updated.
@@ -32,7 +32,7 @@ import kotlin.String
 public class UpdateLanguagePackStrings public constructor(
     public val localizationTarget: String,
     public val languagePackId: String,
-    public val strings: Array<LanguagePackString>,
+    public val strings: List<LanguagePackString>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -51,14 +51,14 @@ public class UpdateLanguagePackStrings public constructor(
         if (other.languagePackId != languagePackId) {
             return false
         }
-        return other.strings.contentDeepEquals(strings)
+        return other.strings == strings
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + localizationTarget.hashCode()
         hashCode = 31 * hashCode + languagePackId.hashCode()
-        hashCode = 31 * hashCode + strings.contentDeepHashCode()
+        hashCode = 31 * hashCode + strings.hashCode()
         return hashCode
     }
 
@@ -73,9 +73,7 @@ public class UpdateLanguagePackStrings public constructor(
             append(languagePackId)
             append(", ")
             append("strings=")
-            strings
-                .contentDeepToString()
-                .also { append(it) }
+            append(strings)
             append(")")
         }
     }

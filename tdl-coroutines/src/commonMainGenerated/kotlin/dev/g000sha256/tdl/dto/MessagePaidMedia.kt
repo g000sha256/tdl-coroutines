@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,11 +17,11 @@
 package dev.g000sha256.tdl.dto
 
 import kotlin.Any
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A message with paid media.
@@ -33,7 +33,7 @@ import kotlin.String
  */
 public class MessagePaidMedia public constructor(
     public val starCount: Long,
-    public val media: Array<PaidMedia>,
+    public val media: List<PaidMedia>,
     public val caption: FormattedText,
     public val showCaptionAboveMedia: Boolean,
 ) : MessageContent() {
@@ -51,8 +51,7 @@ public class MessagePaidMedia public constructor(
         if (other.starCount != starCount) {
             return false
         }
-        val mediaEquals = other.media.contentDeepEquals(media)
-        if (!mediaEquals) {
+        if (other.media != media) {
             return false
         }
         if (other.caption != caption) {
@@ -64,7 +63,7 @@ public class MessagePaidMedia public constructor(
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + starCount.hashCode()
-        hashCode = 31 * hashCode + media.contentDeepHashCode()
+        hashCode = 31 * hashCode + media.hashCode()
         hashCode = 31 * hashCode + caption.hashCode()
         hashCode = 31 * hashCode + showCaptionAboveMedia.hashCode()
         return hashCode
@@ -78,9 +77,7 @@ public class MessagePaidMedia public constructor(
             append(starCount)
             append(", ")
             append("media=")
-            media
-                .contentDeepToString()
-                .also { append(it) }
+            append(media)
             append(", ")
             append("caption=")
             append(caption)

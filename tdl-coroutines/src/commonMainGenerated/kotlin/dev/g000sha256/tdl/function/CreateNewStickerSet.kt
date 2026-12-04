@@ -18,10 +18,10 @@ package dev.g000sha256.tdl.function
 
 import dev.g000sha256.tdl.dto.NewSticker
 import dev.g000sha256.tdl.dto.StickerType
-import kotlin.Array
 import kotlin.Boolean
 import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 internal class CreateNewStickerSet internal constructor(
     internal val userId: Long,
@@ -29,6 +29,6 @@ internal class CreateNewStickerSet internal constructor(
     internal val name: String,
     internal val stickerType: StickerType,
     internal val needsRepainting: Boolean,
-    internal val stickers: Array<NewSticker>,
+    internal val stickers: List<NewSticker>,
     internal val source: String,
 )

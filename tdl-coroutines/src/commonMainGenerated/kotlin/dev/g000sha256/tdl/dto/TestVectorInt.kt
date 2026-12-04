@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,8 +19,8 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.IntArray
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A simple object containing a vector of numbers; for testing only.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property value Vector of numbers.
  */
 public class TestVectorInt public constructor(
-    public val value: IntArray,
+    public val value: List<Int>,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +41,12 @@ public class TestVectorInt public constructor(
             return false
         }
         other as TestVectorInt
-        return other.value.contentEquals(value)
+        return other.value == value
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + value.contentHashCode()
+        hashCode = 31 * hashCode + value.hashCode()
         return hashCode
     }
 
@@ -55,9 +55,7 @@ public class TestVectorInt public constructor(
             append("TestVectorInt")
             append("(")
             append("value=")
-            value
-                .contentToString()
-                .also { append(it) }
+            append(value)
             append(")")
         }
     }

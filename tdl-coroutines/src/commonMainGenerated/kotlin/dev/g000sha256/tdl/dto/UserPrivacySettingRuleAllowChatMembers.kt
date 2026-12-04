@@ -19,8 +19,9 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.LongArray
+import kotlin.Long
 import kotlin.String
+import kotlin.collections.List
 
 /**
  * A rule to allow all members of certain specified basic groups and supergroups to do something.
@@ -28,7 +29,7 @@ import kotlin.String
  * @property chatIds The chat identifiers; the total number of chats in all rules must not exceed 20.
  */
 public class UserPrivacySettingRuleAllowChatMembers public constructor(
-    public val chatIds: LongArray,
+    public val chatIds: List<Long>,
 ) : UserPrivacySettingRule() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -41,12 +42,12 @@ public class UserPrivacySettingRuleAllowChatMembers public constructor(
             return false
         }
         other as UserPrivacySettingRuleAllowChatMembers
-        return other.chatIds.contentEquals(chatIds)
+        return other.chatIds == chatIds
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + chatIds.contentHashCode()
+        hashCode = 31 * hashCode + chatIds.hashCode()
         return hashCode
     }
 
@@ -55,9 +56,7 @@ public class UserPrivacySettingRuleAllowChatMembers public constructor(
             append("UserPrivacySettingRuleAllowChatMembers")
             append("(")
             append("chatIds=")
-            chatIds
-                .contentToString()
-                .also { append(it) }
+            append(chatIds)
             append(")")
         }
     }
