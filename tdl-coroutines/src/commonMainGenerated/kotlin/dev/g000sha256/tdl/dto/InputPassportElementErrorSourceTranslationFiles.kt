@@ -16,6 +16,9 @@
 
 package dev.g000sha256.tdl.dto
 
+import dev.g000sha256.tdl.util.contentDeepEquals
+import dev.g000sha256.tdl.util.contentDeepHashCode
+import dev.g000sha256.tdl.util.contentDeepToString
 import kotlin.Any
 import kotlin.Boolean
 import kotlin.ByteArray
@@ -42,12 +45,12 @@ public class InputPassportElementErrorSourceTranslationFiles public constructor(
             return false
         }
         other as InputPassportElementErrorSourceTranslationFiles
-        return other.fileHashes == fileHashes
+        return other.fileHashes.contentDeepEquals(fileHashes)
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + fileHashes.hashCode()
+        hashCode = 31 * hashCode + fileHashes.contentDeepHashCode()
         return hashCode
     }
 
@@ -56,7 +59,7 @@ public class InputPassportElementErrorSourceTranslationFiles public constructor(
             append("InputPassportElementErrorSourceTranslationFiles")
             append("(")
             append("fileHashes=")
-            append(fileHashes)
+            append(fileHashes.contentDeepToString())
             append(")")
         }
     }

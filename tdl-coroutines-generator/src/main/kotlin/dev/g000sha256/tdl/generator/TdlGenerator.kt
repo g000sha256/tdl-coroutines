@@ -17,30 +17,22 @@
 package dev.g000sha256.tdl.generator
 
 import com.squareup.kotlinpoet.ANY
-import com.squareup.kotlinpoet.ARRAY
 import com.squareup.kotlinpoet.AnnotationSpec
 import com.squareup.kotlinpoet.BOOLEAN
-import com.squareup.kotlinpoet.BOOLEAN_ARRAY
 import com.squareup.kotlinpoet.BYTE_ARRAY
-import com.squareup.kotlinpoet.CHAR_ARRAY
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.DOUBLE
-import com.squareup.kotlinpoet.DOUBLE_ARRAY
-import com.squareup.kotlinpoet.FLOAT_ARRAY
 import com.squareup.kotlinpoet.FileSpec
 import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.INT
-import com.squareup.kotlinpoet.INT_ARRAY
 import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.LIST
 import com.squareup.kotlinpoet.LONG
-import com.squareup.kotlinpoet.LONG_ARRAY
 import com.squareup.kotlinpoet.ParameterSpec
 import com.squareup.kotlinpoet.ParameterizedTypeName
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.plusParameter
 import com.squareup.kotlinpoet.PropertySpec
-import com.squareup.kotlinpoet.SHORT_ARRAY
 import com.squareup.kotlinpoet.STRING
 import com.squareup.kotlinpoet.TypeName
 import com.squareup.kotlinpoet.TypeSpec
@@ -52,6 +44,7 @@ import kotlin.io.path.readLines
 import kotlin.io.path.writeLines
 
 private val LICENSE = getLicense(year = "2025")
+private val BYTE_ARRAY_LIST = LIST.plusParameter(typeArgument = BYTE_ARRAY)
 
 private fun getLicense(year: String): String {
     return """/*
@@ -115,11 +108,17 @@ private fun buildEqualsFunSpec(className: String, properties: List<Property>): F
                         val type = property.type
                         if (index < properties.size - 1) {
                             when {
-                                type.isObjectArray -> {
-                                    addStatement(format = "val %LEquals = other.%L.contentDeepEquals(%L)", name, name, name)
+                                type == BYTE_ARRAY_LIST -> {
+                                    addStatement(
+                                        format = "val %LEquals = other.%L.%T(%L)",
+                                        name,
+                                        name,
+                                        utilTypeName(simpleName = "contentDeepEquals"),
+                                        name,
+                                    )
                                     beginControlFlow(controlFlow = "if (!%LEquals)", name)
                                 }
-                                type.isPrimitiveArray -> {
+                                type == BYTE_ARRAY -> {
                                     addStatement(format = "val %LEquals = other.%L.contentEquals(%L)", name, name, name)
                                     beginControlFlow(controlFlow = "if (!%LEquals)", name)
                                 }
@@ -135,10 +134,15 @@ private fun buildEqualsFunSpec(className: String, properties: List<Property>): F
                             endControlFlow()
                         } else {
                             when {
-                                type.isObjectArray -> {
-                                    addStatement(format = "return other.%L.contentDeepEquals(%L)", name, name)
+                                type == BYTE_ARRAY_LIST -> {
+                                    addStatement(
+                                        format = "return other.%L.%T(%L)",
+                                        name,
+                                        utilTypeName(simpleName = "contentDeepEquals"),
+                                        name,
+                                    )
                                 }
-                                type.isPrimitiveArray -> {
+                                type == BYTE_ARRAY -> {
                                     addStatement(format = "return other.%L.contentEquals(%L)", name, name)
                                 }
                                 type == DOUBLE -> {
@@ -171,10 +175,14 @@ private fun buildHashCodeFunSpec(properties: List<Property>): FunSpec {
                 properties.forEach { property ->
                     val type = property.type
                     when {
-                        type.isObjectArray -> {
-                            addStatement(format = "hashCode = 31 * hashCode + %L.contentDeepHashCode()", property.name)
+                        type == BYTE_ARRAY_LIST -> {
+                            addStatement(
+                                format = "hashCode = 31 * hashCode + %L.%T()",
+                                property.name,
+                                utilTypeName(simpleName = "contentDeepHashCode"),
+                            )
                         }
-                        type.isPrimitiveArray -> {
+                        type == BYTE_ARRAY -> {
                             addStatement(format = "hashCode = 31 * hashCode + %L.contentHashCode()", property.name)
                         }
                         else -> {
@@ -209,12 +217,14 @@ private fun buildToStringFunSpec(className: String, properties: List<Property>):
                     addStatement(format = "append(\"%L=\")", property.name)
                     val type = property.type
                     when {
-                        type.isObjectArray -> {
-                            addStatement(format = "%L", property.name)
-                            addStatement(format = "    .contentDeepToString()")
-                            addStatement(format = "    .also { append(it) }")
+                        type == BYTE_ARRAY_LIST -> {
+                            addStatement(
+                                format = "append(%L.%T())",
+                                property.name,
+                                utilTypeName(simpleName = "contentDeepToString"),
+                            )
                         }
-                        type.isPrimitiveArray -> {
+                        type == BYTE_ARRAY -> {
                             addStatement(format = "%L", property.name)
                             addStatement(format = "    .contentToString()")
                             addStatement(format = "    .also { append(it) }")
@@ -239,27 +249,6 @@ private fun buildToStringFunSpec(className: String, properties: List<Property>):
 
 private val String.decapitalized: String
     get() = replaceFirstChar { it.lowercase() }
-
-private val TypeName.isObjectArray: Boolean
-    get() = this is ParameterizedTypeName && rawType == ARRAY
-
-private val TypeName.isPrimitiveArray: Boolean
-    get() {
-        if (this is ClassName) {
-            when (this) {
-                BOOLEAN_ARRAY -> return true
-                BYTE_ARRAY -> return true
-                CHAR_ARRAY -> return true
-                DOUBLE_ARRAY -> return true
-                FLOAT_ARRAY -> return true
-                INT_ARRAY -> return true
-                LONG_ARRAY -> return true
-                SHORT_ARRAY -> return true
-                else -> return false
-            }
-        }
-        return false
-    }
 
 private fun FileSpec.writeAndFixContent(
     folderName: String,
@@ -1080,35 +1069,13 @@ private fun createTypeName(type: String, isNullable: Boolean): TypeName {
             return STRING
         }
         type.contains(other = "vector<") -> {
-            val arrayTypeName = """vector<(.+)>"""
+            val elementType = """vector<(.+)>"""
                 .toRegex()
                 .find(input = type)!!
                 .destructured
                 .component1()
-                .let { arrayType -> createTypeName(type = arrayType, isNullable = isNullable) }
-            when (arrayTypeName) {
-                INT -> {
-                    require(value = !isNullable)
-
-                    return LIST.plusParameter(typeArgument = INT)
-                }
-
-                LONG -> {
-                    require(value = !isNullable)
-
-                    return LIST.plusParameter(typeArgument = LONG)
-                }
-
-                else -> {
-                    if (isNullable) {
-                        return arrayTypeName
-                            .copy(nullable = true)
-                            .let { LIST.plusParameter(typeArgument = it) }
-                    }
-
-                    return LIST.plusParameter(typeArgument = arrayTypeName)
-                }
-            }
+                .let { element -> createTypeName(type = element, isNullable = isNullable) }
+            return LIST.plusParameter(typeArgument = elementType.copy(nullable = isNullable))
         }
         else -> {
             val typeName = dtoTypeName(simpleName = type.capitalized)
