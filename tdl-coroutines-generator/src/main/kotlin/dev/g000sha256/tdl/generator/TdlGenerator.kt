@@ -1447,10 +1447,21 @@ private fun writeDeserializer(dtoCommonElements: List<CommonElement>) {
                                                         else -> {
                                                             if (genericTypeName is ParameterizedTypeName) {
                                                                 addStatement(
-                                                                    format = """    %L = jsonObject.%T(key = "%L") { data -> deserialize%L(jsonObject = data) },""",
+                                                                    format = "    %L = jsonObject.%T(",
                                                                     name,
                                                                     utilTypeName(simpleName = "getObjectsArray"),
-                                                                    nameSnakeCase,
+                                                                )
+                                                                addStatement(format = "        key = %S,", nameSnakeCase)
+                                                                addStatement(
+                                                                    format = "        outerAllocator = { size -> arrayOfNulls<%T>(size = size) },",
+                                                                    genericTypeName,
+                                                                )
+                                                                addStatement(
+                                                                    format = "        innerAllocator = { size -> arrayOfNulls<%T>(size = size) },",
+                                                                    genericTypeName.typeArguments.single(),
+                                                                )
+                                                                addStatement(
+                                                                    format = "    ) { data -> deserialize%L(jsonObject = data) },",
                                                                     property
                                                                         .typeName
                                                                         .substringAfter(delimiter = "vector<vector<")
@@ -1458,31 +1469,23 @@ private fun writeDeserializer(dtoCommonElements: List<CommonElement>) {
                                                                         .capitalized,
                                                                 )
                                                             } else {
-                                                                if (genericTypeName.isNullable) {
-                                                                    addStatement(
-                                                                        format = """    %L = jsonObject.%T(key = "%L") { data -> deserialize%L(jsonObject = data) },""",
-                                                                        name,
-                                                                        utilTypeName(simpleName = "getObjectsNullable"),
-                                                                        nameSnakeCase,
-                                                                        property
-                                                                            .typeName
-                                                                            .substringAfter(delimiter = "vector<")
-                                                                            .substringBefore(delimiter = ">")
-                                                                            .capitalized,
-                                                                    )
+                                                                val getterName = if (genericTypeName.isNullable) {
+                                                                    "getObjectsNullable"
                                                                 } else {
-                                                                    addStatement(
-                                                                        format = """    %L = jsonObject.%T(key = "%L") { data -> deserialize%L(jsonObject = data) },""",
-                                                                        name,
-                                                                        utilTypeName(simpleName = "getObjects"),
-                                                                        nameSnakeCase,
-                                                                        property
-                                                                            .typeName
-                                                                            .substringAfter(delimiter = "vector<")
-                                                                            .substringBefore(delimiter = ">")
-                                                                            .capitalized,
-                                                                    )
+                                                                    "getObjects"
                                                                 }
+                                                                addStatement(
+                                                                    format = "    %L = jsonObject.%T(key = %S, allocator = { size -> arrayOfNulls<%T>(size = size) }) { data -> deserialize%L(jsonObject = data) },",
+                                                                    name,
+                                                                    utilTypeName(simpleName = getterName),
+                                                                    nameSnakeCase,
+                                                                    genericTypeName.copy(nullable = false),
+                                                                    property
+                                                                        .typeName
+                                                                        .substringAfter(delimiter = "vector<")
+                                                                        .substringBefore(delimiter = ">")
+                                                                        .capitalized,
+                                                                )
                                                             }
                                                         }
                                                     }

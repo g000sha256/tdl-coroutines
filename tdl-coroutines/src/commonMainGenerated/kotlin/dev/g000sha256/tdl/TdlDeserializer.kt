@@ -2612,6 +2612,7 @@ import dev.g000sha256.tdl.util.getString
 import dev.g000sha256.tdl.util.getStrings
 import dev.g000sha256.tdl.util.parseJsonObject
 import kotlin.Any
+import kotlin.Array
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
@@ -8471,7 +8472,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeAddedProxies(jsonObject: JsonObject): AddedProxies {
         return AddedProxies(
-            proxies = jsonObject.getObjects(key = "proxies") { data -> deserializeAddedProxy(jsonObject = data) },
+            proxies = jsonObject.getObjects(key = "proxies", allocator = { size -> arrayOfNulls<AddedProxy>(size = size) }) { data -> deserializeAddedProxy(jsonObject = data) },
         )
     }
 
@@ -8497,7 +8498,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeAddedReactions(jsonObject: JsonObject): AddedReactions {
         return AddedReactions(
             totalCount = jsonObject.getInt(key = "total_count"),
-            reactions = jsonObject.getObjects(key = "reactions") { data -> deserializeAddedReaction(jsonObject = data) },
+            reactions = jsonObject.getObjects(key = "reactions", allocator = { size -> arrayOfNulls<AddedReaction>(size = size) }) { data -> deserializeAddedReaction(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -8626,7 +8627,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeAnimations(jsonObject: JsonObject): Animations {
         return Animations(
-            animations = jsonObject.getObjects(key = "animations") { data -> deserializeAnimation(jsonObject = data) },
+            animations = jsonObject.getObjects(key = "animations", allocator = { size -> arrayOfNulls<Animation>(size = size) }) { data -> deserializeAnimation(jsonObject = data) },
         )
     }
 
@@ -8712,9 +8713,9 @@ internal class TdlDeserializer internal constructor() {
             startDate = jsonObject.getInt(key = "start_date"),
             endDate = jsonObject.getInt(key = "end_date"),
             minBid = jsonObject.getLong(key = "min_bid"),
-            bidLevels = jsonObject.getObjects(key = "bid_levels") { data -> deserializeAuctionBid(jsonObject = data) },
+            bidLevels = jsonObject.getObjects(key = "bid_levels", allocator = { size -> arrayOfNulls<AuctionBid>(size = size) }) { data -> deserializeAuctionBid(jsonObject = data) },
             topBidderUserIds = jsonObject.getLongs(key = "top_bidder_user_ids"),
-            rounds = jsonObject.getObjects(key = "rounds") { data -> deserializeAuctionRound(jsonObject = data) },
+            rounds = jsonObject.getObjects(key = "rounds", allocator = { size -> arrayOfNulls<AuctionRound>(size = size) }) { data -> deserializeAuctionRound(jsonObject = data) },
             currentRoundEndDate = jsonObject.getInt(key = "current_round_end_date"),
             currentRoundNumber = jsonObject.getInt(key = "current_round_number"),
             totalRoundCount = jsonObject.getInt(key = "total_round_count"),
@@ -8746,7 +8747,7 @@ internal class TdlDeserializer internal constructor() {
             mimeType = jsonObject.getString(key = "mime_type"),
             albumCoverMinithumbnail = jsonObject.getObjectNullable(key = "album_cover_minithumbnail") { data -> deserializeMinithumbnail(jsonObject = data) },
             albumCoverThumbnail = jsonObject.getObjectNullable(key = "album_cover_thumbnail") { data -> deserializeThumbnail(jsonObject = data) },
-            externalAlbumCovers = jsonObject.getObjects(key = "external_album_covers") { data -> deserializeThumbnail(jsonObject = data) },
+            externalAlbumCovers = jsonObject.getObjects(key = "external_album_covers", allocator = { size -> arrayOfNulls<Thumbnail>(size = size) }) { data -> deserializeThumbnail(jsonObject = data) },
             audio = jsonObject.getObject(key = "audio") { data -> deserializeFile(jsonObject = data) },
         )
     }
@@ -8754,7 +8755,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeAudios(jsonObject: JsonObject): Audios {
         return Audios(
             totalCount = jsonObject.getInt(key = "total_count"),
-            audios = jsonObject.getObjects(key = "audios") { data -> deserializeAudio(jsonObject = data) },
+            audios = jsonObject.getObjects(key = "audios", allocator = { size -> arrayOfNulls<Audio>(size = size) }) { data -> deserializeAudio(jsonObject = data) },
         )
     }
 
@@ -8935,7 +8936,7 @@ internal class TdlDeserializer internal constructor() {
             privateChatSettings = jsonObject.getObject(key = "private_chat_settings") { data -> deserializeScopeAutosaveSettings(jsonObject = data) },
             groupSettings = jsonObject.getObject(key = "group_settings") { data -> deserializeScopeAutosaveSettings(jsonObject = data) },
             channelSettings = jsonObject.getObject(key = "channel_settings") { data -> deserializeScopeAutosaveSettings(jsonObject = data) },
-            exceptions = jsonObject.getObjects(key = "exceptions") { data -> deserializeAutosaveSettingsException(jsonObject = data) },
+            exceptions = jsonObject.getObjects(key = "exceptions", allocator = { size -> arrayOfNulls<AutosaveSettingsException>(size = size) }) { data -> deserializeAutosaveSettingsException(jsonObject = data) },
         )
     }
 
@@ -8975,7 +8976,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeAvailableGifts(jsonObject: JsonObject): AvailableGifts {
         return AvailableGifts(
-            gifts = jsonObject.getObjects(key = "gifts") { data -> deserializeAvailableGift(jsonObject = data) },
+            gifts = jsonObject.getObjects(key = "gifts", allocator = { size -> arrayOfNulls<AvailableGift>(size = size) }) { data -> deserializeAvailableGift(jsonObject = data) },
         )
     }
 
@@ -8988,9 +8989,9 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeAvailableReactions(jsonObject: JsonObject): AvailableReactions {
         return AvailableReactions(
-            topReactions = jsonObject.getObjects(key = "top_reactions") { data -> deserializeAvailableReaction(jsonObject = data) },
-            recentReactions = jsonObject.getObjects(key = "recent_reactions") { data -> deserializeAvailableReaction(jsonObject = data) },
-            popularReactions = jsonObject.getObjects(key = "popular_reactions") { data -> deserializeAvailableReaction(jsonObject = data) },
+            topReactions = jsonObject.getObjects(key = "top_reactions", allocator = { size -> arrayOfNulls<AvailableReaction>(size = size) }) { data -> deserializeAvailableReaction(jsonObject = data) },
+            recentReactions = jsonObject.getObjects(key = "recent_reactions", allocator = { size -> arrayOfNulls<AvailableReaction>(size = size) }) { data -> deserializeAvailableReaction(jsonObject = data) },
+            popularReactions = jsonObject.getObjects(key = "popular_reactions", allocator = { size -> arrayOfNulls<AvailableReaction>(size = size) }) { data -> deserializeAvailableReaction(jsonObject = data) },
             allowCustomEmoji = jsonObject.getBoolean(key = "allow_custom_emoji"),
             areTags = jsonObject.getBoolean(key = "are_tags"),
             unavailabilityReason = jsonObject.getObjectNullable(key = "unavailability_reason") { data -> deserializeReactionUnavailabilityReason(jsonObject = data) },
@@ -9058,7 +9059,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeBackgrounds(jsonObject: JsonObject): Backgrounds {
         return Backgrounds(
-            backgrounds = jsonObject.getObjects(key = "backgrounds") { data -> deserializeBackground(jsonObject = data) },
+            backgrounds = jsonObject.getObjects(key = "backgrounds", allocator = { size -> arrayOfNulls<Background>(size = size) }) { data -> deserializeBackground(jsonObject = data) },
         )
     }
 
@@ -9072,7 +9073,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeBankCardInfo(jsonObject: JsonObject): BankCardInfo {
         return BankCardInfo(
             title = jsonObject.getString(key = "title"),
-            actions = jsonObject.getObjects(key = "actions") { data -> deserializeBankCardActionOpenUrl(jsonObject = data) },
+            actions = jsonObject.getObjects(key = "actions", allocator = { size -> arrayOfNulls<BankCardActionOpenUrl>(size = size) }) { data -> deserializeBankCardActionOpenUrl(jsonObject = data) },
         )
     }
 
@@ -9091,11 +9092,11 @@ internal class TdlDeserializer internal constructor() {
             photo = jsonObject.getObjectNullable(key = "photo") { data -> deserializeChatPhoto(jsonObject = data) },
             description = jsonObject.getString(key = "description"),
             creatorUserId = jsonObject.getLong(key = "creator_user_id"),
-            members = jsonObject.getObjects(key = "members") { data -> deserializeChatMember(jsonObject = data) },
+            members = jsonObject.getObjects(key = "members", allocator = { size -> arrayOfNulls<ChatMember>(size = size) }) { data -> deserializeChatMember(jsonObject = data) },
             canHideMembers = jsonObject.getBoolean(key = "can_hide_members"),
             canToggleAggressiveAntiSpam = jsonObject.getBoolean(key = "can_toggle_aggressive_anti_spam"),
             inviteLink = jsonObject.getObjectNullable(key = "invite_link") { data -> deserializeChatInviteLink(jsonObject = data) },
-            botCommands = jsonObject.getObjects(key = "bot_commands") { data -> deserializeBotCommands(jsonObject = data) },
+            botCommands = jsonObject.getObjects(key = "bot_commands", allocator = { size -> arrayOfNulls<BotCommands>(size = size) }) { data -> deserializeBotCommands(jsonObject = data) },
         )
     }
 
@@ -9180,7 +9181,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeBotCommands(jsonObject: JsonObject): BotCommands {
         return BotCommands(
             botUserId = jsonObject.getLong(key = "bot_user_id"),
-            commands = jsonObject.getObjects(key = "commands") { data -> deserializeBotCommand(jsonObject = data) },
+            commands = jsonObject.getObjects(key = "commands", allocator = { size -> arrayOfNulls<BotCommand>(size = size) }) { data -> deserializeBotCommand(jsonObject = data) },
         )
     }
 
@@ -9192,7 +9193,7 @@ internal class TdlDeserializer internal constructor() {
             animation = jsonObject.getObjectNullable(key = "animation") { data -> deserializeAnimation(jsonObject = data) },
             managerBotUserId = jsonObject.getLong(key = "manager_bot_user_id"),
             menuButton = jsonObject.getObjectNullable(key = "menu_button") { data -> deserializeBotMenuButton(jsonObject = data) },
-            commands = jsonObject.getObjects(key = "commands") { data -> deserializeBotCommand(jsonObject = data) },
+            commands = jsonObject.getObjects(key = "commands", allocator = { size -> arrayOfNulls<BotCommand>(size = size) }) { data -> deserializeBotCommand(jsonObject = data) },
             privacyPolicyUrl = jsonObject.getString(key = "privacy_policy_url"),
             defaultGroupAdministratorRights = jsonObject.getObjectNullable(key = "default_group_administrator_rights") { data -> deserializeChatAdministratorRights(jsonObject = data) },
             defaultChannelAdministratorRights = jsonObject.getObjectNullable(key = "default_channel_administrator_rights") { data -> deserializeChatAdministratorRights(jsonObject = data) },
@@ -9221,14 +9222,14 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeBotMediaPreviewInfo(jsonObject: JsonObject): BotMediaPreviewInfo {
         return BotMediaPreviewInfo(
-            previews = jsonObject.getObjects(key = "previews") { data -> deserializeBotMediaPreview(jsonObject = data) },
+            previews = jsonObject.getObjects(key = "previews", allocator = { size -> arrayOfNulls<BotMediaPreview>(size = size) }) { data -> deserializeBotMediaPreview(jsonObject = data) },
             languageCodes = jsonObject.getStrings(key = "language_codes"),
         )
     }
 
     private fun deserializeBotMediaPreviews(jsonObject: JsonObject): BotMediaPreviews {
         return BotMediaPreviews(
-            previews = jsonObject.getObjects(key = "previews") { data -> deserializeBotMediaPreview(jsonObject = data) },
+            previews = jsonObject.getObjects(key = "previews", allocator = { size -> arrayOfNulls<BotMediaPreview>(size = size) }) { data -> deserializeBotMediaPreview(jsonObject = data) },
         )
     }
 
@@ -9456,7 +9457,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeBusinessChatLinks(jsonObject: JsonObject): BusinessChatLinks {
         return BusinessChatLinks(
-            links = jsonObject.getObjects(key = "links") { data -> deserializeBusinessChatLink(jsonObject = data) },
+            links = jsonObject.getObjects(key = "links", allocator = { size -> arrayOfNulls<BusinessChatLink>(size = size) }) { data -> deserializeBusinessChatLink(jsonObject = data) },
         )
     }
 
@@ -9541,7 +9542,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeBusinessFeatures(jsonObject: JsonObject): BusinessFeatures {
         return BusinessFeatures(
-            features = jsonObject.getObjects(key = "features") { data -> deserializeBusinessFeature(jsonObject = data) },
+            features = jsonObject.getObjects(key = "features", allocator = { size -> arrayOfNulls<BusinessFeature>(size = size) }) { data -> deserializeBusinessFeature(jsonObject = data) },
         )
     }
 
@@ -9582,14 +9583,14 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeBusinessMessages(jsonObject: JsonObject): BusinessMessages {
         return BusinessMessages(
-            messages = jsonObject.getObjects(key = "messages") { data -> deserializeBusinessMessage(jsonObject = data) },
+            messages = jsonObject.getObjects(key = "messages", allocator = { size -> arrayOfNulls<BusinessMessage>(size = size) }) { data -> deserializeBusinessMessage(jsonObject = data) },
         )
     }
 
     private fun deserializeBusinessOpeningHours(jsonObject: JsonObject): BusinessOpeningHours {
         return BusinessOpeningHours(
             timeZoneId = jsonObject.getString(key = "time_zone_id"),
-            openingHours = jsonObject.getObjects(key = "opening_hours") { data -> deserializeBusinessOpeningHoursInterval(jsonObject = data) },
+            openingHours = jsonObject.getObjects(key = "opening_hours", allocator = { size -> arrayOfNulls<BusinessOpeningHoursInterval>(size = size) }) { data -> deserializeBusinessOpeningHoursInterval(jsonObject = data) },
         )
     }
 
@@ -9788,7 +9789,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeCallStateReady(jsonObject: JsonObject): CallStateReady {
         return CallStateReady(
             protocol = jsonObject.getObject(key = "protocol") { data -> deserializeCallProtocol(jsonObject = data) },
-            servers = jsonObject.getObjects(key = "servers") { data -> deserializeCallServer(jsonObject = data) },
+            servers = jsonObject.getObjects(key = "servers", allocator = { size -> arrayOfNulls<CallServer>(size = size) }) { data -> deserializeCallServer(jsonObject = data) },
             config = jsonObject.getString(key = "config"),
             encryptionKey = jsonObject.getBytes(key = "encryption_key"),
             emojis = jsonObject.getStrings(key = "emojis"),
@@ -9922,8 +9923,8 @@ internal class TdlDeserializer internal constructor() {
             profileBackgroundCustomEmojiId = jsonObject.getLong(key = "profile_background_custom_emoji_id"),
             permissions = jsonObject.getObject(key = "permissions") { data -> deserializeChatPermissions(jsonObject = data) },
             lastMessage = jsonObject.getObjectNullable(key = "last_message") { data -> deserializeMessage(jsonObject = data) },
-            positions = jsonObject.getObjects(key = "positions") { data -> deserializeChatPosition(jsonObject = data) },
-            chatLists = jsonObject.getObjects(key = "chat_lists") { data -> deserializeChatList(jsonObject = data) },
+            positions = jsonObject.getObjects(key = "positions", allocator = { size -> arrayOfNulls<ChatPosition>(size = size) }) { data -> deserializeChatPosition(jsonObject = data) },
+            chatLists = jsonObject.getObjects(key = "chat_lists", allocator = { size -> arrayOfNulls<ChatList>(size = size) }) { data -> deserializeChatList(jsonObject = data) },
             messageSenderId = jsonObject.getObjectNullable(key = "message_sender_id") { data -> deserializeMessageSender(jsonObject = data) },
             blockList = jsonObject.getObjectNullable(key = "block_list") { data -> deserializeBlockList(jsonObject = data) },
             hasProtectedContent = jsonObject.getBoolean(key = "has_protected_content"),
@@ -10079,7 +10080,7 @@ internal class TdlDeserializer internal constructor() {
             order = jsonObject.getLong(key = "order"),
             canBeArchived = jsonObject.getBoolean(key = "can_be_archived"),
             maxReadStoryId = jsonObject.getInt(key = "max_read_story_id"),
-            stories = jsonObject.getObjects(key = "stories") { data -> deserializeStoryInfo(jsonObject = data) },
+            stories = jsonObject.getObjects(key = "stories", allocator = { size -> arrayOfNulls<StoryInfo>(size = size) }) { data -> deserializeStoryInfo(jsonObject = data) },
         )
     }
 
@@ -10117,7 +10118,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeChatAdministrators(jsonObject: JsonObject): ChatAdministrators {
         return ChatAdministrators(
-            administrators = jsonObject.getObjects(key = "administrators") { data -> deserializeChatAdministrator(jsonObject = data) },
+            administrators = jsonObject.getObjects(key = "administrators", allocator = { size -> arrayOfNulls<ChatAdministrator>(size = size) }) { data -> deserializeChatAdministrator(jsonObject = data) },
         )
     }
 
@@ -10129,7 +10130,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeChatAvailableReactionsSome(jsonObject: JsonObject): ChatAvailableReactionsSome {
         return ChatAvailableReactionsSome(
-            reactions = jsonObject.getObjects(key = "reactions") { data -> deserializeReactionType(jsonObject = data) },
+            reactions = jsonObject.getObjects(key = "reactions", allocator = { size -> arrayOfNulls<ReactionType>(size = size) }) { data -> deserializeReactionType(jsonObject = data) },
             maxReactionCount = jsonObject.getInt(key = "max_reaction_count"),
         )
     }
@@ -10153,7 +10154,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeChatBoostFeatures(jsonObject: JsonObject): ChatBoostFeatures {
         return ChatBoostFeatures(
-            features = jsonObject.getObjects(key = "features") { data -> deserializeChatBoostLevelFeatures(jsonObject = data) },
+            features = jsonObject.getObjects(key = "features", allocator = { size -> arrayOfNulls<ChatBoostLevelFeatures>(size = size) }) { data -> deserializeChatBoostLevelFeatures(jsonObject = data) },
             minProfileBackgroundCustomEmojiBoostLevel = jsonObject.getInt(key = "min_profile_background_custom_emoji_boost_level"),
             minBackgroundCustomEmojiBoostLevel = jsonObject.getInt(key = "min_background_custom_emoji_boost_level"),
             minEmojiStatusBoostLevel = jsonObject.getInt(key = "min_emoji_status_boost_level"),
@@ -10212,7 +10213,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeChatBoostSlots(jsonObject: JsonObject): ChatBoostSlots {
         return ChatBoostSlots(
-            slots = jsonObject.getObjects(key = "slots") { data -> deserializeChatBoostSlot(jsonObject = data) },
+            slots = jsonObject.getObjects(key = "slots", allocator = { size -> arrayOfNulls<ChatBoostSlot>(size = size) }) { data -> deserializeChatBoostSlot(jsonObject = data) },
         )
     }
 
@@ -10250,7 +10251,7 @@ internal class TdlDeserializer internal constructor() {
             nextLevelBoostCount = jsonObject.getInt(key = "next_level_boost_count"),
             premiumMemberCount = jsonObject.getInt(key = "premium_member_count"),
             premiumMemberPercentage = jsonObject.getDouble(key = "premium_member_percentage"),
-            prepaidGiveaways = jsonObject.getObjects(key = "prepaid_giveaways") { data -> deserializePrepaidGiveaway(jsonObject = data) },
+            prepaidGiveaways = jsonObject.getObjects(key = "prepaid_giveaways", allocator = { size -> arrayOfNulls<PrepaidGiveaway>(size = size) }) { data -> deserializePrepaidGiveaway(jsonObject = data) },
         )
     }
 
@@ -10638,7 +10639,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeChatEvents(jsonObject: JsonObject): ChatEvents {
         return ChatEvents(
-            events = jsonObject.getObjects(key = "events") { data -> deserializeChatEvent(jsonObject = data) },
+            events = jsonObject.getObjects(key = "events", allocator = { size -> arrayOfNulls<ChatEvent>(size = size) }) { data -> deserializeChatEvent(jsonObject = data) },
         )
     }
 
@@ -10697,7 +10698,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeChatFolderInviteLinks(jsonObject: JsonObject): ChatFolderInviteLinks {
         return ChatFolderInviteLinks(
-            inviteLinks = jsonObject.getObjects(key = "invite_links") { data -> deserializeChatFolderInviteLink(jsonObject = data) },
+            inviteLinks = jsonObject.getObjects(key = "invite_links", allocator = { size -> arrayOfNulls<ChatFolderInviteLink>(size = size) }) { data -> deserializeChatFolderInviteLink(jsonObject = data) },
         )
     }
 
@@ -10737,7 +10738,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeChatInviteLinkCounts(jsonObject: JsonObject): ChatInviteLinkCounts {
         return ChatInviteLinkCounts(
-            inviteLinkCounts = jsonObject.getObjects(key = "invite_link_counts") { data -> deserializeChatInviteLinkCount(jsonObject = data) },
+            inviteLinkCounts = jsonObject.getObjects(key = "invite_link_counts", allocator = { size -> arrayOfNulls<ChatInviteLinkCount>(size = size) }) { data -> deserializeChatInviteLinkCount(jsonObject = data) },
         )
     }
 
@@ -10771,7 +10772,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeChatInviteLinkMembers(jsonObject: JsonObject): ChatInviteLinkMembers {
         return ChatInviteLinkMembers(
             totalCount = jsonObject.getInt(key = "total_count"),
-            members = jsonObject.getObjects(key = "members") { data -> deserializeChatInviteLinkMember(jsonObject = data) },
+            members = jsonObject.getObjects(key = "members", allocator = { size -> arrayOfNulls<ChatInviteLinkMember>(size = size) }) { data -> deserializeChatInviteLinkMember(jsonObject = data) },
         )
     }
 
@@ -10786,7 +10787,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeChatInviteLinks(jsonObject: JsonObject): ChatInviteLinks {
         return ChatInviteLinks(
             totalCount = jsonObject.getInt(key = "total_count"),
-            inviteLinks = jsonObject.getObjects(key = "invite_links") { data -> deserializeChatInviteLink(jsonObject = data) },
+            inviteLinks = jsonObject.getObjects(key = "invite_links", allocator = { size -> arrayOfNulls<ChatInviteLink>(size = size) }) { data -> deserializeChatInviteLink(jsonObject = data) },
         )
     }
 
@@ -10813,7 +10814,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeChatJoinRequests(jsonObject: JsonObject): ChatJoinRequests {
         return ChatJoinRequests(
             totalCount = jsonObject.getInt(key = "total_count"),
-            requests = jsonObject.getObjects(key = "requests") { data -> deserializeChatJoinRequest(jsonObject = data) },
+            requests = jsonObject.getObjects(key = "requests", allocator = { size -> arrayOfNulls<ChatJoinRequest>(size = size) }) { data -> deserializeChatJoinRequest(jsonObject = data) },
         )
     }
 
@@ -10861,7 +10862,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeChatLists(jsonObject: JsonObject): ChatLists {
         return ChatLists(
-            chatLists = jsonObject.getObjects(key = "chat_lists") { data -> deserializeChatList(jsonObject = data) },
+            chatLists = jsonObject.getObjects(key = "chat_lists", allocator = { size -> arrayOfNulls<ChatList>(size = size) }) { data -> deserializeChatList(jsonObject = data) },
         )
     }
 
@@ -10923,7 +10924,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeChatMembers(jsonObject: JsonObject): ChatMembers {
         return ChatMembers(
             totalCount = jsonObject.getInt(key = "total_count"),
-            members = jsonObject.getObjects(key = "members") { data -> deserializeChatMember(jsonObject = data) },
+            members = jsonObject.getObjects(key = "members", allocator = { size -> arrayOfNulls<ChatMember>(size = size) }) { data -> deserializeChatMember(jsonObject = data) },
         )
     }
 
@@ -10972,7 +10973,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeChatMessageSenders(jsonObject: JsonObject): ChatMessageSenders {
         return ChatMessageSenders(
-            senders = jsonObject.getObjects(key = "senders") { data -> deserializeChatMessageSender(jsonObject = data) },
+            senders = jsonObject.getObjects(key = "senders", allocator = { size -> arrayOfNulls<ChatMessageSender>(size = size) }) { data -> deserializeChatMessageSender(jsonObject = data) },
         )
     }
 
@@ -11023,7 +11024,7 @@ internal class TdlDeserializer internal constructor() {
             id = jsonObject.getLong(key = "id"),
             addedDate = jsonObject.getInt(key = "added_date"),
             minithumbnail = jsonObject.getObjectNullable(key = "minithumbnail") { data -> deserializeMinithumbnail(jsonObject = data) },
-            sizes = jsonObject.getObjects(key = "sizes") { data -> deserializePhotoSize(jsonObject = data) },
+            sizes = jsonObject.getObjects(key = "sizes", allocator = { size -> arrayOfNulls<PhotoSize>(size = size) }) { data -> deserializePhotoSize(jsonObject = data) },
             animation = jsonObject.getObjectNullable(key = "animation") { data -> deserializeAnimatedChatPhoto(jsonObject = data) },
             smallAnimation = jsonObject.getObjectNullable(key = "small_animation") { data -> deserializeAnimatedChatPhoto(jsonObject = data) },
             sticker = jsonObject.getObjectNullable(key = "sticker") { data -> deserializeChatPhotoSticker(jsonObject = data) },
@@ -11063,7 +11064,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeChatPhotos(jsonObject: JsonObject): ChatPhotos {
         return ChatPhotos(
             totalCount = jsonObject.getInt(key = "total_count"),
-            photos = jsonObject.getObjects(key = "photos") { data -> deserializeChatPhoto(jsonObject = data) },
+            photos = jsonObject.getObjects(key = "photos", allocator = { size -> arrayOfNulls<ChatPhoto>(size = size) }) { data -> deserializeChatPhoto(jsonObject = data) },
         )
     }
 
@@ -11136,7 +11137,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeChatRevenueTransactions(jsonObject: JsonObject): ChatRevenueTransactions {
         return ChatRevenueTransactions(
             gramAmount = jsonObject.getLong(key = "gram_amount"),
-            transactions = jsonObject.getObjects(key = "transactions") { data -> deserializeChatRevenueTransaction(jsonObject = data) },
+            transactions = jsonObject.getObjects(key = "transactions", allocator = { size -> arrayOfNulls<ChatRevenueTransaction>(size = size) }) { data -> deserializeChatRevenueTransaction(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -11184,7 +11185,7 @@ internal class TdlDeserializer internal constructor() {
             storyInteractionGraph = jsonObject.getObject(key = "story_interaction_graph") { data -> deserializeStatisticalGraph(jsonObject = data) },
             storyReactionGraph = jsonObject.getObject(key = "story_reaction_graph") { data -> deserializeStatisticalGraph(jsonObject = data) },
             instantViewInteractionGraph = jsonObject.getObject(key = "instant_view_interaction_graph") { data -> deserializeStatisticalGraph(jsonObject = data) },
-            recentInteractions = jsonObject.getObjects(key = "recent_interactions") { data -> deserializeChatStatisticsInteractionInfo(jsonObject = data) },
+            recentInteractions = jsonObject.getObjects(key = "recent_interactions", allocator = { size -> arrayOfNulls<ChatStatisticsInteractionInfo>(size = size) }) { data -> deserializeChatStatisticsInteractionInfo(jsonObject = data) },
         )
     }
 
@@ -11239,9 +11240,9 @@ internal class TdlDeserializer internal constructor() {
             actionGraph = jsonObject.getObject(key = "action_graph") { data -> deserializeStatisticalGraph(jsonObject = data) },
             dayGraph = jsonObject.getObject(key = "day_graph") { data -> deserializeStatisticalGraph(jsonObject = data) },
             weekGraph = jsonObject.getObject(key = "week_graph") { data -> deserializeStatisticalGraph(jsonObject = data) },
-            topSenders = jsonObject.getObjects(key = "top_senders") { data -> deserializeChatStatisticsMessageSenderInfo(jsonObject = data) },
-            topAdministrators = jsonObject.getObjects(key = "top_administrators") { data -> deserializeChatStatisticsAdministratorActionsInfo(jsonObject = data) },
-            topInviters = jsonObject.getObjects(key = "top_inviters") { data -> deserializeChatStatisticsInviterInfo(jsonObject = data) },
+            topSenders = jsonObject.getObjects(key = "top_senders", allocator = { size -> arrayOfNulls<ChatStatisticsMessageSenderInfo>(size = size) }) { data -> deserializeChatStatisticsMessageSenderInfo(jsonObject = data) },
+            topAdministrators = jsonObject.getObjects(key = "top_administrators", allocator = { size -> arrayOfNulls<ChatStatisticsAdministratorActionsInfo>(size = size) }) { data -> deserializeChatStatisticsAdministratorActionsInfo(jsonObject = data) },
+            topInviters = jsonObject.getObjects(key = "top_inviters", allocator = { size -> arrayOfNulls<ChatStatisticsInviterInfo>(size = size) }) { data -> deserializeChatStatisticsInviterInfo(jsonObject = data) },
         )
     }
 
@@ -11329,7 +11330,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeChecklist(jsonObject: JsonObject): Checklist {
         return Checklist(
             title = jsonObject.getObject(key = "title") { data -> deserializeFormattedText(jsonObject = data) },
-            tasks = jsonObject.getObjects(key = "tasks") { data -> deserializeChecklistTask(jsonObject = data) },
+            tasks = jsonObject.getObjects(key = "tasks", allocator = { size -> arrayOfNulls<ChecklistTask>(size = size) }) { data -> deserializeChecklistTask(jsonObject = data) },
             othersCanAddTasks = jsonObject.getBoolean(key = "others_can_add_tasks"),
             canAddTasks = jsonObject.getBoolean(key = "can_add_tasks"),
             othersCanMarkTasksAsDone = jsonObject.getBoolean(key = "others_can_mark_tasks_as_done"),
@@ -11355,7 +11356,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeClosedVectorPath(jsonObject: JsonObject): ClosedVectorPath {
         return ClosedVectorPath(
-            commands = jsonObject.getObjects(key = "commands") { data -> deserializeVectorPathCommand(jsonObject = data) },
+            commands = jsonObject.getObjects(key = "commands", allocator = { size -> arrayOfNulls<VectorPathCommand>(size = size) }) { data -> deserializeVectorPathCommand(jsonObject = data) },
         )
     }
 
@@ -11413,7 +11414,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeCommunityAddChatRequests(jsonObject: JsonObject): CommunityAddChatRequests {
         return CommunityAddChatRequests(
             totalCount = jsonObject.getInt(key = "total_count"),
-            requests = jsonObject.getObjects(key = "requests") { data -> deserializeCommunityAddChatRequest(jsonObject = data) },
+            requests = jsonObject.getObjects(key = "requests", allocator = { size -> arrayOfNulls<CommunityAddChatRequest>(size = size) }) { data -> deserializeCommunityAddChatRequest(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -11439,7 +11440,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeCommunityFullInfo(jsonObject: JsonObject): CommunityFullInfo {
         return CommunityFullInfo(
             photo = jsonObject.getObject(key = "photo") { data -> deserializeChatPhoto(jsonObject = data) },
-            chats = jsonObject.getObjects(key = "chats") { data -> deserializeCommunityChat(jsonObject = data) },
+            chats = jsonObject.getObjects(key = "chats", allocator = { size -> arrayOfNulls<CommunityChat>(size = size) }) { data -> deserializeCommunityChat(jsonObject = data) },
             administratorCount = jsonObject.getInt(key = "administrator_count"),
             bannedCount = jsonObject.getInt(key = "banned_count"),
             addChatRequestCount = jsonObject.getInt(key = "add_chat_request_count"),
@@ -11504,7 +11505,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeConnectedAffiliatePrograms(jsonObject: JsonObject): ConnectedAffiliatePrograms {
         return ConnectedAffiliatePrograms(
             totalCount = jsonObject.getInt(key = "total_count"),
-            programs = jsonObject.getObjects(key = "programs") { data -> deserializeConnectedAffiliateProgram(jsonObject = data) },
+            programs = jsonObject.getObjects(key = "programs", allocator = { size -> arrayOfNulls<ConnectedAffiliateProgram>(size = size) }) { data -> deserializeConnectedAffiliateProgram(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -11525,7 +11526,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeConnectedWebsites(jsonObject: JsonObject): ConnectedWebsites {
         return ConnectedWebsites(
-            websites = jsonObject.getObjects(key = "websites") { data -> deserializeConnectedWebsite(jsonObject = data) },
+            websites = jsonObject.getObjects(key = "websites", allocator = { size -> arrayOfNulls<ConnectedWebsite>(size = size) }) { data -> deserializeConnectedWebsite(jsonObject = data) },
         )
     }
 
@@ -11567,7 +11568,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeCountries(jsonObject: JsonObject): Countries {
         return Countries(
-            countries = jsonObject.getObjects(key = "countries") { data -> deserializeCountryInfo(jsonObject = data) },
+            countries = jsonObject.getObjects(key = "countries", allocator = { size -> arrayOfNulls<CountryInfo>(size = size) }) { data -> deserializeCountryInfo(jsonObject = data) },
         )
     }
 
@@ -11625,7 +11626,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeCurrencyExchangeRates(jsonObject: JsonObject): CurrencyExchangeRates {
         return CurrencyExchangeRates(
-            rates = jsonObject.getObjects(key = "rates") { data -> deserializeCurrencyExchangeRate(jsonObject = data) },
+            rates = jsonObject.getObjects(key = "rates", allocator = { size -> arrayOfNulls<CurrencyExchangeRate>(size = size) }) { data -> deserializeCurrencyExchangeRate(jsonObject = data) },
         )
     }
 
@@ -11827,7 +11828,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeDiffText(jsonObject: JsonObject): DiffText {
         return DiffText(
             text = jsonObject.getString(key = "text"),
-            entities = jsonObject.getObjects(key = "entities") { data -> deserializeDiffEntity(jsonObject = data) },
+            entities = jsonObject.getObjects(key = "entities", allocator = { size -> arrayOfNulls<DiffEntity>(size = size) }) { data -> deserializeDiffEntity(jsonObject = data) },
         )
     }
 
@@ -11952,7 +11953,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeEmojiCategories(jsonObject: JsonObject): EmojiCategories {
         return EmojiCategories(
-            categories = jsonObject.getObjects(key = "categories") { data -> deserializeEmojiCategory(jsonObject = data) },
+            categories = jsonObject.getObjects(key = "categories", allocator = { size -> arrayOfNulls<EmojiCategory>(size = size) }) { data -> deserializeEmojiCategory(jsonObject = data) },
         )
     }
 
@@ -12008,7 +12009,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeEmojiKeywords(jsonObject: JsonObject): EmojiKeywords {
         return EmojiKeywords(
-            emojiKeywords = jsonObject.getObjects(key = "emoji_keywords") { data -> deserializeEmojiKeyword(jsonObject = data) },
+            emojiKeywords = jsonObject.getObjects(key = "emoji_keywords", allocator = { size -> arrayOfNulls<EmojiKeyword>(size = size) }) { data -> deserializeEmojiKeyword(jsonObject = data) },
         )
     }
 
@@ -12059,7 +12060,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeEmojiStatuses(jsonObject: JsonObject): EmojiStatuses {
         return EmojiStatuses(
-            emojiStatuses = jsonObject.getObjects(key = "emoji_statuses") { data -> deserializeEmojiStatus(jsonObject = data) },
+            emojiStatuses = jsonObject.getObjects(key = "emoji_statuses", allocator = { size -> arrayOfNulls<EmojiStatus>(size = size) }) { data -> deserializeEmojiStatus(jsonObject = data) },
         )
     }
 
@@ -12096,8 +12097,8 @@ internal class TdlDeserializer internal constructor() {
             frontSide = jsonObject.getObjectNullable(key = "front_side") { data -> deserializeDatedFile(jsonObject = data) },
             reverseSide = jsonObject.getObjectNullable(key = "reverse_side") { data -> deserializeDatedFile(jsonObject = data) },
             selfie = jsonObject.getObjectNullable(key = "selfie") { data -> deserializeDatedFile(jsonObject = data) },
-            translation = jsonObject.getObjects(key = "translation") { data -> deserializeDatedFile(jsonObject = data) },
-            files = jsonObject.getObjects(key = "files") { data -> deserializeDatedFile(jsonObject = data) },
+            translation = jsonObject.getObjects(key = "translation", allocator = { size -> arrayOfNulls<DatedFile>(size = size) }) { data -> deserializeDatedFile(jsonObject = data) },
+            files = jsonObject.getObjects(key = "files", allocator = { size -> arrayOfNulls<DatedFile>(size = size) }) { data -> deserializeDatedFile(jsonObject = data) },
             value = jsonObject.getString(key = "value"),
             hash = jsonObject.getString(key = "hash"),
         )
@@ -12136,7 +12137,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeFailedToAddMembers(jsonObject: JsonObject): FailedToAddMembers {
         return FailedToAddMembers(
-            failedToAddMembers = jsonObject.getObjects(key = "failed_to_add_members") { data -> deserializeFailedToAddMember(jsonObject = data) },
+            failedToAddMembers = jsonObject.getObjects(key = "failed_to_add_members", allocator = { size -> arrayOfNulls<FailedToAddMember>(size = size) }) { data -> deserializeFailedToAddMember(jsonObject = data) },
         )
     }
 
@@ -12300,7 +12301,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeFormattedText(jsonObject: JsonObject): FormattedText {
         return FormattedText(
             text = jsonObject.getString(key = "text"),
-            entities = jsonObject.getObjects(key = "entities") { data -> deserializeTextEntity(jsonObject = data) },
+            entities = jsonObject.getObjects(key = "entities", allocator = { size -> arrayOfNulls<TextEntity>(size = size) }) { data -> deserializeTextEntity(jsonObject = data) },
         )
     }
 
@@ -12347,7 +12348,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeForumTopics(jsonObject: JsonObject): ForumTopics {
         return ForumTopics(
             totalCount = jsonObject.getInt(key = "total_count"),
-            topics = jsonObject.getObjects(key = "topics") { data -> deserializeForumTopic(jsonObject = data) },
+            topics = jsonObject.getObjects(key = "topics", allocator = { size -> arrayOfNulls<ForumTopic>(size = size) }) { data -> deserializeForumTopic(jsonObject = data) },
             nextOffsetDate = jsonObject.getInt(key = "next_offset_date"),
             nextOffsetMessageId = jsonObject.getLong(key = "next_offset_message_id"),
             nextOffsetForumTopicId = jsonObject.getInt(key = "next_offset_forum_topic_id"),
@@ -12375,7 +12376,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeFoundAffiliatePrograms(jsonObject: JsonObject): FoundAffiliatePrograms {
         return FoundAffiliatePrograms(
             totalCount = jsonObject.getInt(key = "total_count"),
-            programs = jsonObject.getObjects(key = "programs") { data -> deserializeFoundAffiliateProgram(jsonObject = data) },
+            programs = jsonObject.getObjects(key = "programs", allocator = { size -> arrayOfNulls<FoundAffiliateProgram>(size = size) }) { data -> deserializeFoundAffiliateProgram(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -12383,7 +12384,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeFoundChatBoosts(jsonObject: JsonObject): FoundChatBoosts {
         return FoundChatBoosts(
             totalCount = jsonObject.getInt(key = "total_count"),
-            boosts = jsonObject.getObjects(key = "boosts") { data -> deserializeChatBoost(jsonObject = data) },
+            boosts = jsonObject.getObjects(key = "boosts", allocator = { size -> arrayOfNulls<ChatBoost>(size = size) }) { data -> deserializeChatBoost(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -12391,7 +12392,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeFoundChatMessages(jsonObject: JsonObject): FoundChatMessages {
         return FoundChatMessages(
             totalCount = jsonObject.getInt(key = "total_count"),
-            messages = jsonObject.getObjects(key = "messages") { data -> deserializeMessage(jsonObject = data) },
+            messages = jsonObject.getObjects(key = "messages", allocator = { size -> arrayOfNulls<Message>(size = size) }) { data -> deserializeMessage(jsonObject = data) },
             nextFromMessageId = jsonObject.getLong(key = "next_from_message_id"),
         )
     }
@@ -12399,7 +12400,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeFoundFileDownloads(jsonObject: JsonObject): FoundFileDownloads {
         return FoundFileDownloads(
             totalCounts = jsonObject.getObject(key = "total_counts") { data -> deserializeDownloadedFileCounts(jsonObject = data) },
-            files = jsonObject.getObjects(key = "files") { data -> deserializeFileDownload(jsonObject = data) },
+            files = jsonObject.getObjects(key = "files", allocator = { size -> arrayOfNulls<FileDownload>(size = size) }) { data -> deserializeFileDownload(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -12407,7 +12408,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeFoundMessages(jsonObject: JsonObject): FoundMessages {
         return FoundMessages(
             totalCount = jsonObject.getInt(key = "total_count"),
-            messages = jsonObject.getObjects(key = "messages") { data -> deserializeMessage(jsonObject = data) },
+            messages = jsonObject.getObjects(key = "messages", allocator = { size -> arrayOfNulls<Message>(size = size) }) { data -> deserializeMessage(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -12427,7 +12428,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeFoundPublicPosts(jsonObject: JsonObject): FoundPublicPosts {
         return FoundPublicPosts(
-            messages = jsonObject.getObjects(key = "messages") { data -> deserializeMessage(jsonObject = data) },
+            messages = jsonObject.getObjects(key = "messages", allocator = { size -> arrayOfNulls<Message>(size = size) }) { data -> deserializeMessage(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
             searchLimits = jsonObject.getObjectNullable(key = "search_limits") { data -> deserializePublicPostSearchLimits(jsonObject = data) },
             areLimitsExceeded = jsonObject.getBoolean(key = "are_limits_exceeded"),
@@ -12437,7 +12438,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeFoundStories(jsonObject: JsonObject): FoundStories {
         return FoundStories(
             totalCount = jsonObject.getInt(key = "total_count"),
-            stories = jsonObject.getObjects(key = "stories") { data -> deserializeStory(jsonObject = data) },
+            stories = jsonObject.getObjects(key = "stories", allocator = { size -> arrayOfNulls<Story>(size = size) }) { data -> deserializeStory(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -12479,7 +12480,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeGameHighScores(jsonObject: JsonObject): GameHighScores {
         return GameHighScores(
-            scores = jsonObject.getObjects(key = "scores") { data -> deserializeGameHighScore(jsonObject = data) },
+            scores = jsonObject.getObjects(key = "scores", allocator = { size -> arrayOfNulls<GameHighScore>(size = size) }) { data -> deserializeGameHighScore(jsonObject = data) },
         )
     }
 
@@ -12528,7 +12529,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeGiftAuctionAcquiredGifts(jsonObject: JsonObject): GiftAuctionAcquiredGifts {
         return GiftAuctionAcquiredGifts(
-            gifts = jsonObject.getObjects(key = "gifts") { data -> deserializeGiftAuctionAcquiredGift(jsonObject = data) },
+            gifts = jsonObject.getObjects(key = "gifts", allocator = { size -> arrayOfNulls<GiftAuctionAcquiredGift>(size = size) }) { data -> deserializeGiftAuctionAcquiredGift(jsonObject = data) },
         )
     }
 
@@ -12557,7 +12558,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeGiftChatThemes(jsonObject: JsonObject): GiftChatThemes {
         return GiftChatThemes(
-            themes = jsonObject.getObjects(key = "themes") { data -> deserializeGiftChatTheme(jsonObject = data) },
+            themes = jsonObject.getObjects(key = "themes", allocator = { size -> arrayOfNulls<GiftChatTheme>(size = size) }) { data -> deserializeGiftChatTheme(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -12573,7 +12574,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeGiftCollections(jsonObject: JsonObject): GiftCollections {
         return GiftCollections(
-            collections = jsonObject.getObjects(key = "collections") { data -> deserializeGiftCollection(jsonObject = data) },
+            collections = jsonObject.getObjects(key = "collections", allocator = { size -> arrayOfNulls<GiftCollection>(size = size) }) { data -> deserializeGiftCollection(jsonObject = data) },
         )
     }
 
@@ -12647,8 +12648,8 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeGiftOnChainSaleTransactionFixedPrice(jsonObject: JsonObject): GiftOnChainSaleTransactionFixedPrice {
         return GiftOnChainSaleTransactionFixedPrice(
             saleAddress = jsonObject.getString(key = "sale_address"),
-            messages = jsonObject.getObjects(key = "messages") { data -> deserializeTonWalletMessage(jsonObject = data) },
-            gaslessMessages = jsonObject.getObjects(key = "gasless_messages") { data -> deserializeTonWalletMessage(jsonObject = data) },
+            messages = jsonObject.getObjects(key = "messages", allocator = { size -> arrayOfNulls<TonWalletMessage>(size = size) }) { data -> deserializeTonWalletMessage(jsonObject = data) },
+            gaslessMessages = jsonObject.getObjects(key = "gasless_messages", allocator = { size -> arrayOfNulls<TonWalletMessage>(size = size) }) { data -> deserializeTonWalletMessage(jsonObject = data) },
         )
     }
 
@@ -12724,11 +12725,11 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeGiftUpgradePreview(jsonObject: JsonObject): GiftUpgradePreview {
         return GiftUpgradePreview(
-            models = jsonObject.getObjects(key = "models") { data -> deserializeUpgradedGiftModel(jsonObject = data) },
-            symbols = jsonObject.getObjects(key = "symbols") { data -> deserializeUpgradedGiftSymbol(jsonObject = data) },
-            backdrops = jsonObject.getObjects(key = "backdrops") { data -> deserializeUpgradedGiftBackdrop(jsonObject = data) },
-            prices = jsonObject.getObjects(key = "prices") { data -> deserializeGiftUpgradePrice(jsonObject = data) },
-            nextPrices = jsonObject.getObjects(key = "next_prices") { data -> deserializeGiftUpgradePrice(jsonObject = data) },
+            models = jsonObject.getObjects(key = "models", allocator = { size -> arrayOfNulls<UpgradedGiftModel>(size = size) }) { data -> deserializeUpgradedGiftModel(jsonObject = data) },
+            symbols = jsonObject.getObjects(key = "symbols", allocator = { size -> arrayOfNulls<UpgradedGiftSymbol>(size = size) }) { data -> deserializeUpgradedGiftSymbol(jsonObject = data) },
+            backdrops = jsonObject.getObjects(key = "backdrops", allocator = { size -> arrayOfNulls<UpgradedGiftBackdrop>(size = size) }) { data -> deserializeUpgradedGiftBackdrop(jsonObject = data) },
+            prices = jsonObject.getObjects(key = "prices", allocator = { size -> arrayOfNulls<GiftUpgradePrice>(size = size) }) { data -> deserializeGiftUpgradePrice(jsonObject = data) },
+            nextPrices = jsonObject.getObjects(key = "next_prices", allocator = { size -> arrayOfNulls<GiftUpgradePrice>(size = size) }) { data -> deserializeGiftUpgradePrice(jsonObject = data) },
         )
     }
 
@@ -12741,17 +12742,17 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeGiftUpgradeVariants(jsonObject: JsonObject): GiftUpgradeVariants {
         return GiftUpgradeVariants(
-            models = jsonObject.getObjects(key = "models") { data -> deserializeUpgradedGiftModel(jsonObject = data) },
-            symbols = jsonObject.getObjects(key = "symbols") { data -> deserializeUpgradedGiftSymbol(jsonObject = data) },
-            backdrops = jsonObject.getObjects(key = "backdrops") { data -> deserializeUpgradedGiftBackdrop(jsonObject = data) },
+            models = jsonObject.getObjects(key = "models", allocator = { size -> arrayOfNulls<UpgradedGiftModel>(size = size) }) { data -> deserializeUpgradedGiftModel(jsonObject = data) },
+            symbols = jsonObject.getObjects(key = "symbols", allocator = { size -> arrayOfNulls<UpgradedGiftSymbol>(size = size) }) { data -> deserializeUpgradedGiftSymbol(jsonObject = data) },
+            backdrops = jsonObject.getObjects(key = "backdrops", allocator = { size -> arrayOfNulls<UpgradedGiftBackdrop>(size = size) }) { data -> deserializeUpgradedGiftBackdrop(jsonObject = data) },
         )
     }
 
     private fun deserializeGiftsForCrafting(jsonObject: JsonObject): GiftsForCrafting {
         return GiftsForCrafting(
             totalCount = jsonObject.getInt(key = "total_count"),
-            gifts = jsonObject.getObjects(key = "gifts") { data -> deserializeReceivedGift(jsonObject = data) },
-            attributePersistenceProbabilities = jsonObject.getObjects(key = "attribute_persistence_probabilities") { data -> deserializeAttributeCraftPersistenceProbability(jsonObject = data) },
+            gifts = jsonObject.getObjects(key = "gifts", allocator = { size -> arrayOfNulls<ReceivedGift>(size = size) }) { data -> deserializeReceivedGift(jsonObject = data) },
+            attributePersistenceProbabilities = jsonObject.getObjects(key = "attribute_persistence_probabilities", allocator = { size -> arrayOfNulls<AttributeCraftPersistenceProbability>(size = size) }) { data -> deserializeAttributeCraftPersistenceProbability(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -12759,10 +12760,10 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeGiftsForResale(jsonObject: JsonObject): GiftsForResale {
         return GiftsForResale(
             totalCount = jsonObject.getInt(key = "total_count"),
-            gifts = jsonObject.getObjects(key = "gifts") { data -> deserializeGiftForResale(jsonObject = data) },
-            models = jsonObject.getObjects(key = "models") { data -> deserializeUpgradedGiftModelCount(jsonObject = data) },
-            symbols = jsonObject.getObjects(key = "symbols") { data -> deserializeUpgradedGiftSymbolCount(jsonObject = data) },
-            backdrops = jsonObject.getObjects(key = "backdrops") { data -> deserializeUpgradedGiftBackdropCount(jsonObject = data) },
+            gifts = jsonObject.getObjects(key = "gifts", allocator = { size -> arrayOfNulls<GiftForResale>(size = size) }) { data -> deserializeGiftForResale(jsonObject = data) },
+            models = jsonObject.getObjects(key = "models", allocator = { size -> arrayOfNulls<UpgradedGiftModelCount>(size = size) }) { data -> deserializeUpgradedGiftModelCount(jsonObject = data) },
+            symbols = jsonObject.getObjects(key = "symbols", allocator = { size -> arrayOfNulls<UpgradedGiftSymbolCount>(size = size) }) { data -> deserializeUpgradedGiftSymbolCount(jsonObject = data) },
+            backdrops = jsonObject.getObjects(key = "backdrops", allocator = { size -> arrayOfNulls<UpgradedGiftBackdropCount>(size = size) }) { data -> deserializeUpgradedGiftBackdropCount(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -12876,7 +12877,7 @@ internal class TdlDeserializer internal constructor() {
             hasHiddenListeners = jsonObject.getBoolean(key = "has_hidden_listeners"),
             loadedAllParticipants = jsonObject.getBoolean(key = "loaded_all_participants"),
             messageSenderId = jsonObject.getObjectNullable(key = "message_sender_id") { data -> deserializeMessageSender(jsonObject = data) },
-            recentSpeakers = jsonObject.getObjects(key = "recent_speakers") { data -> deserializeGroupCallRecentSpeaker(jsonObject = data) },
+            recentSpeakers = jsonObject.getObjects(key = "recent_speakers", allocator = { size -> arrayOfNulls<GroupCallRecentSpeaker>(size = size) }) { data -> deserializeGroupCallRecentSpeaker(jsonObject = data) },
             isMyVideoEnabled = jsonObject.getBoolean(key = "is_my_video_enabled"),
             isMyVideoPaused = jsonObject.getBoolean(key = "is_my_video_paused"),
             canEnableVideo = jsonObject.getBoolean(key = "can_enable_video"),
@@ -12971,7 +12972,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeGroupCallParticipantVideoInfo(jsonObject: JsonObject): GroupCallParticipantVideoInfo {
         return GroupCallParticipantVideoInfo(
-            sourceGroups = jsonObject.getObjects(key = "source_groups") { data -> deserializeGroupCallVideoSourceGroup(jsonObject = data) },
+            sourceGroups = jsonObject.getObjects(key = "source_groups", allocator = { size -> arrayOfNulls<GroupCallVideoSourceGroup>(size = size) }) { data -> deserializeGroupCallVideoSourceGroup(jsonObject = data) },
             endpointId = jsonObject.getString(key = "endpoint_id"),
             isPaused = jsonObject.getBoolean(key = "is_paused"),
         )
@@ -12980,7 +12981,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeGroupCallParticipants(jsonObject: JsonObject): GroupCallParticipants {
         return GroupCallParticipants(
             totalCount = jsonObject.getInt(key = "total_count"),
-            participantIds = jsonObject.getObjects(key = "participant_ids") { data -> deserializeMessageSender(jsonObject = data) },
+            participantIds = jsonObject.getObjects(key = "participant_ids", allocator = { size -> arrayOfNulls<MessageSender>(size = size) }) { data -> deserializeMessageSender(jsonObject = data) },
         )
     }
 
@@ -13001,7 +13002,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeGroupCallStreams(jsonObject: JsonObject): GroupCallStreams {
         return GroupCallStreams(
-            streams = jsonObject.getObjects(key = "streams") { data -> deserializeGroupCallStream(jsonObject = data) },
+            streams = jsonObject.getObjects(key = "streams", allocator = { size -> arrayOfNulls<GroupCallStream>(size = size) }) { data -> deserializeGroupCallStream(jsonObject = data) },
         )
     }
 
@@ -13043,7 +13044,7 @@ internal class TdlDeserializer internal constructor() {
             frontSide = jsonObject.getObject(key = "front_side") { data -> deserializeDatedFile(jsonObject = data) },
             reverseSide = jsonObject.getObjectNullable(key = "reverse_side") { data -> deserializeDatedFile(jsonObject = data) },
             selfie = jsonObject.getObjectNullable(key = "selfie") { data -> deserializeDatedFile(jsonObject = data) },
-            translation = jsonObject.getObjects(key = "translation") { data -> deserializeDatedFile(jsonObject = data) },
+            translation = jsonObject.getObjects(key = "translation", allocator = { size -> arrayOfNulls<DatedFile>(size = size) }) { data -> deserializeDatedFile(jsonObject = data) },
         )
     }
 
@@ -13252,7 +13253,7 @@ internal class TdlDeserializer internal constructor() {
         return InlineQueryResults(
             inlineQueryId = jsonObject.getLong(key = "inline_query_id"),
             button = jsonObject.getObjectNullable(key = "button") { data -> deserializeInlineQueryResultsButton(jsonObject = data) },
-            results = jsonObject.getObjects(key = "results") { data -> deserializeInlineQueryResult(jsonObject = data) },
+            results = jsonObject.getObjects(key = "results", allocator = { size -> arrayOfNulls<InlineQueryResult>(size = size) }) { data -> deserializeInlineQueryResult(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -13383,7 +13384,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeInputChecklist(jsonObject: JsonObject): InputChecklist {
         return InputChecklist(
             title = jsonObject.getObject(key = "title") { data -> deserializeFormattedText(jsonObject = data) },
-            tasks = jsonObject.getObjects(key = "tasks") { data -> deserializeInputChecklistTask(jsonObject = data) },
+            tasks = jsonObject.getObjects(key = "tasks", allocator = { size -> arrayOfNulls<InputChecklistTask>(size = size) }) { data -> deserializeInputChecklistTask(jsonObject = data) },
             othersCanAddTasks = jsonObject.getBoolean(key = "others_can_add_tasks"),
             othersCanMarkTasksAsDone = jsonObject.getBoolean(key = "others_can_mark_tasks_as_done"),
         )
@@ -13475,7 +13476,7 @@ internal class TdlDeserializer internal constructor() {
             frontSide = jsonObject.getObject(key = "front_side") { data -> deserializeInputFile(jsonObject = data) },
             reverseSide = jsonObject.getObjectNullable(key = "reverse_side") { data -> deserializeInputFile(jsonObject = data) },
             selfie = jsonObject.getObjectNullable(key = "selfie") { data -> deserializeInputFile(jsonObject = data) },
-            translation = jsonObject.getObjects(key = "translation") { data -> deserializeInputFile(jsonObject = data) },
+            translation = jsonObject.getObjects(key = "translation", allocator = { size -> arrayOfNulls<InputFile>(size = size) }) { data -> deserializeInputFile(jsonObject = data) },
         )
     }
 
@@ -13747,7 +13748,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeInputMessagePaidMedia(jsonObject: JsonObject): InputMessagePaidMedia {
         return InputMessagePaidMedia(
             starCount = jsonObject.getLong(key = "star_count"),
-            paidMedia = jsonObject.getObjects(key = "paid_media") { data -> deserializeInputPaidMedia(jsonObject = data) },
+            paidMedia = jsonObject.getObjects(key = "paid_media", allocator = { size -> arrayOfNulls<InputPaidMedia>(size = size) }) { data -> deserializeInputPaidMedia(jsonObject = data) },
             caption = jsonObject.getObjectNullable(key = "caption") { data -> deserializeFormattedText(jsonObject = data) },
             showCaptionAboveMedia = jsonObject.getBoolean(key = "show_caption_above_media"),
             payload = jsonObject.getString(key = "payload"),
@@ -13767,7 +13768,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeInputMessagePoll(jsonObject: JsonObject): InputMessagePoll {
         return InputMessagePoll(
             question = jsonObject.getObject(key = "question") { data -> deserializeFormattedText(jsonObject = data) },
-            options = jsonObject.getObjects(key = "options") { data -> deserializeInputPollOption(jsonObject = data) },
+            options = jsonObject.getObjects(key = "options", allocator = { size -> arrayOfNulls<InputPollOption>(size = size) }) { data -> deserializeInputPollOption(jsonObject = data) },
             description = jsonObject.getObjectNullable(key = "description") { data -> deserializeFormattedText(jsonObject = data) },
             media = jsonObject.getObjectNullable(key = "media") { data -> deserializeInputPollMedia(jsonObject = data) },
             isAnonymous = jsonObject.getBoolean(key = "is_anonymous"),
@@ -13930,21 +13931,21 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeInputPageBlockBlockQuote(jsonObject: JsonObject): InputPageBlockBlockQuote {
         return InputPageBlockBlockQuote(
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializeInputPageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<InputPageBlock>(size = size) }) { data -> deserializeInputPageBlock(jsonObject = data) },
             credit = jsonObject.getObjectNullable(key = "credit") { data -> deserializeRichText(jsonObject = data) },
         )
     }
 
     private fun deserializeInputPageBlockButtonRow(jsonObject: JsonObject): InputPageBlockButtonRow {
         return InputPageBlockButtonRow(
-            buttons = jsonObject.getObjects(key = "buttons") { data -> deserializeInlineButton(jsonObject = data) },
+            buttons = jsonObject.getObjects(key = "buttons", allocator = { size -> arrayOfNulls<InlineButton>(size = size) }) { data -> deserializeInlineButton(jsonObject = data) },
             align = jsonObject.getObjectNullable(key = "align") { data -> deserializePageBlockHorizontalAlignment(jsonObject = data) },
         )
     }
 
     private fun deserializeInputPageBlockCollage(jsonObject: JsonObject): InputPageBlockCollage {
         return InputPageBlockCollage(
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializeInputPageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<InputPageBlock>(size = size) }) { data -> deserializeInputPageBlock(jsonObject = data) },
             caption = jsonObject.getObjectNullable(key = "caption") { data -> deserializePageBlockCaption(jsonObject = data) },
         )
     }
@@ -13952,7 +13953,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeInputPageBlockDetails(jsonObject: JsonObject): InputPageBlockDetails {
         return InputPageBlockDetails(
             header = jsonObject.getObject(key = "header") { data -> deserializeRichText(jsonObject = data) },
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializeInputPageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<InputPageBlock>(size = size) }) { data -> deserializeInputPageBlock(jsonObject = data) },
             isOpen = jsonObject.getBoolean(key = "is_open"),
         )
     }
@@ -13970,7 +13971,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeInputPageBlockExpandableBlockQuote(jsonObject: JsonObject): InputPageBlockExpandableBlockQuote {
         return InputPageBlockExpandableBlockQuote(
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializeInputPageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<InputPageBlock>(size = size) }) { data -> deserializeInputPageBlock(jsonObject = data) },
             credit = jsonObject.getObjectNullable(key = "credit") { data -> deserializeRichText(jsonObject = data) },
         )
     }
@@ -13983,13 +13984,13 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeInputPageBlockList(jsonObject: JsonObject): InputPageBlockList {
         return InputPageBlockList(
-            items = jsonObject.getObjects(key = "items") { data -> deserializeInputPageBlockListItem(jsonObject = data) },
+            items = jsonObject.getObjects(key = "items", allocator = { size -> arrayOfNulls<InputPageBlockListItem>(size = size) }) { data -> deserializeInputPageBlockListItem(jsonObject = data) },
         )
     }
 
     private fun deserializeInputPageBlockListItem(jsonObject: JsonObject): InputPageBlockListItem {
         return InputPageBlockListItem(
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializeInputPageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<InputPageBlock>(size = size) }) { data -> deserializeInputPageBlock(jsonObject = data) },
             hasCheckbox = jsonObject.getBoolean(key = "has_checkbox"),
             isChecked = jsonObject.getBoolean(key = "is_checked"),
             value = jsonObject.getInt(key = "value"),
@@ -14050,7 +14051,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeInputPageBlockSlideshow(jsonObject: JsonObject): InputPageBlockSlideshow {
         return InputPageBlockSlideshow(
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializeInputPageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<InputPageBlock>(size = size) }) { data -> deserializeInputPageBlock(jsonObject = data) },
             caption = jsonObject.getObjectNullable(key = "caption") { data -> deserializePageBlockCaption(jsonObject = data) },
         )
     }
@@ -14058,7 +14059,11 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeInputPageBlockTable(jsonObject: JsonObject): InputPageBlockTable {
         return InputPageBlockTable(
             caption = jsonObject.getObject(key = "caption") { data -> deserializeRichText(jsonObject = data) },
-            cells = jsonObject.getObjectsArray(key = "cells") { data -> deserializePageBlockTableCell(jsonObject = data) },
+            cells = jsonObject.getObjectsArray(
+                key = "cells",
+                outerAllocator = { size -> arrayOfNulls<Array<PageBlockTableCell>>(size = size) },
+                innerAllocator = { size -> arrayOfNulls<PageBlockTableCell>(size = size) },
+            ) { data -> deserializePageBlockTableCell(jsonObject = data) },
             isBordered = jsonObject.getBoolean(key = "is_bordered"),
             isStriped = jsonObject.getBoolean(key = "is_striped"),
             isCompact = jsonObject.getBoolean(key = "is_compact"),
@@ -14255,8 +14260,8 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeInputPersonalDocument(jsonObject: JsonObject): InputPersonalDocument {
         return InputPersonalDocument(
-            files = jsonObject.getObjects(key = "files") { data -> deserializeInputFile(jsonObject = data) },
-            translation = jsonObject.getObjects(key = "translation") { data -> deserializeInputFile(jsonObject = data) },
+            files = jsonObject.getObjects(key = "files", allocator = { size -> arrayOfNulls<InputFile>(size = size) }) { data -> deserializeInputFile(jsonObject = data) },
+            translation = jsonObject.getObjects(key = "translation", allocator = { size -> arrayOfNulls<InputFile>(size = size) }) { data -> deserializeInputFile(jsonObject = data) },
         )
     }
 
@@ -14348,7 +14353,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeInputProfileShareThemeEmoji(jsonObject: JsonObject): InputProfileShareThemeEmoji {
         return InputProfileShareThemeEmoji(
-            emojis = jsonObject.getObjects(key = "emojis") { data -> deserializeEmojiType(jsonObject = data) },
+            emojis = jsonObject.getObjects(key = "emojis", allocator = { size -> arrayOfNulls<EmojiType>(size = size) }) { data -> deserializeEmojiType(jsonObject = data) },
             useDefaultBackground = jsonObject.getBoolean(key = "use_default_background"),
             backgroundBackdropId = jsonObject.getInt(key = "background_backdrop_id"),
         )
@@ -14442,7 +14447,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeInputStoryAreas(jsonObject: JsonObject): InputStoryAreas {
         return InputStoryAreas(
-            areas = jsonObject.getObjects(key = "areas") { data -> deserializeInputStoryArea(jsonObject = data) },
+            areas = jsonObject.getObjects(key = "areas", allocator = { size -> arrayOfNulls<InputStoryArea>(size = size) }) { data -> deserializeInputStoryArea(jsonObject = data) },
         )
     }
 
@@ -14473,7 +14478,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeInputTextQuote(jsonObject: JsonObject): InputTextQuote {
         return InputTextQuote(
             text = jsonObject.getObject(key = "text") { data -> deserializeFormattedText(jsonObject = data) },
-            richTexts = jsonObject.getObjects(key = "rich_texts") { data -> deserializeRichText(jsonObject = data) },
+            richTexts = jsonObject.getObjects(key = "rich_texts", allocator = { size -> arrayOfNulls<RichText>(size = size) }) { data -> deserializeRichText(jsonObject = data) },
             position = jsonObject.getInt(key = "position"),
         )
     }
@@ -14945,7 +14950,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeInvoice(jsonObject: JsonObject): Invoice {
         return Invoice(
             currency = jsonObject.getString(key = "currency"),
-            priceParts = jsonObject.getObjects(key = "price_parts") { data -> deserializeLabeledPricePart(jsonObject = data) },
+            priceParts = jsonObject.getObjects(key = "price_parts", allocator = { size -> arrayOfNulls<LabeledPricePart>(size = size) }) { data -> deserializeLabeledPricePart(jsonObject = data) },
             subscriptionPeriod = jsonObject.getInt(key = "subscription_period"),
             maxTipAmount = jsonObject.getLong(key = "max_tip_amount"),
             suggestedTipAmounts = jsonObject.getLongs(key = "suggested_tip_amounts"),
@@ -14971,7 +14976,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeJsonValueArray(jsonObject: JsonObject): JsonValueArray {
         return JsonValueArray(
-            values = jsonObject.getObjects(key = "values") { data -> deserializeJsonValue(jsonObject = data) },
+            values = jsonObject.getObjects(key = "values", allocator = { size -> arrayOfNulls<JsonValue>(size = size) }) { data -> deserializeJsonValue(jsonObject = data) },
         )
     }
 
@@ -14993,7 +14998,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeJsonValueObject(jsonObject: JsonObject): JsonValueObject {
         return JsonValueObject(
-            members = jsonObject.getObjects(key = "members") { data -> deserializeJsonObjectMember(jsonObject = data) },
+            members = jsonObject.getObjects(key = "members", allocator = { size -> arrayOfNulls<JsonObjectMember>(size = size) }) { data -> deserializeJsonObjectMember(jsonObject = data) },
         )
     }
 
@@ -15146,7 +15151,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeLanguagePackStrings(jsonObject: JsonObject): LanguagePackStrings {
         return LanguagePackStrings(
-            strings = jsonObject.getObjects(key = "strings") { data -> deserializeLanguagePackString(jsonObject = data) },
+            strings = jsonObject.getObjects(key = "strings", allocator = { size -> arrayOfNulls<LanguagePackString>(size = size) }) { data -> deserializeLanguagePackString(jsonObject = data) },
         )
     }
 
@@ -15192,7 +15197,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeLinkPreviewTypeAlbum(jsonObject: JsonObject): LinkPreviewTypeAlbum {
         return LinkPreviewTypeAlbum(
-            media = jsonObject.getObjects(key = "media") { data -> deserializeLinkPreviewAlbumMedia(jsonObject = data) },
+            media = jsonObject.getObjects(key = "media", allocator = { size -> arrayOfNulls<LinkPreviewAlbumMedia>(size = size) }) { data -> deserializeLinkPreviewAlbumMedia(jsonObject = data) },
             caption = jsonObject.getString(key = "caption"),
         )
     }
@@ -15318,7 +15323,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeLinkPreviewTypeGiftCollection(jsonObject: JsonObject): LinkPreviewTypeGiftCollection {
         return LinkPreviewTypeGiftCollection(
-            icons = jsonObject.getObjects(key = "icons") { data -> deserializeSticker(jsonObject = data) },
+            icons = jsonObject.getObjects(key = "icons", allocator = { size -> arrayOfNulls<Sticker>(size = size) }) { data -> deserializeSticker(jsonObject = data) },
         )
     }
 
@@ -15367,7 +15372,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeLinkPreviewTypeStickerSet(jsonObject: JsonObject): LinkPreviewTypeStickerSet {
         return LinkPreviewTypeStickerSet(
-            stickers = jsonObject.getObjects(key = "stickers") { data -> deserializeSticker(jsonObject = data) },
+            stickers = jsonObject.getObjects(key = "stickers", allocator = { size -> arrayOfNulls<Sticker>(size = size) }) { data -> deserializeSticker(jsonObject = data) },
         )
     }
 
@@ -15399,7 +15404,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeLinkPreviewTypeTheme(jsonObject: JsonObject): LinkPreviewTypeTheme {
         return LinkPreviewTypeTheme(
-            documents = jsonObject.getObjects(key = "documents") { data -> deserializeDocument(jsonObject = data) },
+            documents = jsonObject.getObjects(key = "documents", allocator = { size -> arrayOfNulls<Document>(size = size) }) { data -> deserializeDocument(jsonObject = data) },
             settings = jsonObject.getObjectNullable(key = "settings") { data -> deserializeThemeSettings(jsonObject = data) },
         )
     }
@@ -15467,7 +15472,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeLiveStoryDonors(jsonObject: JsonObject): LiveStoryDonors {
         return LiveStoryDonors(
             totalStarCount = jsonObject.getLong(key = "total_star_count"),
-            topDonors = jsonObject.getObjects(key = "top_donors") { data -> deserializePaidReactor(jsonObject = data) },
+            topDonors = jsonObject.getObjects(key = "top_donors", allocator = { size -> arrayOfNulls<PaidReactor>(size = size) }) { data -> deserializePaidReactor(jsonObject = data) },
         )
     }
 
@@ -15486,7 +15491,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeLocalizationTargetInfo(jsonObject: JsonObject): LocalizationTargetInfo {
         return LocalizationTargetInfo(
-            languagePacks = jsonObject.getObjects(key = "language_packs") { data -> deserializeLanguagePackInfo(jsonObject = data) },
+            languagePacks = jsonObject.getObjects(key = "language_packs", allocator = { size -> arrayOfNulls<LanguagePackInfo>(size = size) }) { data -> deserializeLanguagePackInfo(jsonObject = data) },
         )
     }
 
@@ -15606,7 +15611,7 @@ internal class TdlDeserializer internal constructor() {
             forwardInfo = jsonObject.getObjectNullable(key = "forward_info") { data -> deserializeMessageForwardInfo(jsonObject = data) },
             importInfo = jsonObject.getObjectNullable(key = "import_info") { data -> deserializeMessageImportInfo(jsonObject = data) },
             interactionInfo = jsonObject.getObjectNullable(key = "interaction_info") { data -> deserializeMessageInteractionInfo(jsonObject = data) },
-            unreadReactions = jsonObject.getObjects(key = "unread_reactions") { data -> deserializeUnreadReaction(jsonObject = data) },
+            unreadReactions = jsonObject.getObjects(key = "unread_reactions", allocator = { size -> arrayOfNulls<UnreadReaction>(size = size) }) { data -> deserializeUnreadReaction(jsonObject = data) },
             factCheck = jsonObject.getObjectNullable(key = "fact_check") { data -> deserializeFactCheck(jsonObject = data) },
             suggestedPostInfo = jsonObject.getObjectNullable(key = "suggested_post_info") { data -> deserializeSuggestedPostInfo(jsonObject = data) },
             replyTo = jsonObject.getObjectNullable(key = "reply_to") { data -> deserializeMessageReplyTo(jsonObject = data) },
@@ -15685,7 +15690,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeMessageCalendar(jsonObject: JsonObject): MessageCalendar {
         return MessageCalendar(
             totalCount = jsonObject.getInt(key = "total_count"),
-            days = jsonObject.getObjects(key = "days") { data -> deserializeMessageCalendarDay(jsonObject = data) },
+            days = jsonObject.getObjects(key = "days", allocator = { size -> arrayOfNulls<MessageCalendarDay>(size = size) }) { data -> deserializeMessageCalendarDay(jsonObject = data) },
         )
     }
 
@@ -15839,7 +15844,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeMessageChecklistTasksAdded(jsonObject: JsonObject): MessageChecklistTasksAdded {
         return MessageChecklistTasksAdded(
             checklistMessageId = jsonObject.getLong(key = "checklist_message_id"),
-            tasks = jsonObject.getObjects(key = "tasks") { data -> deserializeChecklistTask(jsonObject = data) },
+            tasks = jsonObject.getObjects(key = "tasks", allocator = { size -> arrayOfNulls<ChecklistTask>(size = size) }) { data -> deserializeChecklistTask(jsonObject = data) },
         )
     }
 
@@ -16128,7 +16133,7 @@ internal class TdlDeserializer internal constructor() {
             wasMissed = jsonObject.getBoolean(key = "was_missed"),
             isVideo = jsonObject.getBoolean(key = "is_video"),
             duration = jsonObject.getInt(key = "duration"),
-            otherParticipantIds = jsonObject.getObjects(key = "other_participant_ids") { data -> deserializeMessageSender(jsonObject = data) },
+            otherParticipantIds = jsonObject.getObjects(key = "other_participant_ids", allocator = { size -> arrayOfNulls<MessageSender>(size = size) }) { data -> deserializeMessageSender(jsonObject = data) },
         )
     }
 
@@ -16239,7 +16244,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeMessagePaidMedia(jsonObject: JsonObject): MessagePaidMedia {
         return MessagePaidMedia(
             starCount = jsonObject.getLong(key = "star_count"),
-            media = jsonObject.getObjects(key = "media") { data -> deserializePaidMedia(jsonObject = data) },
+            media = jsonObject.getObjects(key = "media", allocator = { size -> arrayOfNulls<PaidMedia>(size = size) }) { data -> deserializePaidMedia(jsonObject = data) },
             caption = jsonObject.getObject(key = "caption") { data -> deserializeFormattedText(jsonObject = data) },
             showCaptionAboveMedia = jsonObject.getBoolean(key = "show_caption_above_media"),
         )
@@ -16260,14 +16265,14 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeMessagePassportDataReceived(jsonObject: JsonObject): MessagePassportDataReceived {
         return MessagePassportDataReceived(
-            elements = jsonObject.getObjects(key = "elements") { data -> deserializeEncryptedPassportElement(jsonObject = data) },
+            elements = jsonObject.getObjects(key = "elements", allocator = { size -> arrayOfNulls<EncryptedPassportElement>(size = size) }) { data -> deserializeEncryptedPassportElement(jsonObject = data) },
             credentials = jsonObject.getObject(key = "credentials") { data -> deserializeEncryptedCredentials(jsonObject = data) },
         )
     }
 
     private fun deserializeMessagePassportDataSent(jsonObject: JsonObject): MessagePassportDataSent {
         return MessagePassportDataSent(
-            types = jsonObject.getObjects(key = "types") { data -> deserializePassportElementType(jsonObject = data) },
+            types = jsonObject.getObjects(key = "types", allocator = { size -> arrayOfNulls<PassportElementType>(size = size) }) { data -> deserializePassportElementType(jsonObject = data) },
         )
     }
 
@@ -16363,7 +16368,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeMessagePositions(jsonObject: JsonObject): MessagePositions {
         return MessagePositions(
             totalCount = jsonObject.getInt(key = "total_count"),
-            positions = jsonObject.getObjects(key = "positions") { data -> deserializeMessagePosition(jsonObject = data) },
+            positions = jsonObject.getObjects(key = "positions", allocator = { size -> arrayOfNulls<MessagePosition>(size = size) }) { data -> deserializeMessagePosition(jsonObject = data) },
         )
     }
 
@@ -16443,15 +16448,15 @@ internal class TdlDeserializer internal constructor() {
             totalCount = jsonObject.getInt(key = "total_count"),
             isChosen = jsonObject.getBoolean(key = "is_chosen"),
             usedSenderId = jsonObject.getObjectNullable(key = "used_sender_id") { data -> deserializeMessageSender(jsonObject = data) },
-            recentSenderIds = jsonObject.getObjects(key = "recent_sender_ids") { data -> deserializeMessageSender(jsonObject = data) },
+            recentSenderIds = jsonObject.getObjects(key = "recent_sender_ids", allocator = { size -> arrayOfNulls<MessageSender>(size = size) }) { data -> deserializeMessageSender(jsonObject = data) },
         )
     }
 
     private fun deserializeMessageReactions(jsonObject: JsonObject): MessageReactions {
         return MessageReactions(
-            reactions = jsonObject.getObjects(key = "reactions") { data -> deserializeMessageReaction(jsonObject = data) },
+            reactions = jsonObject.getObjects(key = "reactions", allocator = { size -> arrayOfNulls<MessageReaction>(size = size) }) { data -> deserializeMessageReaction(jsonObject = data) },
             areTags = jsonObject.getBoolean(key = "are_tags"),
-            paidReactors = jsonObject.getObjects(key = "paid_reactors") { data -> deserializePaidReactor(jsonObject = data) },
+            paidReactors = jsonObject.getObjects(key = "paid_reactors", allocator = { size -> arrayOfNulls<PaidReactor>(size = size) }) { data -> deserializePaidReactor(jsonObject = data) },
             canGetAddedReactions = jsonObject.getBoolean(key = "can_get_added_reactions"),
         )
     }
@@ -16490,7 +16495,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeMessageReplyInfo(jsonObject: JsonObject): MessageReplyInfo {
         return MessageReplyInfo(
             replyCount = jsonObject.getInt(key = "reply_count"),
-            recentReplierIds = jsonObject.getObjects(key = "recent_replier_ids") { data -> deserializeMessageSender(jsonObject = data) },
+            recentReplierIds = jsonObject.getObjects(key = "recent_replier_ids", allocator = { size -> arrayOfNulls<MessageSender>(size = size) }) { data -> deserializeMessageSender(jsonObject = data) },
             lastReadInboxMessageId = jsonObject.getLong(key = "last_read_inbox_message_id"),
             lastReadOutboxMessageId = jsonObject.getLong(key = "last_read_outbox_message_id"),
             lastMessageId = jsonObject.getLong(key = "last_message_id"),
@@ -16585,7 +16590,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeMessageSenders(jsonObject: JsonObject): MessageSenders {
         return MessageSenders(
             totalCount = jsonObject.getInt(key = "total_count"),
-            senders = jsonObject.getObjects(key = "senders") { data -> deserializeMessageSender(jsonObject = data) },
+            senders = jsonObject.getObjects(key = "senders", allocator = { size -> arrayOfNulls<MessageSender>(size = size) }) { data -> deserializeMessageSender(jsonObject = data) },
         )
     }
 
@@ -16752,7 +16757,7 @@ internal class TdlDeserializer internal constructor() {
             messageThreadId = jsonObject.getLong(key = "message_thread_id"),
             replyInfo = jsonObject.getObjectNullable(key = "reply_info") { data -> deserializeMessageReplyInfo(jsonObject = data) },
             unreadMessageCount = jsonObject.getInt(key = "unread_message_count"),
-            messages = jsonObject.getObjects(key = "messages") { data -> deserializeMessage(jsonObject = data) },
+            messages = jsonObject.getObjects(key = "messages", allocator = { size -> arrayOfNulls<Message>(size = size) }) { data -> deserializeMessage(jsonObject = data) },
             draftMessage = jsonObject.getObjectNullable(key = "draft_message") { data -> deserializeDraftMessage(jsonObject = data) },
         )
     }
@@ -16865,7 +16870,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeMessageUsersShared(jsonObject: JsonObject): MessageUsersShared {
         return MessageUsersShared(
-            users = jsonObject.getObjects(key = "users") { data -> deserializeSharedUser(jsonObject = data) },
+            users = jsonObject.getObjects(key = "users", allocator = { size -> arrayOfNulls<SharedUser>(size = size) }) { data -> deserializeSharedUser(jsonObject = data) },
             buttonId = jsonObject.getInt(key = "button_id"),
         )
     }
@@ -16879,8 +16884,8 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeMessageVideo(jsonObject: JsonObject): MessageVideo {
         return MessageVideo(
             video = jsonObject.getObject(key = "video") { data -> deserializeVideo(jsonObject = data) },
-            alternativeVideos = jsonObject.getObjects(key = "alternative_videos") { data -> deserializeAlternativeVideo(jsonObject = data) },
-            storyboards = jsonObject.getObjects(key = "storyboards") { data -> deserializeVideoStoryboard(jsonObject = data) },
+            alternativeVideos = jsonObject.getObjects(key = "alternative_videos", allocator = { size -> arrayOfNulls<AlternativeVideo>(size = size) }) { data -> deserializeAlternativeVideo(jsonObject = data) },
+            storyboards = jsonObject.getObjects(key = "storyboards", allocator = { size -> arrayOfNulls<VideoStoryboard>(size = size) }) { data -> deserializeVideoStoryboard(jsonObject = data) },
             cover = jsonObject.getObjectNullable(key = "cover") { data -> deserializePhoto(jsonObject = data) },
             startTimestamp = jsonObject.getInt(key = "start_timestamp"),
             caption = jsonObject.getObject(key = "caption") { data -> deserializeFormattedText(jsonObject = data) },
@@ -16926,7 +16931,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeMessageViewers(jsonObject: JsonObject): MessageViewers {
         return MessageViewers(
-            viewers = jsonObject.getObjects(key = "viewers") { data -> deserializeMessageViewer(jsonObject = data) },
+            viewers = jsonObject.getObjects(key = "viewers", allocator = { size -> arrayOfNulls<MessageViewer>(size = size) }) { data -> deserializeMessageViewer(jsonObject = data) },
         )
     }
 
@@ -16970,7 +16975,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeMessages(jsonObject: JsonObject): Messages {
         return Messages(
             totalCount = jsonObject.getInt(key = "total_count"),
-            messages = jsonObject.getObjectsNullable(key = "messages") { data -> deserializeMessage(jsonObject = data) },
+            messages = jsonObject.getObjectsNullable(key = "messages", allocator = { size -> arrayOfNulls<Message>(size = size) }) { data -> deserializeMessage(jsonObject = data) },
         )
     }
 
@@ -16985,7 +16990,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeNetworkStatistics(jsonObject: JsonObject): NetworkStatistics {
         return NetworkStatistics(
             sinceDate = jsonObject.getInt(key = "since_date"),
-            entries = jsonObject.getObjects(key = "entries") { data -> deserializeNetworkStatisticsEntry(jsonObject = data) },
+            entries = jsonObject.getObjects(key = "entries", allocator = { size -> arrayOfNulls<NetworkStatisticsEntry>(size = size) }) { data -> deserializeNetworkStatisticsEntry(jsonObject = data) },
         )
     }
 
@@ -17059,7 +17064,7 @@ internal class TdlDeserializer internal constructor() {
             type = jsonObject.getObject(key = "type") { data -> deserializeNotificationGroupType(jsonObject = data) },
             chatId = jsonObject.getLong(key = "chat_id"),
             totalCount = jsonObject.getInt(key = "total_count"),
-            notifications = jsonObject.getObjects(key = "notifications") { data -> deserializeNotification(jsonObject = data) },
+            notifications = jsonObject.getObjects(key = "notifications", allocator = { size -> arrayOfNulls<Notification>(size = size) }) { data -> deserializeNotification(jsonObject = data) },
         )
     }
 
@@ -17104,7 +17109,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeNotificationSounds(jsonObject: JsonObject): NotificationSounds {
         return NotificationSounds(
-            notificationSounds = jsonObject.getObjects(key = "notification_sounds") { data -> deserializeNotificationSound(jsonObject = data) },
+            notificationSounds = jsonObject.getObjects(key = "notification_sounds", allocator = { size -> arrayOfNulls<NotificationSound>(size = size) }) { data -> deserializeNotificationSound(jsonObject = data) },
         )
     }
 
@@ -17166,7 +17171,7 @@ internal class TdlDeserializer internal constructor() {
         return OnRampPaymentAvailability(
             isAllowed = jsonObject.getBoolean(key = "is_allowed"),
             isPurchaseAllowed = jsonObject.getBoolean(key = "is_purchase_allowed"),
-            methods = jsonObject.getObjects(key = "methods") { data -> deserializeOnRampPaymentMethod(jsonObject = data) },
+            methods = jsonObject.getObjects(key = "methods", allocator = { size -> arrayOfNulls<OnRampPaymentMethod>(size = size) }) { data -> deserializeOnRampPaymentMethod(jsonObject = data) },
             countryCode = jsonObject.getString(key = "country_code"),
             state = jsonObject.getString(key = "state"),
         )
@@ -17224,7 +17229,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeOnRampProviders(jsonObject: JsonObject): OnRampProviders {
         return OnRampProviders(
-            providers = jsonObject.getObjects(key = "providers") { data -> deserializeOnRampProvider(jsonObject = data) },
+            providers = jsonObject.getObjects(key = "providers", allocator = { size -> arrayOfNulls<OnRampProvider>(size = size) }) { data -> deserializeOnRampProvider(jsonObject = data) },
         )
     }
 
@@ -17261,7 +17266,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeOutline(jsonObject: JsonObject): Outline {
         return Outline(
-            paths = jsonObject.getObjects(key = "paths") { data -> deserializeClosedVectorPath(jsonObject = data) },
+            paths = jsonObject.getObjects(key = "paths", allocator = { size -> arrayOfNulls<ClosedVectorPath>(size = size) }) { data -> deserializeClosedVectorPath(jsonObject = data) },
         )
     }
 
@@ -17296,14 +17301,14 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializePageBlockBlockQuote(jsonObject: JsonObject): PageBlockBlockQuote {
         return PageBlockBlockQuote(
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializePageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<PageBlock>(size = size) }) { data -> deserializePageBlock(jsonObject = data) },
             credit = jsonObject.getObjectNullable(key = "credit") { data -> deserializeRichText(jsonObject = data) },
         )
     }
 
     private fun deserializePageBlockButtonRow(jsonObject: JsonObject): PageBlockButtonRow {
         return PageBlockButtonRow(
-            buttons = jsonObject.getObjects(key = "buttons") { data -> deserializeInlineButton(jsonObject = data) },
+            buttons = jsonObject.getObjects(key = "buttons", allocator = { size -> arrayOfNulls<InlineButton>(size = size) }) { data -> deserializeInlineButton(jsonObject = data) },
             align = jsonObject.getObjectNullable(key = "align") { data -> deserializePageBlockHorizontalAlignment(jsonObject = data) },
         )
     }
@@ -17326,7 +17331,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializePageBlockCollage(jsonObject: JsonObject): PageBlockCollage {
         return PageBlockCollage(
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializePageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<PageBlock>(size = size) }) { data -> deserializePageBlock(jsonObject = data) },
             caption = jsonObject.getObjectNullable(key = "caption") { data -> deserializePageBlockCaption(jsonObject = data) },
         )
     }
@@ -17340,7 +17345,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializePageBlockDetails(jsonObject: JsonObject): PageBlockDetails {
         return PageBlockDetails(
             header = jsonObject.getObject(key = "header") { data -> deserializeRichText(jsonObject = data) },
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializePageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<PageBlock>(size = size) }) { data -> deserializePageBlock(jsonObject = data) },
             isOpen = jsonObject.getBoolean(key = "is_open"),
         )
     }
@@ -17375,14 +17380,14 @@ internal class TdlDeserializer internal constructor() {
             author = jsonObject.getString(key = "author"),
             authorPhoto = jsonObject.getObjectNullable(key = "author_photo") { data -> deserializePhoto(jsonObject = data) },
             date = jsonObject.getInt(key = "date"),
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializePageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<PageBlock>(size = size) }) { data -> deserializePageBlock(jsonObject = data) },
             caption = jsonObject.getObjectNullable(key = "caption") { data -> deserializePageBlockCaption(jsonObject = data) },
         )
     }
 
     private fun deserializePageBlockExpandableBlockQuote(jsonObject: JsonObject): PageBlockExpandableBlockQuote {
         return PageBlockExpandableBlockQuote(
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializePageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<PageBlock>(size = size) }) { data -> deserializePageBlock(jsonObject = data) },
             credit = jsonObject.getObjectNullable(key = "credit") { data -> deserializeRichText(jsonObject = data) },
         )
     }
@@ -17419,14 +17424,14 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializePageBlockList(jsonObject: JsonObject): PageBlockList {
         return PageBlockList(
-            items = jsonObject.getObjects(key = "items") { data -> deserializePageBlockListItem(jsonObject = data) },
+            items = jsonObject.getObjects(key = "items", allocator = { size -> arrayOfNulls<PageBlockListItem>(size = size) }) { data -> deserializePageBlockListItem(jsonObject = data) },
         )
     }
 
     private fun deserializePageBlockListItem(jsonObject: JsonObject): PageBlockListItem {
         return PageBlockListItem(
             label = jsonObject.getString(key = "label"),
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializePageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<PageBlock>(size = size) }) { data -> deserializePageBlock(jsonObject = data) },
             hasCheckbox = jsonObject.getBoolean(key = "has_checkbox"),
             isChecked = jsonObject.getBoolean(key = "is_checked"),
             value = jsonObject.getInt(key = "value"),
@@ -17493,7 +17498,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializePageBlockRelatedArticles(jsonObject: JsonObject): PageBlockRelatedArticles {
         return PageBlockRelatedArticles(
             header = jsonObject.getObject(key = "header") { data -> deserializeRichText(jsonObject = data) },
-            articles = jsonObject.getObjects(key = "articles") { data -> deserializePageBlockRelatedArticle(jsonObject = data) },
+            articles = jsonObject.getObjects(key = "articles", allocator = { size -> arrayOfNulls<PageBlockRelatedArticle>(size = size) }) { data -> deserializePageBlockRelatedArticle(jsonObject = data) },
         )
     }
 
@@ -17506,7 +17511,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializePageBlockSlideshow(jsonObject: JsonObject): PageBlockSlideshow {
         return PageBlockSlideshow(
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializePageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<PageBlock>(size = size) }) { data -> deserializePageBlock(jsonObject = data) },
             caption = jsonObject.getObjectNullable(key = "caption") { data -> deserializePageBlockCaption(jsonObject = data) },
         )
     }
@@ -17526,7 +17531,11 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializePageBlockTable(jsonObject: JsonObject): PageBlockTable {
         return PageBlockTable(
             caption = jsonObject.getObjectNullable(key = "caption") { data -> deserializeRichText(jsonObject = data) },
-            cells = jsonObject.getObjectsArray(key = "cells") { data -> deserializePageBlockTableCell(jsonObject = data) },
+            cells = jsonObject.getObjectsArray(
+                key = "cells",
+                outerAllocator = { size -> arrayOfNulls<Array<PageBlockTableCell>>(size = size) },
+                innerAllocator = { size -> arrayOfNulls<PageBlockTableCell>(size = size) },
+            ) { data -> deserializePageBlockTableCell(jsonObject = data) },
             isBordered = jsonObject.getBoolean(key = "is_bordered"),
             isStriped = jsonObject.getBoolean(key = "is_striped"),
             isCompact = jsonObject.getBoolean(key = "is_compact"),
@@ -17653,14 +17662,14 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializePasskeys(jsonObject: JsonObject): Passkeys {
         return Passkeys(
-            passkeys = jsonObject.getObjects(key = "passkeys") { data -> deserializePasskey(jsonObject = data) },
+            passkeys = jsonObject.getObjects(key = "passkeys", allocator = { size -> arrayOfNulls<Passkey>(size = size) }) { data -> deserializePasskey(jsonObject = data) },
         )
     }
 
     private fun deserializePassportAuthorizationForm(jsonObject: JsonObject): PassportAuthorizationForm {
         return PassportAuthorizationForm(
             id = jsonObject.getInt(key = "id"),
-            requiredElements = jsonObject.getObjects(key = "required_elements") { data -> deserializePassportRequiredElement(jsonObject = data) },
+            requiredElements = jsonObject.getObjects(key = "required_elements", allocator = { size -> arrayOfNulls<PassportRequiredElement>(size = size) }) { data -> deserializePassportRequiredElement(jsonObject = data) },
             privacyPolicyUrl = jsonObject.getString(key = "privacy_policy_url"),
         )
     }
@@ -17847,20 +17856,20 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializePassportElements(jsonObject: JsonObject): PassportElements {
         return PassportElements(
-            elements = jsonObject.getObjects(key = "elements") { data -> deserializePassportElement(jsonObject = data) },
+            elements = jsonObject.getObjects(key = "elements", allocator = { size -> arrayOfNulls<PassportElement>(size = size) }) { data -> deserializePassportElement(jsonObject = data) },
         )
     }
 
     private fun deserializePassportElementsWithErrors(jsonObject: JsonObject): PassportElementsWithErrors {
         return PassportElementsWithErrors(
-            elements = jsonObject.getObjects(key = "elements") { data -> deserializePassportElement(jsonObject = data) },
-            errors = jsonObject.getObjects(key = "errors") { data -> deserializePassportElementError(jsonObject = data) },
+            elements = jsonObject.getObjects(key = "elements", allocator = { size -> arrayOfNulls<PassportElement>(size = size) }) { data -> deserializePassportElement(jsonObject = data) },
+            errors = jsonObject.getObjects(key = "errors", allocator = { size -> arrayOfNulls<PassportElementError>(size = size) }) { data -> deserializePassportElementError(jsonObject = data) },
         )
     }
 
     private fun deserializePassportRequiredElement(jsonObject: JsonObject): PassportRequiredElement {
         return PassportRequiredElement(
-            suitableElements = jsonObject.getObjects(key = "suitable_elements") { data -> deserializePassportSuitableElement(jsonObject = data) },
+            suitableElements = jsonObject.getObjects(key = "suitable_elements", allocator = { size -> arrayOfNulls<PassportSuitableElement>(size = size) }) { data -> deserializePassportSuitableElement(jsonObject = data) },
         )
     }
 
@@ -17899,9 +17908,9 @@ internal class TdlDeserializer internal constructor() {
             invoice = jsonObject.getObject(key = "invoice") { data -> deserializeInvoice(jsonObject = data) },
             paymentProviderUserId = jsonObject.getLong(key = "payment_provider_user_id"),
             paymentProvider = jsonObject.getObject(key = "payment_provider") { data -> deserializePaymentProvider(jsonObject = data) },
-            additionalPaymentOptions = jsonObject.getObjects(key = "additional_payment_options") { data -> deserializePaymentOption(jsonObject = data) },
+            additionalPaymentOptions = jsonObject.getObjects(key = "additional_payment_options", allocator = { size -> arrayOfNulls<PaymentOption>(size = size) }) { data -> deserializePaymentOption(jsonObject = data) },
             savedOrderInfo = jsonObject.getObjectNullable(key = "saved_order_info") { data -> deserializeOrderInfo(jsonObject = data) },
-            savedCredentials = jsonObject.getObjects(key = "saved_credentials") { data -> deserializeSavedCredentials(jsonObject = data) },
+            savedCredentials = jsonObject.getObjects(key = "saved_credentials", allocator = { size -> arrayOfNulls<SavedCredentials>(size = size) }) { data -> deserializeSavedCredentials(jsonObject = data) },
             canSaveCredentials = jsonObject.getBoolean(key = "can_save_credentials"),
             needPassword = jsonObject.getBoolean(key = "need_password"),
         )
@@ -17999,8 +18008,8 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializePersonalDocument(jsonObject: JsonObject): PersonalDocument {
         return PersonalDocument(
-            files = jsonObject.getObjects(key = "files") { data -> deserializeDatedFile(jsonObject = data) },
-            translation = jsonObject.getObjects(key = "translation") { data -> deserializeDatedFile(jsonObject = data) },
+            files = jsonObject.getObjects(key = "files", allocator = { size -> arrayOfNulls<DatedFile>(size = size) }) { data -> deserializeDatedFile(jsonObject = data) },
+            translation = jsonObject.getObjects(key = "translation", allocator = { size -> arrayOfNulls<DatedFile>(size = size) }) { data -> deserializeDatedFile(jsonObject = data) },
         )
     }
 
@@ -18043,7 +18052,7 @@ internal class TdlDeserializer internal constructor() {
         return Photo(
             hasStickers = jsonObject.getBoolean(key = "has_stickers"),
             minithumbnail = jsonObject.getObjectNullable(key = "minithumbnail") { data -> deserializeMinithumbnail(jsonObject = data) },
-            sizes = jsonObject.getObjects(key = "sizes") { data -> deserializePhotoSize(jsonObject = data) },
+            sizes = jsonObject.getObjects(key = "sizes", allocator = { size -> arrayOfNulls<PhotoSize>(size = size) }) { data -> deserializePhotoSize(jsonObject = data) },
         )
     }
 
@@ -18068,9 +18077,9 @@ internal class TdlDeserializer internal constructor() {
         return Poll(
             id = jsonObject.getLong(key = "id"),
             question = jsonObject.getObject(key = "question") { data -> deserializeFormattedText(jsonObject = data) },
-            options = jsonObject.getObjects(key = "options") { data -> deserializePollOption(jsonObject = data) },
+            options = jsonObject.getObjects(key = "options", allocator = { size -> arrayOfNulls<PollOption>(size = size) }) { data -> deserializePollOption(jsonObject = data) },
             totalVoterCount = jsonObject.getInt(key = "total_voter_count"),
-            recentVoterIds = jsonObject.getObjects(key = "recent_voter_ids") { data -> deserializeMessageSender(jsonObject = data) },
+            recentVoterIds = jsonObject.getObjects(key = "recent_voter_ids", allocator = { size -> arrayOfNulls<MessageSender>(size = size) }) { data -> deserializeMessageSender(jsonObject = data) },
             canGetVoters = jsonObject.getBoolean(key = "can_get_voters"),
             canSeeResults = jsonObject.getBoolean(key = "can_see_results"),
             isAnonymous = jsonObject.getBoolean(key = "is_anonymous"),
@@ -18140,8 +18149,8 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializePollMediaVideo(jsonObject: JsonObject): PollMediaVideo {
         return PollMediaVideo(
             video = jsonObject.getObject(key = "video") { data -> deserializeVideo(jsonObject = data) },
-            alternativeVideos = jsonObject.getObjects(key = "alternative_videos") { data -> deserializeAlternativeVideo(jsonObject = data) },
-            storyboards = jsonObject.getObjects(key = "storyboards") { data -> deserializeVideoStoryboard(jsonObject = data) },
+            alternativeVideos = jsonObject.getObjects(key = "alternative_videos", allocator = { size -> arrayOfNulls<AlternativeVideo>(size = size) }) { data -> deserializeAlternativeVideo(jsonObject = data) },
+            storyboards = jsonObject.getObjects(key = "storyboards", allocator = { size -> arrayOfNulls<VideoStoryboard>(size = size) }) { data -> deserializeVideoStoryboard(jsonObject = data) },
             cover = jsonObject.getObjectNullable(key = "cover") { data -> deserializePhoto(jsonObject = data) },
             startTimestamp = jsonObject.getInt(key = "start_timestamp"),
         )
@@ -18154,7 +18163,7 @@ internal class TdlDeserializer internal constructor() {
             media = jsonObject.getObjectNullable(key = "media") { data -> deserializePollMedia(jsonObject = data) },
             voterCount = jsonObject.getInt(key = "voter_count"),
             votePercentage = jsonObject.getInt(key = "vote_percentage"),
-            recentVoterIds = jsonObject.getObjects(key = "recent_voter_ids") { data -> deserializeMessageSender(jsonObject = data) },
+            recentVoterIds = jsonObject.getObjects(key = "recent_voter_ids", allocator = { size -> arrayOfNulls<MessageSender>(size = size) }) { data -> deserializeMessageSender(jsonObject = data) },
             isChosen = jsonObject.getBoolean(key = "is_chosen"),
             isBeingChosen = jsonObject.getBoolean(key = "is_being_chosen"),
             author = jsonObject.getObjectNullable(key = "author") { data -> deserializeMessageSender(jsonObject = data) },
@@ -18227,7 +18236,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializePollVoters(jsonObject: JsonObject): PollVoters {
         return PollVoters(
             totalCount = jsonObject.getInt(key = "total_count"),
-            voters = jsonObject.getObjects(key = "voters") { data -> deserializePollVoter(jsonObject = data) },
+            voters = jsonObject.getObjects(key = "voters", allocator = { size -> arrayOfNulls<PollVoter>(size = size) }) { data -> deserializePollVoter(jsonObject = data) },
         )
     }
 
@@ -18356,8 +18365,8 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializePremiumFeatures(jsonObject: JsonObject): PremiumFeatures {
         return PremiumFeatures(
-            features = jsonObject.getObjects(key = "features") { data -> deserializePremiumFeature(jsonObject = data) },
-            limits = jsonObject.getObjects(key = "limits") { data -> deserializePremiumLimit(jsonObject = data) },
+            features = jsonObject.getObjects(key = "features", allocator = { size -> arrayOfNulls<PremiumFeature>(size = size) }) { data -> deserializePremiumFeature(jsonObject = data) },
+            limits = jsonObject.getObjects(key = "limits", allocator = { size -> arrayOfNulls<PremiumLimit>(size = size) }) { data -> deserializePremiumLimit(jsonObject = data) },
             paymentLink = jsonObject.getObjectNullable(key = "payment_link") { data -> deserializeInternalLinkType(jsonObject = data) },
         )
     }
@@ -18389,7 +18398,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializePremiumGiftPaymentOptions(jsonObject: JsonObject): PremiumGiftPaymentOptions {
         return PremiumGiftPaymentOptions(
-            options = jsonObject.getObjects(key = "options") { data -> deserializePremiumGiftPaymentOption(jsonObject = data) },
+            options = jsonObject.getObjects(key = "options", allocator = { size -> arrayOfNulls<PremiumGiftPaymentOption>(size = size) }) { data -> deserializePremiumGiftPaymentOption(jsonObject = data) },
         )
     }
 
@@ -18406,7 +18415,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializePremiumGiveawayPaymentOptions(jsonObject: JsonObject): PremiumGiveawayPaymentOptions {
         return PremiumGiveawayPaymentOptions(
-            options = jsonObject.getObjects(key = "options") { data -> deserializePremiumGiveawayPaymentOption(jsonObject = data) },
+            options = jsonObject.getObjects(key = "options", allocator = { size -> arrayOfNulls<PremiumGiveawayPaymentOption>(size = size) }) { data -> deserializePremiumGiveawayPaymentOption(jsonObject = data) },
         )
     }
 
@@ -18554,9 +18563,9 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializePremiumState(jsonObject: JsonObject): PremiumState {
         return PremiumState(
             state = jsonObject.getObject(key = "state") { data -> deserializeFormattedText(jsonObject = data) },
-            paymentOptions = jsonObject.getObjects(key = "payment_options") { data -> deserializePremiumStatePaymentOption(jsonObject = data) },
-            animations = jsonObject.getObjects(key = "animations") { data -> deserializePremiumFeaturePromotionAnimation(jsonObject = data) },
-            businessAnimations = jsonObject.getObjects(key = "business_animations") { data -> deserializeBusinessFeaturePromotionAnimation(jsonObject = data) },
+            paymentOptions = jsonObject.getObjects(key = "payment_options", allocator = { size -> arrayOfNulls<PremiumStatePaymentOption>(size = size) }) { data -> deserializePremiumStatePaymentOption(jsonObject = data) },
+            animations = jsonObject.getObjects(key = "animations", allocator = { size -> arrayOfNulls<PremiumFeaturePromotionAnimation>(size = size) }) { data -> deserializePremiumFeaturePromotionAnimation(jsonObject = data) },
+            businessAnimations = jsonObject.getObjects(key = "business_animations", allocator = { size -> arrayOfNulls<BusinessFeaturePromotionAnimation>(size = size) }) { data -> deserializeBusinessFeaturePromotionAnimation(jsonObject = data) },
         )
     }
 
@@ -18669,13 +18678,13 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeProfileShareThemeBackdrops(jsonObject: JsonObject): ProfileShareThemeBackdrops {
         return ProfileShareThemeBackdrops(
-            backdrops = jsonObject.getObjects(key = "backdrops") { data -> deserializeProfileShareThemeBackdrop(jsonObject = data) },
+            backdrops = jsonObject.getObjects(key = "backdrops", allocator = { size -> arrayOfNulls<ProfileShareThemeBackdrop>(size = size) }) { data -> deserializeProfileShareThemeBackdrop(jsonObject = data) },
         )
     }
 
     private fun deserializeProfileShareThemeEmoji(jsonObject: JsonObject): ProfileShareThemeEmoji {
         return ProfileShareThemeEmoji(
-            emojis = jsonObject.getObjects(key = "emojis") { data -> deserializeEmojiType(jsonObject = data) },
+            emojis = jsonObject.getObjects(key = "emojis", allocator = { size -> arrayOfNulls<EmojiType>(size = size) }) { data -> deserializeEmojiType(jsonObject = data) },
             useDefaultBackground = jsonObject.getBoolean(key = "use_default_background"),
             backgroundBackdropId = jsonObject.getInt(key = "background_backdrop_id"),
         )
@@ -18778,7 +18787,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializePublicForwards(jsonObject: JsonObject): PublicForwards {
         return PublicForwards(
             totalCount = jsonObject.getInt(key = "total_count"),
-            forwards = jsonObject.getObjects(key = "forwards") { data -> deserializePublicForward(jsonObject = data) },
+            forwards = jsonObject.getObjects(key = "forwards", allocator = { size -> arrayOfNulls<PublicForward>(size = size) }) { data -> deserializePublicForward(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -19124,7 +19133,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeQuickReplyMessages(jsonObject: JsonObject): QuickReplyMessages {
         return QuickReplyMessages(
-            messages = jsonObject.getObjectsNullable(key = "messages") { data -> deserializeQuickReplyMessage(jsonObject = data) },
+            messages = jsonObject.getObjectsNullable(key = "messages", allocator = { size -> arrayOfNulls<QuickReplyMessage>(size = size) }) { data -> deserializeQuickReplyMessage(jsonObject = data) },
         )
     }
 
@@ -19225,7 +19234,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeReceivedGifts(jsonObject: JsonObject): ReceivedGifts {
         return ReceivedGifts(
             totalCount = jsonObject.getInt(key = "total_count"),
-            gifts = jsonObject.getObjects(key = "gifts") { data -> deserializeReceivedGift(jsonObject = data) },
+            gifts = jsonObject.getObjects(key = "gifts", allocator = { size -> arrayOfNulls<ReceivedGift>(size = size) }) { data -> deserializeReceivedGift(jsonObject = data) },
             areNotificationsEnabled = jsonObject.getBoolean(key = "are_notifications_enabled"),
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
@@ -19240,7 +19249,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeRecommendedChatFolders(jsonObject: JsonObject): RecommendedChatFolders {
         return RecommendedChatFolders(
-            chatFolders = jsonObject.getObjects(key = "chat_folders") { data -> deserializeRecommendedChatFolder(jsonObject = data) },
+            chatFolders = jsonObject.getObjects(key = "chat_folders", allocator = { size -> arrayOfNulls<RecommendedChatFolder>(size = size) }) { data -> deserializeRecommendedChatFolder(jsonObject = data) },
         )
     }
 
@@ -19269,7 +19278,11 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeReplyMarkupInlineKeyboard(jsonObject: JsonObject): ReplyMarkupInlineKeyboard {
         return ReplyMarkupInlineKeyboard(
-            rows = jsonObject.getObjectsArray(key = "rows") { data -> deserializeInlineKeyboardButton(jsonObject = data) },
+            rows = jsonObject.getObjectsArray(
+                key = "rows",
+                outerAllocator = { size -> arrayOfNulls<Array<InlineKeyboardButton>>(size = size) },
+                innerAllocator = { size -> arrayOfNulls<InlineKeyboardButton>(size = size) },
+            ) { data -> deserializeInlineKeyboardButton(jsonObject = data) },
             forceReply = jsonObject.getBoolean(key = "force_reply"),
         )
     }
@@ -19282,7 +19295,11 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeReplyMarkupShowKeyboard(jsonObject: JsonObject): ReplyMarkupShowKeyboard {
         return ReplyMarkupShowKeyboard(
-            rows = jsonObject.getObjectsArray(key = "rows") { data -> deserializeKeyboardButton(jsonObject = data) },
+            rows = jsonObject.getObjectsArray(
+                key = "rows",
+                outerAllocator = { size -> arrayOfNulls<Array<KeyboardButton>>(size = size) },
+                innerAllocator = { size -> arrayOfNulls<KeyboardButton>(size = size) },
+            ) { data -> deserializeKeyboardButton(jsonObject = data) },
             isPersistent = jsonObject.getBoolean(key = "is_persistent"),
             resizeKeyboard = jsonObject.getBoolean(key = "resize_keyboard"),
             oneTime = jsonObject.getBoolean(key = "one_time"),
@@ -19303,7 +19320,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeReportChatResultOptionRequired(jsonObject: JsonObject): ReportChatResultOptionRequired {
         return ReportChatResultOptionRequired(
             title = jsonObject.getString(key = "title"),
-            options = jsonObject.getObjects(key = "options") { data -> deserializeReportOption(jsonObject = data) },
+            options = jsonObject.getObjects(key = "options", allocator = { size -> arrayOfNulls<ReportOption>(size = size) }) { data -> deserializeReportOption(jsonObject = data) },
         )
     }
 
@@ -19376,7 +19393,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeReportSponsoredResultOptionRequired(jsonObject: JsonObject): ReportSponsoredResultOptionRequired {
         return ReportSponsoredResultOptionRequired(
             title = jsonObject.getString(key = "title"),
-            options = jsonObject.getObjects(key = "options") { data -> deserializeReportOption(jsonObject = data) },
+            options = jsonObject.getObjects(key = "options", allocator = { size -> arrayOfNulls<ReportOption>(size = size) }) { data -> deserializeReportOption(jsonObject = data) },
         )
     }
 
@@ -19391,7 +19408,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeReportStoryResultOptionRequired(jsonObject: JsonObject): ReportStoryResultOptionRequired {
         return ReportStoryResultOptionRequired(
             title = jsonObject.getString(key = "title"),
-            options = jsonObject.getObjects(key = "options") { data -> deserializeReportOption(jsonObject = data) },
+            options = jsonObject.getObjects(key = "options", allocator = { size -> arrayOfNulls<ReportOption>(size = size) }) { data -> deserializeReportOption(jsonObject = data) },
         )
     }
 
@@ -19452,7 +19469,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeRichMessage(jsonObject: JsonObject): RichMessage {
         return RichMessage(
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializePageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<PageBlock>(size = size) }) { data -> deserializePageBlock(jsonObject = data) },
             isRtl = jsonObject.getBoolean(key = "is_rtl"),
             isFull = jsonObject.getBoolean(key = "is_full"),
         )
@@ -19460,21 +19477,21 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeRichMessageSourceBlocks(jsonObject: JsonObject): RichMessageSourceBlocks {
         return RichMessageSourceBlocks(
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializeInputPageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<InputPageBlock>(size = size) }) { data -> deserializeInputPageBlock(jsonObject = data) },
         )
     }
 
     private fun deserializeRichMessageSourceHtml(jsonObject: JsonObject): RichMessageSourceHtml {
         return RichMessageSourceHtml(
             text = jsonObject.getString(key = "text"),
-            media = jsonObject.getObjects(key = "media") { data -> deserializeInputRichMessageMedia(jsonObject = data) },
+            media = jsonObject.getObjects(key = "media", allocator = { size -> arrayOfNulls<InputRichMessageMedia>(size = size) }) { data -> deserializeInputRichMessageMedia(jsonObject = data) },
         )
     }
 
     private fun deserializeRichMessageSourceMarkdown(jsonObject: JsonObject): RichMessageSourceMarkdown {
         return RichMessageSourceMarkdown(
             text = jsonObject.getString(key = "text"),
-            media = jsonObject.getObjects(key = "media") { data -> deserializeInputRichMessageMedia(jsonObject = data) },
+            media = jsonObject.getObjects(key = "media", allocator = { size -> arrayOfNulls<InputRichMessageMedia>(size = size) }) { data -> deserializeInputRichMessageMedia(jsonObject = data) },
         )
     }
 
@@ -19682,7 +19699,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeRichTexts(jsonObject: JsonObject): RichTexts {
         return RichTexts(
-            texts = jsonObject.getObjects(key = "texts") { data -> deserializeRichText(jsonObject = data) },
+            texts = jsonObject.getObjects(key = "texts", allocator = { size -> arrayOfNulls<RichText>(size = size) }) { data -> deserializeRichText(jsonObject = data) },
         )
     }
 
@@ -19710,7 +19727,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeSavedMessagesTags(jsonObject: JsonObject): SavedMessagesTags {
         return SavedMessagesTags(
-            tags = jsonObject.getObjects(key = "tags") { data -> deserializeSavedMessagesTag(jsonObject = data) },
+            tags = jsonObject.getObjects(key = "tags", allocator = { size -> arrayOfNulls<SavedMessagesTag>(size = size) }) { data -> deserializeSavedMessagesTag(jsonObject = data) },
         )
     }
 
@@ -20009,7 +20026,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeSessions(jsonObject: JsonObject): Sessions {
         return Sessions(
-            sessions = jsonObject.getObjects(key = "sessions") { data -> deserializeSession(jsonObject = data) },
+            sessions = jsonObject.getObjects(key = "sessions", allocator = { size -> arrayOfNulls<Session>(size = size) }) { data -> deserializeSession(jsonObject = data) },
             inactiveSessionTtlDays = jsonObject.getInt(key = "inactive_session_ttl_days"),
         )
     }
@@ -20149,7 +20166,7 @@ internal class TdlDeserializer internal constructor() {
         return ShippingOption(
             id = jsonObject.getString(key = "id"),
             title = jsonObject.getString(key = "title"),
-            priceParts = jsonObject.getObjects(key = "price_parts") { data -> deserializeLabeledPricePart(jsonObject = data) },
+            priceParts = jsonObject.getObjects(key = "price_parts", allocator = { size -> arrayOfNulls<LabeledPricePart>(size = size) }) { data -> deserializeLabeledPricePart(jsonObject = data) },
         )
     }
 
@@ -20169,7 +20186,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeSpeechRecognitionModels(jsonObject: JsonObject): SpeechRecognitionModels {
         return SpeechRecognitionModels(
-            models = jsonObject.getObjects(key = "models") { data -> deserializeSpeechRecognitionModel(jsonObject = data) },
+            models = jsonObject.getObjects(key = "models", allocator = { size -> arrayOfNulls<SpeechRecognitionModel>(size = size) }) { data -> deserializeSpeechRecognitionModel(jsonObject = data) },
             languageDetectionModel = jsonObject.getObjectNullable(key = "language_detection_model") { data -> deserializeDocument(jsonObject = data) },
             voiceActivityDetectionModel = jsonObject.getObjectNullable(key = "voice_activity_detection_model") { data -> deserializeDocument(jsonObject = data) },
         )
@@ -20204,7 +20221,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeSponsoredChats(jsonObject: JsonObject): SponsoredChats {
         return SponsoredChats(
-            chats = jsonObject.getObjects(key = "chats") { data -> deserializeSponsoredChat(jsonObject = data) },
+            chats = jsonObject.getObjects(key = "chats", allocator = { size -> arrayOfNulls<SponsoredChat>(size = size) }) { data -> deserializeSponsoredChat(jsonObject = data) },
         )
     }
 
@@ -20225,7 +20242,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeSponsoredMessages(jsonObject: JsonObject): SponsoredMessages {
         return SponsoredMessages(
-            messages = jsonObject.getObjects(key = "messages") { data -> deserializeSponsoredMessage(jsonObject = data) },
+            messages = jsonObject.getObjects(key = "messages", allocator = { size -> arrayOfNulls<SponsoredMessage>(size = size) }) { data -> deserializeSponsoredMessage(jsonObject = data) },
             messagesBetween = jsonObject.getInt(key = "messages_between"),
         )
     }
@@ -20261,7 +20278,7 @@ internal class TdlDeserializer internal constructor() {
             starCount = jsonObject.getLong(key = "star_count"),
             storeProductId = jsonObject.getString(key = "store_product_id"),
             yearlyBoostCount = jsonObject.getInt(key = "yearly_boost_count"),
-            winnerOptions = jsonObject.getObjects(key = "winner_options") { data -> deserializeStarGiveawayWinnerOption(jsonObject = data) },
+            winnerOptions = jsonObject.getObjects(key = "winner_options", allocator = { size -> arrayOfNulls<StarGiveawayWinnerOption>(size = size) }) { data -> deserializeStarGiveawayWinnerOption(jsonObject = data) },
             isDefault = jsonObject.getBoolean(key = "is_default"),
             isAdditional = jsonObject.getBoolean(key = "is_additional"),
         )
@@ -20269,7 +20286,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeStarGiveawayPaymentOptions(jsonObject: JsonObject): StarGiveawayPaymentOptions {
         return StarGiveawayPaymentOptions(
-            options = jsonObject.getObjects(key = "options") { data -> deserializeStarGiveawayPaymentOption(jsonObject = data) },
+            options = jsonObject.getObjects(key = "options", allocator = { size -> arrayOfNulls<StarGiveawayPaymentOption>(size = size) }) { data -> deserializeStarGiveawayPaymentOption(jsonObject = data) },
         )
     }
 
@@ -20293,7 +20310,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeStarPaymentOptions(jsonObject: JsonObject): StarPaymentOptions {
         return StarPaymentOptions(
-            options = jsonObject.getObjects(key = "options") { data -> deserializeStarPaymentOption(jsonObject = data) },
+            options = jsonObject.getObjects(key = "options", allocator = { size -> arrayOfNulls<StarPaymentOption>(size = size) }) { data -> deserializeStarPaymentOption(jsonObject = data) },
         )
     }
 
@@ -20353,7 +20370,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeStarSubscriptions(jsonObject: JsonObject): StarSubscriptions {
         return StarSubscriptions(
             starAmount = jsonObject.getObject(key = "star_amount") { data -> deserializeStarAmount(jsonObject = data) },
-            subscriptions = jsonObject.getObjects(key = "subscriptions") { data -> deserializeStarSubscription(jsonObject = data) },
+            subscriptions = jsonObject.getObjects(key = "subscriptions", allocator = { size -> arrayOfNulls<StarSubscription>(size = size) }) { data -> deserializeStarSubscription(jsonObject = data) },
             requiredStarCount = jsonObject.getLong(key = "required_star_count"),
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
@@ -20399,14 +20416,14 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeStarTransactionTypeBotPaidMediaPurchase(jsonObject: JsonObject): StarTransactionTypeBotPaidMediaPurchase {
         return StarTransactionTypeBotPaidMediaPurchase(
             userId = jsonObject.getLong(key = "user_id"),
-            media = jsonObject.getObjects(key = "media") { data -> deserializePaidMedia(jsonObject = data) },
+            media = jsonObject.getObjects(key = "media", allocator = { size -> arrayOfNulls<PaidMedia>(size = size) }) { data -> deserializePaidMedia(jsonObject = data) },
         )
     }
 
     private fun deserializeStarTransactionTypeBotPaidMediaSale(jsonObject: JsonObject): StarTransactionTypeBotPaidMediaSale {
         return StarTransactionTypeBotPaidMediaSale(
             userId = jsonObject.getLong(key = "user_id"),
-            media = jsonObject.getObjects(key = "media") { data -> deserializePaidMedia(jsonObject = data) },
+            media = jsonObject.getObjects(key = "media", allocator = { size -> arrayOfNulls<PaidMedia>(size = size) }) { data -> deserializePaidMedia(jsonObject = data) },
             payload = jsonObject.getString(key = "payload"),
             affiliate = jsonObject.getObjectNullable(key = "affiliate") { data -> deserializeAffiliateInfo(jsonObject = data) },
         )
@@ -20446,7 +20463,7 @@ internal class TdlDeserializer internal constructor() {
         return StarTransactionTypeChannelPaidMediaPurchase(
             chatId = jsonObject.getLong(key = "chat_id"),
             messageId = jsonObject.getLong(key = "message_id"),
-            media = jsonObject.getObjects(key = "media") { data -> deserializePaidMedia(jsonObject = data) },
+            media = jsonObject.getObjects(key = "media", allocator = { size -> arrayOfNulls<PaidMedia>(size = size) }) { data -> deserializePaidMedia(jsonObject = data) },
         )
     }
 
@@ -20454,7 +20471,7 @@ internal class TdlDeserializer internal constructor() {
         return StarTransactionTypeChannelPaidMediaSale(
             userId = jsonObject.getLong(key = "user_id"),
             messageId = jsonObject.getLong(key = "message_id"),
-            media = jsonObject.getObjects(key = "media") { data -> deserializePaidMedia(jsonObject = data) },
+            media = jsonObject.getObjects(key = "media", allocator = { size -> arrayOfNulls<PaidMedia>(size = size) }) { data -> deserializePaidMedia(jsonObject = data) },
         )
     }
 
@@ -20675,7 +20692,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeStarTransactions(jsonObject: JsonObject): StarTransactions {
         return StarTransactions(
             starAmount = jsonObject.getObject(key = "star_amount") { data -> deserializeStarAmount(jsonObject = data) },
-            transactions = jsonObject.getObjects(key = "transactions") { data -> deserializeStarTransaction(jsonObject = data) },
+            transactions = jsonObject.getObjects(key = "transactions", allocator = { size -> arrayOfNulls<StarTransaction>(size = size) }) { data -> deserializeStarTransaction(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -20779,8 +20796,8 @@ internal class TdlDeserializer internal constructor() {
             needsRepainting = jsonObject.getBoolean(key = "needs_repainting"),
             isAllowedAsChatEmojiStatus = jsonObject.getBoolean(key = "is_allowed_as_chat_emoji_status"),
             isViewed = jsonObject.getBoolean(key = "is_viewed"),
-            stickers = jsonObject.getObjects(key = "stickers") { data -> deserializeSticker(jsonObject = data) },
-            emojis = jsonObject.getObjects(key = "emojis") { data -> deserializeEmojis(jsonObject = data) },
+            stickers = jsonObject.getObjects(key = "stickers", allocator = { size -> arrayOfNulls<Sticker>(size = size) }) { data -> deserializeSticker(jsonObject = data) },
+            emojis = jsonObject.getObjects(key = "emojis", allocator = { size -> arrayOfNulls<Emojis>(size = size) }) { data -> deserializeEmojis(jsonObject = data) },
         )
     }
 
@@ -20800,14 +20817,14 @@ internal class TdlDeserializer internal constructor() {
             isAllowedAsChatEmojiStatus = jsonObject.getBoolean(key = "is_allowed_as_chat_emoji_status"),
             isViewed = jsonObject.getBoolean(key = "is_viewed"),
             size = jsonObject.getInt(key = "size"),
-            covers = jsonObject.getObjects(key = "covers") { data -> deserializeSticker(jsonObject = data) },
+            covers = jsonObject.getObjects(key = "covers", allocator = { size -> arrayOfNulls<Sticker>(size = size) }) { data -> deserializeSticker(jsonObject = data) },
         )
     }
 
     private fun deserializeStickerSets(jsonObject: JsonObject): StickerSets {
         return StickerSets(
             totalCount = jsonObject.getInt(key = "total_count"),
-            sets = jsonObject.getObjects(key = "sets") { data -> deserializeStickerSetInfo(jsonObject = data) },
+            sets = jsonObject.getObjects(key = "sets", allocator = { size -> arrayOfNulls<StickerSetInfo>(size = size) }) { data -> deserializeStickerSetInfo(jsonObject = data) },
         )
     }
 
@@ -20825,7 +20842,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeStickers(jsonObject: JsonObject): Stickers {
         return Stickers(
-            stickers = jsonObject.getObjects(key = "stickers") { data -> deserializeSticker(jsonObject = data) },
+            stickers = jsonObject.getObjects(key = "stickers", allocator = { size -> arrayOfNulls<Sticker>(size = size) }) { data -> deserializeSticker(jsonObject = data) },
         )
     }
 
@@ -20833,7 +20850,7 @@ internal class TdlDeserializer internal constructor() {
         return StorageStatistics(
             size = jsonObject.getLong(key = "size"),
             count = jsonObject.getInt(key = "count"),
-            byChat = jsonObject.getObjects(key = "by_chat") { data -> deserializeStorageStatisticsByChat(jsonObject = data) },
+            byChat = jsonObject.getObjects(key = "by_chat", allocator = { size -> arrayOfNulls<StorageStatisticsByChat>(size = size) }) { data -> deserializeStorageStatisticsByChat(jsonObject = data) },
         )
     }
 
@@ -20842,7 +20859,7 @@ internal class TdlDeserializer internal constructor() {
             chatId = jsonObject.getLong(key = "chat_id"),
             size = jsonObject.getLong(key = "size"),
             count = jsonObject.getInt(key = "count"),
-            byFileType = jsonObject.getObjects(key = "by_file_type") { data -> deserializeStorageStatisticsByFileType(jsonObject = data) },
+            byFileType = jsonObject.getObjects(key = "by_file_type", allocator = { size -> arrayOfNulls<StorageStatisticsByFileType>(size = size) }) { data -> deserializeStorageStatisticsByFileType(jsonObject = data) },
         )
     }
 
@@ -20943,7 +20960,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeStories(jsonObject: JsonObject): Stories {
         return Stories(
             totalCount = jsonObject.getInt(key = "total_count"),
-            stories = jsonObject.getObjects(key = "stories") { data -> deserializeStory(jsonObject = data) },
+            stories = jsonObject.getObjects(key = "stories", allocator = { size -> arrayOfNulls<Story>(size = size) }) { data -> deserializeStory(jsonObject = data) },
             pinnedStoryIds = jsonObject.getInts(key = "pinned_story_ids"),
         )
     }
@@ -20974,7 +20991,7 @@ internal class TdlDeserializer internal constructor() {
             chosenReactionType = jsonObject.getObjectNullable(key = "chosen_reaction_type") { data -> deserializeReactionType(jsonObject = data) },
             privacySettings = jsonObject.getObject(key = "privacy_settings") { data -> deserializeStoryPrivacySettings(jsonObject = data) },
             content = jsonObject.getObject(key = "content") { data -> deserializeStoryContent(jsonObject = data) },
-            areas = jsonObject.getObjects(key = "areas") { data -> deserializeStoryArea(jsonObject = data) },
+            areas = jsonObject.getObjects(key = "areas", allocator = { size -> arrayOfNulls<StoryArea>(size = size) }) { data -> deserializeStoryArea(jsonObject = data) },
             caption = jsonObject.getObject(key = "caption") { data -> deserializeFormattedText(jsonObject = data) },
             music = jsonObject.getObjectNullable(key = "music") { data -> deserializeAudio(jsonObject = data) },
             albumIds = jsonObject.getInts(key = "album_ids"),
@@ -20992,7 +21009,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeStoryAlbums(jsonObject: JsonObject): StoryAlbums {
         return StoryAlbums(
-            albums = jsonObject.getObjects(key = "albums") { data -> deserializeStoryAlbum(jsonObject = data) },
+            albums = jsonObject.getObjects(key = "albums", allocator = { size -> arrayOfNulls<StoryAlbum>(size = size) }) { data -> deserializeStoryAlbum(jsonObject = data) },
         )
     }
 
@@ -21149,7 +21166,7 @@ internal class TdlDeserializer internal constructor() {
             totalCount = jsonObject.getInt(key = "total_count"),
             totalForwardCount = jsonObject.getInt(key = "total_forward_count"),
             totalReactionCount = jsonObject.getInt(key = "total_reaction_count"),
-            interactions = jsonObject.getObjects(key = "interactions") { data -> deserializeStoryInteraction(jsonObject = data) },
+            interactions = jsonObject.getObjects(key = "interactions", allocator = { size -> arrayOfNulls<StoryInteraction>(size = size) }) { data -> deserializeStoryInteraction(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -21423,7 +21440,7 @@ internal class TdlDeserializer internal constructor() {
             location = jsonObject.getObjectNullable(key = "location") { data -> deserializeChatLocation(jsonObject = data) },
             inviteLink = jsonObject.getObjectNullable(key = "invite_link") { data -> deserializeChatInviteLink(jsonObject = data) },
             guardBotUserId = jsonObject.getLong(key = "guard_bot_user_id"),
-            botCommands = jsonObject.getObjects(key = "bot_commands") { data -> deserializeBotCommands(jsonObject = data) },
+            botCommands = jsonObject.getObjects(key = "bot_commands", allocator = { size -> arrayOfNulls<BotCommands>(size = size) }) { data -> deserializeBotCommands(jsonObject = data) },
             botVerification = jsonObject.getObjectNullable(key = "bot_verification") { data -> deserializeBotVerification(jsonObject = data) },
             mainProfileTab = jsonObject.getObjectNullable(key = "main_profile_tab") { data -> deserializeProfileTab(jsonObject = data) },
             shareTheme = jsonObject.getObjectNullable(key = "share_theme") { data -> deserializeProfileShareTheme(jsonObject = data) },
@@ -21508,7 +21525,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeTMeUrls(jsonObject: JsonObject): TMeUrls {
         return TMeUrls(
-            urls = jsonObject.getObjects(key = "urls") { data -> deserializeTMeUrl(jsonObject = data) },
+            urls = jsonObject.getObjects(key = "urls", allocator = { size -> arrayOfNulls<TMeUrl>(size = size) }) { data -> deserializeTMeUrl(jsonObject = data) },
         )
     }
 
@@ -21643,7 +21660,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeTestVectorIntObject(jsonObject: JsonObject): TestVectorIntObject {
         return TestVectorIntObject(
-            value = jsonObject.getObjects(key = "value") { data -> deserializeTestInt(jsonObject = data) },
+            value = jsonObject.getObjects(key = "value", allocator = { size -> arrayOfNulls<TestInt>(size = size) }) { data -> deserializeTestInt(jsonObject = data) },
         )
     }
 
@@ -21655,7 +21672,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeTestVectorStringObject(jsonObject: JsonObject): TestVectorStringObject {
         return TestVectorStringObject(
-            value = jsonObject.getObjects(key = "value") { data -> deserializeTestString(jsonObject = data) },
+            value = jsonObject.getObjects(key = "value", allocator = { size -> arrayOfNulls<TestString>(size = size) }) { data -> deserializeTestString(jsonObject = data) },
         )
     }
 
@@ -21697,7 +21714,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeTextEntities(jsonObject: JsonObject): TextEntities {
         return TextEntities(
-            entities = jsonObject.getObjects(key = "entities") { data -> deserializeTextEntity(jsonObject = data) },
+            entities = jsonObject.getObjects(key = "entities", allocator = { size -> arrayOfNulls<TextEntity>(size = size) }) { data -> deserializeTextEntity(jsonObject = data) },
         )
     }
 
@@ -21831,7 +21848,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeTextQuote(jsonObject: JsonObject): TextQuote {
         return TextQuote(
             text = jsonObject.getObject(key = "text") { data -> deserializeFormattedText(jsonObject = data) },
-            richTexts = jsonObject.getObjects(key = "rich_texts") { data -> deserializeRichText(jsonObject = data) },
+            richTexts = jsonObject.getObjects(key = "rich_texts", allocator = { size -> arrayOfNulls<RichText>(size = size) }) { data -> deserializeRichText(jsonObject = data) },
             position = jsonObject.getInt(key = "position"),
             isManual = jsonObject.getBoolean(key = "is_manual"),
         )
@@ -21846,7 +21863,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeTextRanges(jsonObject: JsonObject): TextRanges {
         return TextRanges(
-            ranges = jsonObject.getObjects(key = "ranges") { data -> deserializeTextRange(jsonObject = data) },
+            ranges = jsonObject.getObjects(key = "ranges", allocator = { size -> arrayOfNulls<TextRange>(size = size) }) { data -> deserializeTextRange(jsonObject = data) },
         )
     }
 
@@ -21929,7 +21946,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeTimeZones(jsonObject: JsonObject): TimeZones {
         return TimeZones(
-            timeZones = jsonObject.getObjects(key = "time_zones") { data -> deserializeTimeZone(jsonObject = data) },
+            timeZones = jsonObject.getObjects(key = "time_zones", allocator = { size -> arrayOfNulls<TimeZone>(size = size) }) { data -> deserializeTimeZone(jsonObject = data) },
         )
     }
 
@@ -21983,7 +22000,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeTonConnectConnectRequest(jsonObject: JsonObject): TonConnectConnectRequest {
         return TonConnectConnectRequest(
             manifestUrl = jsonObject.getString(key = "manifest_url"),
-            items = jsonObject.getObjects(key = "items") { data -> deserializeTonConnectConnectItem(jsonObject = data) },
+            items = jsonObject.getObjects(key = "items", allocator = { size -> arrayOfNulls<TonConnectConnectItem>(size = size) }) { data -> deserializeTonConnectConnectItem(jsonObject = data) },
         )
     }
 
@@ -22035,7 +22052,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeTonConnectRequests(jsonObject: JsonObject): TonConnectRequests {
         return TonConnectRequests(
             session = jsonObject.getObject(key = "session") { data -> deserializeTonConnectSession(jsonObject = data) },
-            requests = jsonObject.getObjects(key = "requests") { data -> deserializeTonConnectRequest(jsonObject = data) },
+            requests = jsonObject.getObjects(key = "requests", allocator = { size -> arrayOfNulls<TonConnectRequest>(size = size) }) { data -> deserializeTonConnectRequest(jsonObject = data) },
         )
     }
 
@@ -22075,7 +22092,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeTonConnectSessions(jsonObject: JsonObject): TonConnectSessions {
         return TonConnectSessions(
-            sessions = jsonObject.getObjects(key = "sessions") { data -> deserializeTonConnectSession(jsonObject = data) },
+            sessions = jsonObject.getObjects(key = "sessions", allocator = { size -> arrayOfNulls<TonConnectSession>(size = size) }) { data -> deserializeTonConnectSession(jsonObject = data) },
         )
     }
 
@@ -22091,7 +22108,7 @@ internal class TdlDeserializer internal constructor() {
             thumbnail = jsonObject.getObjectNullable(key = "thumbnail") { data -> deserializePhotoSize(jsonObject = data) },
             content = jsonObject.getObjectNullable(key = "content") { data -> deserializeDocument(jsonObject = data) },
             sticker = jsonObject.getObjectNullable(key = "sticker") { data -> deserializeSticker(jsonObject = data) },
-            attributes = jsonObject.getObjects(key = "attributes") { data -> deserializeTonNftAttribute(jsonObject = data) },
+            attributes = jsonObject.getObjects(key = "attributes", allocator = { size -> arrayOfNulls<TonNftAttribute>(size = size) }) { data -> deserializeTonNftAttribute(jsonObject = data) },
             extra = jsonObject.getObjectNullable(key = "extra") { data -> deserializeJsonValue(jsonObject = data) },
             gift = jsonObject.getObjectNullable(key = "gift") { data -> deserializeUpgradedGift(jsonObject = data) },
         )
@@ -22106,7 +22123,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeTonNfts(jsonObject: JsonObject): TonNfts {
         return TonNfts(
-            nfts = jsonObject.getObjects(key = "nfts") { data -> deserializeTonNft(jsonObject = data) },
+            nfts = jsonObject.getObjects(key = "nfts", allocator = { size -> arrayOfNulls<TonNft>(size = size) }) { data -> deserializeTonNft(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -22185,7 +22202,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeTonTransactions(jsonObject: JsonObject): TonTransactions {
         return TonTransactions(
             gramAmount = jsonObject.getLong(key = "gram_amount"),
-            transactions = jsonObject.getObjects(key = "transactions") { data -> deserializeTonTransaction(jsonObject = data) },
+            transactions = jsonObject.getObjects(key = "transactions", allocator = { size -> arrayOfNulls<TonTransaction>(size = size) }) { data -> deserializeTonTransaction(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -22194,7 +22211,7 @@ internal class TdlDeserializer internal constructor() {
         return TonWalletCard(
             address = jsonObject.getString(key = "address"),
             gramAmount = jsonObject.getLong(key = "gram_amount"),
-            stickers = jsonObject.getObjects(key = "stickers") { data -> deserializeTonWalletCardSticker(jsonObject = data) },
+            stickers = jsonObject.getObjects(key = "stickers", allocator = { size -> arrayOfNulls<TonWalletCardSticker>(size = size) }) { data -> deserializeTonWalletCardSticker(jsonObject = data) },
             backgroundNftAddress = jsonObject.getString(key = "background_nft_address"),
         )
     }
@@ -22405,7 +22422,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeTonWalletTransactions(jsonObject: JsonObject): TonWalletTransactions {
         return TonWalletTransactions(
             gramAmount = jsonObject.getLong(key = "gram_amount"),
-            transactions = jsonObject.getObjects(key = "transactions") { data -> deserializeTonWalletTransaction(jsonObject = data) },
+            transactions = jsonObject.getObjects(key = "transactions", allocator = { size -> arrayOfNulls<TonWalletTransaction>(size = size) }) { data -> deserializeTonWalletTransaction(jsonObject = data) },
             nextOffset = jsonObject.getString(key = "next_offset"),
         )
     }
@@ -22477,7 +22494,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeTrendingStickerSets(jsonObject: JsonObject): TrendingStickerSets {
         return TrendingStickerSets(
             totalCount = jsonObject.getInt(key = "total_count"),
-            sets = jsonObject.getObjects(key = "sets") { data -> deserializeStickerSetInfo(jsonObject = data) },
+            sets = jsonObject.getObjects(key = "sets", allocator = { size -> arrayOfNulls<StickerSetInfo>(size = size) }) { data -> deserializeStickerSetInfo(jsonObject = data) },
             isPremium = jsonObject.getBoolean(key = "is_premium"),
         )
     }
@@ -22501,7 +22518,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeUpdateAccentColors(jsonObject: JsonObject): UpdateAccentColors {
         return UpdateAccentColors(
-            colors = jsonObject.getObjects(key = "colors") { data -> deserializeAccentColor(jsonObject = data) },
+            colors = jsonObject.getObjects(key = "colors", allocator = { size -> arrayOfNulls<AccentColor>(size = size) }) { data -> deserializeAccentColor(jsonObject = data) },
             availableAccentColorIds = jsonObject.getInts(key = "available_accent_color_ids"),
         )
     }
@@ -22514,19 +22531,19 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeUpdateActiveGiftAuctions(jsonObject: JsonObject): UpdateActiveGiftAuctions {
         return UpdateActiveGiftAuctions(
-            states = jsonObject.getObjects(key = "states") { data -> deserializeGiftAuctionState(jsonObject = data) },
+            states = jsonObject.getObjects(key = "states", allocator = { size -> arrayOfNulls<GiftAuctionState>(size = size) }) { data -> deserializeGiftAuctionState(jsonObject = data) },
         )
     }
 
     private fun deserializeUpdateActiveLiveLocationMessages(jsonObject: JsonObject): UpdateActiveLiveLocationMessages {
         return UpdateActiveLiveLocationMessages(
-            messages = jsonObject.getObjects(key = "messages") { data -> deserializeMessage(jsonObject = data) },
+            messages = jsonObject.getObjects(key = "messages", allocator = { size -> arrayOfNulls<Message>(size = size) }) { data -> deserializeMessage(jsonObject = data) },
         )
     }
 
     private fun deserializeUpdateActiveNotifications(jsonObject: JsonObject): UpdateActiveNotifications {
         return UpdateActiveNotifications(
-            groups = jsonObject.getObjects(key = "groups") { data -> deserializeNotificationGroup(jsonObject = data) },
+            groups = jsonObject.getObjects(key = "groups", allocator = { size -> arrayOfNulls<NotificationGroup>(size = size) }) { data -> deserializeNotificationGroup(jsonObject = data) },
         )
     }
 
@@ -22575,7 +22592,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeUpdateAttachmentMenuBots(jsonObject: JsonObject): UpdateAttachmentMenuBots {
         return UpdateAttachmentMenuBots(
-            bots = jsonObject.getObjects(key = "bots") { data -> deserializeAttachmentMenuBot(jsonObject = data) },
+            bots = jsonObject.getObjects(key = "bots", allocator = { size -> arrayOfNulls<AttachmentMenuBot>(size = size) }) { data -> deserializeAttachmentMenuBot(jsonObject = data) },
         )
     }
 
@@ -22725,7 +22742,7 @@ internal class TdlDeserializer internal constructor() {
         return UpdateChatDraftMessage(
             chatId = jsonObject.getLong(key = "chat_id"),
             draftMessage = jsonObject.getObjectNullable(key = "draft_message") { data -> deserializeDraftMessage(jsonObject = data) },
-            positions = jsonObject.getObjects(key = "positions") { data -> deserializeChatPosition(jsonObject = data) },
+            positions = jsonObject.getObjects(key = "positions", allocator = { size -> arrayOfNulls<ChatPosition>(size = size) }) { data -> deserializeChatPosition(jsonObject = data) },
         )
     }
 
@@ -22738,7 +22755,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeUpdateChatFolders(jsonObject: JsonObject): UpdateChatFolders {
         return UpdateChatFolders(
-            chatFolders = jsonObject.getObjects(key = "chat_folders") { data -> deserializeChatFolderInfo(jsonObject = data) },
+            chatFolders = jsonObject.getObjects(key = "chat_folders", allocator = { size -> arrayOfNulls<ChatFolderInfo>(size = size) }) { data -> deserializeChatFolderInfo(jsonObject = data) },
             mainChatListPosition = jsonObject.getInt(key = "main_chat_list_position"),
             areTagsEnabled = jsonObject.getBoolean(key = "are_tags_enabled"),
         )
@@ -22791,7 +22808,7 @@ internal class TdlDeserializer internal constructor() {
         return UpdateChatLastMessage(
             chatId = jsonObject.getLong(key = "chat_id"),
             lastMessage = jsonObject.getObjectNullable(key = "last_message") { data -> deserializeMessage(jsonObject = data) },
-            positions = jsonObject.getObjects(key = "positions") { data -> deserializeChatPosition(jsonObject = data) },
+            positions = jsonObject.getObjects(key = "positions", allocator = { size -> arrayOfNulls<ChatPosition>(size = size) }) { data -> deserializeChatPosition(jsonObject = data) },
         )
     }
 
@@ -22959,7 +22976,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeUpdateChatWelcomeMessages(jsonObject: JsonObject): UpdateChatWelcomeMessages {
         return UpdateChatWelcomeMessages(
             chatId = jsonObject.getLong(key = "chat_id"),
-            messages = jsonObject.getObjects(key = "messages") { data -> deserializeWelcomeMessage(jsonObject = data) },
+            messages = jsonObject.getObjects(key = "messages", allocator = { size -> arrayOfNulls<WelcomeMessage>(size = size) }) { data -> deserializeWelcomeMessage(jsonObject = data) },
         )
     }
 
@@ -22984,7 +23001,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeUpdateContactCloseBirthdays(jsonObject: JsonObject): UpdateContactCloseBirthdays {
         return UpdateContactCloseBirthdays(
-            closeBirthdayUsers = jsonObject.getObjects(key = "close_birthday_users") { data -> deserializeCloseBirthdayUser(jsonObject = data) },
+            closeBirthdayUsers = jsonObject.getObjects(key = "close_birthday_users", allocator = { size -> arrayOfNulls<CloseBirthdayUser>(size = size) }) { data -> deserializeCloseBirthdayUser(jsonObject = data) },
         )
     }
 
@@ -23030,7 +23047,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeUpdateEmojiChatThemes(jsonObject: JsonObject): UpdateEmojiChatThemes {
         return UpdateEmojiChatThemes(
-            chatThemes = jsonObject.getObjects(key = "chat_themes") { data -> deserializeEmojiChatTheme(jsonObject = data) },
+            chatThemes = jsonObject.getObjects(key = "chat_themes", allocator = { size -> arrayOfNulls<EmojiChatTheme>(size = size) }) { data -> deserializeEmojiChatTheme(jsonObject = data) },
         )
     }
 
@@ -23142,7 +23159,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeUpdateGroupCallMessageLevels(jsonObject: JsonObject): UpdateGroupCallMessageLevels {
         return UpdateGroupCallMessageLevels(
-            levels = jsonObject.getObjects(key = "levels") { data -> deserializeGroupCallMessageLevel(jsonObject = data) },
+            levels = jsonObject.getObjects(key = "levels", allocator = { size -> arrayOfNulls<GroupCallMessageLevel>(size = size) }) { data -> deserializeGroupCallMessageLevel(jsonObject = data) },
         )
     }
 
@@ -23201,7 +23218,7 @@ internal class TdlDeserializer internal constructor() {
         return UpdateLanguagePackStrings(
             localizationTarget = jsonObject.getString(key = "localization_target"),
             languagePackId = jsonObject.getString(key = "language_pack_id"),
-            strings = jsonObject.getObjects(key = "strings") { data -> deserializeLanguagePackString(jsonObject = data) },
+            strings = jsonObject.getObjects(key = "strings", allocator = { size -> arrayOfNulls<LanguagePackString>(size = size) }) { data -> deserializeLanguagePackString(jsonObject = data) },
         )
     }
 
@@ -23305,8 +23322,8 @@ internal class TdlDeserializer internal constructor() {
             messageId = jsonObject.getLong(key = "message_id"),
             actorId = jsonObject.getObject(key = "actor_id") { data -> deserializeMessageSender(jsonObject = data) },
             date = jsonObject.getInt(key = "date"),
-            oldReactionTypes = jsonObject.getObjects(key = "old_reaction_types") { data -> deserializeReactionType(jsonObject = data) },
-            newReactionTypes = jsonObject.getObjects(key = "new_reaction_types") { data -> deserializeReactionType(jsonObject = data) },
+            oldReactionTypes = jsonObject.getObjects(key = "old_reaction_types", allocator = { size -> arrayOfNulls<ReactionType>(size = size) }) { data -> deserializeReactionType(jsonObject = data) },
+            newReactionTypes = jsonObject.getObjects(key = "new_reaction_types", allocator = { size -> arrayOfNulls<ReactionType>(size = size) }) { data -> deserializeReactionType(jsonObject = data) },
         )
     }
 
@@ -23315,7 +23332,7 @@ internal class TdlDeserializer internal constructor() {
             chatId = jsonObject.getLong(key = "chat_id"),
             messageId = jsonObject.getLong(key = "message_id"),
             date = jsonObject.getInt(key = "date"),
-            reactions = jsonObject.getObjects(key = "reactions") { data -> deserializeMessageReaction(jsonObject = data) },
+            reactions = jsonObject.getObjects(key = "reactions", allocator = { size -> arrayOfNulls<MessageReaction>(size = size) }) { data -> deserializeMessageReaction(jsonObject = data) },
         )
     }
 
@@ -23353,7 +23370,7 @@ internal class TdlDeserializer internal constructor() {
         return UpdateMessageUnreadReactions(
             chatId = jsonObject.getLong(key = "chat_id"),
             messageId = jsonObject.getLong(key = "message_id"),
-            unreadReactions = jsonObject.getObjects(key = "unread_reactions") { data -> deserializeUnreadReaction(jsonObject = data) },
+            unreadReactions = jsonObject.getObjects(key = "unread_reactions", allocator = { size -> arrayOfNulls<UnreadReaction>(size = size) }) { data -> deserializeUnreadReaction(jsonObject = data) },
             unreadReactionCount = jsonObject.getInt(key = "unread_reaction_count"),
         )
     }
@@ -23453,7 +23470,7 @@ internal class TdlDeserializer internal constructor() {
         return UpdateNewGuestQuery(
             id = jsonObject.getLong(key = "id"),
             message = jsonObject.getObject(key = "message") { data -> deserializeMessage(jsonObject = data) },
-            referenceMessages = jsonObject.getObjects(key = "reference_messages") { data -> deserializeMessage(jsonObject = data) },
+            referenceMessages = jsonObject.getObjects(key = "reference_messages", allocator = { size -> arrayOfNulls<Message>(size = size) }) { data -> deserializeMessage(jsonObject = data) },
         )
     }
 
@@ -23568,7 +23585,7 @@ internal class TdlDeserializer internal constructor() {
             notificationSettingsChatId = jsonObject.getLong(key = "notification_settings_chat_id"),
             notificationSoundId = jsonObject.getLong(key = "notification_sound_id"),
             totalCount = jsonObject.getInt(key = "total_count"),
-            addedNotifications = jsonObject.getObjects(key = "added_notifications") { data -> deserializeNotification(jsonObject = data) },
+            addedNotifications = jsonObject.getObjects(key = "added_notifications", allocator = { size -> arrayOfNulls<Notification>(size = size) }) { data -> deserializeNotification(jsonObject = data) },
             removedNotificationIds = jsonObject.getInts(key = "removed_notification_ids"),
         )
     }
@@ -23627,7 +23644,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeUpdateProfileAccentColors(jsonObject: JsonObject): UpdateProfileAccentColors {
         return UpdateProfileAccentColors(
-            colors = jsonObject.getObjects(key = "colors") { data -> deserializeProfileAccentColor(jsonObject = data) },
+            colors = jsonObject.getObjects(key = "colors", allocator = { size -> arrayOfNulls<ProfileAccentColor>(size = size) }) { data -> deserializeProfileAccentColor(jsonObject = data) },
             availableAccentColorIds = jsonObject.getInts(key = "available_accent_color_ids"),
         )
     }
@@ -23647,7 +23664,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeUpdateQuickReplyShortcutMessages(jsonObject: JsonObject): UpdateQuickReplyShortcutMessages {
         return UpdateQuickReplyShortcutMessages(
             shortcutId = jsonObject.getInt(key = "shortcut_id"),
-            messages = jsonObject.getObjects(key = "messages") { data -> deserializeQuickReplyMessage(jsonObject = data) },
+            messages = jsonObject.getObjects(key = "messages", allocator = { size -> arrayOfNulls<QuickReplyMessage>(size = size) }) { data -> deserializeQuickReplyMessage(jsonObject = data) },
         )
     }
 
@@ -23814,8 +23831,8 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeUpdateSuggestedActions(jsonObject: JsonObject): UpdateSuggestedActions {
         return UpdateSuggestedActions(
-            addedActions = jsonObject.getObjects(key = "added_actions") { data -> deserializeSuggestedAction(jsonObject = data) },
-            removedActions = jsonObject.getObjects(key = "removed_actions") { data -> deserializeSuggestedAction(jsonObject = data) },
+            addedActions = jsonObject.getObjects(key = "added_actions", allocator = { size -> arrayOfNulls<SuggestedAction>(size = size) }) { data -> deserializeSuggestedAction(jsonObject = data) },
+            removedActions = jsonObject.getObjects(key = "removed_actions", allocator = { size -> arrayOfNulls<SuggestedAction>(size = size) }) { data -> deserializeSuggestedAction(jsonObject = data) },
         )
     }
 
@@ -23841,7 +23858,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeUpdateTextCompositionStyles(jsonObject: JsonObject): UpdateTextCompositionStyles {
         return UpdateTextCompositionStyles(
-            styles = jsonObject.getObjects(key = "styles") { data -> deserializeTextCompositionStyle(jsonObject = data) },
+            styles = jsonObject.getObjects(key = "styles", allocator = { size -> arrayOfNulls<TextCompositionStyle>(size = size) }) { data -> deserializeTextCompositionStyle(jsonObject = data) },
         )
     }
 
@@ -23993,7 +24010,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeUpdates(jsonObject: JsonObject): Updates {
         return Updates(
-            updates = jsonObject.getObjects(key = "updates") { data -> deserializeUpdate(jsonObject = data) },
+            updates = jsonObject.getObjects(key = "updates", allocator = { size -> arrayOfNulls<Update>(size = size) }) { data -> deserializeUpdate(jsonObject = data) },
         )
     }
 
@@ -24416,7 +24433,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeUserPrivacySettingRules(jsonObject: JsonObject): UserPrivacySettingRules {
         return UserPrivacySettingRules(
-            rules = jsonObject.getObjects(key = "rules") { data -> deserializeUserPrivacySettingRule(jsonObject = data) },
+            rules = jsonObject.getObjects(key = "rules", allocator = { size -> arrayOfNulls<UserPrivacySettingRule>(size = size) }) { data -> deserializeUserPrivacySettingRule(jsonObject = data) },
         )
     }
 
@@ -24510,7 +24527,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeUserTonWalletAddresses(jsonObject: JsonObject): UserTonWalletAddresses {
         return UserTonWalletAddresses(
-            addresses = jsonObject.getObjects(key = "addresses") { data -> deserializeUserTonWalletAddress(jsonObject = data) },
+            addresses = jsonObject.getObjects(key = "addresses", allocator = { size -> arrayOfNulls<UserTonWalletAddress>(size = size) }) { data -> deserializeUserTonWalletAddress(jsonObject = data) },
         )
     }
 
@@ -24567,7 +24584,7 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeValidatedOrderInfo(jsonObject: JsonObject): ValidatedOrderInfo {
         return ValidatedOrderInfo(
             orderInfoId = jsonObject.getString(key = "order_info_id"),
-            shippingOptions = jsonObject.getObjects(key = "shipping_options") { data -> deserializeShippingOption(jsonObject = data) },
+            shippingOptions = jsonObject.getObjects(key = "shipping_options", allocator = { size -> arrayOfNulls<ShippingOption>(size = size) }) { data -> deserializeShippingOption(jsonObject = data) },
         )
     }
 
@@ -24643,7 +24660,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeVideoMessageAdvertisements(jsonObject: JsonObject): VideoMessageAdvertisements {
         return VideoMessageAdvertisements(
-            advertisements = jsonObject.getObjects(key = "advertisements") { data -> deserializeVideoMessageAdvertisement(jsonObject = data) },
+            advertisements = jsonObject.getObjects(key = "advertisements", allocator = { size -> arrayOfNulls<VideoMessageAdvertisement>(size = size) }) { data -> deserializeVideoMessageAdvertisement(jsonObject = data) },
             startDelay = jsonObject.getInt(key = "start_delay"),
             betweenDelay = jsonObject.getInt(key = "between_delay"),
         )
@@ -24734,8 +24751,8 @@ internal class TdlDeserializer internal constructor() {
     private fun deserializeWebBrowserSettings(jsonObject: JsonObject): WebBrowserSettings {
         return WebBrowserSettings(
             openExternalBrowser = jsonObject.getBoolean(key = "open_external_browser"),
-            externalExceptions = jsonObject.getObjects(key = "external_exceptions") { data -> deserializeWebDomainException(jsonObject = data) },
-            inAppExceptions = jsonObject.getObjects(key = "in_app_exceptions") { data -> deserializeWebDomainException(jsonObject = data) },
+            externalExceptions = jsonObject.getObjects(key = "external_exceptions", allocator = { size -> arrayOfNulls<WebDomainException>(size = size) }) { data -> deserializeWebDomainException(jsonObject = data) },
+            inAppExceptions = jsonObject.getObjects(key = "in_app_exceptions", allocator = { size -> arrayOfNulls<WebDomainException>(size = size) }) { data -> deserializeWebDomainException(jsonObject = data) },
             displayCloseButton = jsonObject.getBoolean(key = "display_close_button"),
         )
     }
@@ -24759,7 +24776,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeWebPageInstantView(jsonObject: JsonObject): WebPageInstantView {
         return WebPageInstantView(
-            blocks = jsonObject.getObjects(key = "blocks") { data -> deserializePageBlock(jsonObject = data) },
+            blocks = jsonObject.getObjects(key = "blocks", allocator = { size -> arrayOfNulls<PageBlock>(size = size) }) { data -> deserializePageBlock(jsonObject = data) },
             viewCount = jsonObject.getInt(key = "view_count"),
             version = jsonObject.getInt(key = "version"),
             isRtl = jsonObject.getBoolean(key = "is_rtl"),

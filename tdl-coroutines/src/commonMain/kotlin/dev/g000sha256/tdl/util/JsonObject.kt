@@ -17,6 +17,7 @@
 package dev.g000sha256.tdl.util
 
 import kotlin.io.encoding.Base64
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.boolean
@@ -134,60 +135,81 @@ internal fun <T> JsonObject.getObjectNullable(key: String, transformer: Transfor
     return transformer.transform(data = value.jsonObject)
 }
 
-internal inline fun <reified T> JsonObject.getObjects(key: String, transformer: Transformer<JsonObject, T>): Array<T> {
-    val value = get(key = key)
-    if (value == null || value == JsonNull) {
-        return emptyArray()
-    }
+internal fun interface ArrayAllocator<T> {
 
-    val jsonArray = value.jsonArray
-    return Array(size = jsonArray.size) { index ->
+    fun allocate(size: Int): Array<T?>
+
+}
+
+@Suppress("UNCHECKED_CAST")
+internal fun <T> JsonObject.getObjects(
+    key: String,
+    allocator: ArrayAllocator<T>,
+    transformer: Transformer<JsonObject, T>,
+): Array<T> {
+    val jsonArray = getJsonArrayOrEmpty(key = key)
+    val result = allocator.allocate(size = jsonArray.size)
+    for (index in jsonArray.indices) {
         val jsonElement = jsonArray.get(index = index)
         require(value = jsonElement != JsonNull) { "Required value '$key[$index]' is null" }
 
-        return@Array transformer.transform(data = jsonElement.jsonObject)
+        result[index] = transformer.transform(data = jsonElement.jsonObject)
     }
+
+    return result as Array<T>
 }
 
-internal inline fun <reified T> JsonObject.getObjectsNullable(key: String, transformer: Transformer<JsonObject, T>): Array<T?> {
-    val value = get(key = key)
-    if (value == null || value == JsonNull) {
-        return emptyArray()
-    }
-
-    val jsonArray = value.jsonArray
-    return Array(size = jsonArray.size) { index ->
-        val jsonElement = jsonArray.getOrNull(index = index)
-        if (jsonElement == null || jsonElement == JsonNull) {
-            return@Array null
-        }
-
-        return@Array transformer.transform(data = jsonElement.jsonObject)
-    }
-}
-
-internal inline fun <reified T> JsonObject.getObjectsArray(
+internal fun <T> JsonObject.getObjectsNullable(
     key: String,
+    allocator: ArrayAllocator<T>,
+    transformer: Transformer<JsonObject, T>,
+): Array<T?> {
+    val jsonArray = getJsonArrayOrEmpty(key = key)
+    val result = allocator.allocate(size = jsonArray.size)
+    for (index in jsonArray.indices) {
+        val jsonElement = jsonArray.getOrNull(index = index)
+        if (jsonElement != null && jsonElement != JsonNull) {
+            result[index] = transformer.transform(data = jsonElement.jsonObject)
+        }
+    }
+
+    return result
+}
+
+@Suppress("UNCHECKED_CAST")
+internal fun <T> JsonObject.getObjectsArray(
+    key: String,
+    outerAllocator: ArrayAllocator<Array<T>>,
+    innerAllocator: ArrayAllocator<T>,
     transformer: Transformer<JsonObject, T>,
 ): Array<Array<T>> {
-    val value = get(key = key)
-    if (value == null || value == JsonNull) {
-        return emptyArray()
-    }
-
-    val outerJsonArray = value.jsonArray
-    return Array(size = outerJsonArray.size) outerArray@{ outerIndex ->
+    val outerJsonArray = getJsonArrayOrEmpty(key = key)
+    val result = outerAllocator.allocate(size = outerJsonArray.size)
+    for (outerIndex in outerJsonArray.indices) {
         val jsonElement = outerJsonArray.get(index = outerIndex)
         require(value = jsonElement != JsonNull) { "Required value '$key[$outerIndex]' is null" }
 
         val innerJsonArray = jsonElement.jsonArray
-        return@outerArray Array(size = innerJsonArray.size) innerArray@{ innerIndex ->
+        val row = innerAllocator.allocate(size = innerJsonArray.size)
+        for (innerIndex in innerJsonArray.indices) {
             val innerJsonElement = innerJsonArray.get(index = innerIndex)
             require(value = innerJsonElement != JsonNull) { "Required value '$key[$outerIndex][$innerIndex]' is null" }
 
-            return@innerArray transformer.transform(data = innerJsonElement.jsonObject)
+            row[innerIndex] = transformer.transform(data = innerJsonElement.jsonObject)
         }
+        result[outerIndex] = row as Array<T>
     }
+
+    return result as Array<Array<T>>
+}
+
+private fun JsonObject.getJsonArrayOrEmpty(key: String): List<JsonElement> {
+    val value = get(key = key)
+    if (value == null || value == JsonNull) {
+        return emptyList()
+    }
+
+    return value.jsonArray
 }
 
 internal fun JsonObject.getString(key: String): String {
