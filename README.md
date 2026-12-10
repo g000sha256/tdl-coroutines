@@ -8,6 +8,13 @@ TDL Coroutines is a Kotlin Multiplatform library that provides a coroutine-based
 Telegram Database Library ([TDLib](https://github.com/tdlib/td)). It simplifies sending requests and handling updates, making
 TDLib integration more straightforward and idiomatic for Kotlin Multiplatform projects.
 
+> [!NOTE]
+> TDL Coroutines is free to use and ships with prebuilt TDLib binaries to make getting started easier. Those binaries
+> take up a lot of space in Git LFS, so the project pays for extra storage.
+>
+> If you've found the library useful, a star on GitHub is a simple way to support it. You can also help cover storage
+> costs with a donation through [GitHub Sponsors](https://github.com/sponsors/g000sha256). Thanks for using TDL Coroutines!
+
 ## Supported platforms
 
 Built with Kotlin 2.3.21.
