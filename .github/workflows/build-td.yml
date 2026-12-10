@@ -520,6 +520,9 @@ jobs:
           cd td/example/ios
           ./build-openssl.sh
 
+      - name: Set up native build jobs
+        uses: ./.github/actions/set-up-build-jobs
+
       - name: Build TDLib
         run: |
           cd td
@@ -587,6 +590,9 @@ jobs:
         run: |
           cd td/example/ios
           ./build-openssl.sh
+
+      - name: Set up native build jobs
+        uses: ./.github/actions/set-up-build-jobs
 
       - name: Build TDLib
         run: |
@@ -1244,17 +1250,11 @@ jobs:
             native-dependencies/zlib "$RUNNER_TEMP/zlib-ios-arm64" \
             iphoneos arm64 "$TDL_IOS_DEPLOYMENT_TARGET"
 
+      - name: Set up native build jobs
+        uses: ./.github/actions/set-up-build-jobs
+
       - name: Build TDLib
-        run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DTD_GENERATE_SOURCE_FILES=ON ..
-          cmake --build .
-          cd ../example/ios
-          ./build.sh \
-            "-DZLIB_INCLUDE_DIR=$RUNNER_TEMP/zlib-ios-arm64/install/include" \
-            "-DZLIB_LIBRARY=$RUNNER_TEMP/zlib-ios-arm64/install/lib/libz.a"
+        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-ios-arm64/install"
 
       - name: Copy files
         run: |
@@ -1328,17 +1328,11 @@ jobs:
             native-dependencies/zlib "$RUNNER_TEMP/zlib-ios-arm64Simulator" \
             iphonesimulator arm64 "$TDL_IOS_DEPLOYMENT_TARGET"
 
+      - name: Set up native build jobs
+        uses: ./.github/actions/set-up-build-jobs
+
       - name: Build TDLib
-        run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DTD_GENERATE_SOURCE_FILES=ON ..
-          cmake --build .
-          cd ../example/ios
-          ./build.sh \
-            "-DZLIB_INCLUDE_DIR=$RUNNER_TEMP/zlib-ios-arm64Simulator/install/include" \
-            "-DZLIB_LIBRARY=$RUNNER_TEMP/zlib-ios-arm64Simulator/install/lib/libz.a"
+        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-ios-arm64Simulator/install"
 
       - name: Copy files
         run: |
@@ -1418,17 +1412,11 @@ jobs:
             native-dependencies/zlib "$RUNNER_TEMP/zlib-ios-x64Simulator" \
             iphonesimulator x86_64 "$TDL_IOS_DEPLOYMENT_TARGET"
 
+      - name: Set up native build jobs
+        uses: ./.github/actions/set-up-build-jobs
+
       - name: Build TDLib
-        run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DTD_GENERATE_SOURCE_FILES=ON ..
-          cmake --build .
-          cd ../example/ios
-          ./build.sh \
-            "-DZLIB_INCLUDE_DIR=$RUNNER_TEMP/zlib-ios-x64Simulator/install/include" \
-            "-DZLIB_LIBRARY=$RUNNER_TEMP/zlib-ios-x64Simulator/install/lib/libz.a"
+        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-ios-x64Simulator/install"
 
       - name: Copy files
         run: |
@@ -1502,17 +1490,11 @@ jobs:
             native-dependencies/zlib "$RUNNER_TEMP/zlib-macos-arm64" \
             macosx arm64 "$TDL_MACOS_DEPLOYMENT_TARGET"
 
+      - name: Set up native build jobs
+        uses: ./.github/actions/set-up-build-jobs
+
       - name: Build TDLib
-        run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DTD_GENERATE_SOURCE_FILES=ON ..
-          cmake --build .
-          cd ../example/ios
-          ./build.sh \
-            "-DZLIB_INCLUDE_DIR=$RUNNER_TEMP/zlib-macos-arm64/install/include" \
-            "-DZLIB_LIBRARY=$RUNNER_TEMP/zlib-macos-arm64/install/lib/libz.a"
+        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-macos-arm64/install"
 
       - name: Copy files
         run: |
@@ -1587,17 +1569,11 @@ jobs:
             native-dependencies/zlib "$RUNNER_TEMP/zlib-macos-x64" \
             macosx x86_64 "$TDL_MACOS_DEPLOYMENT_TARGET"
 
+      - name: Set up native build jobs
+        uses: ./.github/actions/set-up-build-jobs
+
       - name: Build TDLib
-        run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DTD_GENERATE_SOURCE_FILES=ON ..
-          cmake --build .
-          cd ../example/ios
-          ./build.sh \
-            "-DZLIB_INCLUDE_DIR=$RUNNER_TEMP/zlib-macos-x64/install/include" \
-            "-DZLIB_LIBRARY=$RUNNER_TEMP/zlib-macos-x64/install/lib/libz.a"
+        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-macos-x64/install"
 
       - name: Copy files
         run: |
@@ -1677,17 +1653,11 @@ jobs:
             native-dependencies/zlib "$RUNNER_TEMP/zlib-tvos-arm64" \
             appletvos arm64 "$TDL_TVOS_DEPLOYMENT_TARGET"
 
+      - name: Set up native build jobs
+        uses: ./.github/actions/set-up-build-jobs
+
       - name: Build TDLib
-        run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DTD_GENERATE_SOURCE_FILES=ON ..
-          cmake --build .
-          cd ../example/ios
-          ./build.sh \
-            "-DZLIB_INCLUDE_DIR=$RUNNER_TEMP/zlib-tvos-arm64/install/include" \
-            "-DZLIB_LIBRARY=$RUNNER_TEMP/zlib-tvos-arm64/install/lib/libz.a"
+        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-tvos-arm64/install"
 
       - name: Copy files
         run: |
@@ -1761,17 +1731,11 @@ jobs:
             native-dependencies/zlib "$RUNNER_TEMP/zlib-tvos-arm64Simulator" \
             appletvsimulator arm64 "$TDL_TVOS_DEPLOYMENT_TARGET"
 
+      - name: Set up native build jobs
+        uses: ./.github/actions/set-up-build-jobs
+
       - name: Build TDLib
-        run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DTD_GENERATE_SOURCE_FILES=ON ..
-          cmake --build .
-          cd ../example/ios
-          ./build.sh \
-            "-DZLIB_INCLUDE_DIR=$RUNNER_TEMP/zlib-tvos-arm64Simulator/install/include" \
-            "-DZLIB_LIBRARY=$RUNNER_TEMP/zlib-tvos-arm64Simulator/install/lib/libz.a"
+        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-tvos-arm64Simulator/install"
 
       - name: Copy files
         run: |
@@ -1851,17 +1815,11 @@ jobs:
             native-dependencies/zlib "$RUNNER_TEMP/zlib-tvos-x64Simulator" \
             appletvsimulator x86_64 "$TDL_TVOS_DEPLOYMENT_TARGET"
 
+      - name: Set up native build jobs
+        uses: ./.github/actions/set-up-build-jobs
+
       - name: Build TDLib
-        run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DTD_GENERATE_SOURCE_FILES=ON ..
-          cmake --build .
-          cd ../example/ios
-          ./build.sh \
-            "-DZLIB_INCLUDE_DIR=$RUNNER_TEMP/zlib-tvos-x64Simulator/install/include" \
-            "-DZLIB_LIBRARY=$RUNNER_TEMP/zlib-tvos-x64Simulator/install/lib/libz.a"
+        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-tvos-x64Simulator/install"
 
       - name: Copy files
         run: |
@@ -1935,17 +1893,11 @@ jobs:
             native-dependencies/zlib "$RUNNER_TEMP/zlib-watchos-arm64" \
             watchos arm64 "$TDL_WATCHOS_DEPLOYMENT_TARGET_ARM"
 
+      - name: Set up native build jobs
+        uses: ./.github/actions/set-up-build-jobs
+
       - name: Build TDLib
-        run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DTD_GENERATE_SOURCE_FILES=ON ..
-          cmake --build .
-          cd ../example/ios
-          ./build.sh \
-            "-DZLIB_INCLUDE_DIR=$RUNNER_TEMP/zlib-watchos-arm64/install/include" \
-            "-DZLIB_LIBRARY=$RUNNER_TEMP/zlib-watchos-arm64/install/lib/libz.a"
+        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-watchos-arm64/install"
 
       - name: Copy files
         run: |
@@ -2019,17 +1971,11 @@ jobs:
             native-dependencies/zlib "$RUNNER_TEMP/zlib-watchos-arm64-32" \
             watchos arm64_32 "$TDL_WATCHOS_DEPLOYMENT_TARGET"
 
+      - name: Set up native build jobs
+        uses: ./.github/actions/set-up-build-jobs
+
       - name: Build TDLib
-        run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DTD_GENERATE_SOURCE_FILES=ON ..
-          cmake --build .
-          cd ../example/ios
-          ./build.sh \
-            "-DZLIB_INCLUDE_DIR=$RUNNER_TEMP/zlib-watchos-arm64-32/install/include" \
-            "-DZLIB_LIBRARY=$RUNNER_TEMP/zlib-watchos-arm64-32/install/lib/libz.a"
+        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-watchos-arm64-32/install"
 
       - name: Copy files
         run: |
@@ -2103,17 +2049,11 @@ jobs:
             native-dependencies/zlib "$RUNNER_TEMP/zlib-watchos-arm64Simulator" \
             watchsimulator arm64 "$TDL_WATCHOS_DEPLOYMENT_TARGET"
 
+      - name: Set up native build jobs
+        uses: ./.github/actions/set-up-build-jobs
+
       - name: Build TDLib
-        run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DTD_GENERATE_SOURCE_FILES=ON ..
-          cmake --build .
-          cd ../example/ios
-          ./build.sh \
-            "-DZLIB_INCLUDE_DIR=$RUNNER_TEMP/zlib-watchos-arm64Simulator/install/include" \
-            "-DZLIB_LIBRARY=$RUNNER_TEMP/zlib-watchos-arm64Simulator/install/lib/libz.a"
+        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-watchos-arm64Simulator/install"
 
       - name: Copy files
         run: |
@@ -2193,17 +2133,11 @@ jobs:
             native-dependencies/zlib "$RUNNER_TEMP/zlib-watchos-x64Simulator" \
             watchsimulator x86_64 "$TDL_WATCHOS_DEPLOYMENT_TARGET"
 
+      - name: Set up native build jobs
+        uses: ./.github/actions/set-up-build-jobs
+
       - name: Build TDLib
-        run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DTD_GENERATE_SOURCE_FILES=ON ..
-          cmake --build .
-          cd ../example/ios
-          ./build.sh \
-            "-DZLIB_INCLUDE_DIR=$RUNNER_TEMP/zlib-watchos-x64Simulator/install/include" \
-            "-DZLIB_LIBRARY=$RUNNER_TEMP/zlib-watchos-x64Simulator/install/lib/libz.a"
+        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-watchos-x64Simulator/install"
 
       - name: Copy files
         run: |

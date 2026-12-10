@@ -1,0 +1,24 @@
+name: Set up native build jobs
+description: Set CMake parallelism from the Mac runner's CPU and memory
+
+runs:
+  using: composite
+  steps:
+    - name: Set CMake build parallelism
+      shell: bash
+      run: |
+        cpu_count=$(getconf _NPROCESSORS_ONLN)
+        memory_bytes=$(sysctl -n hw.memsize)
+        gib=$((1024 * 1024 * 1024))
+
+        memory_jobs=$(((memory_bytes - 2 * gib) / (2 * gib)))
+        jobs=$cpu_count
+        if (( memory_jobs < jobs )); then
+          jobs=$memory_jobs
+        fi
+        if (( jobs < 1 )); then
+          jobs=1
+        fi
+
+        printf 'CMAKE_BUILD_PARALLEL_LEVEL=%s\n' "$jobs" >> "$GITHUB_ENV"
+        printf 'CMake build jobs: %s (%s logical CPUs, %s GiB RAM)\n' "$jobs" "$cpu_count" "$((memory_bytes / gib))"
