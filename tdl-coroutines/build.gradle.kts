@@ -75,12 +75,12 @@ kotlin {
         configureCompilations(platform = "ios/arm64")
     }
 
-    iosSimulatorArm64(name = "iosArm64Simulator") {
+    iosSimulatorArm64 {
         configureBinaries()
         configureCompilations(platform = "ios/arm64Simulator")
     }
 
-    iosX64(name = "iosX64Simulator") {
+    iosX64 {
         configureBinaries()
         configureCompilations(platform = "ios/x64Simulator")
     }
@@ -162,13 +162,11 @@ kotlin {
             configureNativeKotlin()
         }
 
-        @Suppress("unused")
-        val iosArm64SimulatorMain by getting {
+        iosSimulatorArm64Main {
             configureNativeKotlin()
         }
 
-        @Suppress("unused")
-        val iosX64SimulatorMain by getting {
+        iosX64Main {
             configureNativeKotlin()
         }
 
