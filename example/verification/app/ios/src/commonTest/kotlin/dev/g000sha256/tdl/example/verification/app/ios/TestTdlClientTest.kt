@@ -3,7 +3,6 @@ package dev.g000sha256.tdl.example.verification.app.ios
 import dev.g000sha256.tdl.example.verification.shared.TestTdlClient
 import kotlin.test.Test
 import kotlin.test.assertTrue
-import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.runBlocking
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSTemporaryDirectory
@@ -46,7 +45,6 @@ class TestTdlClientTest {
     }
 }
 
-@OptIn(ExperimentalForeignApi::class)
 private fun deleteDirectory(fileManager: NSFileManager, path: String) {
     val exists = fileManager.fileExistsAtPath(path = path)
     if (!exists) {

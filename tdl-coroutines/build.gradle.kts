@@ -1,7 +1,7 @@
 import org.jetbrains.kotlin.gradle.dsl.AbstractKotlinNativeBinaryContainer
-import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 import org.jetbrains.kotlin.gradle.plugin.KotlinSourceSet
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeCompilation
+import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinOnlyTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinTargetWithBinaries
 
@@ -22,7 +22,7 @@ kotlin {
     jvmToolchain(jdkVersion = 11)
     withSourcesJar(publish = true)
 
-    @OptIn(ExperimentalAbiValidation::class)
+    @Suppress("OPT_IN_USAGE_ERROR")
     abiValidation {
         enabled.set(true)
 
@@ -33,7 +33,19 @@ kotlin {
 
     compilerOptions {
         allWarningsAsErrors = true
+
+        freeCompilerArgs.add("-opt-in=kotlin.concurrent.atomics.ExperimentalAtomicApi")
+        freeCompilerArgs.add("-opt-in=kotlinx.coroutines.DelicateCoroutinesApi")
+        freeCompilerArgs.add("-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi")
     }
+
+    targets
+        .withType<KotlinNativeTarget>()
+        .configureEach {
+            compilerOptions {
+                freeCompilerArgs.add("-opt-in=kotlinx.cinterop.ExperimentalForeignApi")
+            }
+        }
 
     android {
         buildToolsVersion = "37.0.0"

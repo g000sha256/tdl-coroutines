@@ -8,7 +8,6 @@ import dev.g000sha256.tdl.dto.OptionValueString
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineStart
-import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
@@ -27,7 +26,6 @@ public class TestTdlClient public constructor(
     private val filesDirectory: String,
 ) {
 
-    @OptIn(FlowPreview::class)
     public suspend fun run(): Boolean {
         println(message = "[TDL]")
 

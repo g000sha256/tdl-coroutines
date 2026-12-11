@@ -9,6 +9,8 @@ kotlin {
 
     compilerOptions {
         allWarningsAsErrors = true
+
+        freeCompilerArgs.add("-opt-in=kotlinx.cinterop.ExperimentalForeignApi")
     }
 
     linuxArm64 {
