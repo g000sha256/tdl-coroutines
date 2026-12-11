@@ -30,10 +30,10 @@ jobs:
             :tdl-coroutines:bundleAndroidMainAar \
             :tdl-coroutines:iosArm64Cinterop-mainKlib \
             :tdl-coroutines:iosArm64Klib \
-            :tdl-coroutines:iosArm64SimulatorCinterop-mainKlib \
-            :tdl-coroutines:iosArm64SimulatorKlib \
-            :tdl-coroutines:iosX64SimulatorCinterop-mainKlib \
-            :tdl-coroutines:iosX64SimulatorKlib \
+            :tdl-coroutines:iosSimulatorArm64Cinterop-mainKlib \
+            :tdl-coroutines:iosSimulatorArm64Klib \
+            :tdl-coroutines:iosX64Cinterop-mainKlib \
+            :tdl-coroutines:iosX64Klib \
             :tdl-coroutines:jvmJar \
             :tdl-coroutines:linuxArm64Cinterop-mainKlib \
             :tdl-coroutines:linuxArm64Klib \
