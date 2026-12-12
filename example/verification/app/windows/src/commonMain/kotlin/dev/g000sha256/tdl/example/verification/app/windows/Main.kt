@@ -2,7 +2,6 @@ package dev.g000sha256.tdl.example.verification.app.windows
 
 import dev.g000sha256.tdl.example.verification.shared.TestTdlClient
 import kotlin.system.exitProcess
-import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.toKString
 import kotlinx.coroutines.runBlocking
 import platform.posix.getenv
@@ -42,7 +41,6 @@ public fun main() {
     }
 }
 
-@OptIn(ExperimentalForeignApi::class)
 private fun getTemporaryDirectory(): String {
     val temporaryDirectory = getenv(_VarName = "TEMP")
     if (temporaryDirectory == null) {

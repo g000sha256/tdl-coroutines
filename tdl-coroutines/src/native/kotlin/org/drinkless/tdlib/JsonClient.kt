@@ -1,9 +1,7 @@
 package org.drinkless.tdlib
 
-import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.toKString
 
-@OptIn(ExperimentalForeignApi::class)
 @Suppress("EXPECT_ACTUAL_CLASSIFIERS_ARE_IN_BETA_WARNING")
 internal actual class JsonClient {
 

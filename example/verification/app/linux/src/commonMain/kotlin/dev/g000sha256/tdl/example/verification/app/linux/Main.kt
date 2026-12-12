@@ -2,7 +2,6 @@ package dev.g000sha256.tdl.example.verification.app.linux
 
 import dev.g000sha256.tdl.example.verification.shared.TestTdlClient
 import kotlin.system.exitProcess
-import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.cstr
 import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.toKString
@@ -42,7 +41,6 @@ public fun main() {
     }
 }
 
-@OptIn(ExperimentalForeignApi::class)
 private fun createTemporaryDirectory(): String {
     return memScoped {
         val temporaryDirectory = getenv("TMPDIR")?.toKString() ?: "/tmp"

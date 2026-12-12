@@ -11,6 +11,8 @@ kotlin {
 
     compilerOptions {
         allWarningsAsErrors = true
+
+        freeCompilerArgs.add("-opt-in=kotlinx.coroutines.FlowPreview")
     }
 
     android {

@@ -21,7 +21,6 @@ import dev.g000sha256.tdl.dto.Error
 import dev.g000sha256.tdl.dto.Update
 import dev.g000sha256.tdl.dto.UpdateAuthorizationState
 import kotlin.concurrent.atomics.AtomicBoolean
-import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.Flow
@@ -48,7 +47,6 @@ internal class TdlRepository(
         }
     }
 
-    @OptIn(ExperimentalAtomicApi::class)
     private fun createUpdates(): Flow<Update> {
         val updates = MutableSharedFlow<Update?>(extraBufferCapacity = Int.MAX_VALUE)
         val stopped = AtomicBoolean(value = false)

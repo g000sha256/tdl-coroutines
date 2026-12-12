@@ -21,7 +21,6 @@ import dev.g000sha256.tdl.serialization.serialize
 import dev.g000sha256.tdl.util.buildJsonObjectString
 import dev.g000sha256.tdl.util.put
 import kotlin.concurrent.atomics.AtomicLong
-import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.concurrent.atomics.incrementAndFetch
 import kotlin.time.Duration.Companion.hours
 import kotlinx.coroutines.CompletableDeferred
@@ -40,7 +39,6 @@ import kotlinx.serialization.json.putJsonObject
 
 private val MAX_TIMEOUT = 24.hours.inWholeSeconds.toDouble()
 
-@OptIn(ExperimentalAtomicApi::class)
 internal class TdlEngine(
     private val coroutineDispatcherReceiver: CoroutineDispatcher,
     private val coroutineDispatcherSender: CoroutineDispatcher,
