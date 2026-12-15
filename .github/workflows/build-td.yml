@@ -318,6 +318,7 @@ jobs:
 
       - name: Build TDLib
         run: |
+          git apply .github/patches/android-lto-jobs.patch
           cd td/example/android
           ./build-tdlib.sh '' '' '' '' 'JSONJava'
 
