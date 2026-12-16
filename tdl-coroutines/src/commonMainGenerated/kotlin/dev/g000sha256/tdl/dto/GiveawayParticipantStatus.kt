@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Contains information about the status of a user in a giveaway.
  */
-public sealed class GiveawayParticipantStatus protected constructor()
+public sealed class GiveawayParticipantStatus

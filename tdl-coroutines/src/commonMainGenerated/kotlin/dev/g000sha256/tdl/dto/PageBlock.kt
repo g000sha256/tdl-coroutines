@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes a block of an instant view for a web page or a block of a rich message.
  */
-public sealed class PageBlock protected constructor()
+public sealed class PageBlock

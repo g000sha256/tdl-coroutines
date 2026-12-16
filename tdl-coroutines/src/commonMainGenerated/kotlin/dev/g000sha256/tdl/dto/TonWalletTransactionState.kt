@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes state of a transaction with a TON wallet.
  */
-public sealed class TonWalletTransactionState protected constructor()
+public sealed class TonWalletTransactionState

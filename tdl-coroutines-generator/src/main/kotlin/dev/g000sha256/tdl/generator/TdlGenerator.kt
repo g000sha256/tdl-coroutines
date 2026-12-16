@@ -518,12 +518,6 @@ private fun writeClassElements(classElements: List<ClassElement>, propertyNames:
                     )
                     .addModifier(modifier = KModifier.PUBLIC)
                     .addModifier(modifier = KModifier.SEALED)
-                    .primaryConstructor(
-                        primaryConstructor = FunSpec
-                            .constructorBuilder()
-                            .addModifier(modifier = KModifier.PROTECTED)
-                            .build()
-                    )
                     .build()
             )
             .setIndent()

@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes the type of poll to send.
  */
-public sealed class InputPollType protected constructor()
+public sealed class InputPollType

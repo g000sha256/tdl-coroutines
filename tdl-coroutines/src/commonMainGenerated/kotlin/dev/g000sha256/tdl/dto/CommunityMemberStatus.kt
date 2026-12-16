@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Provides information about the status of a member in a community.
  */
-public sealed class CommunityMemberStatus protected constructor()
+public sealed class CommunityMemberStatus

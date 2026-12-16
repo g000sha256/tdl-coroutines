@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes type of sticker that was used to create a chat photo.
  */
-public sealed class ChatPhotoStickerType protected constructor()
+public sealed class ChatPhotoStickerType

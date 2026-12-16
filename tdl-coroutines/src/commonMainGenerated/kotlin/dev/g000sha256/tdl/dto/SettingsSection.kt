@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes a section of the application settings.
  */
-public sealed class SettingsSection protected constructor()
+public sealed class SettingsSection

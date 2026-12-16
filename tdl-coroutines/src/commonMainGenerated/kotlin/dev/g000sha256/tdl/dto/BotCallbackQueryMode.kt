@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes how callback queries are received by a bot.
  */
-public sealed class BotCallbackQueryMode protected constructor()
+public sealed class BotCallbackQueryMode

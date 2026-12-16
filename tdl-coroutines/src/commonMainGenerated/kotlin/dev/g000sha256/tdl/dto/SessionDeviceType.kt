@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Represents the type of device from which the session was created.
  */
-public sealed class SessionDeviceType protected constructor()
+public sealed class SessionDeviceType

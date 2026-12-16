@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes the reason why a web proxy carrier failed.
  */
-public sealed class WebProxyCarrierError protected constructor()
+public sealed class WebProxyCarrierError

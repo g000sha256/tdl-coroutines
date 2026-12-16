@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Represents result of checking whether the current session can be used to transfer chat ownership to another user.
  */
-public sealed class CanTransferOwnershipResult protected constructor()
+public sealed class CanTransferOwnershipResult

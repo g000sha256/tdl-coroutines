@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes conditions for sending away messages by a Telegram Business account.
  */
-public sealed class BusinessAwayMessageSchedule protected constructor()
+public sealed class BusinessAwayMessageSchedule

@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes manifest of the dApp that is being connected using TON Connect.
  */
-public sealed class TonConnectManifest protected constructor()
+public sealed class TonConnectManifest

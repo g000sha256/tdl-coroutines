@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Contains information about the background to set.
  */
-public sealed class InputBackground protected constructor()
+public sealed class InputBackground

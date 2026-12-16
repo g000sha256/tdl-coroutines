@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes type of clickable area on story media to be added.
  */
-public sealed class InputStoryAreaType protected constructor()
+public sealed class InputStoryAreaType

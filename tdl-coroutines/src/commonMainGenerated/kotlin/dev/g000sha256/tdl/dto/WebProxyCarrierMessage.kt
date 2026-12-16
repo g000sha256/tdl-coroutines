@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes a message passed by the page of a web proxy carrier to postMessage of the bridge object.
  */
-public sealed class WebProxyCarrierMessage protected constructor()
+public sealed class WebProxyCarrierMessage

@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes a vertical alignment of a table cell content.
  */
-public sealed class PageBlockVerticalAlignment protected constructor()
+public sealed class PageBlockVerticalAlignment

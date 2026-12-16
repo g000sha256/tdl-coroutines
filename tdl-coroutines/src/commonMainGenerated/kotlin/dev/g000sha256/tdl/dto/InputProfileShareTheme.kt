@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes a theme of the screen for sharing a link to a user or a chat to be set.
  */
-public sealed class InputProfileShareTheme protected constructor()
+public sealed class InputProfileShareTheme

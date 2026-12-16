@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes type of transaction with a TON wallet.
  */
-public sealed class TonWalletTransactionType protected constructor()
+public sealed class TonWalletTransactionType

@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Content of the message draft.
  */
-public sealed class DraftMessageContent protected constructor()
+public sealed class DraftMessageContent

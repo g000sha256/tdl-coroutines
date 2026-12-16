@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes type of transaction with TON Grams.
  */
-public sealed class TonTransactionType protected constructor()
+public sealed class TonTransactionType

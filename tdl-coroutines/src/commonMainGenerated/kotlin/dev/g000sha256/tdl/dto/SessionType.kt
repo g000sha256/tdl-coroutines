@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes type of user session.
  */
-public sealed class SessionType protected constructor()
+public sealed class SessionType

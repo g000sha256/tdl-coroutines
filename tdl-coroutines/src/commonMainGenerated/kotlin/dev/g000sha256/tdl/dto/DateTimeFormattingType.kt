@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes date and time formatting.
  */
-public sealed class DateTimeFormattingType protected constructor()
+public sealed class DateTimeFormattingType

@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes a setting of a bot.
  */
-public sealed class BotSetting protected constructor()
+public sealed class BotSetting

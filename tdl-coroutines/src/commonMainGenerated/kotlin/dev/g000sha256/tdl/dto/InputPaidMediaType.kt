@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes type of paid media to send.
  */
-public sealed class InputPaidMediaType protected constructor()
+public sealed class InputPaidMediaType

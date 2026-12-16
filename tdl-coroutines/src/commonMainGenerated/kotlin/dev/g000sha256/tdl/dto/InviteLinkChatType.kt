@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes the type of chat to which an invite link points.
  */
-public sealed class InviteLinkChatType protected constructor()
+public sealed class InviteLinkChatType

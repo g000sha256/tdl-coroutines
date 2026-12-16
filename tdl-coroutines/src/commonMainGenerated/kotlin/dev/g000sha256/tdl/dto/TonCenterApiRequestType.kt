@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes a type of request to the TON Center API.
  */
-public sealed class TonCenterApiRequestType protected constructor()
+public sealed class TonCenterApiRequestType
