@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Contains the type of the content of a story.
  */
-public sealed class StoryContentType protected constructor()
+public sealed class StoryContentType

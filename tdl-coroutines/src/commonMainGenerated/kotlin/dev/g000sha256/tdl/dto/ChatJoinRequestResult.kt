@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes result of a chat join request.
  */
-public sealed class ChatJoinRequestResult protected constructor()
+public sealed class ChatJoinRequestResult

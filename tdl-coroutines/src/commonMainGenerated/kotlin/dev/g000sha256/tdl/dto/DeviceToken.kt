@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Represents data needed to subscribe to push notifications through the registerDevice method. To use a specific push notification service, the correct application platform must be specified and valid server authentication data must be uploaded at https://my.telegram.org.
  */
-public sealed class DeviceToken protected constructor()
+public sealed class DeviceToken

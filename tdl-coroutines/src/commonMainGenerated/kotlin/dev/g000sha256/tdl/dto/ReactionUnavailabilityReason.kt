@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes why the current user can't add reactions to the message, even though some other users can.
  */
-public sealed class ReactionUnavailabilityReason protected constructor()
+public sealed class ReactionUnavailabilityReason

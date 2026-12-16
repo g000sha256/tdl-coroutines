@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes actions that must be possible to do through a chat action bar.
  */
-public sealed class ChatActionBar protected constructor()
+public sealed class ChatActionBar

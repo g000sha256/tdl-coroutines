@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes type of limit increased for Premium users.
  */
-public sealed class PremiumLimitType protected constructor()
+public sealed class PremiumLimitType

@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Represents type of button in the results of an inline query.
  */
-public sealed class InlineQueryResultsButtonType protected constructor()
+public sealed class InlineQueryResultsButtonType

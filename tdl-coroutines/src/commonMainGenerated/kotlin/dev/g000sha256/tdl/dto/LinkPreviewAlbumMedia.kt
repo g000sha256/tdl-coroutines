@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes media from a link preview album.
  */
-public sealed class LinkPreviewAlbumMedia protected constructor()
+public sealed class LinkPreviewAlbumMedia

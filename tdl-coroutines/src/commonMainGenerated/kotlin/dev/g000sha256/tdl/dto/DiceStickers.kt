@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Contains animated stickers that must be used for dice animation rendering.
  */
-public sealed class DiceStickers protected constructor()
+public sealed class DiceStickers

@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Represents a data item to share with a dApp.
  */
-public sealed class TonConnectConnectItem protected constructor()
+public sealed class TonConnectConnectItem

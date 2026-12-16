@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes rarity of an upgraded gift attribute.
  */
-public sealed class UpgradedGiftAttributeRarity protected constructor()
+public sealed class UpgradedGiftAttributeRarity

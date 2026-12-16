@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes state of a request received from a dApp through TON Connect.
  */
-public sealed class TonConnectRequestState protected constructor()
+public sealed class TonConnectRequestState

@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Contains information about an inline button of the type inlineKeyboardButtonTypeLoginUrl or an external link.
  */
-public sealed class LoginUrlInfo protected constructor()
+public sealed class LoginUrlInfo

@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Represents a part of the text that must be formatted differently.
  */
-public sealed class TextEntityType protected constructor()
+public sealed class TextEntityType

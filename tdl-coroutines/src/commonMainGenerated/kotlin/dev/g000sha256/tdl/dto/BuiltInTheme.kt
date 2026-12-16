@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes a built-in theme of an official application.
  */
-public sealed class BuiltInTheme protected constructor()
+public sealed class BuiltInTheme

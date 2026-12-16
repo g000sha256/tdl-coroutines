@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes a stream to which the TDLib internal log is written.
  */
-public sealed class LogStream protected constructor()
+public sealed class LogStream

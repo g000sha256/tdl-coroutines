@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Represents a change of a text.
  */
-public sealed class DiffEntityType protected constructor()
+public sealed class DiffEntityType

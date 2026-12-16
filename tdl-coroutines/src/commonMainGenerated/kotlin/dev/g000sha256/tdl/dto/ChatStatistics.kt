@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Contains detailed statistics about a chat.
  */
-public sealed class ChatStatistics protected constructor()
+public sealed class ChatStatistics

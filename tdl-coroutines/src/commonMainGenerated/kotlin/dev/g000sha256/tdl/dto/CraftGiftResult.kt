@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Contains result of gift crafting.
  */
-public sealed class CraftGiftResult protected constructor()
+public sealed class CraftGiftResult

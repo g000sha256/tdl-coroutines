@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes source of a keyboard button.
  */
-public sealed class KeyboardButtonSource protected constructor()
+public sealed class KeyboardButtonSource

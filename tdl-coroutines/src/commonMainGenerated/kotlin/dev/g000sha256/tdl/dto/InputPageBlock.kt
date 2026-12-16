@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes a block of a rich message to send.
  */
-public sealed class InputPageBlock protected constructor()
+public sealed class InputPageBlock

@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes an emoji.
  */
-public sealed class EmojiType protected constructor()
+public sealed class EmojiType

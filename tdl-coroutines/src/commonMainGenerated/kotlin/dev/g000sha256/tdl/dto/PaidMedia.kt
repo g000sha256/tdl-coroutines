@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes paid media.
  */
-public sealed class PaidMedia protected constructor()
+public sealed class PaidMedia

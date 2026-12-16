@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes the type of web browser.
  */
-public sealed class WebBrowserType protected constructor()
+public sealed class WebBrowserType

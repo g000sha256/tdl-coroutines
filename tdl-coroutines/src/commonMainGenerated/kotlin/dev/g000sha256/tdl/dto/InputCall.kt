@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes a call.
  */
-public sealed class InputCall protected constructor()
+public sealed class InputCall

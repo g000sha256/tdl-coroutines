@@ -20,4 +20,4 @@ package dev.g000sha256.tdl.dto
  * This class is an abstract base class.
  * Describes precision with which to show a date or a time.
  */
-public sealed class DateTimePartPrecision protected constructor()
+public sealed class DateTimePartPrecision
