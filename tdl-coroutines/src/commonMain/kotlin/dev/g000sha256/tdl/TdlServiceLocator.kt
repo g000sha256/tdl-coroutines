@@ -48,10 +48,10 @@ private fun createCoroutineScope(): CoroutineScope {
 
 private fun createEngine(): TdlEngine {
     return TdlEngine(
-        coroutineDispatcherReceiver = coroutineDispatcherReceiver,
         coroutineDispatcherSender = coroutineDispatcherSender,
-        coroutineScope = coroutineScope,
-        native = native,
         deserializer = deserializer,
+        native = native,
+        coroutineDispatcherReceiver = coroutineDispatcherReceiver,
+        coroutineScope = coroutineScope,
     )
 }

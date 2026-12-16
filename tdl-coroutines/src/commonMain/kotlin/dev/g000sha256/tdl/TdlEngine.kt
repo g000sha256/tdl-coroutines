@@ -40,11 +40,11 @@ import kotlinx.serialization.json.putJsonObject
 private val MAX_TIMEOUT = 24.hours.inWholeSeconds.toDouble()
 
 internal class TdlEngine(
-    private val coroutineDispatcherReceiver: CoroutineDispatcher,
     private val coroutineDispatcherSender: CoroutineDispatcher,
-    private val coroutineScope: CoroutineScope,
-    private val native: TdlNative,
     private val deserializer: TdlDeserializer,
+    private val native: TdlNative,
+    coroutineDispatcherReceiver: CoroutineDispatcher,
+    coroutineScope: CoroutineScope,
 ) {
 
     private val requestIdCounter = AtomicLong(value = 0L)

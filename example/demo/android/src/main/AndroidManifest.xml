@@ -6,7 +6,9 @@
     <application
         android:name="dev.g000sha256.tdl.example.MainApplication"
         android:allowBackup="false"
-        android:label="TDL Example">
+        android:label="TDL Example"
+        tools:ignore="DataExtractionRules,MissingApplicationIcon"
+        >
         <activity
             android:name="dev.g000sha256.tdl.example.MainActivity"
             android:exported="true"

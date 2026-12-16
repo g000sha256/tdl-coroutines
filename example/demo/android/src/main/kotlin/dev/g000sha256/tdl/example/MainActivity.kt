@@ -25,7 +25,10 @@ internal class MainActivity : ComponentActivity() {
         val editText = EditText(this)
 
         val button = Button(this)
+
+        @Suppress("SetTextI18n")
         button.text = "Send"
+
         button.setOnClickListener {
             val text = editText.text?.trim()
             val isNullOrEmpty = text.isNullOrEmpty()

@@ -8,8 +8,10 @@
 
     dev.g000sha256.tdl.TdlClient$Companion Companion;
 
+    #noinspection ShrinkerUnresolvedReference
     java.lang.String TDL_GIT_COMMIT_HASH;
 
+    #noinspection ShrinkerUnresolvedReference
     java.lang.String TDL_VERSION;
 
     <methods>;
