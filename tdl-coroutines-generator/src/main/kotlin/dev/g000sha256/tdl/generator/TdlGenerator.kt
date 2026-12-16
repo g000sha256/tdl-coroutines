@@ -271,6 +271,7 @@ private fun FileSpec.writeAndFixContent(
 
     path
         .readLines()
+        .asSequence()
         .filter { !it.endsWith(suffix = "REMOVE_LINE") }
         .map { it.replace(oldValue = "`data`:", newValue = "data:") }
         .map { it.replace(oldValue = "`file`:", newValue = "file:") }
@@ -282,6 +283,7 @@ private fun FileSpec.writeAndFixContent(
             }
             return@map it
         }
+        .toList()
         .let {
             if (addLicense) {
                 return@let listOf(element = LICENSE) + it
@@ -1185,7 +1187,7 @@ private fun writeDeserializer(dtoCommonElements: List<CommonElement>) {
                 .addAnnotation(
                     annotationSpec = AnnotationSpec
                         .builder(type = Suppress::class)
-                        .addMember(format = "\"UNUSED_PARAMETER\"")
+                        .addMember(format = "\"unused\"")
                         .build(),
                 )
                 .addModifier(modifier = KModifier.INTERNAL)
@@ -1249,7 +1251,7 @@ private fun writeDeserializer(dtoCommonElements: List<CommonElement>) {
                                     index + 1,
                                 )
                             }
-                            addStatement(format = "else -> error(message = \"Unknown dto type: \$type\")")
+                            addStatement(format = $$"else -> error(message = \"Unknown dto type: $type\")")
                         }
                         .endControlFlow()
                         .build()
@@ -1266,7 +1268,7 @@ private fun writeDeserializer(dtoCommonElements: List<CommonElement>) {
                                         name.capitalized,
                                     )
                                 }
-                                addStatement(format = "else -> error(message = \"Unknown dto type: \$type\")")
+                                addStatement(format = $$"else -> error(message = \"Unknown dto type: $type\")")
                             }
                             .endControlFlow()
                             .build()
@@ -1305,14 +1307,14 @@ private fun writeDeserializer(dtoCommonElements: List<CommonElement>) {
                                 )
                                 .beginControlFlow(controlFlow = "when(type)")
                                 .apply {
-                                    entry.value.map { name ->
+                                    entry.value.forEach { name ->
                                         addStatement(
                                             format = """"%L" -> return deserialize%L(jsonObject = jsonObject)""",
                                             name,
                                             name.capitalized,
                                         )
                                     }
-                                    addStatement(format = "else -> error(message = \"Unknown dto type: \$type\")")
+                                    addStatement(format = $$"else -> error(message = \"Unknown dto type: $type\")")
                                 }
                                 .endControlFlow()
                                 .build()
@@ -1535,6 +1537,12 @@ private fun buildDtoDispatch(name: String): FunSpec.Builder {
 private fun writeSerializer(functionCommonElements: List<CommonElement>, dtoCommonElements: List<CommonElement>) {
     FileSpec
         .builder(packageName = PACKAGE_SERIALIZATION, fileName = "FunctionSerializers")
+        .addAnnotation(
+            annotationSpec = AnnotationSpec
+                .builder(type = Suppress::class)
+                .addMember(format = "\"unused\"")
+                .build(),
+        )
         .addFunction(
             funSpec = buildFunctionDispatcherFunSpec(functionCommonElements = functionCommonElements),
         )
@@ -1565,6 +1573,12 @@ private fun writeSerializer(functionCommonElements: List<CommonElement>, dtoComm
 
     FileSpec
         .builder(packageName = PACKAGE_SERIALIZATION, fileName = "DtoSerializers")
+        .addAnnotation(
+            annotationSpec = AnnotationSpec
+                .builder(type = Suppress::class)
+                .addMember(format = "\"unused\"")
+                .build(),
+        )
         .addFunctions(
             funSpecs = dtoCommonElements.map { commonElement -> buildDtoSerializerFunSpec(commonElement = commonElement) },
         )
@@ -1596,7 +1610,7 @@ private fun buildFunctionDispatcherFunSpec(functionCommonElements: List<CommonEl
                     functionTypeName(simpleName = commonElement.name.capitalized),
                 )
             }
-            addStatement(format = "else -> error(message = \"Unknown function type: \${function.toString()}\")")
+            addStatement(format = $$"else -> error(message = \"Unknown function type: $function\")")
         }
         .endControlFlow()
         .build()

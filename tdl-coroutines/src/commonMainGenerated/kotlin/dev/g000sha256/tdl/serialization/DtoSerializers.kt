@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+@file:Suppress("unused")
+
 package dev.g000sha256.tdl.serialization
 
 import dev.g000sha256.tdl.dto.AccentColor
@@ -2368,6 +2370,7 @@ import dev.g000sha256.tdl.dto.WidgetQueryTypeSignData
 import dev.g000sha256.tdl.dto.WidgetQueryWallet
 import dev.g000sha256.tdl.util.put
 import dev.g000sha256.tdl.util.putNullable
+import kotlin.Suppress
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.buildJsonObject
 

@@ -53,10 +53,9 @@ internal class MainViewModel : ViewModel() {
         }
     }
 
+    @Suppress("CoroutineContextWithJob", "DEPRECATION")
     public override fun onCleared() {
-        @Suppress("DEPRECATION")
         viewModelScope.launch(context = NonCancellable) { tdlClient.close() }
-        super.onCleared()
     }
 
     fun sendText(text: String) {

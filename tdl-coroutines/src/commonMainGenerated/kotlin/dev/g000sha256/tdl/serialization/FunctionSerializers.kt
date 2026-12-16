@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+@file:Suppress("unused")
+
 package dev.g000sha256.tdl.serialization
 
 import dev.g000sha256.tdl.function.AcceptCall
@@ -1135,6 +1137,7 @@ import dev.g000sha256.tdl.util.put
 import kotlin.Any
 import kotlin.Long
 import kotlin.String
+import kotlin.Suppress
 
 internal fun serialize(function: Any, requestId: Long): String {
     when(function) {
@@ -2252,7 +2255,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is ViewVideoMessageAdvertisement -> return serialize(requestId = requestId, function = function)
         is WithdrawGrams -> return serialize(requestId = requestId, function = function)
         is WriteGeneratedFilePart -> return serialize(requestId = requestId, function = function)
-        else -> error(message = "Unknown function type: ${function.toString()}")
+        else -> error(message = "Unknown function type: $function")
     }
 }
 

@@ -140,6 +140,7 @@ private fun InputStream.copyTo(file: File) {
         .use { outputStream -> copyTo(out = outputStream) }
 }
 
+@Suppress("CanSealedSubClassBeObject")
 private sealed interface OsArch {
 
     class Arm64 : OsArch
@@ -150,6 +151,7 @@ private sealed interface OsArch {
 
 }
 
+@Suppress("CanSealedSubClassBeObject")
 private sealed interface OsName {
 
     class Linux : OsName

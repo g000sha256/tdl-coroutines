@@ -2619,7 +2619,7 @@ import kotlin.Suppress
 import kotlin.Triple
 import kotlinx.serialization.json.JsonObject
 
-@Suppress("UNUSED_PARAMETER")
+@Suppress("unused")
 internal class TdlDeserializer internal constructor() {
     internal fun deserialize(json: String): Triple<Int, Long, Any> {
         val jsonObject = parseJsonObject(json = json)
