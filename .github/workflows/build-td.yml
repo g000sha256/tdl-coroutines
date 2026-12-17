@@ -320,7 +320,7 @@ jobs:
         run: |
           git apply .github/patches/android-lto-jobs.patch
           cd td/example/android
-          ./build-tdlib.sh '' '' '' '' 'JSONJava'
+          ./build-tdlib.sh '' '' '' '' 'JSONJava' 23
 
       - name: Copy files
         run: |
