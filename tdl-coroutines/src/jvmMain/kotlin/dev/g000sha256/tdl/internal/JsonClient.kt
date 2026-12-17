@@ -1,4 +1,4 @@
-package org.drinkless.tdlib
+package dev.g000sha256.tdl.internal
 
 import dev.g000sha256.tdl.loadSystemLibrary
 

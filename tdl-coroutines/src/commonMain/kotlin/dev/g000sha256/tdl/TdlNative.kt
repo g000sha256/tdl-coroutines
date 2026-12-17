@@ -16,7 +16,7 @@
 
 package dev.g000sha256.tdl
 
-import org.drinkless.tdlib.JsonClient
+import dev.g000sha256.tdl.internal.JsonClient
 
 internal class TdlNative {
 

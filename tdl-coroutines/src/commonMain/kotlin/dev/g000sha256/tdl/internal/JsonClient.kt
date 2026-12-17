@@ -1,4 +1,4 @@
-package org.drinkless.tdlib
+package dev.g000sha256.tdl.internal
 
 @Suppress("EXPECT_ACTUAL_CLASSIFIERS_ARE_IN_BETA_WARNING", "KotlinNoActualForExpect")
 internal expect class JsonClient() {
