@@ -1,5 +1,5 @@
 headers = td_json_client.h
-package = org.drinkless.tdlib
+package = dev.g000sha256.tdl.internal
 
 compilerOpts = -DTDJSON_STATIC_DEFINE
 linkerOpts = -lcrypt32 -lpsapi -lmswsock -Wl,-Bstatic -lssp -Wl,-Bdynamic

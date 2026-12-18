@@ -161,6 +161,7 @@ env:
   TDL_WATCHOS_DEPLOYMENT_TARGET: '8.0'
   TDL_WATCHOS_DEPLOYMENT_TARGET_ARM: '26.0'
   TDL_ZLIB_VERSION: 'v1.3.1'
+  TD_API_JAVA_PACKAGE: 'dev/g000sha256/tdl/internal'
 
 jobs:
   validate-inputs:
@@ -301,6 +302,9 @@ jobs:
       - name: Set up dependencies
         run: brew install cmake coreutils gperf openssl php
 
+      - name: Apply patch
+        run: git apply .github/patches/android.patch
+
       - name: Check environment
         run: |
           cd td/example/android
@@ -318,7 +322,6 @@ jobs:
 
       - name: Build TDLib
         run: |
-          git apply .github/patches/android-lto-jobs.patch
           cd td/example/android
           ./build-tdlib.sh '' '' '' '' 'JSONJava' 23
 
@@ -378,6 +381,9 @@ jobs:
 
       - name: Set up dependencies
         run: sudo apt-get install make git zlib1g-dev libssl-dev gperf cmake g++
+
+      - name: Apply patch
+        run: git apply .github/patches/jvm-package.patch
 
       - name: Build TDLib
         run: |
@@ -444,6 +450,9 @@ jobs:
 
       - name: Set up dependencies
         run: sudo apt-get install make git zlib1g-dev libssl-dev gperf cmake g++
+
+      - name: Apply patch
+        run: git apply .github/patches/jvm-package.patch
 
       - name: Build TDLib
         run: |
@@ -515,6 +524,7 @@ jobs:
         run: |
           git apply .github/patches/macos-arm64.patch
           git apply .github/patches/jvm-no-libjvm.patch
+          git apply .github/patches/jvm-package.patch
 
       - name: Build OpenSSL
         run: |
@@ -589,6 +599,7 @@ jobs:
         run: |
           git apply .github/patches/macos-x64.patch
           git apply .github/patches/jvm-no-libjvm.patch
+          git apply .github/patches/jvm-package.patch
 
       - name: Build OpenSSL
         run: |
@@ -666,6 +677,9 @@ jobs:
           Add-Content $triplet "`nset(VCPKG_LINKER_FLAGS `"/Brepro`")"
           ./vcpkg.exe install gperf:arm64-windows openssl:arm64-windows zlib:arm64-windows
 
+      - name: Apply patch
+        run: git apply .github/patches/jvm-package.patch
+
       - name: Build TDLib
         run: |
           cd td
@@ -736,6 +750,9 @@ jobs:
           $triplet = "triplets/x64-windows.cmake"
           Add-Content $triplet "`nset(VCPKG_LINKER_FLAGS `"/Brepro`")"
           ./vcpkg.exe install gperf:x64-windows openssl:x64-windows zlib:x64-windows
+
+      - name: Apply patch
+        run: git apply .github/patches/jvm-package.patch
 
       - name: Build TDLib
         run: |

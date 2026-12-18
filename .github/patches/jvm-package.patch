@@ -1,0 +1,10 @@
+diff --git a/td/example/java/CMakeLists.txt b/td/example/java/CMakeLists.txt
+--- a/td/example/java/CMakeLists.txt
++++ b/td/example/java/CMakeLists.txt
+@@ -82,4 +82,6 @@
+ # Building shared library
++set(TD_API_JAVA_PACKAGE "$ENV{TD_API_JAVA_PACKAGE}")
++
+ add_library(tdjni SHARED
+   td_jni.cpp
+ )
