@@ -404,6 +404,9 @@ jobs:
           mkdir -p tdl-coroutines/generated/jvm/linux/arm64
           cp td/tdlib/bin/*.so tdl-coroutines/generated/jvm/linux/arm64
 
+      - name: Strip symbols
+        run: strip --strip-unneeded tdl-coroutines/generated/jvm/linux/arm64/*.so
+
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/jvm/linux/arm64/*.so
 
@@ -472,6 +475,9 @@ jobs:
           rm -rf tdl-coroutines/generated/jvm/linux/x64
           mkdir -p tdl-coroutines/generated/jvm/linux/x64
           cp td/tdlib/bin/*.so tdl-coroutines/generated/jvm/linux/x64
+
+      - name: Strip symbols
+        run: strip --strip-unneeded tdl-coroutines/generated/jvm/linux/x64/*.so
 
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/jvm/linux/x64/*.so
@@ -553,6 +559,9 @@ jobs:
           mkdir -p tdl-coroutines/generated/jvm/macos/arm64
           cp td/tdlib/bin/*.dylib tdl-coroutines/generated/jvm/macos/arm64
 
+      - name: Strip symbols
+        run: strip -x -S tdl-coroutines/generated/jvm/macos/arm64/*.dylib
+
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/jvm/macos/arm64/*.dylib
 
@@ -627,6 +636,9 @@ jobs:
           rm -rf tdl-coroutines/generated/jvm/macos/x64
           mkdir -p tdl-coroutines/generated/jvm/macos/x64
           cp td/tdlib/bin/*.dylib tdl-coroutines/generated/jvm/macos/x64
+
+      - name: Strip symbols
+        run: strip -x -S tdl-coroutines/generated/jvm/macos/x64/*.dylib
 
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/jvm/macos/x64/*.dylib
