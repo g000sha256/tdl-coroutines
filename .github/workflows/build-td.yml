@@ -1269,13 +1269,11 @@ jobs:
       - name: Set up dependencies
         run: brew install gperf cmake coreutils
 
-      - name: Apply patch
-        run: git apply .github/patches/ios-arm64.patch
-
       - name: Build OpenSSL
         run: |
-          cd td/example/ios
-          ./build-openssl.sh
+          bash .github/scripts/build-openssl-apple.sh \
+            "$RUNNER_TEMP/openssl-ios-arm64" \
+            iphoneos arm64 "$TDL_IOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
         run: |
@@ -1287,17 +1285,10 @@ jobs:
         uses: ./.github/actions/set-up-build-jobs
 
       - name: Build TDLib
-        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-ios-arm64/install"
-
-      - name: Copy files
         run: |
-          rm -rf tdl-coroutines/generated/ios/arm64
-          mkdir -p tdl-coroutines/generated/ios/arm64/include/td/telegram
-          mkdir -p tdl-coroutines/generated/ios/arm64/libs
-          cp td/example/ios/build/install-iOS/include/td/telegram/tdjson_export.h tdl-coroutines/generated/ios/arm64/include/td/telegram
-          cp td/example/ios/build/install-iOS/lib/*.a tdl-coroutines/generated/ios/arm64/libs
-          cp td/example/ios/third_party/openssl/iOS/lib/*.a tdl-coroutines/generated/ios/arm64/libs
-          cp "$RUNNER_TEMP/zlib-ios-arm64/install/lib/libz.a" tdl-coroutines/generated/ios/arm64/libs
+          bash .github/scripts/build-td-apple.sh \
+            iphoneos arm64 "$TDL_IOS_DEPLOYMENT_TARGET" ios/arm64 \
+            "$RUNNER_TEMP/openssl-ios-arm64/install" "$RUNNER_TEMP/zlib-ios-arm64/install"
 
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/ios/arm64/libs/*.a
@@ -1347,13 +1338,11 @@ jobs:
       - name: Set up dependencies
         run: brew install gperf cmake coreutils
 
-      - name: Apply patch
-        run: git apply .github/patches/ios-arm64-simulator.patch
-
       - name: Build OpenSSL
         run: |
-          cd td/example/ios
-          ./build-openssl.sh
+          bash .github/scripts/build-openssl-apple.sh \
+            "$RUNNER_TEMP/openssl-ios-arm64Simulator" \
+            iphonesimulator arm64 "$TDL_IOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
         run: |
@@ -1365,17 +1354,10 @@ jobs:
         uses: ./.github/actions/set-up-build-jobs
 
       - name: Build TDLib
-        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-ios-arm64Simulator/install"
-
-      - name: Copy files
         run: |
-          rm -rf tdl-coroutines/generated/ios/arm64Simulator
-          mkdir -p tdl-coroutines/generated/ios/arm64Simulator/include/td/telegram
-          mkdir -p tdl-coroutines/generated/ios/arm64Simulator/libs
-          cp td/example/ios/build/install-iOS-simulator/include/td/telegram/tdjson_export.h tdl-coroutines/generated/ios/arm64Simulator/include/td/telegram
-          cp td/example/ios/build/install-iOS-simulator/lib/*.a tdl-coroutines/generated/ios/arm64Simulator/libs
-          cp td/example/ios/third_party/openssl/iOS-simulator/lib/*.a tdl-coroutines/generated/ios/arm64Simulator/libs
-          cp "$RUNNER_TEMP/zlib-ios-arm64Simulator/install/lib/libz.a" tdl-coroutines/generated/ios/arm64Simulator/libs
+          bash .github/scripts/build-td-apple.sh \
+            iphonesimulator arm64 "$TDL_IOS_DEPLOYMENT_TARGET" ios/arm64Simulator \
+            "$RUNNER_TEMP/openssl-ios-arm64Simulator/install" "$RUNNER_TEMP/zlib-ios-arm64Simulator/install"
 
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/ios/arm64Simulator/libs/*.a
@@ -1431,13 +1413,11 @@ jobs:
       - name: Set up dependencies
         run: brew install gperf cmake coreutils
 
-      - name: Apply patch
-        run: git apply .github/patches/ios-x64-simulator.patch
-
       - name: Build OpenSSL
         run: |
-          cd td/example/ios
-          ./build-openssl.sh
+          bash .github/scripts/build-openssl-apple.sh \
+            "$RUNNER_TEMP/openssl-ios-x64Simulator" \
+            iphonesimulator x86_64 "$TDL_IOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
         run: |
@@ -1449,17 +1429,10 @@ jobs:
         uses: ./.github/actions/set-up-build-jobs
 
       - name: Build TDLib
-        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-ios-x64Simulator/install"
-
-      - name: Copy files
         run: |
-          rm -rf tdl-coroutines/generated/ios/x64Simulator
-          mkdir -p tdl-coroutines/generated/ios/x64Simulator/include/td/telegram
-          mkdir -p tdl-coroutines/generated/ios/x64Simulator/libs
-          cp td/example/ios/build/install-iOS-simulator/include/td/telegram/tdjson_export.h tdl-coroutines/generated/ios/x64Simulator/include/td/telegram
-          cp td/example/ios/build/install-iOS-simulator/lib/*.a tdl-coroutines/generated/ios/x64Simulator/libs
-          cp td/example/ios/third_party/openssl/iOS-simulator/lib/*.a tdl-coroutines/generated/ios/x64Simulator/libs
-          cp "$RUNNER_TEMP/zlib-ios-x64Simulator/install/lib/libz.a" tdl-coroutines/generated/ios/x64Simulator/libs
+          bash .github/scripts/build-td-apple.sh \
+            iphonesimulator x86_64 "$TDL_IOS_DEPLOYMENT_TARGET" ios/x64Simulator \
+            "$RUNNER_TEMP/openssl-ios-x64Simulator/install" "$RUNNER_TEMP/zlib-ios-x64Simulator/install"
 
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/ios/x64Simulator/libs/*.a
@@ -1509,13 +1482,11 @@ jobs:
       - name: Set up dependencies
         run: brew install gperf cmake coreutils
 
-      - name: Apply patch
-        run: git apply .github/patches/macos-arm64.patch
-
       - name: Build OpenSSL
         run: |
-          cd td/example/ios
-          ./build-openssl.sh
+          bash .github/scripts/build-openssl-apple.sh \
+            "$RUNNER_TEMP/openssl-macos-arm64" \
+            macosx arm64 "$TDL_MACOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
         run: |
@@ -1527,17 +1498,10 @@ jobs:
         uses: ./.github/actions/set-up-build-jobs
 
       - name: Build TDLib
-        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-macos-arm64/install"
-
-      - name: Copy files
         run: |
-          rm -rf tdl-coroutines/generated/macos/arm64
-          mkdir -p tdl-coroutines/generated/macos/arm64/include/td/telegram
-          mkdir -p tdl-coroutines/generated/macos/arm64/libs
-          cp td/example/ios/build/install-macOS/include/td/telegram/tdjson_export.h tdl-coroutines/generated/macos/arm64/include/td/telegram
-          cp td/example/ios/build/install-macOS/lib/*.a tdl-coroutines/generated/macos/arm64/libs
-          cp td/example/ios/third_party/openssl/macOS/lib/*.a tdl-coroutines/generated/macos/arm64/libs
-          cp "$RUNNER_TEMP/zlib-macos-arm64/install/lib/libz.a" tdl-coroutines/generated/macos/arm64/libs
+          bash .github/scripts/build-td-apple.sh \
+            macosx arm64 "$TDL_MACOS_DEPLOYMENT_TARGET" macos/arm64 \
+            "$RUNNER_TEMP/openssl-macos-arm64/install" "$RUNNER_TEMP/zlib-macos-arm64/install"
 
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/macos/arm64/libs/*.a
@@ -1588,13 +1552,11 @@ jobs:
       - name: Set up dependencies
         run: brew install gperf cmake coreutils
 
-      - name: Apply patch
-        run: git apply .github/patches/macos-x64.patch
-
       - name: Build OpenSSL
         run: |
-          cd td/example/ios
-          ./build-openssl.sh
+          bash .github/scripts/build-openssl-apple.sh \
+            "$RUNNER_TEMP/openssl-macos-x64" \
+            macosx x86_64 "$TDL_MACOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
         run: |
@@ -1606,17 +1568,10 @@ jobs:
         uses: ./.github/actions/set-up-build-jobs
 
       - name: Build TDLib
-        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-macos-x64/install"
-
-      - name: Copy files
         run: |
-          rm -rf tdl-coroutines/generated/macos/x64
-          mkdir -p tdl-coroutines/generated/macos/x64/include/td/telegram
-          mkdir -p tdl-coroutines/generated/macos/x64/libs
-          cp td/example/ios/build/install-macOS/include/td/telegram/tdjson_export.h tdl-coroutines/generated/macos/x64/include/td/telegram
-          cp td/example/ios/build/install-macOS/lib/*.a tdl-coroutines/generated/macos/x64/libs
-          cp td/example/ios/third_party/openssl/macOS/lib/*.a tdl-coroutines/generated/macos/x64/libs
-          cp "$RUNNER_TEMP/zlib-macos-x64/install/lib/libz.a" tdl-coroutines/generated/macos/x64/libs
+          bash .github/scripts/build-td-apple.sh \
+            macosx x86_64 "$TDL_MACOS_DEPLOYMENT_TARGET" macos/x64 \
+            "$RUNNER_TEMP/openssl-macos-x64/install" "$RUNNER_TEMP/zlib-macos-x64/install"
 
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/macos/x64/libs/*.a
@@ -1672,13 +1627,11 @@ jobs:
       - name: Set up dependencies
         run: brew install gperf cmake coreutils
 
-      - name: Apply patch
-        run: git apply .github/patches/tvos-arm64.patch
-
       - name: Build OpenSSL
         run: |
-          cd td/example/ios
-          ./build-openssl.sh
+          bash .github/scripts/build-openssl-apple.sh \
+            "$RUNNER_TEMP/openssl-tvos-arm64" \
+            appletvos arm64 "$TDL_TVOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
         run: |
@@ -1690,17 +1643,10 @@ jobs:
         uses: ./.github/actions/set-up-build-jobs
 
       - name: Build TDLib
-        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-tvos-arm64/install"
-
-      - name: Copy files
         run: |
-          rm -rf tdl-coroutines/generated/tvos/arm64
-          mkdir -p tdl-coroutines/generated/tvos/arm64/include/td/telegram
-          mkdir -p tdl-coroutines/generated/tvos/arm64/libs
-          cp td/example/ios/build/install-tvOS/include/td/telegram/tdjson_export.h tdl-coroutines/generated/tvos/arm64/include/td/telegram
-          cp td/example/ios/build/install-tvOS/lib/*.a tdl-coroutines/generated/tvos/arm64/libs
-          cp td/example/ios/third_party/openssl/tvOS/lib/*.a tdl-coroutines/generated/tvos/arm64/libs
-          cp "$RUNNER_TEMP/zlib-tvos-arm64/install/lib/libz.a" tdl-coroutines/generated/tvos/arm64/libs
+          bash .github/scripts/build-td-apple.sh \
+            appletvos arm64 "$TDL_TVOS_DEPLOYMENT_TARGET" tvos/arm64 \
+            "$RUNNER_TEMP/openssl-tvos-arm64/install" "$RUNNER_TEMP/zlib-tvos-arm64/install"
 
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/tvos/arm64/libs/*.a
@@ -1750,13 +1696,11 @@ jobs:
       - name: Set up dependencies
         run: brew install gperf cmake coreutils
 
-      - name: Apply patch
-        run: git apply .github/patches/tvos-arm64-simulator.patch
-
       - name: Build OpenSSL
         run: |
-          cd td/example/ios
-          ./build-openssl.sh
+          bash .github/scripts/build-openssl-apple.sh \
+            "$RUNNER_TEMP/openssl-tvos-arm64Simulator" \
+            appletvsimulator arm64 "$TDL_TVOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
         run: |
@@ -1768,17 +1712,10 @@ jobs:
         uses: ./.github/actions/set-up-build-jobs
 
       - name: Build TDLib
-        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-tvos-arm64Simulator/install"
-
-      - name: Copy files
         run: |
-          rm -rf tdl-coroutines/generated/tvos/arm64Simulator
-          mkdir -p tdl-coroutines/generated/tvos/arm64Simulator/include/td/telegram
-          mkdir -p tdl-coroutines/generated/tvos/arm64Simulator/libs
-          cp td/example/ios/build/install-tvOS-simulator/include/td/telegram/tdjson_export.h tdl-coroutines/generated/tvos/arm64Simulator/include/td/telegram
-          cp td/example/ios/build/install-tvOS-simulator/lib/*.a tdl-coroutines/generated/tvos/arm64Simulator/libs
-          cp td/example/ios/third_party/openssl/tvOS-simulator/lib/*.a tdl-coroutines/generated/tvos/arm64Simulator/libs
-          cp "$RUNNER_TEMP/zlib-tvos-arm64Simulator/install/lib/libz.a" tdl-coroutines/generated/tvos/arm64Simulator/libs
+          bash .github/scripts/build-td-apple.sh \
+            appletvsimulator arm64 "$TDL_TVOS_DEPLOYMENT_TARGET" tvos/arm64Simulator \
+            "$RUNNER_TEMP/openssl-tvos-arm64Simulator/install" "$RUNNER_TEMP/zlib-tvos-arm64Simulator/install"
 
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/tvos/arm64Simulator/libs/*.a
@@ -1834,13 +1771,11 @@ jobs:
       - name: Set up dependencies
         run: brew install gperf cmake coreutils
 
-      - name: Apply patch
-        run: git apply .github/patches/tvos-x64-simulator.patch
-
       - name: Build OpenSSL
         run: |
-          cd td/example/ios
-          ./build-openssl.sh
+          bash .github/scripts/build-openssl-apple.sh \
+            "$RUNNER_TEMP/openssl-tvos-x64Simulator" \
+            appletvsimulator x86_64 "$TDL_TVOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
         run: |
@@ -1852,17 +1787,10 @@ jobs:
         uses: ./.github/actions/set-up-build-jobs
 
       - name: Build TDLib
-        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-tvos-x64Simulator/install"
-
-      - name: Copy files
         run: |
-          rm -rf tdl-coroutines/generated/tvos/x64Simulator
-          mkdir -p tdl-coroutines/generated/tvos/x64Simulator/include/td/telegram
-          mkdir -p tdl-coroutines/generated/tvos/x64Simulator/libs
-          cp td/example/ios/build/install-tvOS-simulator/include/td/telegram/tdjson_export.h tdl-coroutines/generated/tvos/x64Simulator/include/td/telegram
-          cp td/example/ios/build/install-tvOS-simulator/lib/*.a tdl-coroutines/generated/tvos/x64Simulator/libs
-          cp td/example/ios/third_party/openssl/tvOS-simulator/lib/*.a tdl-coroutines/generated/tvos/x64Simulator/libs
-          cp "$RUNNER_TEMP/zlib-tvos-x64Simulator/install/lib/libz.a" tdl-coroutines/generated/tvos/x64Simulator/libs
+          bash .github/scripts/build-td-apple.sh \
+            appletvsimulator x86_64 "$TDL_TVOS_DEPLOYMENT_TARGET" tvos/x64Simulator \
+            "$RUNNER_TEMP/openssl-tvos-x64Simulator/install" "$RUNNER_TEMP/zlib-tvos-x64Simulator/install"
 
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/tvos/x64Simulator/libs/*.a
@@ -1912,13 +1840,11 @@ jobs:
       - name: Set up dependencies
         run: brew install gperf cmake coreutils
 
-      - name: Apply patch
-        run: git apply .github/patches/watchos-arm64.patch
-
       - name: Build OpenSSL
         run: |
-          cd td/example/ios
-          ./build-openssl.sh
+          bash .github/scripts/build-openssl-apple.sh \
+            "$RUNNER_TEMP/openssl-watchos-arm64" \
+            watchos arm64 "$TDL_WATCHOS_DEPLOYMENT_TARGET_ARM"
 
       - name: Build zlib
         run: |
@@ -1930,17 +1856,10 @@ jobs:
         uses: ./.github/actions/set-up-build-jobs
 
       - name: Build TDLib
-        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-watchos-arm64/install"
-
-      - name: Copy files
         run: |
-          rm -rf tdl-coroutines/generated/watchos/arm64
-          mkdir -p tdl-coroutines/generated/watchos/arm64/include/td/telegram
-          mkdir -p tdl-coroutines/generated/watchos/arm64/libs
-          cp td/example/ios/build/install-watchOS/include/td/telegram/tdjson_export.h tdl-coroutines/generated/watchos/arm64/include/td/telegram
-          cp td/example/ios/build/install-watchOS/lib/*.a tdl-coroutines/generated/watchos/arm64/libs
-          cp td/example/ios/third_party/openssl/watchOS/lib/*.a tdl-coroutines/generated/watchos/arm64/libs
-          cp "$RUNNER_TEMP/zlib-watchos-arm64/install/lib/libz.a" tdl-coroutines/generated/watchos/arm64/libs
+          bash .github/scripts/build-td-apple.sh \
+            watchos arm64 "$TDL_WATCHOS_DEPLOYMENT_TARGET_ARM" watchos/arm64 \
+            "$RUNNER_TEMP/openssl-watchos-arm64/install" "$RUNNER_TEMP/zlib-watchos-arm64/install"
 
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/watchos/arm64/libs/*.a
@@ -1990,13 +1909,11 @@ jobs:
       - name: Set up dependencies
         run: brew install gperf cmake coreutils
 
-      - name: Apply patch
-        run: git apply .github/patches/watchos-arm64-32.patch
-
       - name: Build OpenSSL
         run: |
-          cd td/example/ios
-          ./build-openssl.sh
+          bash .github/scripts/build-openssl-apple.sh \
+            "$RUNNER_TEMP/openssl-watchos-arm64-32" \
+            watchos arm64_32 "$TDL_WATCHOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
         run: |
@@ -2008,17 +1925,10 @@ jobs:
         uses: ./.github/actions/set-up-build-jobs
 
       - name: Build TDLib
-        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-watchos-arm64-32/install"
-
-      - name: Copy files
         run: |
-          rm -rf tdl-coroutines/generated/watchos/arm64_32
-          mkdir -p tdl-coroutines/generated/watchos/arm64_32/include/td/telegram
-          mkdir -p tdl-coroutines/generated/watchos/arm64_32/libs
-          cp td/example/ios/build/install-watchOS/include/td/telegram/tdjson_export.h tdl-coroutines/generated/watchos/arm64_32/include/td/telegram
-          cp td/example/ios/build/install-watchOS/lib/*.a tdl-coroutines/generated/watchos/arm64_32/libs
-          cp td/example/ios/third_party/openssl/watchOS/lib/*.a tdl-coroutines/generated/watchos/arm64_32/libs
-          cp "$RUNNER_TEMP/zlib-watchos-arm64-32/install/lib/libz.a" tdl-coroutines/generated/watchos/arm64_32/libs
+          bash .github/scripts/build-td-apple.sh \
+            watchos arm64_32 "$TDL_WATCHOS_DEPLOYMENT_TARGET" watchos/arm64_32 \
+            "$RUNNER_TEMP/openssl-watchos-arm64-32/install" "$RUNNER_TEMP/zlib-watchos-arm64-32/install"
 
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/watchos/arm64_32/libs/*.a
@@ -2068,13 +1978,11 @@ jobs:
       - name: Set up dependencies
         run: brew install gperf cmake coreutils
 
-      - name: Apply patch
-        run: git apply .github/patches/watchos-arm64-simulator.patch
-
       - name: Build OpenSSL
         run: |
-          cd td/example/ios
-          ./build-openssl.sh
+          bash .github/scripts/build-openssl-apple.sh \
+            "$RUNNER_TEMP/openssl-watchos-arm64Simulator" \
+            watchsimulator arm64 "$TDL_WATCHOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
         run: |
@@ -2086,17 +1994,10 @@ jobs:
         uses: ./.github/actions/set-up-build-jobs
 
       - name: Build TDLib
-        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-watchos-arm64Simulator/install"
-
-      - name: Copy files
         run: |
-          rm -rf tdl-coroutines/generated/watchos/arm64Simulator
-          mkdir -p tdl-coroutines/generated/watchos/arm64Simulator/include/td/telegram
-          mkdir -p tdl-coroutines/generated/watchos/arm64Simulator/libs
-          cp td/example/ios/build/install-watchOS-simulator/include/td/telegram/tdjson_export.h tdl-coroutines/generated/watchos/arm64Simulator/include/td/telegram
-          cp td/example/ios/build/install-watchOS-simulator/lib/*.a tdl-coroutines/generated/watchos/arm64Simulator/libs
-          cp td/example/ios/third_party/openssl/watchOS-simulator/lib/*.a tdl-coroutines/generated/watchos/arm64Simulator/libs
-          cp "$RUNNER_TEMP/zlib-watchos-arm64Simulator/install/lib/libz.a" tdl-coroutines/generated/watchos/arm64Simulator/libs
+          bash .github/scripts/build-td-apple.sh \
+            watchsimulator arm64 "$TDL_WATCHOS_DEPLOYMENT_TARGET" watchos/arm64Simulator \
+            "$RUNNER_TEMP/openssl-watchos-arm64Simulator/install" "$RUNNER_TEMP/zlib-watchos-arm64Simulator/install"
 
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/watchos/arm64Simulator/libs/*.a
@@ -2152,13 +2053,11 @@ jobs:
       - name: Set up dependencies
         run: brew install gperf cmake coreutils
 
-      - name: Apply patch
-        run: git apply .github/patches/watchos-x64-simulator.patch
-
       - name: Build OpenSSL
         run: |
-          cd td/example/ios
-          ./build-openssl.sh
+          bash .github/scripts/build-openssl-apple.sh \
+            "$RUNNER_TEMP/openssl-watchos-x64Simulator" \
+            watchsimulator x86_64 "$TDL_WATCHOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
         run: |
@@ -2170,17 +2069,10 @@ jobs:
         uses: ./.github/actions/set-up-build-jobs
 
       - name: Build TDLib
-        run: bash .github/scripts/build-td-apple.sh "$RUNNER_TEMP/zlib-watchos-x64Simulator/install"
-
-      - name: Copy files
         run: |
-          rm -rf tdl-coroutines/generated/watchos/x64Simulator
-          mkdir -p tdl-coroutines/generated/watchos/x64Simulator/include/td/telegram
-          mkdir -p tdl-coroutines/generated/watchos/x64Simulator/libs
-          cp td/example/ios/build/install-watchOS-simulator/include/td/telegram/tdjson_export.h tdl-coroutines/generated/watchos/x64Simulator/include/td/telegram
-          cp td/example/ios/build/install-watchOS-simulator/lib/*.a tdl-coroutines/generated/watchos/x64Simulator/libs
-          cp td/example/ios/third_party/openssl/watchOS-simulator/lib/*.a tdl-coroutines/generated/watchos/x64Simulator/libs
-          cp "$RUNNER_TEMP/zlib-watchos-x64Simulator/install/lib/libz.a" tdl-coroutines/generated/watchos/x64Simulator/libs
+          bash .github/scripts/build-td-apple.sh \
+            watchsimulator x86_64 "$TDL_WATCHOS_DEPLOYMENT_TARGET" watchos/x64Simulator \
+            "$RUNNER_TEMP/openssl-watchos-x64Simulator/install" "$RUNNER_TEMP/zlib-watchos-x64Simulator/install"
 
       - name: SHA256 checksums
         run: shasum -a 256 tdl-coroutines/generated/watchos/x64Simulator/libs/*.a
