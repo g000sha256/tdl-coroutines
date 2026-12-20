@@ -528,14 +528,11 @@ jobs:
 
       - name: Apply patches
         run: |
-          git apply .github/patches/macos-arm64.patch
           git apply .github/patches/jvm-no-libjvm.patch
           git apply .github/patches/jvm-package.patch
 
       - name: Build OpenSSL
-        run: |
-          cd td/example/ios
-          ./build-openssl.sh
+        run: bash .github/scripts/build-openssl-apple.sh td/build-apple/macosx-arm64/openssl macosx arm64 "$TDL_MACOS_DEPLOYMENT_TARGET"
 
       - name: Set up native build jobs
         uses: ./.github/actions/set-up-build-jobs
@@ -545,7 +542,7 @@ jobs:
           cd td
           mkdir build
           cd build
-          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=${TDL_MACOS_DEPLOYMENT_TARGET} -DOPENSSL_ROOT_DIR:PATH="${GITHUB_WORKSPACE}/td/example/ios/third_party/openssl/macOS" -DOPENSSL_USE_STATIC_LIBS:BOOL=TRUE -DCMAKE_INSTALL_PREFIX:PATH=../example/java/td -DTD_ENABLE_JNI=ON ..
+          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=${TDL_MACOS_DEPLOYMENT_TARGET} -DOPENSSL_ROOT_DIR:PATH="${GITHUB_WORKSPACE}/td/build-apple/macosx-arm64/openssl/install" -DOPENSSL_USE_STATIC_LIBS:BOOL=TRUE -DCMAKE_INSTALL_PREFIX:PATH=../example/java/td -DTD_ENABLE_JNI=ON ..
           cmake --build . --target install
           cd ../example/java
           mkdir build
@@ -606,14 +603,11 @@ jobs:
 
       - name: Apply patches
         run: |
-          git apply .github/patches/macos-x64.patch
           git apply .github/patches/jvm-no-libjvm.patch
           git apply .github/patches/jvm-package.patch
 
       - name: Build OpenSSL
-        run: |
-          cd td/example/ios
-          ./build-openssl.sh
+        run: bash .github/scripts/build-openssl-apple.sh td/build-apple/macosx-x86_64/openssl macosx x86_64 "$TDL_MACOS_DEPLOYMENT_TARGET"
 
       - name: Set up native build jobs
         uses: ./.github/actions/set-up-build-jobs
@@ -623,7 +617,7 @@ jobs:
           cd td
           mkdir build
           cd build
-          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=${TDL_MACOS_DEPLOYMENT_TARGET} -DOPENSSL_ROOT_DIR:PATH="${GITHUB_WORKSPACE}/td/example/ios/third_party/openssl/macOS" -DOPENSSL_USE_STATIC_LIBS:BOOL=TRUE -DCMAKE_INSTALL_PREFIX:PATH=../example/java/td -DTD_ENABLE_JNI=ON ..
+          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=${TDL_MACOS_DEPLOYMENT_TARGET} -DOPENSSL_ROOT_DIR:PATH="${GITHUB_WORKSPACE}/td/build-apple/macosx-x86_64/openssl/install" -DOPENSSL_USE_STATIC_LIBS:BOOL=TRUE -DCMAKE_INSTALL_PREFIX:PATH=../example/java/td -DTD_ENABLE_JNI=ON ..
           cmake --build . --target install
           cd ../example/java
           mkdir build
