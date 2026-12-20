@@ -835,7 +835,7 @@ jobs:
                   "task": "linkReleaseExecutableLinuxX64",
                   "triple": "x86_64-unknown-linux-gnu",
                   "openssl-target": "linux-x86_64",
-                  "cmake-args": "",
+                  "cmake-args": "-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=x86_64",
                   "cross-compile": False,
               },
           ]
@@ -927,20 +927,12 @@ jobs:
           KONAN_TOOLCHAIN="$HOME/.konan/dependencies/$KONAN_TOOLCHAIN_NAME"
 
           test -x "$KONAN_LLVM_HOME/bin/clang"
+          test -x "$KONAN_LLVM_HOME/bin/ld.lld"
+          test -x "$KONAN_LLVM_HOME/bin/llvm-ar"
           test -x "$KONAN_TOOLCHAIN/$KONAN_TARGET_TRIPLE/bin/ar"
 
           echo "KONAN_LLVM_HOME=$KONAN_LLVM_HOME" >> "$GITHUB_ENV"
           echo "KONAN_TOOLCHAIN=$KONAN_TOOLCHAIN" >> "$GITHUB_ENV"
-
-      - name: Generate TDLib sources on host
-        if: matrix.cross-compile
-        run: |
-          cmake -S td -B td/build-host \
-            -G Ninja \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DTD_GENERATE_SOURCE_FILES=ON \
-            -DBUILD_TESTING=OFF
-          cmake --build td/build-host --target prepare_cross_compiling --parallel
 
       - name: Build OpenSSL
         run: |
@@ -976,26 +968,8 @@ jobs:
 
       - name: Build TDLib
         run: |
-          read -r -a cmake_args <<< "$TDL_CMAKE_ARGS"
-          cmake -S td -B "td/build-linux-$TDL_LINUX_ARCH" \
-            -G Ninja \
-            -DCMAKE_BUILD_TYPE=Release \
-            "${cmake_args[@]}" \
-            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/tdlib-linux-$TDL_LINUX_ARCH" \
-            -DCMAKE_C_COMPILER="$GITHUB_WORKSPACE/.github/scripts/konan-compiler-linux.sh;clang" \
-            -DCMAKE_CXX_COMPILER="$GITHUB_WORKSPACE/.github/scripts/konan-compiler-linux.sh;clang++" \
-            -DCMAKE_AR="$KONAN_TOOLCHAIN/$KONAN_TARGET_TRIPLE/bin/ar" \
-            -DCMAKE_RANLIB="$KONAN_TOOLCHAIN/$KONAN_TARGET_TRIPLE/bin/ranlib" \
-            -DOPENSSL_INCLUDE_DIR="$RUNNER_TEMP/konan-native-deps/include" \
-            -DOPENSSL_SSL_LIBRARY="$RUNNER_TEMP/konan-native-deps/lib/libssl.a" \
-            -DOPENSSL_CRYPTO_LIBRARY="$RUNNER_TEMP/konan-native-deps/lib/libcrypto.a" \
-            -DOPENSSL_USE_STATIC_LIBS=ON \
-            -DZLIB_INCLUDE_DIR="$RUNNER_TEMP/konan-native-deps/include" \
-            -DZLIB_LIBRARY="$RUNNER_TEMP/konan-native-deps/lib/libz.a" \
-            -DTD_INSTALL_SHARED_LIBRARIES=OFF \
-            -DTD_INSTALL_STATIC_LIBRARIES=ON \
-            -DBUILD_TESTING=OFF
-          cmake --build "td/build-linux-$TDL_LINUX_ARCH" --target install --parallel
+          bash .github/scripts/build-td-linux.sh \
+            "$TDL_LINUX_ARCH" "$TDL_CMAKE_ARGS" "$RUNNER_TEMP/konan-native-deps"
 
       - name: Copy files
         run: |
@@ -1003,13 +977,8 @@ jobs:
           rm -rf "$DEST"
           mkdir -p "$DEST/include/td/telegram" "$DEST/libs"
 
-          cp "$RUNNER_TEMP/tdlib-linux-$TDL_LINUX_ARCH/include/td/telegram/tdjson_export.h" "$DEST/include/td/telegram/"
-
-          cp "$RUNNER_TEMP/tdlib-linux-$TDL_LINUX_ARCH/lib/"*.a "$DEST/libs/"
-
-          cp "$RUNNER_TEMP/konan-native-deps/lib/libssl.a" "$DEST/libs/"
-          cp "$RUNNER_TEMP/konan-native-deps/lib/libcrypto.a" "$DEST/libs/"
-          cp "$RUNNER_TEMP/konan-native-deps/lib/libz.a" "$DEST/libs/"
+          cp "td/build-linux-$TDL_LINUX_ARCH/td/telegram/tdjson_export.h" "$DEST/include/td/telegram/"
+          cp "td/build-linux-$TDL_LINUX_ARCH/libtdjson.a" "$DEST/libs/"
 
       - name: SHA256 checksums
         run: shasum -a 256 "tdl-coroutines/generated/linux/$TDL_LINUX_ARCH/libs/"*.a
@@ -1067,7 +1036,9 @@ jobs:
           path: ${{ runner.temp }}/tdlib-linux-arm64
 
       - name: Unpack binaries
-        run: tar -xzf "$RUNNER_TEMP/tdlib-linux-arm64/linux-arm64.tar.gz"
+        run: |
+          rm -rf tdl-coroutines/generated/linux/arm64/libs
+          tar -xzf "$RUNNER_TEMP/tdlib-linux-arm64/linux-arm64.tar.gz"
 
       - name: Verify
         run: ./example/verification/app/linux/build/bin/linuxArm64/releaseExecutable/*.kexe
