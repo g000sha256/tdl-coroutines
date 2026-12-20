@@ -10,13 +10,13 @@ openssl_dir="${5:?OpenSSL install directory is required}"
 zlib_dir="${6:?Zlib install directory is required}"
 
 case "$sdk" in
-  macosx) ;;
-  iphoneos)         ios_platform=OS ;;
-  iphonesimulator)  ios_platform=SIMULATOR ;;
-  appletvos)        ios_platform=TVOS ;;
-  appletvsimulator) ios_platform=TVSIMULATOR ;;
-  watchos)          ios_platform=WATCHOS ;;
-  watchsimulator)   ios_platform=WATCHSIMULATOR ;;
+  macosx)           platform=macos ;;
+  iphoneos)         platform=ios;               ios_platform=OS ;;
+  iphonesimulator)  platform=ios-simulator;     ios_platform=SIMULATOR ;;
+  appletvos)        platform=tvos;              ios_platform=TVOS ;;
+  appletvsimulator) platform=tvos-simulator;    ios_platform=TVSIMULATOR ;;
+  watchos)          platform=watchos;           ios_platform=WATCHOS ;;
+  watchsimulator)   platform=watchos-simulator; ios_platform=WATCHSIMULATOR ;;
   *) echo "Unsupported Apple SDK: $sdk" >&2; exit 1 ;;
 esac
 
@@ -42,6 +42,8 @@ cmake -S td -B "$build/td" \
   "-DCMAKE_OSX_ARCHITECTURES=$architecture" \
   "-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=$build/libs" \
   -DCMAKE_BUILD_TYPE=Release \
+  "-DCMAKE_C_FLAGS_RELEASE=-Oz -DNDEBUG -flto=thin" \
+  "-DCMAKE_CXX_FLAGS_RELEASE=-Oz -DNDEBUG -flto=thin" \
   -DTD_ENABLE_PCH=ON \
   -DOPENSSL_FOUND=ON \
   "-DOPENSSL_INCLUDE_DIR=$openssl_dir/include" \
@@ -51,7 +53,25 @@ cmake -S td -B "$build/td" \
   "-DZLIB_LIBRARY=$zlib_dir/lib/libz.a"
 cmake --build "$build/td" --target tdjson_static
 
+exports=td/tdclientjson_export_list
+roots=()
+while IFS= read -r symbol; do
+  roots+=(-u "$symbol")
+done < "$exports"
+
+xcrun ld -r -arch "$architecture" \
+  -platform_version "$platform" "$deployment_target" "$(xcrun --sdk "$sdk" --show-sdk-version)" \
+  -syslibroot "$(xcrun --sdk "$sdk" --show-sdk-path)" \
+  -exported_symbols_list "$exports" "${roots[@]}" \
+  "$build/libs"/libtd*.a -o "$build/tdjson.full.o"
+xcrun strip -x -S "$build/tdjson.full.o" -o "$build/tdjson.o"
+xcrun nm -gU "$build/tdjson.o" | awk '{print $NF}' | sort > "$build/exports"
+sort "$exports" | diff -u - "$build/exports"
+
+xcrun libtool -static -no_warning_for_no_symbols -o "$build/libtdjson.a" \
+  "$build/tdjson.o" "$openssl_dir/lib/libcrypto.a" "$openssl_dir/lib/libssl.a" "$zlib_dir/lib/libz.a"
+
 mkdir -p "$destination/include/td/telegram" "$destination/libs"
 cp "$build/td/td/telegram/tdjson_export.h" "$destination/include/td/telegram/"
 rm -f "$destination/libs/"*.a
-cp "$build/libs"/libtd*.a "$openssl_dir/lib/libcrypto.a" "$openssl_dir/lib/libssl.a" "$zlib_dir/lib/libz.a" "$destination/libs/"
+cp "$build/libtdjson.a" "$destination/libs/"
