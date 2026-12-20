@@ -2,5 +2,5 @@ headers = td_json_client.h
 package = dev.g000sha256.tdl.internal
 
 compilerOpts = -DTDJSON_STATIC_DEFINE
-linkerOpts = -lcrypt32 -lpsapi -lmswsock -Wl,-Bstatic -lssp -Wl,-Bdynamic
-staticLibraries = libcrypto.a libssl.a libtdactor.a libtdapi.a libtdclient.a libtdcore.a libtddb.a libtde2e.a libtdjson_private.a libtdjson_static.a libtdmtproto.a libtdnet.a libtdsqlite.a libtdutils.a libz.a
+linkerOpts = -lcrypt32 -lpsapi -lmswsock -lws2_32 -Wl,-Bstatic -lssp -Wl,-Bdynamic
+staticLibraries = libtdjson.a

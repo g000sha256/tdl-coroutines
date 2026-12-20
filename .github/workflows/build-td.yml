@@ -1061,6 +1061,8 @@ jobs:
       (github.event_name == 'push' || inputs.build-windows-x64)
     needs: run-generator
     runs-on: windows-2025
+    env:
+      KONAN_TARGET: x86_64-pc-windows-gnu
     permissions:
       contents: write
 
@@ -1094,7 +1096,14 @@ jobs:
         uses: ./.github/actions/set-up-java
 
       - name: Download Kotlin/Native toolchain
-        run: ./gradlew.bat :tdl-coroutines:cinteropMainMingwX64
+        run: |
+          ./gradlew.bat --configure-on-demand :tdl-coroutines:downloadKotlinNativeDistribution
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+          $version = (Select-String -Path catalog.toml -Pattern '^kotlin = "([^"]+)"').Matches.Groups[1].Value
+          $konanHome = "$env:USERPROFILE\.konan\kotlin-native-prebuilt-windows-x86_64-$version"
+          & "$konanHome\bin\run_konan.bat" clang clang mingw_x64 --version
+          "KONAN_HOME=$konanHome" >> $env:GITHUB_ENV
 
       - name: Set up MSYS2
         uses: msys2/setup-msys2@v2
@@ -1102,92 +1111,71 @@ jobs:
           msystem: MINGW64
           update: true
           install: >-
+            diffutils
             make
             perl
             mingw-w64-x86_64-cmake
             mingw-w64-x86_64-gperf
             mingw-w64-x86_64-ninja
 
-      - name: Build TDLib Native
+      - name: Set up Kotlin/Native toolchain
         shell: msys2 {0}
         run: |
           KONAN_DIRECTORY="$(cygpath -u "$USERPROFILE")/.konan"
-          KONAN_PROPERTIES="$(find "$KONAN_DIRECTORY" -path "*/konan/konan.properties" -print -quit)"
+          KONAN_PROPERTIES="$(cygpath -u "$KONAN_HOME")/konan/konan.properties"
           KONAN_MINGW_NAME="$(sed -n 's/^toolchainDependency.mingw_x64 = //p' "$KONAN_PROPERTIES")"
           KONAN_LLVM_NAME="$(sed -n 's/^llvm.mingw_x64.user=//p' "$KONAN_PROPERTIES")"
           KONAN_MINGW="$KONAN_DIRECTORY/dependencies/$KONAN_MINGW_NAME"
-          KONAN_LLVM="$KONAN_DIRECTORY/dependencies/$KONAN_LLVM_NAME"
-          KONAN_CLANG="$KONAN_LLVM/bin/clang.exe"
-          KONAN_SSP="$(find "$KONAN_MINGW/lib/gcc" -name libssp.a -print -quit)"
-          if [ ! -x "$KONAN_CLANG" ]; then
-            KONAN_CLANG="$(find "$KONAN_LLVM/bin" -name "clang-[0-9]*.exe" -print -quit)"
-          fi
+          KONAN_LLVM_HOME="$KONAN_DIRECTORY/dependencies/$KONAN_LLVM_NAME"
 
-          test -n "$KONAN_CLANG"
-          test -x "$KONAN_CLANG"
-          test -n "$KONAN_SSP"
-          KONAN_SSP="$(cygpath -m "$KONAN_SSP")"
-          KONAN_LINKER_FLAGS="-fuse-ld=bfd -Wl,--whole-archive,$KONAN_SSP,--no-whole-archive"
-          export PATH="$KONAN_LLVM/bin:$KONAN_MINGW/bin:$PATH"
-          "$KONAN_CLANG" --version
+          test -x "$KONAN_LLVM_HOME/bin/clang.exe"
+          test -x "$KONAN_LLVM_HOME/bin/ld.lld.exe"
+          test -x "$KONAN_LLVM_HOME/bin/llvm-ar.exe"
+          test -x "$KONAN_MINGW/bin/nm.exe"
 
-          KONAN_TARGET=x86_64-pc-windows-gnu
-          KONAN_CC="$KONAN_CLANG --target=$KONAN_TARGET --sysroot=$(cygpath -m "$KONAN_MINGW")"
-          OPENSSL_DIR="$PWD/native-dependencies/openssl"
-          ZLIB_DIR="$PWD/native-dependencies/zlib"
+          echo "KONAN_MINGW=$KONAN_MINGW" >> "$GITHUB_ENV"
+          echo "KONAN_LLVM_HOME=$KONAN_LLVM_HOME" >> "$GITHUB_ENV"
+          echo "KONAN_CC=$KONAN_LLVM_HOME/bin/clang.exe --target=$KONAN_TARGET --sysroot=$(cygpath -m "$KONAN_MINGW")" >> "$GITHUB_ENV"
 
-          (
-            cd "$OPENSSL_DIR"
-            CC="$KONAN_CC" AR=gcc-ar RANLIB=gcc-ranlib CFLAGS="-O3 -fno-stack-protector" \
-              perl Configure mingw64 no-module no-shared no-tests
-            make -j"$(nproc)" build_libs
-          )
-          make -C "$ZLIB_DIR" -f win32/Makefile.gcc -j"$(nproc)" libz.a \
+      - name: Build OpenSSL
+        shell: msys2 {0}
+        run: |
+          export PATH="$KONAN_LLVM_HOME/bin:$KONAN_MINGW/bin:$PATH"
+          cd native-dependencies/openssl
+          CC="$KONAN_CC" AR=gcc-ar RANLIB=gcc-ranlib CFLAGS="-O3 -fno-stack-protector" \
+            perl Configure mingw64 no-module no-shared no-tests
+          make -j"$(nproc)" build_libs
+
+      - name: Build zlib
+        shell: msys2 {0}
+        run: |
+          export PATH="$KONAN_LLVM_HOME/bin:$KONAN_MINGW/bin:$PATH"
+          make -C native-dependencies/zlib -f win32/Makefile.gcc -j"$(nproc)" libz.a \
             CC="$KONAN_CC" AR=gcc-ar CFLAGS="-O3 -Wall -fno-stack-protector"
 
-          cmake -S td -B td/build \
-            -G Ninja \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DBUILD_TESTING=OFF \
-            -DCMAKE_INSTALL_PREFIX="$PWD/td/tdlib" \
-            -DOPENSSL_USE_STATIC_LIBS=TRUE \
-            -DOPENSSL_ROOT_DIR="$OPENSSL_DIR" \
-            -DZLIB_INCLUDE_DIR="$ZLIB_DIR" \
-            -DZLIB_LIBRARY="$ZLIB_DIR/libz.a" \
-            -DCMAKE_C_FLAGS="-std=gnu17 -fno-stack-protector" \
-            -DCMAKE_CXX_FLAGS="--driver-mode=g++ -fno-stack-protector" \
-            -DCMAKE_EXE_LINKER_FLAGS="$KONAN_LINKER_FLAGS" \
-            -DCMAKE_SHARED_LINKER_FLAGS="$KONAN_LINKER_FLAGS" \
-            -DCMAKE_MODULE_LINKER_FLAGS="$KONAN_LINKER_FLAGS" \
-            -DCMAKE_C_COMPILER="$KONAN_CLANG" \
-            -DCMAKE_CXX_COMPILER="$KONAN_CLANG" \
-            -DCMAKE_C_COMPILER_TARGET="$KONAN_TARGET" \
-            -DCMAKE_CXX_COMPILER_TARGET="$KONAN_TARGET" \
-            -DCMAKE_SYSROOT="$KONAN_MINGW" \
-            -DCMAKE_AR="$KONAN_MINGW/bin/gcc-ar.exe" \
-            -DCMAKE_RANLIB="$KONAN_MINGW/bin/gcc-ranlib.exe"
-          cmake --build td/build --target install
+      - name: Build TDLib
+        shell: msys2 {0}
+        run: |
+          bash .github/scripts/build-td-windows.sh \
+            "$PWD/native-dependencies/openssl" "$PWD/native-dependencies/zlib"
+
+      - name: Prune unused object files
+        shell: msys2 {0}
+        run: bash .github/scripts/prune-td-windows.sh td/build-windows
 
       - name: Copy files
         shell: msys2 {0}
         run: |
           DEST="tdl-coroutines/generated/windows/x64"
           rm -rf "$DEST"
-          mkdir -p "$DEST/include/td/telegram"
-          mkdir -p "$DEST/libs"
-          
-          cp td/tdlib/include/td/telegram/tdjson_export.h "$DEST/include/td/telegram/"
-          find td/tdlib/lib/ -name "*.a" ! -name "libtdjson.dll.a" -exec cp {} "$DEST/libs/" \;
-          cp native-dependencies/openssl/lib{ssl,crypto}.a "$DEST/libs/"
-          cp native-dependencies/zlib/libz.a "$DEST/libs/"
+          mkdir -p "$DEST/include/td/telegram" "$DEST/libs"
+
+          cp td/build-windows/td/telegram/tdjson_export.h "$DEST/include/td/telegram/"
+          cp td/build-windows/libtdjson.a "$DEST/libs/"
 
       - name: SHA256 checksums
         shell: msys2 {0}
-        run: |
-          sha256sum tdl-coroutines/generated/windows/x64/libs/*.a
-
-      - name: Clean bootstrap outputs
-        run: ./gradlew.bat :tdl-coroutines:clean
+        run: sha256sum tdl-coroutines/generated/windows/x64/libs/*.a
 
       - name: Verify
         run: ./gradlew.bat :example:verification:app:windows:runReleaseExecutableMingwX64
