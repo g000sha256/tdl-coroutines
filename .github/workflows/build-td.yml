@@ -971,6 +971,9 @@ jobs:
           bash .github/scripts/build-td-linux.sh \
             "$TDL_LINUX_ARCH" "$TDL_CMAKE_ARGS" "$RUNNER_TEMP/konan-native-deps"
 
+      - name: Prune unused object files
+        run: bash .github/scripts/prune-td-linux.sh "td/build-linux-$TDL_LINUX_ARCH"
+
       - name: Copy files
         run: |
           DEST="tdl-coroutines/generated/linux/$TDL_LINUX_ARCH"
