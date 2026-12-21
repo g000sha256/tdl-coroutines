@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * Contains full information about a community.
  *
- * @property photo Photo of the community.
+ * @property photo Photo of the community; may be null.
  * @property chats Chats belonging to the community.
  * @property administratorCount Number of privileged users in the community; 0 if the current user isn't an administrator of the community.
  * @property bannedCount Number of users banned from the community; 0 if the current user isn't an administrator of the community.
@@ -33,7 +33,7 @@ import kotlin.String
  * @property notificationSettings Notification settings for the community. Default notification settings are chosen based on the type of chat in the community.
  */
 public class CommunityFullInfo public constructor(
-    public val photo: ChatPhoto,
+    public val photo: ChatPhoto?,
     public val chats: Array<CommunityChat>,
     public val administratorCount: Int,
     public val bannedCount: Int,

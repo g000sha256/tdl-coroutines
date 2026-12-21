@@ -119,6 +119,7 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun clearSearchedForTags (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun clickAnimatedEmojiMessage (JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun clickChatSponsoredMessage (JJZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun clickNewsfeedSponsoredMessage (JZZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun clickPremiumSubscriptionButton (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun clickVideoMessageAdvertisement (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun close (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -240,6 +241,8 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun downloadFile (IIJJZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun dropGiftOriginalDetails (Ljava/lang/String;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun editBotMediaPreview (JLjava/lang/String;ILdev/g000sha256/tdl/dto/InputStoryContent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun editBotProfileWidgetChatData (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun editBotProfileWidgetData (Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun editBusinessChatLink (Ljava/lang/String;Ldev/g000sha256/tdl/dto/InputBusinessChatLink;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun editBusinessMessageCaption (Ljava/lang/String;JJLdev/g000sha256/tdl/dto/ReplyMarkup;Ldev/g000sha256/tdl/dto/FormattedText;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun editBusinessMessageCaption$default (Ldev/g000sha256/tdl/TdlClient;Ljava/lang/String;JJLdev/g000sha256/tdl/dto/ReplyMarkup;Ldev/g000sha256/tdl/dto/FormattedText;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
@@ -362,6 +365,8 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun getBotMediaPreviewInfo (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getBotMediaPreviews (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getBotName (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getBotProfileWidgetPublicData (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getBotProfileWidgetQueryAnswer (JLdev/g000sha256/tdl/dto/WidgetQueryType;[BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getBotSimilarBotCount (JZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getBotSimilarBots (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getBusinessAccountStarAmount (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -374,6 +379,7 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public static synthetic fun getBusinessFeatures$default (Ldev/g000sha256/tdl/TdlClient;Ldev/g000sha256/tdl/dto/BusinessFeature;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun getBusinessMessageEditedUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getBusinessMessagesDeletedUpdates ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun getCallPacketRecoveryModel (ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getCallUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getCallbackQueryAnswer (JJLdev/g000sha256/tdl/dto/CallbackQueryPayload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getCallbackQueryMessage (JJJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -420,6 +426,7 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun getChatInviteLinkMembers (JLjava/lang/String;ZLdev/g000sha256/tdl/dto/ChatInviteLinkMember;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun getChatInviteLinkMembers$default (Ldev/g000sha256/tdl/TdlClient;JLjava/lang/String;ZLdev/g000sha256/tdl/dto/ChatInviteLinkMember;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun getChatInviteLinks (JJZILjava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getChatIsMarkedAsSpamUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getChatIsMarkedAsUnreadUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getChatIsTranslatableUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getChatJoinRequests (JLjava/lang/String;Ljava/lang/String;Ldev/g000sha256/tdl/dto/ChatJoinRequest;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -486,6 +493,8 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun getCommands (Ldev/g000sha256/tdl/dto/BotCommandScope;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun getCommands$default (Ldev/g000sha256/tdl/TdlClient;Ldev/g000sha256/tdl/dto/BotCommandScope;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun getCommunityAddChatRequests (JLjava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getCommunityAdministrators (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getCommunityBannedMembers (JLjava/lang/String;IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getCommunityFullInfo (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getCommunityFullInfoUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getCommunityMemberChats (JLdev/g000sha256/tdl/dto/MessageSender;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -668,6 +677,7 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun getMessageViewers (JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getMessages (J[JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getNetworkStatistics (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getNewBotProfileWidgetQueryUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getNewBusinessCallbackQueryUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getNewBusinessMessageUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getNewCallSignalingDataUpdates ()Lkotlinx/coroutines/flow/Flow;
@@ -690,6 +700,11 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun getNewShippingQueryUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getNewWidgetCopyQueryUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getNewWidgetQueryUpdates ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun getNewsfeed (ILdev/g000sha256/tdl/dto/NewsfeedPosition;ZIILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getNewsfeed$default (Ldev/g000sha256/tdl/TdlClient;ILdev/g000sha256/tdl/dto/NewsfeedPosition;ZIILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getNewsfeedInterestCategories (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getNewsfeedReadPositionUpdates ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun getNewsfeedSponsoredMessages (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getNotificationGroupUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getNotificationUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getOauthLinkInfo (Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -756,6 +771,7 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun getRecentlyVisitedTMeUrls (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getRecommendedChatFolders (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getRecommendedChats (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getRecommendedNewsfeed (IZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getRecoveryEmailAddress (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getRemoteFile (Ljava/lang/String;Ldev/g000sha256/tdl/dto/FileType;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun getRemoteFile$default (Ldev/g000sha256/tdl/TdlClient;Ljava/lang/String;Ldev/g000sha256/tdl/dto/FileType;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
@@ -856,6 +872,8 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun getTonWalletNfts (Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getTonWalletOwnershipProofChallenge (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getTonWalletSecretPhrase (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getTonWalletStakeTransaction (JZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getTonWalletStakingInfo (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getTonWalletStateUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getTonWalletTonConnectSessionDisconnectRequiredUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getTonWalletTonConnectSessionUpdates ()Lkotlinx/coroutines/flow/Flow;
@@ -863,6 +881,7 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun getTonWalletTransactionByMsgHash (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getTonWalletTransactions (Ldev/g000sha256/tdl/dto/TransactionDirection;Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun getTonWalletTransactions$default (Ldev/g000sha256/tdl/TdlClient;Ldev/g000sha256/tdl/dto/TransactionDirection;Ljava/lang/String;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun getTonWalletUnstakeTransaction (JZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getTopChats (Ldev/g000sha256/tdl/dto/TopChatCategory;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun getTopicMessageCountUpdates ()Lkotlinx/coroutines/flow/Flow;
 	public abstract fun getTrendingStickerSets (Ldev/g000sha256/tdl/dto/StickerType;IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -940,6 +959,7 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun loadTonWalletGaslessTransfersInfo (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun loadTonWalletState (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun logOut (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun markChatAsNotSpam (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun markChecklistTasksAsDone (JJ[I[ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun mintGift (Ljava/lang/String;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun openBotSimilarBot (JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -982,6 +1002,7 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun readBusinessMessage (Ljava/lang/String;JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun readChatList (Ldev/g000sha256/tdl/dto/ChatList;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun readFilePart (IJJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun readNewsfeed (ILdev/g000sha256/tdl/dto/NewsfeedPosition;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun readdQuickReplyShortcutMessages (Ljava/lang/String;[JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun recognizeSpeech (JJLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun recognizeSpeechInFile (Ldev/g000sha256/tdl/dto/InputFile;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -1043,6 +1064,7 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun reportChatPhoto (JILdev/g000sha256/tdl/dto/ReportReason;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun reportChatSponsoredMessage (JJ[BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun reportMessageReactions (JJLdev/g000sha256/tdl/dto/MessageSender;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun reportNewsfeedSponsoredMessage (J[BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun reportPhoneNumberCodeMissing (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun reportSponsoredChat (J[BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun reportStory (JI[BLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -1089,7 +1111,7 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun searchContacts (Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun searchEmojis (Ljava/lang/String;[Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun searchFileDownloads (Ljava/lang/String;ZZLjava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public abstract fun searchGiftsForResale (JLdev/g000sha256/tdl/dto/GiftForResaleOrder;ZZZZ[Ldev/g000sha256/tdl/dto/UpgradedGiftAttributeId;Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun searchGiftsForResale ([JLjava/lang/String;Ldev/g000sha256/tdl/dto/GiftForResaleOrder;ZZZZZ[Ldev/g000sha256/tdl/dto/UpgradedGiftAttributeId;Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun searchHashtags (Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun searchInstalledStickerSets (Ldev/g000sha256/tdl/dto/StickerType;Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun searchMessages (Ldev/g000sha256/tdl/dto/ChatList;Ljava/lang/String;Ljava/lang/String;ILdev/g000sha256/tdl/dto/SearchMessagesFilter;Ldev/g000sha256/tdl/dto/SearchMessagesChatTypeFilter;IILkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -1106,6 +1128,7 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun searchQuote (Ldev/g000sha256/tdl/dto/FormattedText;Ldev/g000sha256/tdl/dto/FormattedText;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun searchRecentlyFoundChats (Ljava/lang/String;Ldev/g000sha256/tdl/dto/SearchChatTypeFilter;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun searchRecentlyFoundChats$default (Ldev/g000sha256/tdl/TdlClient;Ljava/lang/String;Ldev/g000sha256/tdl/dto/SearchChatTypeFilter;ILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun searchRecommendedNewsfeed (Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun searchSavedMessages (JLdev/g000sha256/tdl/dto/ReactionType;Ljava/lang/String;JIILkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun searchSavedMessages$default (Ldev/g000sha256/tdl/TdlClient;JLdev/g000sha256/tdl/dto/ReactionType;Ljava/lang/String;JIILkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun searchSecretMessages (JLjava/lang/String;Ljava/lang/String;ILdev/g000sha256/tdl/dto/SearchMessagesFilter;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -1145,7 +1168,10 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public static synthetic fun sendMessage$default (Ldev/g000sha256/tdl/TdlClient;JLdev/g000sha256/tdl/dto/MessageTopic;Ldev/g000sha256/tdl/dto/InputMessageReplyTo;Ldev/g000sha256/tdl/dto/MessageSendOptions;Ldev/g000sha256/tdl/dto/ReplyMarkup;Ldev/g000sha256/tdl/dto/InputMessageContent;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun sendMessageAlbum (JLdev/g000sha256/tdl/dto/MessageTopic;Ldev/g000sha256/tdl/dto/InputMessageReplyTo;Ldev/g000sha256/tdl/dto/MessageSendOptions;[Ldev/g000sha256/tdl/dto/InputMessageContent;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun sendMessageAlbum$default (Ldev/g000sha256/tdl/TdlClient;JLdev/g000sha256/tdl/dto/MessageTopic;Ldev/g000sha256/tdl/dto/InputMessageReplyTo;Ldev/g000sha256/tdl/dto/MessageSendOptions;[Ldev/g000sha256/tdl/dto/InputMessageContent;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
-	public abstract fun sendMessageViewMetrics (JJIIIILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun sendMessageViewMetrics (JJIIIILdev/g000sha256/tdl/dto/MessageSource;Ldev/g000sha256/tdl/dto/NewsfeedRecommendation;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun sendMessageViewMetrics$default (Ldev/g000sha256/tdl/TdlClient;JJIIIILdev/g000sha256/tdl/dto/MessageSource;Ldev/g000sha256/tdl/dto/NewsfeedRecommendation;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun sendNewsfeedEvent (JJLdev/g000sha256/tdl/dto/NewsfeedAction;ILdev/g000sha256/tdl/dto/MessageSource;Ldev/g000sha256/tdl/dto/NewsfeedRecommendation;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun sendNewsfeedEvent$default (Ldev/g000sha256/tdl/TdlClient;JJLdev/g000sha256/tdl/dto/NewsfeedAction;ILdev/g000sha256/tdl/dto/MessageSource;Ldev/g000sha256/tdl/dto/NewsfeedRecommendation;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun sendPassportAuthorizationForm (I[Ldev/g000sha256/tdl/dto/PassportElementType;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun sendPaymentForm (Ldev/g000sha256/tdl/dto/InputInvoice;JLjava/lang/String;Ljava/lang/String;Ldev/g000sha256/tdl/dto/InputCredentials;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun sendPaymentForm$default (Ldev/g000sha256/tdl/TdlClient;Ldev/g000sha256/tdl/dto/InputInvoice;JLjava/lang/String;Ljava/lang/String;Ldev/g000sha256/tdl/dto/InputCredentials;JLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
@@ -1239,6 +1265,8 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun setCloseFriends ([JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun setCommands (Ldev/g000sha256/tdl/dto/BotCommandScope;Ljava/lang/String;[Ldev/g000sha256/tdl/dto/BotCommand;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun setCommands$default (Ldev/g000sha256/tdl/TdlClient;Ldev/g000sha256/tdl/dto/BotCommandScope;Ljava/lang/String;[Ldev/g000sha256/tdl/dto/BotCommand;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun setCommunityMemberAdministratorRights (JJLdev/g000sha256/tdl/dto/CommunityAdministratorRights;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun setCommunityMemberAdministratorRights$default (Ldev/g000sha256/tdl/TdlClient;JJLdev/g000sha256/tdl/dto/CommunityAdministratorRights;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun setCommunityName (JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun setCommunityNotificationSettings (JLdev/g000sha256/tdl/dto/ChatNotificationSettings;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun setCommunityPermissions (JLdev/g000sha256/tdl/dto/CommunityPermissions;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -1289,6 +1317,8 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun setNetworkType (Ldev/g000sha256/tdl/dto/NetworkType;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun setNetworkType$default (Ldev/g000sha256/tdl/TdlClient;Ldev/g000sha256/tdl/dto/NetworkType;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun setNewChatPrivacySettings (Ldev/g000sha256/tdl/dto/NewChatPrivacySettings;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun setNewsfeedInterestCategories ([ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun setNewsfeedMessageInterest (JJZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun setOption (Ljava/lang/String;Ldev/g000sha256/tdl/dto/OptionValue;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun setOption$default (Ldev/g000sha256/tdl/TdlClient;Ljava/lang/String;Ldev/g000sha256/tdl/dto/OptionValue;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun setPaidMessageReactionType (JJLdev/g000sha256/tdl/dto/PaidReactionType;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -1384,6 +1414,7 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public abstract fun toggleChatFolderTags (ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun toggleChatGiftNotifications (JZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun toggleChatHasProtectedContent (JZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun toggleChatIsHiddenFromChatLists (JZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun toggleChatIsMarkedAsUnread (JZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun toggleChatIsPinned (Ldev/g000sha256/tdl/dto/ChatList;JZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun toggleChatIsTranslatable (JZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -1439,6 +1470,7 @@ public abstract class dev/g000sha256/tdl/TdlClient {
 	public static synthetic fun validateOrderInfo$default (Ldev/g000sha256/tdl/TdlClient;Ldev/g000sha256/tdl/dto/InputInvoice;Ldev/g000sha256/tdl/dto/OrderInfo;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
 	public abstract fun viewMessages (J[JLdev/g000sha256/tdl/dto/MessageSource;ZLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public static synthetic fun viewMessages$default (Ldev/g000sha256/tdl/TdlClient;J[JLdev/g000sha256/tdl/dto/MessageSource;ZLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public abstract fun viewNewsfeedSponsoredMessage (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun viewPremiumFeature (Ldev/g000sha256/tdl/dto/PremiumFeature;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun viewSponsoredChat (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public abstract fun viewTrendingStickerSets ([JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
@@ -2506,7 +2538,7 @@ public final class dev/g000sha256/tdl/dto/BotCommands {
 }
 
 public final class dev/g000sha256/tdl/dto/BotInfo {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/g000sha256/tdl/dto/Photo;Ldev/g000sha256/tdl/dto/Animation;JLdev/g000sha256/tdl/dto/BotMenuButton;[Ldev/g000sha256/tdl/dto/BotCommand;Ljava/lang/String;Ldev/g000sha256/tdl/dto/ChatAdministratorRights;Ldev/g000sha256/tdl/dto/ChatAdministratorRights;Ldev/g000sha256/tdl/dto/AffiliateProgramInfo;IIIILdev/g000sha256/tdl/dto/BotVerificationParameters;ZZZLdev/g000sha256/tdl/dto/InternalLinkType;Ldev/g000sha256/tdl/dto/InternalLinkType;Ldev/g000sha256/tdl/dto/InternalLinkType;Ldev/g000sha256/tdl/dto/InternalLinkType;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ldev/g000sha256/tdl/dto/Photo;Ldev/g000sha256/tdl/dto/Animation;JLdev/g000sha256/tdl/dto/BotMenuButton;[Ldev/g000sha256/tdl/dto/BotCommand;Ljava/lang/String;Ldev/g000sha256/tdl/dto/ChatAdministratorRights;Ldev/g000sha256/tdl/dto/ChatAdministratorRights;Ldev/g000sha256/tdl/dto/AffiliateProgramInfo;IIIILdev/g000sha256/tdl/dto/BotVerificationParameters;ZZZLdev/g000sha256/tdl/dto/BotProfileWidget;Ldev/g000sha256/tdl/dto/InternalLinkType;Ldev/g000sha256/tdl/dto/InternalLinkType;Ldev/g000sha256/tdl/dto/InternalLinkType;Ldev/g000sha256/tdl/dto/InternalLinkType;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAffiliateProgram ()Ldev/g000sha256/tdl/dto/AffiliateProgramInfo;
 	public final fun getAnimation ()Ldev/g000sha256/tdl/dto/Animation;
@@ -2525,6 +2557,7 @@ public final class dev/g000sha256/tdl/dto/BotInfo {
 	public final fun getMenuButton ()Ldev/g000sha256/tdl/dto/BotMenuButton;
 	public final fun getPhoto ()Ldev/g000sha256/tdl/dto/Photo;
 	public final fun getPrivacyPolicyUrl ()Ljava/lang/String;
+	public final fun getProfileWidget ()Ldev/g000sha256/tdl/dto/BotProfileWidget;
 	public final fun getShortDescription ()Ljava/lang/String;
 	public final fun getVerificationParameters ()Ldev/g000sha256/tdl/dto/BotVerificationParameters;
 	public final fun getWebAppBackgroundDarkColor ()I
@@ -2567,6 +2600,19 @@ public final class dev/g000sha256/tdl/dto/BotMenuButton {
 	public final fun getText ()Ljava/lang/String;
 	public final fun getUrl ()Ljava/lang/String;
 	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/BotProfileWidget {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZZ)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCanSendBackgroundQueries ()Z
+	public final fun getCanSendQueries ()Z
+	public final fun getChatData ()Ljava/lang/String;
+	public final fun getHtml ()Ljava/lang/String;
+	public final fun getPublicData ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isBotStarted ()Z
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -3211,6 +3257,15 @@ public final class dev/g000sha256/tdl/dto/CallId {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/g000sha256/tdl/dto/CallPacketRecoveryModel {
+	public fun <init> (ILdev/g000sha256/tdl/dto/Document;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getModel ()Ldev/g000sha256/tdl/dto/Document;
+	public final fun getVersion ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public abstract class dev/g000sha256/tdl/dto/CallProblem {
 }
 
@@ -3562,7 +3617,7 @@ public final class dev/g000sha256/tdl/dto/CanTransferOwnershipResultSessionTooFr
 }
 
 public final class dev/g000sha256/tdl/dto/Chat {
-	public fun <init> (JLdev/g000sha256/tdl/dto/ChatType;Ljava/lang/String;Ldev/g000sha256/tdl/dto/ChatPhotoInfo;IJLdev/g000sha256/tdl/dto/UpgradedGiftColors;IJLdev/g000sha256/tdl/dto/ChatPermissions;Ldev/g000sha256/tdl/dto/Message;[Ldev/g000sha256/tdl/dto/ChatPosition;[Ldev/g000sha256/tdl/dto/ChatList;Ldev/g000sha256/tdl/dto/MessageSender;Ldev/g000sha256/tdl/dto/BlockList;ZZZZZZZZZZIJJIIILdev/g000sha256/tdl/dto/ChatNotificationSettings;Ldev/g000sha256/tdl/dto/ChatAvailableReactions;ILdev/g000sha256/tdl/dto/EmojiStatus;Ldev/g000sha256/tdl/dto/ChatBackground;Ldev/g000sha256/tdl/dto/ChatTheme;Ldev/g000sha256/tdl/dto/ChatActionBar;Ldev/g000sha256/tdl/dto/BusinessBotManageBar;Ldev/g000sha256/tdl/dto/VideoChat;Ldev/g000sha256/tdl/dto/ChatJoinRequestsInfo;JLdev/g000sha256/tdl/dto/DraftMessage;Ldev/g000sha256/tdl/dto/TextCompositionParameters;Ljava/lang/String;)V
+	public fun <init> (JLdev/g000sha256/tdl/dto/ChatType;Ljava/lang/String;Ldev/g000sha256/tdl/dto/ChatPhotoInfo;IJLdev/g000sha256/tdl/dto/UpgradedGiftColors;IJLdev/g000sha256/tdl/dto/ChatPermissions;Ldev/g000sha256/tdl/dto/Message;[Ldev/g000sha256/tdl/dto/ChatPosition;[Ldev/g000sha256/tdl/dto/ChatList;Ldev/g000sha256/tdl/dto/MessageSender;Ldev/g000sha256/tdl/dto/BlockList;ZZZZZZZZZZZIJJIIILdev/g000sha256/tdl/dto/ChatNotificationSettings;Ldev/g000sha256/tdl/dto/ChatAvailableReactions;ILdev/g000sha256/tdl/dto/EmojiStatus;Ldev/g000sha256/tdl/dto/ChatBackground;Ldev/g000sha256/tdl/dto/ChatTheme;Ldev/g000sha256/tdl/dto/ChatActionBar;Ldev/g000sha256/tdl/dto/BusinessBotManageBar;Ldev/g000sha256/tdl/dto/VideoChat;Ldev/g000sha256/tdl/dto/ChatJoinRequestsInfo;JLdev/g000sha256/tdl/dto/DraftMessage;Ldev/g000sha256/tdl/dto/TextCompositionParameters;Ljava/lang/String;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAccentColorId ()I
 	public final fun getActionBar ()Ldev/g000sha256/tdl/dto/ChatActionBar;
@@ -3608,6 +3663,7 @@ public final class dev/g000sha256/tdl/dto/Chat {
 	public final fun getVideoChat ()Ldev/g000sha256/tdl/dto/VideoChat;
 	public final fun getViewAsTopics ()Z
 	public fun hashCode ()I
+	public final fun isMarkedAsSpam ()Z
 	public final fun isMarkedAsUnread ()Z
 	public final fun isTranslatable ()Z
 	public fun toString ()Ljava/lang/String;
@@ -5569,6 +5625,15 @@ public final class dev/g000sha256/tdl/dto/CommunityAddChatRequests {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/g000sha256/tdl/dto/CommunityAdministrator {
+	public fun <init> (JLdev/g000sha256/tdl/dto/CommunityMemberStatus;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStatus ()Ldev/g000sha256/tdl/dto/CommunityMemberStatus;
+	public final fun getUserId ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/g000sha256/tdl/dto/CommunityAdministratorRights {
 	public fun <init> (ZZZZZ)V
 	public fun equals (Ljava/lang/Object;)Z
@@ -5577,6 +5642,33 @@ public final class dev/g000sha256/tdl/dto/CommunityAdministratorRights {
 	public final fun getCanEditChatList ()Z
 	public final fun getCanManageCommunity ()Z
 	public final fun getCanPromoteMembers ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/CommunityAdministrators {
+	public fun <init> ([Ldev/g000sha256/tdl/dto/CommunityAdministrator;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAdministrators ()[Ldev/g000sha256/tdl/dto/CommunityAdministrator;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/CommunityBannedMember {
+	public fun <init> (Ldev/g000sha256/tdl/dto/MessageSender;JI)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBanDate ()I
+	public final fun getBannedByUserId ()J
+	public final fun getMemberId ()Ldev/g000sha256/tdl/dto/MessageSender;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/CommunityBannedMembers {
+	public fun <init> (I[Ldev/g000sha256/tdl/dto/CommunityBannedMember;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMembers ()[Ldev/g000sha256/tdl/dto/CommunityBannedMember;
+	public final fun getTotalCount ()I
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -7057,7 +7149,7 @@ public final class dev/g000sha256/tdl/dto/GameHighScores {
 }
 
 public final class dev/g000sha256/tdl/dto/Gift {
-	public fun <init> (JJLdev/g000sha256/tdl/dto/Sticker;JJJIZZZLdev/g000sha256/tdl/dto/GiftAuction;ILdev/g000sha256/tdl/dto/GiftPurchaseLimits;Ldev/g000sha256/tdl/dto/GiftPurchaseLimits;Ldev/g000sha256/tdl/dto/GiftBackground;II)V
+	public fun <init> (JJLdev/g000sha256/tdl/dto/Sticker;JJJIZZZZLdev/g000sha256/tdl/dto/GiftAuction;ILdev/g000sha256/tdl/dto/GiftPurchaseLimits;Ldev/g000sha256/tdl/dto/GiftPurchaseLimits;Ldev/g000sha256/tdl/dto/GiftBackground;II)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAuctionInfo ()Ldev/g000sha256/tdl/dto/GiftAuction;
 	public final fun getBackground ()Ldev/g000sha256/tdl/dto/GiftBackground;
@@ -7076,6 +7168,7 @@ public final class dev/g000sha256/tdl/dto/Gift {
 	public final fun getUserLimits ()Ldev/g000sha256/tdl/dto/GiftPurchaseLimits;
 	public fun hashCode ()I
 	public final fun isForBirthday ()Z
+	public final fun isNew ()Z
 	public final fun isPremium ()Z
 	public fun toString ()Ljava/lang/String;
 }
@@ -12563,6 +12656,13 @@ public final class dev/g000sha256/tdl/dto/MessageSourceMessageThreadHistory : de
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/g000sha256/tdl/dto/MessageSourceNewsfeed : dev/g000sha256/tdl/dto/MessageSource {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/g000sha256/tdl/dto/MessageSourceNotification : dev/g000sha256/tdl/dto/MessageSource {
 	public fun <init> ()V
 	public fun equals (Ljava/lang/Object;)Z
@@ -12585,6 +12685,13 @@ public final class dev/g000sha256/tdl/dto/MessageSourceScreenshot : dev/g000sha2
 }
 
 public final class dev/g000sha256/tdl/dto/MessageSourceSearch : dev/g000sha256/tdl/dto/MessageSource {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/MessageSourceStory : dev/g000sha256/tdl/dto/MessageSource {
 	public fun <init> ()V
 	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
@@ -13098,6 +13205,153 @@ public final class dev/g000sha256/tdl/dto/NewSticker {
 	public final fun getKeywords ()[Ljava/lang/String;
 	public final fun getMaskPosition ()Ldev/g000sha256/tdl/dto/MaskPosition;
 	public final fun getSticker ()Ldev/g000sha256/tdl/dto/InputFile;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class dev/g000sha256/tdl/dto/NewsfeedAction {
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedActionCopyMessageLink : dev/g000sha256/tdl/dto/NewsfeedAction {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedActionHideChat : dev/g000sha256/tdl/dto/NewsfeedAction {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedActionOpenChat : dev/g000sha256/tdl/dto/NewsfeedAction {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedActionOpenInstantView : dev/g000sha256/tdl/dto/NewsfeedAction {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedActionOpenLink : dev/g000sha256/tdl/dto/NewsfeedAction {
+	public fun <init> (Z)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public final fun isInApp ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedActionOpenMedia : dev/g000sha256/tdl/dto/NewsfeedAction {
+	public fun <init> (Ldev/g000sha256/tdl/dto/FileType;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFileType ()Ldev/g000sha256/tdl/dto/FileType;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedActionOpenMessage : dev/g000sha256/tdl/dto/NewsfeedAction {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedActionShareMessage : dev/g000sha256/tdl/dto/NewsfeedAction {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedInterestCategories {
+	public fun <init> ([Ldev/g000sha256/tdl/dto/NewsfeedInterestCategory;[I)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCategories ()[Ldev/g000sha256/tdl/dto/NewsfeedInterestCategory;
+	public final fun getSelectedCategoryIds ()[I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedInterestCategory {
+	public fun <init> (ILjava/lang/String;Ljava/lang/String;J)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCustomEmojiId ()J
+	public final fun getEmoji ()Ljava/lang/String;
+	public final fun getId ()I
+	public final fun getTitle ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class dev/g000sha256/tdl/dto/NewsfeedItem {
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedItemInterestCategories : dev/g000sha256/tdl/dto/NewsfeedItem {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedItemMessage : dev/g000sha256/tdl/dto/NewsfeedItem {
+	public fun <init> (Ldev/g000sha256/tdl/dto/Message;I)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessage ()Ldev/g000sha256/tdl/dto/Message;
+	public final fun getRecommendationRank ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedItemMessageAlbum : dev/g000sha256/tdl/dto/NewsfeedItem {
+	public fun <init> ([Ldev/g000sha256/tdl/dto/Message;I)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFirstRecommendationRank ()I
+	public final fun getMessages ()[Ldev/g000sha256/tdl/dto/Message;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedPosition {
+	public fun <init> (IJJ)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChatId ()J
+	public final fun getDate ()I
+	public final fun getMessageId ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedRecommendation {
+	public fun <init> (JI)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRank ()I
+	public final fun getRecommendationId ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedRecommendations {
+	public fun <init> (J[Ldev/g000sha256/tdl/dto/NewsfeedItem;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getItems ()[Ldev/g000sha256/tdl/dto/NewsfeedItem;
+	public final fun getRecommendationId ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/NewsfeedSponsoredMessages {
+	public fun <init> ([Ldev/g000sha256/tdl/dto/SponsoredMessage;II)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMessages ()[Ldev/g000sha256/tdl/dto/SponsoredMessage;
+	public final fun getMessagesBeforeFirst ()I
+	public final fun getMessagesBetween ()I
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -19223,7 +19477,7 @@ public final class dev/g000sha256/tdl/dto/SuggestedPostStatePending : dev/g000sh
 }
 
 public final class dev/g000sha256/tdl/dto/Supergroup {
-	public fun <init> (JLdev/g000sha256/tdl/dto/Usernames;ILdev/g000sha256/tdl/dto/ChatMemberStatus;IIZZZZZZZZZZZZZLdev/g000sha256/tdl/dto/VerificationStatus;ZZZLdev/g000sha256/tdl/dto/RestrictionInfo;JLdev/g000sha256/tdl/dto/ActiveStoryState;)V
+	public fun <init> (JLdev/g000sha256/tdl/dto/Usernames;ILdev/g000sha256/tdl/dto/ChatMemberStatus;IIZZZZZZZZZZZZZZLdev/g000sha256/tdl/dto/VerificationStatus;ZZZLdev/g000sha256/tdl/dto/RestrictionInfo;JLdev/g000sha256/tdl/dto/ActiveStoryState;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getActiveStoryState ()Ldev/g000sha256/tdl/dto/ActiveStoryState;
 	public final fun getBoostLevel ()I
@@ -19251,6 +19505,7 @@ public final class dev/g000sha256/tdl/dto/Supergroup {
 	public final fun isChannel ()Z
 	public final fun isDirectMessagesGroup ()Z
 	public final fun isForum ()Z
+	public final fun isHiddenFromChatLists ()Z
 	public final fun isSlowModeEnabled ()Z
 	public fun toString ()Ljava/lang/String;
 }
@@ -20453,6 +20708,30 @@ public final class dev/g000sha256/tdl/dto/TonWalletSecretPhrase {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/g000sha256/tdl/dto/TonWalletStakingInfo {
+	public fun <init> (ZZDJJJI)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAnnualRate ()D
+	public final fun getAreDepositsClosed ()Z
+	public final fun getAvailableAmount ()J
+	public final fun getPendingAmount ()J
+	public final fun getRoundCloseDate ()I
+	public final fun getStakedAmount ()J
+	public fun hashCode ()I
+	public final fun isHalted ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/TonWalletStakingTransaction {
+	public fun <init> (Ljava/lang/String;J[B)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBody ()[B
+	public final fun getDestinationAddress ()Ljava/lang/String;
+	public final fun getGramAmount ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/g000sha256/tdl/dto/TonWalletState {
 	public fun <init> (Ljava/lang/String;[BJZZZZ)V
 	public fun equals (Ljava/lang/Object;)Z
@@ -20527,6 +20806,29 @@ public final class dev/g000sha256/tdl/dto/TonWalletTransactionTypeOnRampDeposit 
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAmount ()J
 	public final fun getProviderName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/TonWalletTransactionTypeStakingDeposit : dev/g000sha256/tdl/dto/TonWalletTransactionType {
+	public fun <init> (J)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAmount ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/TonWalletTransactionTypeStakingWithdrawal : dev/g000sha256/tdl/dto/TonWalletTransactionType {
+	public fun <init> (J)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAmount ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/TonWalletTransactionTypeStakingWithdrawalRequest : dev/g000sha256/tdl/dto/TonWalletTransactionType {
+	public fun <init> ()V
+	public fun equals (Ljava/lang/Object;)Z
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
@@ -21149,6 +21451,15 @@ public final class dev/g000sha256/tdl/dto/UpdateChatHasWelcomeMessages : dev/g00
 	public final fun getChatId ()J
 	public final fun getHasWelcomeMessages ()Z
 	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/UpdateChatIsMarkedAsSpam : dev/g000sha256/tdl/dto/Update {
+	public fun <init> (JZ)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChatId ()J
+	public fun hashCode ()I
+	public final fun isMarkedAsSpam ()Z
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -21905,6 +22216,18 @@ public final class dev/g000sha256/tdl/dto/UpdateMessageUnreadReactions : dev/g00
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class dev/g000sha256/tdl/dto/UpdateNewBotProfileWidgetQuery : dev/g000sha256/tdl/dto/Update {
+	public fun <init> (JJLdev/g000sha256/tdl/dto/WidgetQueryType;[BLdev/g000sha256/tdl/dto/TonWalletCard;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getData ()[B
+	public final fun getId ()J
+	public final fun getQueryType ()Ldev/g000sha256/tdl/dto/WidgetQueryType;
+	public final fun getSenderUserId ()J
+	public final fun getWalletCard ()Ldev/g000sha256/tdl/dto/TonWalletCard;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
 public final class dev/g000sha256/tdl/dto/UpdateNewBusinessCallbackQuery : dev/g000sha256/tdl/dto/Update {
 	public fun <init> (JJLjava/lang/String;Ldev/g000sha256/tdl/dto/BusinessMessage;JLdev/g000sha256/tdl/dto/CallbackQueryPayload;)V
 	public fun equals (Ljava/lang/Object;)Z
@@ -22138,6 +22461,15 @@ public final class dev/g000sha256/tdl/dto/UpdateNewWidgetQuery : dev/g000sha256/
 	public final fun getSenderUserId ()J
 	public final fun getWalletCard ()Ldev/g000sha256/tdl/dto/TonWalletCard;
 	public final fun getWidgetId ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class dev/g000sha256/tdl/dto/UpdateNewsfeedReadPosition : dev/g000sha256/tdl/dto/Update {
+	public fun <init> (ILdev/g000sha256/tdl/dto/NewsfeedPosition;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChatFolderId ()I
+	public final fun getReadPosition ()Ldev/g000sha256/tdl/dto/NewsfeedPosition;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }

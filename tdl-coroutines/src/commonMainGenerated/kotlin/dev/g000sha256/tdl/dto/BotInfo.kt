@@ -45,6 +45,7 @@ import kotlin.String
  * @property canGetRevenueStatistics True, if the bot's revenue statistics are available to the current user.
  * @property canManageEmojiStatus True, if the bot can manage the emoji status of the current user.
  * @property hasMediaPreviews True, if the bot has media previews.
+ * @property profileWidget Widget that must be shown instead of the bot's profile; may be null if none.
  * @property editCommandsLink The internal link that can be used to edit bot commands; may be null.
  * @property editDescriptionLink The internal link that can be used to edit the bot description; may be null.
  * @property editDescriptionMediaLink The internal link that can be used to edit the photo or animation shown in the chat with the bot if the chat is empty; may be null.
@@ -70,6 +71,7 @@ public class BotInfo public constructor(
     public val canGetRevenueStatistics: Boolean,
     public val canManageEmojiStatus: Boolean,
     public val hasMediaPreviews: Boolean,
+    public val profileWidget: BotProfileWidget?,
     public val editCommandsLink: InternalLinkType?,
     public val editDescriptionLink: InternalLinkType?,
     public val editDescriptionMediaLink: InternalLinkType?,
@@ -144,6 +146,9 @@ public class BotInfo public constructor(
         if (other.hasMediaPreviews != hasMediaPreviews) {
             return false
         }
+        if (other.profileWidget != profileWidget) {
+            return false
+        }
         if (other.editCommandsLink != editCommandsLink) {
             return false
         }
@@ -177,6 +182,7 @@ public class BotInfo public constructor(
         hashCode = 31 * hashCode + canGetRevenueStatistics.hashCode()
         hashCode = 31 * hashCode + canManageEmojiStatus.hashCode()
         hashCode = 31 * hashCode + hasMediaPreviews.hashCode()
+        hashCode = 31 * hashCode + profileWidget.hashCode()
         hashCode = 31 * hashCode + editCommandsLink.hashCode()
         hashCode = 31 * hashCode + editDescriptionLink.hashCode()
         hashCode = 31 * hashCode + editDescriptionMediaLink.hashCode()
@@ -246,6 +252,9 @@ public class BotInfo public constructor(
             append(", ")
             append("hasMediaPreviews=")
             append(hasMediaPreviews)
+            append(", ")
+            append("profileWidget=")
+            append(profileWidget)
             append(", ")
             append("editCommandsLink=")
             append(editCommandsLink)

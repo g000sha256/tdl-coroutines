@@ -44,6 +44,7 @@ import kotlin.String
  * @property hasProtectedContent True, if chat content can't be saved locally, forwarded, or copied.
  * @property isTranslatable True, if translation of all messages in the chat must be suggested to the user.
  * @property isMarkedAsUnread True, if the chat is marked as unread.
+ * @property isMarkedAsSpam True, if the chat was automatically marked as spam. The mark can be removed using markChatAsNotSpam.
  * @property viewAsTopics True, if the chat is a forum supergroup that must be shown in the &quot;View as topics&quot; mode, or the Saved Messages chat that must be shown in the &quot;View as chats&quot; mode.
  * @property hasScheduledMessages True, if the chat has scheduled messages.
  * @property hasWelcomeMessages True, if the chat has welcome messages; for chat administrators with canChangeInfo administrator right only.
@@ -91,6 +92,7 @@ public class Chat public constructor(
     public val hasProtectedContent: Boolean,
     public val isTranslatable: Boolean,
     public val isMarkedAsUnread: Boolean,
+    public val isMarkedAsSpam: Boolean,
     public val viewAsTopics: Boolean,
     public val hasScheduledMessages: Boolean,
     public val hasWelcomeMessages: Boolean,
@@ -184,6 +186,9 @@ public class Chat public constructor(
             return false
         }
         if (other.isMarkedAsUnread != isMarkedAsUnread) {
+            return false
+        }
+        if (other.isMarkedAsSpam != isMarkedAsSpam) {
             return false
         }
         if (other.viewAsTopics != viewAsTopics) {
@@ -287,6 +292,7 @@ public class Chat public constructor(
         hashCode = 31 * hashCode + hasProtectedContent.hashCode()
         hashCode = 31 * hashCode + isTranslatable.hashCode()
         hashCode = 31 * hashCode + isMarkedAsUnread.hashCode()
+        hashCode = 31 * hashCode + isMarkedAsSpam.hashCode()
         hashCode = 31 * hashCode + viewAsTopics.hashCode()
         hashCode = 31 * hashCode + hasScheduledMessages.hashCode()
         hashCode = 31 * hashCode + hasWelcomeMessages.hashCode()
@@ -378,6 +384,9 @@ public class Chat public constructor(
             append(", ")
             append("isMarkedAsUnread=")
             append(isMarkedAsUnread)
+            append(", ")
+            append("isMarkedAsSpam=")
+            append(isMarkedAsSpam)
             append(", ")
             append("viewAsTopics=")
             append(viewAsTopics)

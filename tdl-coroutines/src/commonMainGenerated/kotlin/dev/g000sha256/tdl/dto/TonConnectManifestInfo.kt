@@ -26,12 +26,12 @@ import kotlin.String
  *
  * @property url URL of the dApp.
  * @property name Name of the dApp.
- * @property icon App icon in PNG or ICO format.
+ * @property icon App icon in PNG or ICO format; may be null if the dApp has no icon.
  */
 public class TonConnectManifestInfo public constructor(
     public val url: String,
     public val name: String,
-    public val icon: Document,
+    public val icon: Document?,
 ) : TonConnectManifest() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

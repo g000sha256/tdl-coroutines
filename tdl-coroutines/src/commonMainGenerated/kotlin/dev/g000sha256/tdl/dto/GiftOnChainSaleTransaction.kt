@@ -18,6 +18,6 @@ package dev.g000sha256.tdl.dto
 
 /**
  * This class is an abstract base class.
- * Describes a transaction that must be sent from the TON wallet of the current user to buy an upgraded gift on-chain, put it up for sale, change its price, or cancel its sale.
+ * Describes a transaction that must be sent from the TON wallet of the current user.
  */
 public sealed class GiftOnChainSaleTransaction

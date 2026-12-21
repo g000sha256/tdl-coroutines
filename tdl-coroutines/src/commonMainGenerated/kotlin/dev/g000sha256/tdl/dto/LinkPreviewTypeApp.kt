@@ -24,10 +24,10 @@ import kotlin.String
 /**
  * The link is a link to an app in the App Store or on Google Play.
  *
- * @property photo Photo for the app.
+ * @property photo Photo for the app; may be null.
  */
 public class LinkPreviewTypeApp public constructor(
-    public val photo: Photo,
+    public val photo: Photo?,
 ) : LinkPreviewType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

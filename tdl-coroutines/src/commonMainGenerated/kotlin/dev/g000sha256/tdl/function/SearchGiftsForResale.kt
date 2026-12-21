@@ -21,12 +21,14 @@ import dev.g000sha256.tdl.dto.UpgradedGiftAttributeId
 import kotlin.Array
 import kotlin.Boolean
 import kotlin.Int
-import kotlin.Long
+import kotlin.LongArray
 import kotlin.String
 
 internal class SearchGiftsForResale internal constructor(
-    internal val giftId: Long,
+    internal val giftIds: LongArray,
+    internal val query: String,
     internal val order: GiftForResaleOrder,
+    internal val reverseOrder: Boolean,
     internal val forCrafting: Boolean,
     internal val forStars: Boolean,
     internal val forGrams: Boolean,

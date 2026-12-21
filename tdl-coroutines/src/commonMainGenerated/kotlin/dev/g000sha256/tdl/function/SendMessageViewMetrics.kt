@@ -16,6 +16,8 @@
 
 package dev.g000sha256.tdl.function
 
+import dev.g000sha256.tdl.dto.MessageSource
+import dev.g000sha256.tdl.dto.NewsfeedRecommendation
 import kotlin.Int
 import kotlin.Long
 
@@ -26,4 +28,6 @@ internal class SendMessageViewMetrics internal constructor(
     internal val activeTimeInViewMs: Int,
     internal val heightToViewportRatioPerMille: Int,
     internal val seenRangeRatioPerMille: Int,
+    internal val source: MessageSource?,
+    internal val recommendation: NewsfeedRecommendation?,
 )

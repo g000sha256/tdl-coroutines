@@ -942,10 +942,12 @@ import dev.g000sha256.tdl.dto.MessageSourceDirectMessagesChatTopicHistory
 import dev.g000sha256.tdl.dto.MessageSourceForumTopicHistory
 import dev.g000sha256.tdl.dto.MessageSourceHistoryPreview
 import dev.g000sha256.tdl.dto.MessageSourceMessageThreadHistory
+import dev.g000sha256.tdl.dto.MessageSourceNewsfeed
 import dev.g000sha256.tdl.dto.MessageSourceNotification
 import dev.g000sha256.tdl.dto.MessageSourceOther
 import dev.g000sha256.tdl.dto.MessageSourceScreenshot
 import dev.g000sha256.tdl.dto.MessageSourceSearch
+import dev.g000sha256.tdl.dto.MessageSourceStory
 import dev.g000sha256.tdl.dto.MessageStakeDice
 import dev.g000sha256.tdl.dto.MessageSticker
 import dev.g000sha256.tdl.dto.MessageStory
@@ -991,6 +993,19 @@ import dev.g000sha256.tdl.dto.NetworkTypeMobileRoaming
 import dev.g000sha256.tdl.dto.NetworkTypeNone
 import dev.g000sha256.tdl.dto.NetworkTypeOther
 import dev.g000sha256.tdl.dto.NetworkTypeWiFi
+import dev.g000sha256.tdl.dto.NewsfeedAction
+import dev.g000sha256.tdl.dto.NewsfeedActionCopyMessageLink
+import dev.g000sha256.tdl.dto.NewsfeedActionHideChat
+import dev.g000sha256.tdl.dto.NewsfeedActionOpenChat
+import dev.g000sha256.tdl.dto.NewsfeedActionOpenInstantView
+import dev.g000sha256.tdl.dto.NewsfeedActionOpenLink
+import dev.g000sha256.tdl.dto.NewsfeedActionOpenMedia
+import dev.g000sha256.tdl.dto.NewsfeedActionOpenMessage
+import dev.g000sha256.tdl.dto.NewsfeedActionShareMessage
+import dev.g000sha256.tdl.dto.NewsfeedItem
+import dev.g000sha256.tdl.dto.NewsfeedItemInterestCategories
+import dev.g000sha256.tdl.dto.NewsfeedItemMessage
+import dev.g000sha256.tdl.dto.NewsfeedItemMessageAlbum
 import dev.g000sha256.tdl.dto.NotificationGroupType
 import dev.g000sha256.tdl.dto.NotificationGroupTypeCalls
 import dev.g000sha256.tdl.dto.NotificationGroupTypeMentions
@@ -1693,6 +1708,9 @@ import dev.g000sha256.tdl.dto.TonWalletTransactionType
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeKeyChange
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeNftTransfer
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeOnRampDeposit
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeStakingDeposit
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeStakingWithdrawal
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeStakingWithdrawalRequest
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftDelisting
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftListing
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftOfferAcceptance
@@ -1759,6 +1777,7 @@ import dev.g000sha256.tdl.dto.UpdateChatFolders
 import dev.g000sha256.tdl.dto.UpdateChatHasProtectedContent
 import dev.g000sha256.tdl.dto.UpdateChatHasScheduledMessages
 import dev.g000sha256.tdl.dto.UpdateChatHasWelcomeMessages
+import dev.g000sha256.tdl.dto.UpdateChatIsMarkedAsSpam
 import dev.g000sha256.tdl.dto.UpdateChatIsMarkedAsUnread
 import dev.g000sha256.tdl.dto.UpdateChatIsTranslatable
 import dev.g000sha256.tdl.dto.UpdateChatJoinResult
@@ -1839,6 +1858,7 @@ import dev.g000sha256.tdl.dto.UpdateMessageSendFailed
 import dev.g000sha256.tdl.dto.UpdateMessageSendSucceeded
 import dev.g000sha256.tdl.dto.UpdateMessageSuggestedPostInfo
 import dev.g000sha256.tdl.dto.UpdateMessageUnreadReactions
+import dev.g000sha256.tdl.dto.UpdateNewBotProfileWidgetQuery
 import dev.g000sha256.tdl.dto.UpdateNewBusinessCallbackQuery
 import dev.g000sha256.tdl.dto.UpdateNewBusinessMessage
 import dev.g000sha256.tdl.dto.UpdateNewCallSignalingData
@@ -1860,6 +1880,7 @@ import dev.g000sha256.tdl.dto.UpdateNewPreCheckoutQuery
 import dev.g000sha256.tdl.dto.UpdateNewShippingQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetCopyQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetQuery
+import dev.g000sha256.tdl.dto.UpdateNewsfeedReadPosition
 import dev.g000sha256.tdl.dto.UpdateNotification
 import dev.g000sha256.tdl.dto.UpdateNotificationGroup
 import dev.g000sha256.tdl.dto.UpdateOption
@@ -2494,6 +2515,9 @@ internal fun serialize(dto: TonWalletTransactionType): JsonElement {
         is TonWalletTransactionTypeTelegramGiftOfferCancellation -> return serialize(dto = dto)
         is TonWalletTransactionTypeTelegramGiftOfferDecline -> return serialize(dto = dto)
         is TonWalletTransactionTypeTelegramGiftOfferExpiration -> return serialize(dto = dto)
+        is TonWalletTransactionTypeStakingDeposit -> return serialize(dto = dto)
+        is TonWalletTransactionTypeStakingWithdrawal -> return serialize(dto = dto)
+        is TonWalletTransactionTypeStakingWithdrawalRequest -> return serialize(dto = dto)
         is TonWalletTransactionTypeKeyChange -> return serialize(dto = dto)
     }
 }
@@ -2746,6 +2770,27 @@ internal fun serialize(dto: InputMessageReplyTo): JsonElement {
     }
 }
 
+internal fun serialize(dto: NewsfeedItem): JsonElement {
+    when(dto) {
+        is NewsfeedItemMessage -> return serialize(dto = dto)
+        is NewsfeedItemMessageAlbum -> return serialize(dto = dto)
+        is NewsfeedItemInterestCategories -> return serialize(dto = dto)
+    }
+}
+
+internal fun serialize(dto: NewsfeedAction): JsonElement {
+    when(dto) {
+        is NewsfeedActionShareMessage -> return serialize(dto = dto)
+        is NewsfeedActionCopyMessageLink -> return serialize(dto = dto)
+        is NewsfeedActionOpenLink -> return serialize(dto = dto)
+        is NewsfeedActionOpenMedia -> return serialize(dto = dto)
+        is NewsfeedActionHideChat -> return serialize(dto = dto)
+        is NewsfeedActionOpenChat -> return serialize(dto = dto)
+        is NewsfeedActionOpenMessage -> return serialize(dto = dto)
+        is NewsfeedActionOpenInstantView -> return serialize(dto = dto)
+    }
+}
+
 internal fun serialize(dto: MessageSource): JsonElement {
     when(dto) {
         is MessageSourceChatHistory -> return serialize(dto = dto)
@@ -2758,6 +2803,8 @@ internal fun serialize(dto: MessageSource): JsonElement {
         is MessageSourceChatEventLog -> return serialize(dto = dto)
         is MessageSourceNotification -> return serialize(dto = dto)
         is MessageSourceScreenshot -> return serialize(dto = dto)
+        is MessageSourceNewsfeed -> return serialize(dto = dto)
+        is MessageSourceStory -> return serialize(dto = dto)
         is MessageSourceOther -> return serialize(dto = dto)
     }
 }
@@ -4749,11 +4796,13 @@ internal fun serialize(dto: Update): JsonElement {
         is UpdateChatHasProtectedContent -> return serialize(dto = dto)
         is UpdateChatIsTranslatable -> return serialize(dto = dto)
         is UpdateChatIsMarkedAsUnread -> return serialize(dto = dto)
+        is UpdateChatIsMarkedAsSpam -> return serialize(dto = dto)
         is UpdateChatViewAsTopics -> return serialize(dto = dto)
         is UpdateChatBlockList -> return serialize(dto = dto)
         is UpdateChatHasScheduledMessages -> return serialize(dto = dto)
         is UpdateChatHasWelcomeMessages -> return serialize(dto = dto)
         is UpdateChatFolders -> return serialize(dto = dto)
+        is UpdateNewsfeedReadPosition -> return serialize(dto = dto)
         is UpdateChatOnlineMemberCount -> return serialize(dto = dto)
         is UpdateSavedMessagesTopic -> return serialize(dto = dto)
         is UpdateSavedMessagesTopicCount -> return serialize(dto = dto)
@@ -4887,6 +4936,7 @@ internal fun serialize(dto: Update): JsonElement {
         is UpdateNewWidgetQuery -> return serialize(dto = dto)
         is UpdateNewInlineWidgetQuery -> return serialize(dto = dto)
         is UpdateNewWidgetCopyQuery -> return serialize(dto = dto)
+        is UpdateNewBotProfileWidgetQuery -> return serialize(dto = dto)
         is UpdateNewShippingQuery -> return serialize(dto = dto)
         is UpdateNewPreCheckoutQuery -> return serialize(dto = dto)
         is UpdateNewCustomEvent -> return serialize(dto = dto)
