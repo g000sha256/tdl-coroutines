@@ -6,7 +6,7 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinOnlyTarget
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinTargetWithBinaries
 
 group = "dev.g000sha256"
-version = "19.0.0"
+version = "20.0.0"
 
 plugins {
     alias(notation = catalog.plugins.android.kotlin.multiplatform.library)
