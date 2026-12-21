@@ -25,7 +25,7 @@ import kotlin.String
 /**
  * Contains result of gift upgrading.
  *
- * @property gift The upgraded gift.
+ * @property gift The upgraded gift; may be null for bots.
  * @property receivedGiftId Unique identifier of the received gift for the current user.
  * @property isSaved True, if the gift is displayed on the user's or the channel's profile page.
  * @property canBeTransferred True, if the gift can be transferred to another owner.
@@ -36,7 +36,7 @@ import kotlin.String
  * @property mintDate Point in time (Unix timestamp) when the gift can be minted as an NFT; can be in the past.
  */
 public class UpgradeGiftResult public constructor(
-    public val gift: UpgradedGift,
+    public val gift: UpgradedGift?,
     public val receivedGiftId: String,
     public val isSaved: Boolean,
     public val canBeTransferred: Boolean,

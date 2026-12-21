@@ -27,12 +27,12 @@ import kotlin.String
  *
  * @property chatId Chat identifier.
  * @property messageId Message identifier.
- * @property suggestedPostInfo The new information about the suggested post.
+ * @property suggestedPostInfo The new information about the suggested post; may be null if the message is no longer a suggested post.
  */
 public class UpdateMessageSuggestedPostInfo public constructor(
     public val chatId: Long,
     public val messageId: Long,
-    public val suggestedPostInfo: SuggestedPostInfo,
+    public val suggestedPostInfo: SuggestedPostInfo?,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

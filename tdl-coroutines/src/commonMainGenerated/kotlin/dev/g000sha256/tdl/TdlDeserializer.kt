@@ -137,6 +137,7 @@ import dev.g000sha256.tdl.dto.BotMediaPreview
 import dev.g000sha256.tdl.dto.BotMediaPreviewInfo
 import dev.g000sha256.tdl.dto.BotMediaPreviews
 import dev.g000sha256.tdl.dto.BotMenuButton
+import dev.g000sha256.tdl.dto.BotProfileWidget
 import dev.g000sha256.tdl.dto.BotSetting
 import dev.g000sha256.tdl.dto.BotSettingAllowsUsersToCreateTopics
 import dev.g000sha256.tdl.dto.BotSettingCallbackQueryMode
@@ -217,6 +218,7 @@ import dev.g000sha256.tdl.dto.CallDiscardReasonHungUp
 import dev.g000sha256.tdl.dto.CallDiscardReasonMissed
 import dev.g000sha256.tdl.dto.CallDiscardReasonUpgradeToGroupCall
 import dev.g000sha256.tdl.dto.CallId
+import dev.g000sha256.tdl.dto.CallPacketRecoveryModel
 import dev.g000sha256.tdl.dto.CallProblem
 import dev.g000sha256.tdl.dto.CallProblemDistortedSpeech
 import dev.g000sha256.tdl.dto.CallProblemDistortedVideo
@@ -485,7 +487,11 @@ import dev.g000sha256.tdl.dto.Communities
 import dev.g000sha256.tdl.dto.Community
 import dev.g000sha256.tdl.dto.CommunityAddChatRequest
 import dev.g000sha256.tdl.dto.CommunityAddChatRequests
+import dev.g000sha256.tdl.dto.CommunityAdministrator
 import dev.g000sha256.tdl.dto.CommunityAdministratorRights
+import dev.g000sha256.tdl.dto.CommunityAdministrators
+import dev.g000sha256.tdl.dto.CommunityBannedMember
+import dev.g000sha256.tdl.dto.CommunityBannedMembers
 import dev.g000sha256.tdl.dto.CommunityChat
 import dev.g000sha256.tdl.dto.CommunityFullInfo
 import dev.g000sha256.tdl.dto.CommunityId
@@ -1273,10 +1279,12 @@ import dev.g000sha256.tdl.dto.MessageSourceDirectMessagesChatTopicHistory
 import dev.g000sha256.tdl.dto.MessageSourceForumTopicHistory
 import dev.g000sha256.tdl.dto.MessageSourceHistoryPreview
 import dev.g000sha256.tdl.dto.MessageSourceMessageThreadHistory
+import dev.g000sha256.tdl.dto.MessageSourceNewsfeed
 import dev.g000sha256.tdl.dto.MessageSourceNotification
 import dev.g000sha256.tdl.dto.MessageSourceOther
 import dev.g000sha256.tdl.dto.MessageSourceScreenshot
 import dev.g000sha256.tdl.dto.MessageSourceSearch
+import dev.g000sha256.tdl.dto.MessageSourceStory
 import dev.g000sha256.tdl.dto.MessageStakeDice
 import dev.g000sha256.tdl.dto.MessageStatistics
 import dev.g000sha256.tdl.dto.MessageSticker
@@ -1331,6 +1339,25 @@ import dev.g000sha256.tdl.dto.NetworkTypeOther
 import dev.g000sha256.tdl.dto.NetworkTypeWiFi
 import dev.g000sha256.tdl.dto.NewChatPrivacySettings
 import dev.g000sha256.tdl.dto.NewSticker
+import dev.g000sha256.tdl.dto.NewsfeedAction
+import dev.g000sha256.tdl.dto.NewsfeedActionCopyMessageLink
+import dev.g000sha256.tdl.dto.NewsfeedActionHideChat
+import dev.g000sha256.tdl.dto.NewsfeedActionOpenChat
+import dev.g000sha256.tdl.dto.NewsfeedActionOpenInstantView
+import dev.g000sha256.tdl.dto.NewsfeedActionOpenLink
+import dev.g000sha256.tdl.dto.NewsfeedActionOpenMedia
+import dev.g000sha256.tdl.dto.NewsfeedActionOpenMessage
+import dev.g000sha256.tdl.dto.NewsfeedActionShareMessage
+import dev.g000sha256.tdl.dto.NewsfeedInterestCategories
+import dev.g000sha256.tdl.dto.NewsfeedInterestCategory
+import dev.g000sha256.tdl.dto.NewsfeedItem
+import dev.g000sha256.tdl.dto.NewsfeedItemInterestCategories
+import dev.g000sha256.tdl.dto.NewsfeedItemMessage
+import dev.g000sha256.tdl.dto.NewsfeedItemMessageAlbum
+import dev.g000sha256.tdl.dto.NewsfeedPosition
+import dev.g000sha256.tdl.dto.NewsfeedRecommendation
+import dev.g000sha256.tdl.dto.NewsfeedRecommendations
+import dev.g000sha256.tdl.dto.NewsfeedSponsoredMessages
 import dev.g000sha256.tdl.dto.Notification
 import dev.g000sha256.tdl.dto.NotificationGroup
 import dev.g000sha256.tdl.dto.NotificationGroupType
@@ -2220,6 +2247,8 @@ import dev.g000sha256.tdl.dto.TonWalletMessage
 import dev.g000sha256.tdl.dto.TonWalletOwnershipProof
 import dev.g000sha256.tdl.dto.TonWalletOwnershipProofChallenge
 import dev.g000sha256.tdl.dto.TonWalletSecretPhrase
+import dev.g000sha256.tdl.dto.TonWalletStakingInfo
+import dev.g000sha256.tdl.dto.TonWalletStakingTransaction
 import dev.g000sha256.tdl.dto.TonWalletState
 import dev.g000sha256.tdl.dto.TonWalletTransaction
 import dev.g000sha256.tdl.dto.TonWalletTransactionState
@@ -2229,6 +2258,9 @@ import dev.g000sha256.tdl.dto.TonWalletTransactionType
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeKeyChange
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeNftTransfer
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeOnRampDeposit
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeStakingDeposit
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeStakingWithdrawal
+import dev.g000sha256.tdl.dto.TonWalletTransactionTypeStakingWithdrawalRequest
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftDelisting
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftListing
 import dev.g000sha256.tdl.dto.TonWalletTransactionTypeTelegramGiftOfferAcceptance
@@ -2300,6 +2332,7 @@ import dev.g000sha256.tdl.dto.UpdateChatFolders
 import dev.g000sha256.tdl.dto.UpdateChatHasProtectedContent
 import dev.g000sha256.tdl.dto.UpdateChatHasScheduledMessages
 import dev.g000sha256.tdl.dto.UpdateChatHasWelcomeMessages
+import dev.g000sha256.tdl.dto.UpdateChatIsMarkedAsSpam
 import dev.g000sha256.tdl.dto.UpdateChatIsMarkedAsUnread
 import dev.g000sha256.tdl.dto.UpdateChatIsTranslatable
 import dev.g000sha256.tdl.dto.UpdateChatJoinResult
@@ -2380,6 +2413,7 @@ import dev.g000sha256.tdl.dto.UpdateMessageSendFailed
 import dev.g000sha256.tdl.dto.UpdateMessageSendSucceeded
 import dev.g000sha256.tdl.dto.UpdateMessageSuggestedPostInfo
 import dev.g000sha256.tdl.dto.UpdateMessageUnreadReactions
+import dev.g000sha256.tdl.dto.UpdateNewBotProfileWidgetQuery
 import dev.g000sha256.tdl.dto.UpdateNewBusinessCallbackQuery
 import dev.g000sha256.tdl.dto.UpdateNewBusinessMessage
 import dev.g000sha256.tdl.dto.UpdateNewCallSignalingData
@@ -2401,6 +2435,7 @@ import dev.g000sha256.tdl.dto.UpdateNewPreCheckoutQuery
 import dev.g000sha256.tdl.dto.UpdateNewShippingQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetCopyQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetQuery
+import dev.g000sha256.tdl.dto.UpdateNewsfeedReadPosition
 import dev.g000sha256.tdl.dto.UpdateNotification
 import dev.g000sha256.tdl.dto.UpdateNotificationGroup
 import dev.g000sha256.tdl.dto.UpdateOption
@@ -2632,15 +2667,15 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserialize(type: String, jsonObject: JsonObject): Any {
         when {
-            type <= "chatBoostLink" -> return deserializeGroup1(type = type, jsonObject = jsonObject)
-            type <= "emojiKeywords" -> return deserializeGroup2(type = type, jsonObject = jsonObject)
-            type <= "inputPageBlockDocument" -> return deserializeGroup3(type = type, jsonObject = jsonObject)
-            type <= "messageChatHasProtectedContentToggled" -> return deserializeGroup4(type = type, jsonObject = jsonObject)
-            type <= "passportElementDriverLicense" -> return deserializeGroup5(type = type, jsonObject = jsonObject)
-            type <= "recoveryEmailAddress" -> return deserializeGroup6(type = type, jsonObject = jsonObject)
-            type <= "storePaymentPurposeGiftedStars" -> return deserializeGroup7(type = type, jsonObject = jsonObject)
-            type <= "updateBusinessConnection" -> return deserializeGroup8(type = type, jsonObject = jsonObject)
-            type <= "userTonWalletAddresses" -> return deserializeGroup9(type = type, jsonObject = jsonObject)
+            type <= "chatBoostFeatures" -> return deserializeGroup1(type = type, jsonObject = jsonObject)
+            type <= "emojiCategoryTypeChatPhoto" -> return deserializeGroup2(type = type, jsonObject = jsonObject)
+            type <= "inputPageBlockAudio" -> return deserializeGroup3(type = type, jsonObject = jsonObject)
+            type <= "messageChatBoost" -> return deserializeGroup4(type = type, jsonObject = jsonObject)
+            type <= "pageBlockSubheader" -> return deserializeGroup5(type = type, jsonObject = jsonObject)
+            type <= "pushMessageContentUpgradedGift" -> return deserializeGroup6(type = type, jsonObject = jsonObject)
+            type <= "starTransactions" -> return deserializeGroup7(type = type, jsonObject = jsonObject)
+            type <= "topChatCategoryCalls" -> return deserializeGroup8(type = type, jsonObject = jsonObject)
+            type <= "userPrivacySettingAllowFindingByPhoneNumber" -> return deserializeGroup9(type = type, jsonObject = jsonObject)
             type <= "widgetQueryWallet" -> return deserializeGroup10(type = type, jsonObject = jsonObject)
             else -> error(message = "Unknown dto type: $type")
         }
@@ -2757,6 +2792,7 @@ internal class TdlDeserializer internal constructor() {
             "botMediaPreviewInfo" -> return deserializeBotMediaPreviewInfo(jsonObject = jsonObject)
             "botMediaPreviews" -> return deserializeBotMediaPreviews(jsonObject = jsonObject)
             "botMenuButton" -> return deserializeBotMenuButton(jsonObject = jsonObject)
+            "botProfileWidget" -> return deserializeBotProfileWidget(jsonObject = jsonObject)
             "botSettingAllowsUsersToCreateTopics" -> return deserializeBotSettingAllowsUsersToCreateTopics(jsonObject = jsonObject)
             "botSettingCallbackQueryMode" -> return deserializeBotSettingCallbackQueryMode(jsonObject = jsonObject)
             "botSettingCanCommunicateWithBots" -> return deserializeBotSettingCanCommunicateWithBots(jsonObject = jsonObject)
@@ -2830,6 +2866,7 @@ internal class TdlDeserializer internal constructor() {
             "callDiscardReasonMissed" -> return deserializeCallDiscardReasonMissed(jsonObject = jsonObject)
             "callDiscardReasonUpgradeToGroupCall" -> return deserializeCallDiscardReasonUpgradeToGroupCall(jsonObject = jsonObject)
             "callId" -> return deserializeCallId(jsonObject = jsonObject)
+            "callPacketRecoveryModel" -> return deserializeCallPacketRecoveryModel(jsonObject = jsonObject)
             "callProblemDistortedSpeech" -> return deserializeCallProblemDistortedSpeech(jsonObject = jsonObject)
             "callProblemDistortedVideo" -> return deserializeCallProblemDistortedVideo(jsonObject = jsonObject)
             "callProblemDropped" -> return deserializeCallProblemDropped(jsonObject = jsonObject)
@@ -2902,14 +2939,14 @@ internal class TdlDeserializer internal constructor() {
             "chatBackground" -> return deserializeChatBackground(jsonObject = jsonObject)
             "chatBoost" -> return deserializeChatBoost(jsonObject = jsonObject)
             "chatBoostFeatures" -> return deserializeChatBoostFeatures(jsonObject = jsonObject)
-            "chatBoostLevelFeatures" -> return deserializeChatBoostLevelFeatures(jsonObject = jsonObject)
-            "chatBoostLink" -> return deserializeChatBoostLink(jsonObject = jsonObject)
             else -> error(message = "Unknown dto type: $type")
         }
     }
 
     private fun deserializeGroup2(type: String, jsonObject: JsonObject): Any {
         when(type) {
+            "chatBoostLevelFeatures" -> return deserializeChatBoostLevelFeatures(jsonObject = jsonObject)
+            "chatBoostLink" -> return deserializeChatBoostLink(jsonObject = jsonObject)
             "chatBoostLinkInfo" -> return deserializeChatBoostLinkInfo(jsonObject = jsonObject)
             "chatBoostSlot" -> return deserializeChatBoostSlot(jsonObject = jsonObject)
             "chatBoostSlots" -> return deserializeChatBoostSlots(jsonObject = jsonObject)
@@ -3076,7 +3113,11 @@ internal class TdlDeserializer internal constructor() {
             "community" -> return deserializeCommunity(jsonObject = jsonObject)
             "communityAddChatRequest" -> return deserializeCommunityAddChatRequest(jsonObject = jsonObject)
             "communityAddChatRequests" -> return deserializeCommunityAddChatRequests(jsonObject = jsonObject)
+            "communityAdministrator" -> return deserializeCommunityAdministrator(jsonObject = jsonObject)
             "communityAdministratorRights" -> return deserializeCommunityAdministratorRights(jsonObject = jsonObject)
+            "communityAdministrators" -> return deserializeCommunityAdministrators(jsonObject = jsonObject)
+            "communityBannedMember" -> return deserializeCommunityBannedMember(jsonObject = jsonObject)
+            "communityBannedMembers" -> return deserializeCommunityBannedMembers(jsonObject = jsonObject)
             "communityChat" -> return deserializeCommunityChat(jsonObject = jsonObject)
             "communityFullInfo" -> return deserializeCommunityFullInfo(jsonObject = jsonObject)
             "communityId" -> return deserializeCommunityId(jsonObject = jsonObject)
@@ -3160,18 +3201,18 @@ internal class TdlDeserializer internal constructor() {
             "emojiCategorySourcePremium" -> return deserializeEmojiCategorySourcePremium(jsonObject = jsonObject)
             "emojiCategorySourceSearch" -> return deserializeEmojiCategorySourceSearch(jsonObject = jsonObject)
             "emojiCategoryTypeChatPhoto" -> return deserializeEmojiCategoryTypeChatPhoto(jsonObject = jsonObject)
-            "emojiCategoryTypeDefault" -> return deserializeEmojiCategoryTypeDefault(jsonObject = jsonObject)
-            "emojiCategoryTypeEmojiStatus" -> return deserializeEmojiCategoryTypeEmojiStatus(jsonObject = jsonObject)
-            "emojiCategoryTypeRegularStickers" -> return deserializeEmojiCategoryTypeRegularStickers(jsonObject = jsonObject)
-            "emojiChatTheme" -> return deserializeEmojiChatTheme(jsonObject = jsonObject)
-            "emojiKeyword" -> return deserializeEmojiKeyword(jsonObject = jsonObject)
-            "emojiKeywords" -> return deserializeEmojiKeywords(jsonObject = jsonObject)
             else -> error(message = "Unknown dto type: $type")
         }
     }
 
     private fun deserializeGroup3(type: String, jsonObject: JsonObject): Any {
         when(type) {
+            "emojiCategoryTypeDefault" -> return deserializeEmojiCategoryTypeDefault(jsonObject = jsonObject)
+            "emojiCategoryTypeEmojiStatus" -> return deserializeEmojiCategoryTypeEmojiStatus(jsonObject = jsonObject)
+            "emojiCategoryTypeRegularStickers" -> return deserializeEmojiCategoryTypeRegularStickers(jsonObject = jsonObject)
+            "emojiChatTheme" -> return deserializeEmojiChatTheme(jsonObject = jsonObject)
+            "emojiKeyword" -> return deserializeEmojiKeyword(jsonObject = jsonObject)
+            "emojiKeywords" -> return deserializeEmojiKeywords(jsonObject = jsonObject)
             "emojiReaction" -> return deserializeEmojiReaction(jsonObject = jsonObject)
             "emojiStatus" -> return deserializeEmojiStatus(jsonObject = jsonObject)
             "emojiStatusCustomEmojis" -> return deserializeEmojiStatusCustomEmojis(jsonObject = jsonObject)
@@ -3422,18 +3463,18 @@ internal class TdlDeserializer internal constructor() {
             "inputPageBlockAnchor" -> return deserializeInputPageBlockAnchor(jsonObject = jsonObject)
             "inputPageBlockAnimation" -> return deserializeInputPageBlockAnimation(jsonObject = jsonObject)
             "inputPageBlockAudio" -> return deserializeInputPageBlockAudio(jsonObject = jsonObject)
-            "inputPageBlockBlockQuote" -> return deserializeInputPageBlockBlockQuote(jsonObject = jsonObject)
-            "inputPageBlockButtonRow" -> return deserializeInputPageBlockButtonRow(jsonObject = jsonObject)
-            "inputPageBlockCollage" -> return deserializeInputPageBlockCollage(jsonObject = jsonObject)
-            "inputPageBlockDetails" -> return deserializeInputPageBlockDetails(jsonObject = jsonObject)
-            "inputPageBlockDivider" -> return deserializeInputPageBlockDivider(jsonObject = jsonObject)
-            "inputPageBlockDocument" -> return deserializeInputPageBlockDocument(jsonObject = jsonObject)
             else -> error(message = "Unknown dto type: $type")
         }
     }
 
     private fun deserializeGroup4(type: String, jsonObject: JsonObject): Any {
         when(type) {
+            "inputPageBlockBlockQuote" -> return deserializeInputPageBlockBlockQuote(jsonObject = jsonObject)
+            "inputPageBlockButtonRow" -> return deserializeInputPageBlockButtonRow(jsonObject = jsonObject)
+            "inputPageBlockCollage" -> return deserializeInputPageBlockCollage(jsonObject = jsonObject)
+            "inputPageBlockDetails" -> return deserializeInputPageBlockDetails(jsonObject = jsonObject)
+            "inputPageBlockDivider" -> return deserializeInputPageBlockDivider(jsonObject = jsonObject)
+            "inputPageBlockDocument" -> return deserializeInputPageBlockDocument(jsonObject = jsonObject)
             "inputPageBlockExpandableBlockQuote" -> return deserializeInputPageBlockExpandableBlockQuote(jsonObject = jsonObject)
             "inputPageBlockFooter" -> return deserializeInputPageBlockFooter(jsonObject = jsonObject)
             "inputPageBlockList" -> return deserializeInputPageBlockList(jsonObject = jsonObject)
@@ -3684,18 +3725,18 @@ internal class TdlDeserializer internal constructor() {
             "messageChatAddMembers" -> return deserializeMessageChatAddMembers(jsonObject = jsonObject)
             "messageChatAddedToCommunity" -> return deserializeMessageChatAddedToCommunity(jsonObject = jsonObject)
             "messageChatBoost" -> return deserializeMessageChatBoost(jsonObject = jsonObject)
-            "messageChatChangePhoto" -> return deserializeMessageChatChangePhoto(jsonObject = jsonObject)
-            "messageChatChangeTitle" -> return deserializeMessageChatChangeTitle(jsonObject = jsonObject)
-            "messageChatDeleteMember" -> return deserializeMessageChatDeleteMember(jsonObject = jsonObject)
-            "messageChatDeletePhoto" -> return deserializeMessageChatDeletePhoto(jsonObject = jsonObject)
-            "messageChatHasProtectedContentDisableRequested" -> return deserializeMessageChatHasProtectedContentDisableRequested(jsonObject = jsonObject)
-            "messageChatHasProtectedContentToggled" -> return deserializeMessageChatHasProtectedContentToggled(jsonObject = jsonObject)
             else -> error(message = "Unknown dto type: $type")
         }
     }
 
     private fun deserializeGroup5(type: String, jsonObject: JsonObject): Any {
         when(type) {
+            "messageChatChangePhoto" -> return deserializeMessageChatChangePhoto(jsonObject = jsonObject)
+            "messageChatChangeTitle" -> return deserializeMessageChatChangeTitle(jsonObject = jsonObject)
+            "messageChatDeleteMember" -> return deserializeMessageChatDeleteMember(jsonObject = jsonObject)
+            "messageChatDeletePhoto" -> return deserializeMessageChatDeletePhoto(jsonObject = jsonObject)
+            "messageChatHasProtectedContentDisableRequested" -> return deserializeMessageChatHasProtectedContentDisableRequested(jsonObject = jsonObject)
+            "messageChatHasProtectedContentToggled" -> return deserializeMessageChatHasProtectedContentToggled(jsonObject = jsonObject)
             "messageChatJoinByLink" -> return deserializeMessageChatJoinByLink(jsonObject = jsonObject)
             "messageChatJoinByRequest" -> return deserializeMessageChatJoinByRequest(jsonObject = jsonObject)
             "messageChatJoinFromCommunity" -> return deserializeMessageChatJoinFromCommunity(jsonObject = jsonObject)
@@ -3807,10 +3848,12 @@ internal class TdlDeserializer internal constructor() {
             "messageSourceForumTopicHistory" -> return deserializeMessageSourceForumTopicHistory(jsonObject = jsonObject)
             "messageSourceHistoryPreview" -> return deserializeMessageSourceHistoryPreview(jsonObject = jsonObject)
             "messageSourceMessageThreadHistory" -> return deserializeMessageSourceMessageThreadHistory(jsonObject = jsonObject)
+            "messageSourceNewsfeed" -> return deserializeMessageSourceNewsfeed(jsonObject = jsonObject)
             "messageSourceNotification" -> return deserializeMessageSourceNotification(jsonObject = jsonObject)
             "messageSourceOther" -> return deserializeMessageSourceOther(jsonObject = jsonObject)
             "messageSourceScreenshot" -> return deserializeMessageSourceScreenshot(jsonObject = jsonObject)
             "messageSourceSearch" -> return deserializeMessageSourceSearch(jsonObject = jsonObject)
+            "messageSourceStory" -> return deserializeMessageSourceStory(jsonObject = jsonObject)
             "messageStakeDice" -> return deserializeMessageStakeDice(jsonObject = jsonObject)
             "messageStatistics" -> return deserializeMessageStatistics(jsonObject = jsonObject)
             "messageSticker" -> return deserializeMessageSticker(jsonObject = jsonObject)
@@ -3862,6 +3905,23 @@ internal class TdlDeserializer internal constructor() {
             "networkTypeWiFi" -> return deserializeNetworkTypeWiFi(jsonObject = jsonObject)
             "newChatPrivacySettings" -> return deserializeNewChatPrivacySettings(jsonObject = jsonObject)
             "newSticker" -> return deserializeNewSticker(jsonObject = jsonObject)
+            "newsfeedActionCopyMessageLink" -> return deserializeNewsfeedActionCopyMessageLink(jsonObject = jsonObject)
+            "newsfeedActionHideChat" -> return deserializeNewsfeedActionHideChat(jsonObject = jsonObject)
+            "newsfeedActionOpenChat" -> return deserializeNewsfeedActionOpenChat(jsonObject = jsonObject)
+            "newsfeedActionOpenInstantView" -> return deserializeNewsfeedActionOpenInstantView(jsonObject = jsonObject)
+            "newsfeedActionOpenLink" -> return deserializeNewsfeedActionOpenLink(jsonObject = jsonObject)
+            "newsfeedActionOpenMedia" -> return deserializeNewsfeedActionOpenMedia(jsonObject = jsonObject)
+            "newsfeedActionOpenMessage" -> return deserializeNewsfeedActionOpenMessage(jsonObject = jsonObject)
+            "newsfeedActionShareMessage" -> return deserializeNewsfeedActionShareMessage(jsonObject = jsonObject)
+            "newsfeedInterestCategories" -> return deserializeNewsfeedInterestCategories(jsonObject = jsonObject)
+            "newsfeedInterestCategory" -> return deserializeNewsfeedInterestCategory(jsonObject = jsonObject)
+            "newsfeedItemInterestCategories" -> return deserializeNewsfeedItemInterestCategories(jsonObject = jsonObject)
+            "newsfeedItemMessage" -> return deserializeNewsfeedItemMessage(jsonObject = jsonObject)
+            "newsfeedItemMessageAlbum" -> return deserializeNewsfeedItemMessageAlbum(jsonObject = jsonObject)
+            "newsfeedPosition" -> return deserializeNewsfeedPosition(jsonObject = jsonObject)
+            "newsfeedRecommendation" -> return deserializeNewsfeedRecommendation(jsonObject = jsonObject)
+            "newsfeedRecommendations" -> return deserializeNewsfeedRecommendations(jsonObject = jsonObject)
+            "newsfeedSponsoredMessages" -> return deserializeNewsfeedSponsoredMessages(jsonObject = jsonObject)
             "notification" -> return deserializeNotification(jsonObject = jsonObject)
             "notificationGroup" -> return deserializeNotificationGroup(jsonObject = jsonObject)
             "notificationGroupTypeCalls" -> return deserializeNotificationGroupTypeCalls(jsonObject = jsonObject)
@@ -3927,6 +3987,12 @@ internal class TdlDeserializer internal constructor() {
             "pageBlockSectionHeading" -> return deserializePageBlockSectionHeading(jsonObject = jsonObject)
             "pageBlockSlideshow" -> return deserializePageBlockSlideshow(jsonObject = jsonObject)
             "pageBlockSubheader" -> return deserializePageBlockSubheader(jsonObject = jsonObject)
+            else -> error(message = "Unknown dto type: $type")
+        }
+    }
+
+    private fun deserializeGroup6(type: String, jsonObject: JsonObject): Any {
+        when(type) {
             "pageBlockSubtitle" -> return deserializePageBlockSubtitle(jsonObject = jsonObject)
             "pageBlockTable" -> return deserializePageBlockTable(jsonObject = jsonObject)
             "pageBlockTableCell" -> return deserializePageBlockTableCell(jsonObject = jsonObject)
@@ -3952,12 +4018,6 @@ internal class TdlDeserializer internal constructor() {
             "passportElementAddress" -> return deserializePassportElementAddress(jsonObject = jsonObject)
             "passportElementBankStatement" -> return deserializePassportElementBankStatement(jsonObject = jsonObject)
             "passportElementDriverLicense" -> return deserializePassportElementDriverLicense(jsonObject = jsonObject)
-            else -> error(message = "Unknown dto type: $type")
-        }
-    }
-
-    private fun deserializeGroup6(type: String, jsonObject: JsonObject): Any {
-        when(type) {
             "passportElementEmailAddress" -> return deserializePassportElementEmailAddress(jsonObject = jsonObject)
             "passportElementError" -> return deserializePassportElementError(jsonObject = jsonObject)
             "passportElementErrorSourceDataField" -> return deserializePassportElementErrorSourceDataField(jsonObject = jsonObject)
@@ -4189,6 +4249,12 @@ internal class TdlDeserializer internal constructor() {
             "pushMessageContentTonConnectRequest" -> return deserializePushMessageContentTonConnectRequest(jsonObject = jsonObject)
             "pushMessageContentTonWalletTransfer" -> return deserializePushMessageContentTonWalletTransfer(jsonObject = jsonObject)
             "pushMessageContentUpgradedGift" -> return deserializePushMessageContentUpgradedGift(jsonObject = jsonObject)
+            else -> error(message = "Unknown dto type: $type")
+        }
+    }
+
+    private fun deserializeGroup7(type: String, jsonObject: JsonObject): Any {
+        when(type) {
             "pushMessageContentVideo" -> return deserializePushMessageContentVideo(jsonObject = jsonObject)
             "pushMessageContentVideoChatEnded" -> return deserializePushMessageContentVideoChatEnded(jsonObject = jsonObject)
             "pushMessageContentVideoChatStarted" -> return deserializePushMessageContentVideoChatStarted(jsonObject = jsonObject)
@@ -4214,12 +4280,6 @@ internal class TdlDeserializer internal constructor() {
             "recommendedChatFolder" -> return deserializeRecommendedChatFolder(jsonObject = jsonObject)
             "recommendedChatFolders" -> return deserializeRecommendedChatFolders(jsonObject = jsonObject)
             "recoveryEmailAddress" -> return deserializeRecoveryEmailAddress(jsonObject = jsonObject)
-            else -> error(message = "Unknown dto type: $type")
-        }
-    }
-
-    private fun deserializeGroup7(type: String, jsonObject: JsonObject): Any {
-        when(type) {
             "remoteFile" -> return deserializeRemoteFile(jsonObject = jsonObject)
             "replyMarkupForceReply" -> return deserializeReplyMarkupForceReply(jsonObject = jsonObject)
             "replyMarkupInlineKeyboard" -> return deserializeReplyMarkupInlineKeyboard(jsonObject = jsonObject)
@@ -4451,6 +4511,12 @@ internal class TdlDeserializer internal constructor() {
             "starTransactionTypeUpgradedGiftSale" -> return deserializeStarTransactionTypeUpgradedGiftSale(jsonObject = jsonObject)
             "starTransactionTypeUserDeposit" -> return deserializeStarTransactionTypeUserDeposit(jsonObject = jsonObject)
             "starTransactions" -> return deserializeStarTransactions(jsonObject = jsonObject)
+            else -> error(message = "Unknown dto type: $type")
+        }
+    }
+
+    private fun deserializeGroup8(type: String, jsonObject: JsonObject): Any {
+        when(type) {
             "startLiveStoryResultFail" -> return deserializeStartLiveStoryResultFail(jsonObject = jsonObject)
             "startLiveStoryResultOk" -> return deserializeStartLiveStoryResultOk(jsonObject = jsonObject)
             "statisticalGraphAsync" -> return deserializeStatisticalGraphAsync(jsonObject = jsonObject)
@@ -4476,12 +4542,6 @@ internal class TdlDeserializer internal constructor() {
             "storageStatisticsByFileType" -> return deserializeStorageStatisticsByFileType(jsonObject = jsonObject)
             "storageStatisticsFast" -> return deserializeStorageStatisticsFast(jsonObject = jsonObject)
             "storePaymentPurposeGiftedStars" -> return deserializeStorePaymentPurposeGiftedStars(jsonObject = jsonObject)
-            else -> error(message = "Unknown dto type: $type")
-        }
-    }
-
-    private fun deserializeGroup8(type: String, jsonObject: JsonObject): Any {
-        when(type) {
             "storePaymentPurposePremiumGift" -> return deserializeStorePaymentPurposePremiumGift(jsonObject = jsonObject)
             "storePaymentPurposePremiumGiftCodes" -> return deserializeStorePaymentPurposePremiumGiftCodes(jsonObject = jsonObject)
             "storePaymentPurposePremiumGiveaway" -> return deserializeStorePaymentPurposePremiumGiveaway(jsonObject = jsonObject)
@@ -4684,6 +4744,8 @@ internal class TdlDeserializer internal constructor() {
             "tonWalletOwnershipProof" -> return deserializeTonWalletOwnershipProof(jsonObject = jsonObject)
             "tonWalletOwnershipProofChallenge" -> return deserializeTonWalletOwnershipProofChallenge(jsonObject = jsonObject)
             "tonWalletSecretPhrase" -> return deserializeTonWalletSecretPhrase(jsonObject = jsonObject)
+            "tonWalletStakingInfo" -> return deserializeTonWalletStakingInfo(jsonObject = jsonObject)
+            "tonWalletStakingTransaction" -> return deserializeTonWalletStakingTransaction(jsonObject = jsonObject)
             "tonWalletState" -> return deserializeTonWalletState(jsonObject = jsonObject)
             "tonWalletTransaction" -> return deserializeTonWalletTransaction(jsonObject = jsonObject)
             "tonWalletTransactionStateFailed" -> return deserializeTonWalletTransactionStateFailed(jsonObject = jsonObject)
@@ -4691,6 +4753,9 @@ internal class TdlDeserializer internal constructor() {
             "tonWalletTransactionTypeKeyChange" -> return deserializeTonWalletTransactionTypeKeyChange(jsonObject = jsonObject)
             "tonWalletTransactionTypeNftTransfer" -> return deserializeTonWalletTransactionTypeNftTransfer(jsonObject = jsonObject)
             "tonWalletTransactionTypeOnRampDeposit" -> return deserializeTonWalletTransactionTypeOnRampDeposit(jsonObject = jsonObject)
+            "tonWalletTransactionTypeStakingDeposit" -> return deserializeTonWalletTransactionTypeStakingDeposit(jsonObject = jsonObject)
+            "tonWalletTransactionTypeStakingWithdrawal" -> return deserializeTonWalletTransactionTypeStakingWithdrawal(jsonObject = jsonObject)
+            "tonWalletTransactionTypeStakingWithdrawalRequest" -> return deserializeTonWalletTransactionTypeStakingWithdrawalRequest(jsonObject = jsonObject)
             "tonWalletTransactionTypeTelegramGiftDelisting" -> return deserializeTonWalletTransactionTypeTelegramGiftDelisting(jsonObject = jsonObject)
             "tonWalletTransactionTypeTelegramGiftListing" -> return deserializeTonWalletTransactionTypeTelegramGiftListing(jsonObject = jsonObject)
             "tonWalletTransactionTypeTelegramGiftOfferAcceptance" -> return deserializeTonWalletTransactionTypeTelegramGiftOfferAcceptance(jsonObject = jsonObject)
@@ -4708,6 +4773,12 @@ internal class TdlDeserializer internal constructor() {
             "tonWalletTransferResult" -> return deserializeTonWalletTransferResult(jsonObject = jsonObject)
             "topChatCategoryBots" -> return deserializeTopChatCategoryBots(jsonObject = jsonObject)
             "topChatCategoryCalls" -> return deserializeTopChatCategoryCalls(jsonObject = jsonObject)
+            else -> error(message = "Unknown dto type: $type")
+        }
+    }
+
+    private fun deserializeGroup9(type: String, jsonObject: JsonObject): Any {
+        when(type) {
             "topChatCategoryChannels" -> return deserializeTopChatCategoryChannels(jsonObject = jsonObject)
             "topChatCategoryForwardChats" -> return deserializeTopChatCategoryForwardChats(jsonObject = jsonObject)
             "topChatCategoryGroups" -> return deserializeTopChatCategoryGroups(jsonObject = jsonObject)
@@ -4738,12 +4809,6 @@ internal class TdlDeserializer internal constructor() {
             "updateBasicGroup" -> return deserializeUpdateBasicGroup(jsonObject = jsonObject)
             "updateBasicGroupFullInfo" -> return deserializeUpdateBasicGroupFullInfo(jsonObject = jsonObject)
             "updateBusinessConnection" -> return deserializeUpdateBusinessConnection(jsonObject = jsonObject)
-            else -> error(message = "Unknown dto type: $type")
-        }
-    }
-
-    private fun deserializeGroup9(type: String, jsonObject: JsonObject): Any {
-        when(type) {
             "updateBusinessMessageEdited" -> return deserializeUpdateBusinessMessageEdited(jsonObject = jsonObject)
             "updateBusinessMessagesDeleted" -> return deserializeUpdateBusinessMessagesDeleted(jsonObject = jsonObject)
             "updateCall" -> return deserializeUpdateCall(jsonObject = jsonObject)
@@ -4764,6 +4829,7 @@ internal class TdlDeserializer internal constructor() {
             "updateChatHasProtectedContent" -> return deserializeUpdateChatHasProtectedContent(jsonObject = jsonObject)
             "updateChatHasScheduledMessages" -> return deserializeUpdateChatHasScheduledMessages(jsonObject = jsonObject)
             "updateChatHasWelcomeMessages" -> return deserializeUpdateChatHasWelcomeMessages(jsonObject = jsonObject)
+            "updateChatIsMarkedAsSpam" -> return deserializeUpdateChatIsMarkedAsSpam(jsonObject = jsonObject)
             "updateChatIsMarkedAsUnread" -> return deserializeUpdateChatIsMarkedAsUnread(jsonObject = jsonObject)
             "updateChatIsTranslatable" -> return deserializeUpdateChatIsTranslatable(jsonObject = jsonObject)
             "updateChatJoinResult" -> return deserializeUpdateChatJoinResult(jsonObject = jsonObject)
@@ -4844,6 +4910,7 @@ internal class TdlDeserializer internal constructor() {
             "updateMessageSendSucceeded" -> return deserializeUpdateMessageSendSucceeded(jsonObject = jsonObject)
             "updateMessageSuggestedPostInfo" -> return deserializeUpdateMessageSuggestedPostInfo(jsonObject = jsonObject)
             "updateMessageUnreadReactions" -> return deserializeUpdateMessageUnreadReactions(jsonObject = jsonObject)
+            "updateNewBotProfileWidgetQuery" -> return deserializeUpdateNewBotProfileWidgetQuery(jsonObject = jsonObject)
             "updateNewBusinessCallbackQuery" -> return deserializeUpdateNewBusinessCallbackQuery(jsonObject = jsonObject)
             "updateNewBusinessMessage" -> return deserializeUpdateNewBusinessMessage(jsonObject = jsonObject)
             "updateNewCallSignalingData" -> return deserializeUpdateNewCallSignalingData(jsonObject = jsonObject)
@@ -4865,6 +4932,7 @@ internal class TdlDeserializer internal constructor() {
             "updateNewShippingQuery" -> return deserializeUpdateNewShippingQuery(jsonObject = jsonObject)
             "updateNewWidgetCopyQuery" -> return deserializeUpdateNewWidgetCopyQuery(jsonObject = jsonObject)
             "updateNewWidgetQuery" -> return deserializeUpdateNewWidgetQuery(jsonObject = jsonObject)
+            "updateNewsfeedReadPosition" -> return deserializeUpdateNewsfeedReadPosition(jsonObject = jsonObject)
             "updateNotification" -> return deserializeUpdateNotification(jsonObject = jsonObject)
             "updateNotificationGroup" -> return deserializeUpdateNotificationGroup(jsonObject = jsonObject)
             "updateOption" -> return deserializeUpdateOption(jsonObject = jsonObject)
@@ -4967,6 +5035,12 @@ internal class TdlDeserializer internal constructor() {
             "userPrivacySettingAllowCalls" -> return deserializeUserPrivacySettingAllowCalls(jsonObject = jsonObject)
             "userPrivacySettingAllowChatInvites" -> return deserializeUserPrivacySettingAllowChatInvites(jsonObject = jsonObject)
             "userPrivacySettingAllowFindingByPhoneNumber" -> return deserializeUserPrivacySettingAllowFindingByPhoneNumber(jsonObject = jsonObject)
+            else -> error(message = "Unknown dto type: $type")
+        }
+    }
+
+    private fun deserializeGroup10(type: String, jsonObject: JsonObject): Any {
+        when(type) {
             "userPrivacySettingAllowPeerToPeerCalls" -> return deserializeUserPrivacySettingAllowPeerToPeerCalls(jsonObject = jsonObject)
             "userPrivacySettingAllowPrivateVoiceAndVideoNoteMessages" -> return deserializeUserPrivacySettingAllowPrivateVoiceAndVideoNoteMessages(jsonObject = jsonObject)
             "userPrivacySettingAllowUnpaidMessages" -> return deserializeUserPrivacySettingAllowUnpaidMessages(jsonObject = jsonObject)
@@ -5000,12 +5074,6 @@ internal class TdlDeserializer internal constructor() {
             "userSupportInfo" -> return deserializeUserSupportInfo(jsonObject = jsonObject)
             "userTonWalletAddress" -> return deserializeUserTonWalletAddress(jsonObject = jsonObject)
             "userTonWalletAddresses" -> return deserializeUserTonWalletAddresses(jsonObject = jsonObject)
-            else -> error(message = "Unknown dto type: $type")
-        }
-    }
-
-    private fun deserializeGroup10(type: String, jsonObject: JsonObject): Any {
-        when(type) {
             "userTypeBot" -> return deserializeUserTypeBot(jsonObject = jsonObject)
             "userTypeDeleted" -> return deserializeUserTypeDeleted(jsonObject = jsonObject)
             "userTypeRegular" -> return deserializeUserTypeRegular(jsonObject = jsonObject)
@@ -6741,10 +6809,12 @@ internal class TdlDeserializer internal constructor() {
             "messageSourceForumTopicHistory" -> return deserializeMessageSourceForumTopicHistory(jsonObject = jsonObject)
             "messageSourceHistoryPreview" -> return deserializeMessageSourceHistoryPreview(jsonObject = jsonObject)
             "messageSourceMessageThreadHistory" -> return deserializeMessageSourceMessageThreadHistory(jsonObject = jsonObject)
+            "messageSourceNewsfeed" -> return deserializeMessageSourceNewsfeed(jsonObject = jsonObject)
             "messageSourceNotification" -> return deserializeMessageSourceNotification(jsonObject = jsonObject)
             "messageSourceOther" -> return deserializeMessageSourceOther(jsonObject = jsonObject)
             "messageSourceScreenshot" -> return deserializeMessageSourceScreenshot(jsonObject = jsonObject)
             "messageSourceSearch" -> return deserializeMessageSourceSearch(jsonObject = jsonObject)
+            "messageSourceStory" -> return deserializeMessageSourceStory(jsonObject = jsonObject)
             else -> error(message = "Unknown dto type: $type")
         }
     }
@@ -6777,6 +6847,31 @@ internal class TdlDeserializer internal constructor() {
             "networkTypeNone" -> return deserializeNetworkTypeNone(jsonObject = jsonObject)
             "networkTypeOther" -> return deserializeNetworkTypeOther(jsonObject = jsonObject)
             "networkTypeWiFi" -> return deserializeNetworkTypeWiFi(jsonObject = jsonObject)
+            else -> error(message = "Unknown dto type: $type")
+        }
+    }
+
+    private fun deserializeNewsfeedAction(jsonObject: JsonObject): NewsfeedAction {
+        val type = jsonObject.getString(key = "@type")
+        when(type) {
+            "newsfeedActionCopyMessageLink" -> return deserializeNewsfeedActionCopyMessageLink(jsonObject = jsonObject)
+            "newsfeedActionHideChat" -> return deserializeNewsfeedActionHideChat(jsonObject = jsonObject)
+            "newsfeedActionOpenChat" -> return deserializeNewsfeedActionOpenChat(jsonObject = jsonObject)
+            "newsfeedActionOpenInstantView" -> return deserializeNewsfeedActionOpenInstantView(jsonObject = jsonObject)
+            "newsfeedActionOpenLink" -> return deserializeNewsfeedActionOpenLink(jsonObject = jsonObject)
+            "newsfeedActionOpenMedia" -> return deserializeNewsfeedActionOpenMedia(jsonObject = jsonObject)
+            "newsfeedActionOpenMessage" -> return deserializeNewsfeedActionOpenMessage(jsonObject = jsonObject)
+            "newsfeedActionShareMessage" -> return deserializeNewsfeedActionShareMessage(jsonObject = jsonObject)
+            else -> error(message = "Unknown dto type: $type")
+        }
+    }
+
+    private fun deserializeNewsfeedItem(jsonObject: JsonObject): NewsfeedItem {
+        val type = jsonObject.getString(key = "@type")
+        when(type) {
+            "newsfeedItemInterestCategories" -> return deserializeNewsfeedItemInterestCategories(jsonObject = jsonObject)
+            "newsfeedItemMessage" -> return deserializeNewsfeedItemMessage(jsonObject = jsonObject)
+            "newsfeedItemMessageAlbum" -> return deserializeNewsfeedItemMessageAlbum(jsonObject = jsonObject)
             else -> error(message = "Unknown dto type: $type")
         }
     }
@@ -8001,6 +8096,9 @@ internal class TdlDeserializer internal constructor() {
             "tonWalletTransactionTypeKeyChange" -> return deserializeTonWalletTransactionTypeKeyChange(jsonObject = jsonObject)
             "tonWalletTransactionTypeNftTransfer" -> return deserializeTonWalletTransactionTypeNftTransfer(jsonObject = jsonObject)
             "tonWalletTransactionTypeOnRampDeposit" -> return deserializeTonWalletTransactionTypeOnRampDeposit(jsonObject = jsonObject)
+            "tonWalletTransactionTypeStakingDeposit" -> return deserializeTonWalletTransactionTypeStakingDeposit(jsonObject = jsonObject)
+            "tonWalletTransactionTypeStakingWithdrawal" -> return deserializeTonWalletTransactionTypeStakingWithdrawal(jsonObject = jsonObject)
+            "tonWalletTransactionTypeStakingWithdrawalRequest" -> return deserializeTonWalletTransactionTypeStakingWithdrawalRequest(jsonObject = jsonObject)
             "tonWalletTransactionTypeTelegramGiftDelisting" -> return deserializeTonWalletTransactionTypeTelegramGiftDelisting(jsonObject = jsonObject)
             "tonWalletTransactionTypeTelegramGiftListing" -> return deserializeTonWalletTransactionTypeTelegramGiftListing(jsonObject = jsonObject)
             "tonWalletTransactionTypeTelegramGiftOfferAcceptance" -> return deserializeTonWalletTransactionTypeTelegramGiftOfferAcceptance(jsonObject = jsonObject)
@@ -8091,6 +8189,7 @@ internal class TdlDeserializer internal constructor() {
             "updateChatHasProtectedContent" -> return deserializeUpdateChatHasProtectedContent(jsonObject = jsonObject)
             "updateChatHasScheduledMessages" -> return deserializeUpdateChatHasScheduledMessages(jsonObject = jsonObject)
             "updateChatHasWelcomeMessages" -> return deserializeUpdateChatHasWelcomeMessages(jsonObject = jsonObject)
+            "updateChatIsMarkedAsSpam" -> return deserializeUpdateChatIsMarkedAsSpam(jsonObject = jsonObject)
             "updateChatIsMarkedAsUnread" -> return deserializeUpdateChatIsMarkedAsUnread(jsonObject = jsonObject)
             "updateChatIsTranslatable" -> return deserializeUpdateChatIsTranslatable(jsonObject = jsonObject)
             "updateChatJoinResult" -> return deserializeUpdateChatJoinResult(jsonObject = jsonObject)
@@ -8171,6 +8270,7 @@ internal class TdlDeserializer internal constructor() {
             "updateMessageSendSucceeded" -> return deserializeUpdateMessageSendSucceeded(jsonObject = jsonObject)
             "updateMessageSuggestedPostInfo" -> return deserializeUpdateMessageSuggestedPostInfo(jsonObject = jsonObject)
             "updateMessageUnreadReactions" -> return deserializeUpdateMessageUnreadReactions(jsonObject = jsonObject)
+            "updateNewBotProfileWidgetQuery" -> return deserializeUpdateNewBotProfileWidgetQuery(jsonObject = jsonObject)
             "updateNewBusinessCallbackQuery" -> return deserializeUpdateNewBusinessCallbackQuery(jsonObject = jsonObject)
             "updateNewBusinessMessage" -> return deserializeUpdateNewBusinessMessage(jsonObject = jsonObject)
             "updateNewCallSignalingData" -> return deserializeUpdateNewCallSignalingData(jsonObject = jsonObject)
@@ -8192,6 +8292,7 @@ internal class TdlDeserializer internal constructor() {
             "updateNewShippingQuery" -> return deserializeUpdateNewShippingQuery(jsonObject = jsonObject)
             "updateNewWidgetCopyQuery" -> return deserializeUpdateNewWidgetCopyQuery(jsonObject = jsonObject)
             "updateNewWidgetQuery" -> return deserializeUpdateNewWidgetQuery(jsonObject = jsonObject)
+            "updateNewsfeedReadPosition" -> return deserializeUpdateNewsfeedReadPosition(jsonObject = jsonObject)
             "updateNotification" -> return deserializeUpdateNotification(jsonObject = jsonObject)
             "updateNotificationGroup" -> return deserializeUpdateNotificationGroup(jsonObject = jsonObject)
             "updateOption" -> return deserializeUpdateOption(jsonObject = jsonObject)
@@ -8900,7 +9001,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeAuthorizationStateWaitRegistration(jsonObject: JsonObject): AuthorizationStateWaitRegistration {
         return AuthorizationStateWaitRegistration(
-            termsOfService = jsonObject.getObject(key = "terms_of_service") { data -> deserializeTermsOfService(jsonObject = data) },
+            termsOfService = jsonObject.getObjectNullable(key = "terms_of_service") { data -> deserializeTermsOfService(jsonObject = data) },
         )
     }
 
@@ -9205,6 +9306,7 @@ internal class TdlDeserializer internal constructor() {
             canGetRevenueStatistics = jsonObject.getBoolean(key = "can_get_revenue_statistics"),
             canManageEmojiStatus = jsonObject.getBoolean(key = "can_manage_emoji_status"),
             hasMediaPreviews = jsonObject.getBoolean(key = "has_media_previews"),
+            profileWidget = jsonObject.getObjectNullable(key = "profile_widget") { data -> deserializeBotProfileWidget(jsonObject = data) },
             editCommandsLink = jsonObject.getObjectNullable(key = "edit_commands_link") { data -> deserializeInternalLinkType(jsonObject = data) },
             editDescriptionLink = jsonObject.getObjectNullable(key = "edit_description_link") { data -> deserializeInternalLinkType(jsonObject = data) },
             editDescriptionMediaLink = jsonObject.getObjectNullable(key = "edit_description_media_link") { data -> deserializeInternalLinkType(jsonObject = data) },
@@ -9236,6 +9338,17 @@ internal class TdlDeserializer internal constructor() {
         return BotMenuButton(
             text = jsonObject.getString(key = "text"),
             url = jsonObject.getString(key = "url"),
+        )
+    }
+
+    private fun deserializeBotProfileWidget(jsonObject: JsonObject): BotProfileWidget {
+        return BotProfileWidget(
+            html = jsonObject.getString(key = "html"),
+            publicData = jsonObject.getString(key = "public_data"),
+            chatData = jsonObject.getString(key = "chat_data"),
+            isBotStarted = jsonObject.getBoolean(key = "is_bot_started"),
+            canSendQueries = jsonObject.getBoolean(key = "can_send_queries"),
+            canSendBackgroundQueries = jsonObject.getBoolean(key = "can_send_background_queries"),
         )
     }
 
@@ -9683,6 +9796,13 @@ internal class TdlDeserializer internal constructor() {
         )
     }
 
+    private fun deserializeCallPacketRecoveryModel(jsonObject: JsonObject): CallPacketRecoveryModel {
+        return CallPacketRecoveryModel(
+            version = jsonObject.getInt(key = "version"),
+            model = jsonObject.getObject(key = "model") { data -> deserializeDocument(jsonObject = data) },
+        )
+    }
+
     private fun deserializeCallProblemDistortedSpeech(jsonObject: JsonObject): CallProblemDistortedSpeech {
         return CallProblemDistortedSpeech()
     }
@@ -9929,6 +10049,7 @@ internal class TdlDeserializer internal constructor() {
             hasProtectedContent = jsonObject.getBoolean(key = "has_protected_content"),
             isTranslatable = jsonObject.getBoolean(key = "is_translatable"),
             isMarkedAsUnread = jsonObject.getBoolean(key = "is_marked_as_unread"),
+            isMarkedAsSpam = jsonObject.getBoolean(key = "is_marked_as_spam"),
             viewAsTopics = jsonObject.getBoolean(key = "view_as_topics"),
             hasScheduledMessages = jsonObject.getBoolean(key = "has_scheduled_messages"),
             hasWelcomeMessages = jsonObject.getBoolean(key = "has_welcome_messages"),
@@ -11418,6 +11539,13 @@ internal class TdlDeserializer internal constructor() {
         )
     }
 
+    private fun deserializeCommunityAdministrator(jsonObject: JsonObject): CommunityAdministrator {
+        return CommunityAdministrator(
+            userId = jsonObject.getLong(key = "user_id"),
+            status = jsonObject.getObject(key = "status") { data -> deserializeCommunityMemberStatus(jsonObject = data) },
+        )
+    }
+
     private fun deserializeCommunityAdministratorRights(jsonObject: JsonObject): CommunityAdministratorRights {
         return CommunityAdministratorRights(
             canManageCommunity = jsonObject.getBoolean(key = "can_manage_community"),
@@ -11425,6 +11553,27 @@ internal class TdlDeserializer internal constructor() {
             canEditChatList = jsonObject.getBoolean(key = "can_edit_chat_list"),
             canPromoteMembers = jsonObject.getBoolean(key = "can_promote_members"),
             canBanMembers = jsonObject.getBoolean(key = "can_ban_members"),
+        )
+    }
+
+    private fun deserializeCommunityAdministrators(jsonObject: JsonObject): CommunityAdministrators {
+        return CommunityAdministrators(
+            administrators = jsonObject.getObjects(key = "administrators") { data -> deserializeCommunityAdministrator(jsonObject = data) },
+        )
+    }
+
+    private fun deserializeCommunityBannedMember(jsonObject: JsonObject): CommunityBannedMember {
+        return CommunityBannedMember(
+            memberId = jsonObject.getObject(key = "member_id") { data -> deserializeMessageSender(jsonObject = data) },
+            bannedByUserId = jsonObject.getLong(key = "banned_by_user_id"),
+            banDate = jsonObject.getInt(key = "ban_date"),
+        )
+    }
+
+    private fun deserializeCommunityBannedMembers(jsonObject: JsonObject): CommunityBannedMembers {
+        return CommunityBannedMembers(
+            totalCount = jsonObject.getInt(key = "total_count"),
+            members = jsonObject.getObjects(key = "members") { data -> deserializeCommunityBannedMember(jsonObject = data) },
         )
     }
 
@@ -11438,7 +11587,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeCommunityFullInfo(jsonObject: JsonObject): CommunityFullInfo {
         return CommunityFullInfo(
-            photo = jsonObject.getObject(key = "photo") { data -> deserializeChatPhoto(jsonObject = data) },
+            photo = jsonObject.getObjectNullable(key = "photo") { data -> deserializeChatPhoto(jsonObject = data) },
             chats = jsonObject.getObjects(key = "chats") { data -> deserializeCommunityChat(jsonObject = data) },
             administratorCount = jsonObject.getInt(key = "administrator_count"),
             bannedCount = jsonObject.getInt(key = "banned_count"),
@@ -12495,6 +12644,7 @@ internal class TdlDeserializer internal constructor() {
             hasColors = jsonObject.getBoolean(key = "has_colors"),
             isForBirthday = jsonObject.getBoolean(key = "is_for_birthday"),
             isPremium = jsonObject.getBoolean(key = "is_premium"),
+            isNew = jsonObject.getBoolean(key = "is_new"),
             auctionInfo = jsonObject.getObjectNullable(key = "auction_info") { data -> deserializeGiftAuction(jsonObject = data) },
             nextSendDate = jsonObject.getInt(key = "next_send_date"),
             userLimits = jsonObject.getObjectNullable(key = "user_limits") { data -> deserializeGiftPurchaseLimits(jsonObject = data) },
@@ -15205,7 +15355,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeLinkPreviewTypeApp(jsonObject: JsonObject): LinkPreviewTypeApp {
         return LinkPreviewTypeApp(
-            photo = jsonObject.getObject(key = "photo") { data -> deserializePhoto(jsonObject = data) },
+            photo = jsonObject.getObjectNullable(key = "photo") { data -> deserializePhoto(jsonObject = data) },
         )
     }
 
@@ -16635,6 +16785,10 @@ internal class TdlDeserializer internal constructor() {
         return MessageSourceMessageThreadHistory()
     }
 
+    private fun deserializeMessageSourceNewsfeed(jsonObject: JsonObject): MessageSourceNewsfeed {
+        return MessageSourceNewsfeed()
+    }
+
     private fun deserializeMessageSourceNotification(jsonObject: JsonObject): MessageSourceNotification {
         return MessageSourceNotification()
     }
@@ -16649,6 +16803,10 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeMessageSourceSearch(jsonObject: JsonObject): MessageSourceSearch {
         return MessageSourceSearch()
+    }
+
+    private fun deserializeMessageSourceStory(jsonObject: JsonObject): MessageSourceStory {
+        return MessageSourceStory()
     }
 
     private fun deserializeMessageStakeDice(jsonObject: JsonObject): MessageStakeDice {
@@ -17041,6 +17199,106 @@ internal class TdlDeserializer internal constructor() {
             emojis = jsonObject.getString(key = "emojis"),
             maskPosition = jsonObject.getObjectNullable(key = "mask_position") { data -> deserializeMaskPosition(jsonObject = data) },
             keywords = jsonObject.getStrings(key = "keywords"),
+        )
+    }
+
+    private fun deserializeNewsfeedActionCopyMessageLink(jsonObject: JsonObject): NewsfeedActionCopyMessageLink {
+        return NewsfeedActionCopyMessageLink()
+    }
+
+    private fun deserializeNewsfeedActionHideChat(jsonObject: JsonObject): NewsfeedActionHideChat {
+        return NewsfeedActionHideChat()
+    }
+
+    private fun deserializeNewsfeedActionOpenChat(jsonObject: JsonObject): NewsfeedActionOpenChat {
+        return NewsfeedActionOpenChat()
+    }
+
+    private fun deserializeNewsfeedActionOpenInstantView(jsonObject: JsonObject): NewsfeedActionOpenInstantView {
+        return NewsfeedActionOpenInstantView()
+    }
+
+    private fun deserializeNewsfeedActionOpenLink(jsonObject: JsonObject): NewsfeedActionOpenLink {
+        return NewsfeedActionOpenLink(
+            isInApp = jsonObject.getBoolean(key = "is_in_app"),
+        )
+    }
+
+    private fun deserializeNewsfeedActionOpenMedia(jsonObject: JsonObject): NewsfeedActionOpenMedia {
+        return NewsfeedActionOpenMedia(
+            fileType = jsonObject.getObject(key = "file_type") { data -> deserializeFileType(jsonObject = data) },
+        )
+    }
+
+    private fun deserializeNewsfeedActionOpenMessage(jsonObject: JsonObject): NewsfeedActionOpenMessage {
+        return NewsfeedActionOpenMessage()
+    }
+
+    private fun deserializeNewsfeedActionShareMessage(jsonObject: JsonObject): NewsfeedActionShareMessage {
+        return NewsfeedActionShareMessage()
+    }
+
+    private fun deserializeNewsfeedInterestCategories(jsonObject: JsonObject): NewsfeedInterestCategories {
+        return NewsfeedInterestCategories(
+            categories = jsonObject.getObjects(key = "categories") { data -> deserializeNewsfeedInterestCategory(jsonObject = data) },
+            selectedCategoryIds = jsonObject.getInts(key = "selected_category_ids"),
+        )
+    }
+
+    private fun deserializeNewsfeedInterestCategory(jsonObject: JsonObject): NewsfeedInterestCategory {
+        return NewsfeedInterestCategory(
+            id = jsonObject.getInt(key = "id"),
+            title = jsonObject.getString(key = "title"),
+            emoji = jsonObject.getString(key = "emoji"),
+            customEmojiId = jsonObject.getLong(key = "custom_emoji_id"),
+        )
+    }
+
+    private fun deserializeNewsfeedItemInterestCategories(jsonObject: JsonObject): NewsfeedItemInterestCategories {
+        return NewsfeedItemInterestCategories()
+    }
+
+    private fun deserializeNewsfeedItemMessage(jsonObject: JsonObject): NewsfeedItemMessage {
+        return NewsfeedItemMessage(
+            message = jsonObject.getObject(key = "message") { data -> deserializeMessage(jsonObject = data) },
+            recommendationRank = jsonObject.getInt(key = "recommendation_rank"),
+        )
+    }
+
+    private fun deserializeNewsfeedItemMessageAlbum(jsonObject: JsonObject): NewsfeedItemMessageAlbum {
+        return NewsfeedItemMessageAlbum(
+            messages = jsonObject.getObjects(key = "messages") { data -> deserializeMessage(jsonObject = data) },
+            firstRecommendationRank = jsonObject.getInt(key = "first_recommendation_rank"),
+        )
+    }
+
+    private fun deserializeNewsfeedPosition(jsonObject: JsonObject): NewsfeedPosition {
+        return NewsfeedPosition(
+            date = jsonObject.getInt(key = "date"),
+            chatId = jsonObject.getLong(key = "chat_id"),
+            messageId = jsonObject.getLong(key = "message_id"),
+        )
+    }
+
+    private fun deserializeNewsfeedRecommendation(jsonObject: JsonObject): NewsfeedRecommendation {
+        return NewsfeedRecommendation(
+            recommendationId = jsonObject.getLong(key = "recommendation_id"),
+            rank = jsonObject.getInt(key = "rank"),
+        )
+    }
+
+    private fun deserializeNewsfeedRecommendations(jsonObject: JsonObject): NewsfeedRecommendations {
+        return NewsfeedRecommendations(
+            recommendationId = jsonObject.getLong(key = "recommendation_id"),
+            items = jsonObject.getObjects(key = "items") { data -> deserializeNewsfeedItem(jsonObject = data) },
+        )
+    }
+
+    private fun deserializeNewsfeedSponsoredMessages(jsonObject: JsonObject): NewsfeedSponsoredMessages {
+        return NewsfeedSponsoredMessages(
+            messages = jsonObject.getObjects(key = "messages") { data -> deserializeSponsoredMessage(jsonObject = data) },
+            messagesBeforeFirst = jsonObject.getInt(key = "messages_before_first"),
+            messagesBetween = jsonObject.getInt(key = "messages_between"),
         )
     }
 
@@ -20338,7 +20596,7 @@ internal class TdlDeserializer internal constructor() {
         return StarSubscriptionTypeBot(
             isCanceledByBot = jsonObject.getBoolean(key = "is_canceled_by_bot"),
             title = jsonObject.getString(key = "title"),
-            photo = jsonObject.getObject(key = "photo") { data -> deserializePhoto(jsonObject = data) },
+            photo = jsonObject.getObjectNullable(key = "photo") { data -> deserializePhoto(jsonObject = data) },
             invoiceLink = jsonObject.getString(key = "invoice_link"),
         )
     }
@@ -21366,6 +21624,7 @@ internal class TdlDeserializer internal constructor() {
             hasLocation = jsonObject.getBoolean(key = "has_location"),
             signMessages = jsonObject.getBoolean(key = "sign_messages"),
             showMessageSender = jsonObject.getBoolean(key = "show_message_sender"),
+            isHiddenFromChatLists = jsonObject.getBoolean(key = "is_hidden_from_chat_lists"),
             joinToSendMessages = jsonObject.getBoolean(key = "join_to_send_messages"),
             joinByRequest = jsonObject.getBoolean(key = "join_by_request"),
             isSlowModeEnabled = jsonObject.getBoolean(key = "is_slow_mode_enabled"),
@@ -21995,7 +22254,7 @@ internal class TdlDeserializer internal constructor() {
         return TonConnectManifestInfo(
             url = jsonObject.getString(key = "url"),
             name = jsonObject.getString(key = "name"),
-            icon = jsonObject.getObject(key = "icon") { data -> deserializeDocument(jsonObject = data) },
+            icon = jsonObject.getObjectNullable(key = "icon") { data -> deserializeDocument(jsonObject = data) },
         )
     }
 
@@ -22245,6 +22504,26 @@ internal class TdlDeserializer internal constructor() {
         )
     }
 
+    private fun deserializeTonWalletStakingInfo(jsonObject: JsonObject): TonWalletStakingInfo {
+        return TonWalletStakingInfo(
+            isHalted = jsonObject.getBoolean(key = "is_halted"),
+            areDepositsClosed = jsonObject.getBoolean(key = "are_deposits_closed"),
+            annualRate = jsonObject.getDouble(key = "annual_rate"),
+            stakedAmount = jsonObject.getLong(key = "staked_amount"),
+            availableAmount = jsonObject.getLong(key = "available_amount"),
+            pendingAmount = jsonObject.getLong(key = "pending_amount"),
+            roundCloseDate = jsonObject.getInt(key = "round_close_date"),
+        )
+    }
+
+    private fun deserializeTonWalletStakingTransaction(jsonObject: JsonObject): TonWalletStakingTransaction {
+        return TonWalletStakingTransaction(
+            destinationAddress = jsonObject.getString(key = "destination_address"),
+            gramAmount = jsonObject.getLong(key = "gram_amount"),
+            body = jsonObject.getBytes(key = "body"),
+        )
+    }
+
     private fun deserializeTonWalletState(jsonObject: JsonObject): TonWalletState {
         return TonWalletState(
             address = jsonObject.getString(key = "address"),
@@ -22299,6 +22578,22 @@ internal class TdlDeserializer internal constructor() {
             amount = jsonObject.getLong(key = "amount"),
             providerName = jsonObject.getString(key = "provider_name"),
         )
+    }
+
+    private fun deserializeTonWalletTransactionTypeStakingDeposit(jsonObject: JsonObject): TonWalletTransactionTypeStakingDeposit {
+        return TonWalletTransactionTypeStakingDeposit(
+            amount = jsonObject.getLong(key = "amount"),
+        )
+    }
+
+    private fun deserializeTonWalletTransactionTypeStakingWithdrawal(jsonObject: JsonObject): TonWalletTransactionTypeStakingWithdrawal {
+        return TonWalletTransactionTypeStakingWithdrawal(
+            amount = jsonObject.getLong(key = "amount"),
+        )
+    }
+
+    private fun deserializeTonWalletTransactionTypeStakingWithdrawalRequest(jsonObject: JsonObject): TonWalletTransactionTypeStakingWithdrawalRequest {
+        return TonWalletTransactionTypeStakingWithdrawalRequest()
     }
 
     private fun deserializeTonWalletTransactionTypeTelegramGiftDelisting(jsonObject: JsonObject): TonWalletTransactionTypeTelegramGiftDelisting {
@@ -22762,6 +23057,13 @@ internal class TdlDeserializer internal constructor() {
         return UpdateChatHasWelcomeMessages(
             chatId = jsonObject.getLong(key = "chat_id"),
             hasWelcomeMessages = jsonObject.getBoolean(key = "has_welcome_messages"),
+        )
+    }
+
+    private fun deserializeUpdateChatIsMarkedAsSpam(jsonObject: JsonObject): UpdateChatIsMarkedAsSpam {
+        return UpdateChatIsMarkedAsSpam(
+            chatId = jsonObject.getLong(key = "chat_id"),
+            isMarkedAsSpam = jsonObject.getBoolean(key = "is_marked_as_spam"),
         )
     }
 
@@ -23264,7 +23566,7 @@ internal class TdlDeserializer internal constructor() {
         return UpdateMessageFactCheck(
             chatId = jsonObject.getLong(key = "chat_id"),
             messageId = jsonObject.getLong(key = "message_id"),
-            factCheck = jsonObject.getObject(key = "fact_check") { data -> deserializeFactCheck(jsonObject = data) },
+            factCheck = jsonObject.getObjectNullable(key = "fact_check") { data -> deserializeFactCheck(jsonObject = data) },
         )
     }
 
@@ -23345,7 +23647,7 @@ internal class TdlDeserializer internal constructor() {
         return UpdateMessageSuggestedPostInfo(
             chatId = jsonObject.getLong(key = "chat_id"),
             messageId = jsonObject.getLong(key = "message_id"),
-            suggestedPostInfo = jsonObject.getObject(key = "suggested_post_info") { data -> deserializeSuggestedPostInfo(jsonObject = data) },
+            suggestedPostInfo = jsonObject.getObjectNullable(key = "suggested_post_info") { data -> deserializeSuggestedPostInfo(jsonObject = data) },
         )
     }
 
@@ -23355,6 +23657,16 @@ internal class TdlDeserializer internal constructor() {
             messageId = jsonObject.getLong(key = "message_id"),
             unreadReactions = jsonObject.getObjects(key = "unread_reactions") { data -> deserializeUnreadReaction(jsonObject = data) },
             unreadReactionCount = jsonObject.getInt(key = "unread_reaction_count"),
+        )
+    }
+
+    private fun deserializeUpdateNewBotProfileWidgetQuery(jsonObject: JsonObject): UpdateNewBotProfileWidgetQuery {
+        return UpdateNewBotProfileWidgetQuery(
+            id = jsonObject.getLong(key = "id"),
+            senderUserId = jsonObject.getLong(key = "sender_user_id"),
+            queryType = jsonObject.getObject(key = "query_type") { data -> deserializeWidgetQueryType(jsonObject = data) },
+            data = jsonObject.getBytes(key = "data"),
+            walletCard = jsonObject.getObjectNullable(key = "wallet_card") { data -> deserializeTonWalletCard(jsonObject = data) },
         )
     }
 
@@ -23550,6 +23862,13 @@ internal class TdlDeserializer internal constructor() {
             data = jsonObject.getBytes(key = "data"),
             widgetId = jsonObject.getLong(key = "widget_id"),
             walletCard = jsonObject.getObjectNullable(key = "wallet_card") { data -> deserializeTonWalletCard(jsonObject = data) },
+        )
+    }
+
+    private fun deserializeUpdateNewsfeedReadPosition(jsonObject: JsonObject): UpdateNewsfeedReadPosition {
+        return UpdateNewsfeedReadPosition(
+            chatFolderId = jsonObject.getInt(key = "chat_folder_id"),
+            readPosition = jsonObject.getObject(key = "read_position") { data -> deserializeNewsfeedPosition(jsonObject = data) },
         )
     }
 
@@ -23999,7 +24318,7 @@ internal class TdlDeserializer internal constructor() {
 
     private fun deserializeUpgradeGiftResult(jsonObject: JsonObject): UpgradeGiftResult {
         return UpgradeGiftResult(
-            gift = jsonObject.getObject(key = "gift") { data -> deserializeUpgradedGift(jsonObject = data) },
+            gift = jsonObject.getObjectNullable(key = "gift") { data -> deserializeUpgradedGift(jsonObject = data) },
             receivedGiftId = jsonObject.getString(key = "received_gift_id"),
             isSaved = jsonObject.getBoolean(key = "is_saved"),
             canBeTransferred = jsonObject.getBoolean(key = "can_be_transferred"),

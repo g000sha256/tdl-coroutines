@@ -69,6 +69,7 @@ import dev.g000sha256.tdl.dto.BusinessMessage
 import dev.g000sha256.tdl.dto.BusinessMessages
 import dev.g000sha256.tdl.dto.BusinessOpeningHours
 import dev.g000sha256.tdl.dto.CallId
+import dev.g000sha256.tdl.dto.CallPacketRecoveryModel
 import dev.g000sha256.tdl.dto.CallProblem
 import dev.g000sha256.tdl.dto.CallProtocol
 import dev.g000sha256.tdl.dto.CallbackQueryAnswer
@@ -129,6 +130,9 @@ import dev.g000sha256.tdl.dto.CollectibleItemInfo
 import dev.g000sha256.tdl.dto.CollectibleItemType
 import dev.g000sha256.tdl.dto.Communities
 import dev.g000sha256.tdl.dto.CommunityAddChatRequests
+import dev.g000sha256.tdl.dto.CommunityAdministratorRights
+import dev.g000sha256.tdl.dto.CommunityAdministrators
+import dev.g000sha256.tdl.dto.CommunityBannedMembers
 import dev.g000sha256.tdl.dto.CommunityFullInfo
 import dev.g000sha256.tdl.dto.CommunityId
 import dev.g000sha256.tdl.dto.CommunityMemberChats
@@ -290,6 +294,12 @@ import dev.g000sha256.tdl.dto.NetworkStatisticsEntry
 import dev.g000sha256.tdl.dto.NetworkType
 import dev.g000sha256.tdl.dto.NewChatPrivacySettings
 import dev.g000sha256.tdl.dto.NewSticker
+import dev.g000sha256.tdl.dto.NewsfeedAction
+import dev.g000sha256.tdl.dto.NewsfeedInterestCategories
+import dev.g000sha256.tdl.dto.NewsfeedPosition
+import dev.g000sha256.tdl.dto.NewsfeedRecommendation
+import dev.g000sha256.tdl.dto.NewsfeedRecommendations
+import dev.g000sha256.tdl.dto.NewsfeedSponsoredMessages
 import dev.g000sha256.tdl.dto.NotificationSettingsScope
 import dev.g000sha256.tdl.dto.NotificationSound
 import dev.g000sha256.tdl.dto.NotificationSounds
@@ -439,6 +449,8 @@ import dev.g000sha256.tdl.dto.TonWalletCard
 import dev.g000sha256.tdl.dto.TonWalletOwnershipProof
 import dev.g000sha256.tdl.dto.TonWalletOwnershipProofChallenge
 import dev.g000sha256.tdl.dto.TonWalletSecretPhrase
+import dev.g000sha256.tdl.dto.TonWalletStakingInfo
+import dev.g000sha256.tdl.dto.TonWalletStakingTransaction
 import dev.g000sha256.tdl.dto.TonWalletTransaction
 import dev.g000sha256.tdl.dto.TonWalletTransactions
 import dev.g000sha256.tdl.dto.TonWalletTransferResult
@@ -484,6 +496,7 @@ import dev.g000sha256.tdl.dto.UpdateChatFolders
 import dev.g000sha256.tdl.dto.UpdateChatHasProtectedContent
 import dev.g000sha256.tdl.dto.UpdateChatHasScheduledMessages
 import dev.g000sha256.tdl.dto.UpdateChatHasWelcomeMessages
+import dev.g000sha256.tdl.dto.UpdateChatIsMarkedAsSpam
 import dev.g000sha256.tdl.dto.UpdateChatIsMarkedAsUnread
 import dev.g000sha256.tdl.dto.UpdateChatIsTranslatable
 import dev.g000sha256.tdl.dto.UpdateChatJoinResult
@@ -564,6 +577,7 @@ import dev.g000sha256.tdl.dto.UpdateMessageSendFailed
 import dev.g000sha256.tdl.dto.UpdateMessageSendSucceeded
 import dev.g000sha256.tdl.dto.UpdateMessageSuggestedPostInfo
 import dev.g000sha256.tdl.dto.UpdateMessageUnreadReactions
+import dev.g000sha256.tdl.dto.UpdateNewBotProfileWidgetQuery
 import dev.g000sha256.tdl.dto.UpdateNewBusinessCallbackQuery
 import dev.g000sha256.tdl.dto.UpdateNewBusinessMessage
 import dev.g000sha256.tdl.dto.UpdateNewCallSignalingData
@@ -585,6 +599,7 @@ import dev.g000sha256.tdl.dto.UpdateNewPreCheckoutQuery
 import dev.g000sha256.tdl.dto.UpdateNewShippingQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetCopyQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetQuery
+import dev.g000sha256.tdl.dto.UpdateNewsfeedReadPosition
 import dev.g000sha256.tdl.dto.UpdateNotification
 import dev.g000sha256.tdl.dto.UpdateNotificationGroup
 import dev.g000sha256.tdl.dto.UpdateOption
@@ -953,6 +968,11 @@ public abstract class TdlClient internal constructor() {
     public abstract val chatIsMarkedAsUnreadUpdates: Flow<UpdateChatIsMarkedAsUnread>
 
     /**
+     * A chat was automatically marked as spam or the mark was removed.
+     */
+    public abstract val chatIsMarkedAsSpamUpdates: Flow<UpdateChatIsMarkedAsSpam>
+
+    /**
      * A chat's default appearance has changed.
      */
     public abstract val chatViewAsTopicsUpdates: Flow<UpdateChatViewAsTopics>
@@ -976,6 +996,11 @@ public abstract class TdlClient internal constructor() {
      * The list of chat folders or a chat folder has changed.
      */
     public abstract val chatFoldersUpdates: Flow<UpdateChatFolders>
+
+    /**
+     * The position of the last read message in the newsfeed has changed.
+     */
+    public abstract val newsfeedReadPositionUpdates: Flow<UpdateNewsfeedReadPosition>
 
     /**
      * The number of online group members has changed. This update with a non-zero number of online group members is sent only for currently opened chats. There is no guarantee that it is sent just after the number of online users has changed.
@@ -1647,6 +1672,11 @@ public abstract class TdlClient internal constructor() {
      * A new incoming widget query from a copy of a shared widget; for bots only.
      */
     public abstract val newWidgetCopyQueryUpdates: Flow<UpdateNewWidgetCopyQuery>
+
+    /**
+     * A new incoming query from the profile widget of the bot; for bots only.
+     */
+    public abstract val newBotProfileWidgetQueryUpdates: Flow<UpdateNewBotProfileWidgetQuery>
 
     /**
      * A new incoming shipping query; for bots only. Only for invoices with a flexible price.
@@ -2760,6 +2790,19 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
+     * Informs TDLib that the user opened the sponsored chat from a sponsored message in the newsfeed via the button, the name, the chat photo, a mention in the sponsored message text, or the media in the sponsored message.
+     *
+     * @param messageId Identifier of the sponsored message.
+     * @param isMediaClick Pass true if the media was clicked in the sponsored message.
+     * @param fromFullscreen Pass true if the user expanded the video from the sponsored message fullscreen before the click.
+     */
+    public abstract suspend fun clickNewsfeedSponsoredMessage(
+        messageId: Long,
+        isMediaClick: Boolean,
+        fromFullscreen: Boolean,
+    ): TdlResult<Ok>
+
+    /**
      * Informs TDLib that the user clicked the Premium subscription button on the Premium features screen.
      */
     public abstract suspend fun clickPremiumSubscriptionButton(): TdlResult<Ok>
@@ -3865,6 +3908,22 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<BotMediaPreview>
 
     /**
+     * Edits data of the profile widget of the bot that is specific to a user; for bots only.
+     *
+     * @param userId Identifier of the user.
+     * @param chatData New data of the widget that is specific to the user.
+     */
+    public abstract suspend fun editBotProfileWidgetChatData(userId: Long, chatData: String): TdlResult<Ok>
+
+    /**
+     * Edits public data of the profile widget of the bot; for bots only.
+     *
+     * @param publicData New public data of the widget.
+     * @param cacheTime Time during which the public data can be cached, in seconds; 5-3600. Pass 0 to keep the current value, which is 30 by default.
+     */
+    public abstract suspend fun editBotProfileWidgetData(publicData: String, cacheTime: Int): TdlResult<Ok>
+
+    /**
      * Edits a business chat link of the current account. Requires a Telegram Business subscription. Returns the edited link.
      *
      * @param link The link to edit.
@@ -4752,6 +4811,26 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getBotName(botUserId: Long, languageCode: String): TdlResult<Text>
 
     /**
+     * Returns the current public data of the profile widget of a bot. Must be called only if the widget is visible on the screen and asked to poll its public data.
+     *
+     * @param botUserId Identifier of the bot.
+     */
+    public abstract suspend fun getBotProfileWidgetPublicData(botUserId: Long): TdlResult<WidgetPublicData>
+
+    /**
+     * Sends a profile widget query to a bot and returns an answer. Returns an error with code 502 if the bot fails to answer the query before the query timeout expires.
+     *
+     * @param botUserId Identifier of the bot.
+     * @param queryType Type of the query.
+     * @param data Data of the query.
+     */
+    public abstract suspend fun getBotProfileWidgetQueryAnswer(
+        botUserId: Long,
+        queryType: WidgetQueryType,
+        data: ByteArray,
+    ): TdlResult<WidgetQueryAnswer>
+
+    /**
      * Returns the approximate number of bots similar to the given bot.
      *
      * @param botUserId User identifier of the target bot.
@@ -4803,6 +4882,13 @@ public abstract class TdlClient internal constructor() {
      * @param source Source of the request; pass null if the method is called from settings or some non-standard source.
      */
     public abstract suspend fun getBusinessFeatures(source: BusinessFeature? = null): TdlResult<BusinessFeatures>
+
+    /**
+     * Returns a model for recovery of lost packets in calls.
+     *
+     * @param version Version of the model supported by the application; currently, 1 can be passed.
+     */
+    public abstract suspend fun getCallPacketRecoveryModel(version: Int): TdlResult<CallPacketRecoveryModel>
 
     /**
      * Sends a callback query to a bot and returns an answer. Returns an error with code 502 if the bot fails to answer the query before the query timeout expires.
@@ -5354,6 +5440,28 @@ public abstract class TdlClient internal constructor() {
         offset: String,
         limit: Int,
     ): TdlResult<CommunityAddChatRequests>
+
+    /**
+     * Returns the list of administrators of a community; requires administrator privileges in the community.
+     *
+     * @param communityId Identifier of the community.
+     */
+    public abstract suspend fun getCommunityAdministrators(communityId: Long): TdlResult<CommunityAdministrators>
+
+    /**
+     * Returns members banned in a community; requires canBanMembers administrator right in the community.
+     *
+     * @param communityId Identifier of the community.
+     * @param query Query to search for.
+     * @param offset Number of members to skip.
+     * @param limit The maximum number of members to be returned; up to 200.
+     */
+    public abstract suspend fun getCommunityBannedMembers(
+        communityId: Long,
+        query: String,
+        offset: Int,
+        limit: Int,
+    ): TdlResult<CommunityBannedMembers>
 
     /**
      * Returns full information about a community.
@@ -6406,6 +6514,35 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getNewChatPrivacySettings(): TdlResult<NewChatPrivacySettings>
 
     /**
+     * Returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user, including the channels hidden from chat lists, or only from the channels in a chat folder. Can be used only if getOption(&quot;is&#95;newsfeed&#95;available&quot;). If getOption(&quot;need&#95;premium&#95;for&#95;newsfeed&quot;), then the method can be used only by Telegram Premium users.
+     *
+     * @param chatFolderId Identifier of the chat folder from whose channels messages must be returned; pass 0 to get messages from all joined channels.
+     * @param fromPosition Position of the message starting from which messages must be returned; pass null to get results from the newest message. Ignored if fromReadPosition is true.
+     * @param fromReadPosition Pass true to get results starting from the position of the last read message.
+     * @param offset Specify 0 to get results from exactly the specified position or a negative number from -99 to -1 to get additionally -offset newer messages.
+     * @param limit The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset. For optimal performance, the number of returned messages is chosen by the server and can be smaller than the specified limit.
+     */
+    public abstract suspend fun getNewsfeed(
+        chatFolderId: Int,
+        fromPosition: NewsfeedPosition? = null,
+        fromReadPosition: Boolean,
+        offset: Int,
+        limit: Int,
+    ): TdlResult<Messages>
+
+    /**
+     * Returns the list of interest categories, which are used to recommend messages for the newsfeed, and the categories chosen by the current user.
+     */
+    public abstract suspend fun getNewsfeedInterestCategories(): TdlResult<NewsfeedInterestCategories>
+
+    /**
+     * Returns sponsored messages to be shown in the newsfeed. If all received sponsored messages were shown, then the method must be called again to receive more sponsored messages. If no sponsored messages were received, then the method must not be called again until the newsfeed is reopened. If no sponsored message was shown before the end of the newsfeed, then the first one must be shown after the last message.
+     *
+     * @param forRecommendations Pass true to get sponsored messages for the newsfeed returned by getRecommendedNewsfeed; pass false to get them for the newsfeed returned by getNewsfeed.
+     */
+    public abstract suspend fun getNewsfeedSponsoredMessages(forRecommendations: Boolean): TdlResult<NewsfeedSponsoredMessages>
+
+    /**
      * Returns information about an OAuth deep link. Use checkOauthRequestMatchCode, acceptOauthRequest, or declineOauthRequest to process the link.
      *
      * @param url URL of the link.
@@ -6811,6 +6948,14 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getRecommendedChats(): TdlResult<Chats>
 
     /**
+     * Returns recommended messages from channels for the newsfeed. Can be used only if getOption(&quot;is&#95;newsfeed&#95;available&quot;). If getOption(&quot;need&#95;premium&#95;for&#95;newsfeed&quot;), then the method can be used only by Telegram Premium users.
+     *
+     * @param limit The maximum number of messages to be returned; 1-200.
+     * @param refresh Pass true if the user explicitly requested to refresh the recommendations.
+     */
+    public abstract suspend fun getRecommendedNewsfeed(limit: Int, refresh: Boolean): TdlResult<NewsfeedRecommendations>
+
+    /**
      * Returns a 2-step verification recovery email address that was previously set up. This method can be used to verify a password provided by the user.
      *
      * @param password The 2-step verification password for the current user.
@@ -6922,7 +7067,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getSpeechRecognitionLanguages(chatId: Long): TdlResult<SpeechRecognitionLanguages>
 
     /**
-     * Returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings.
+     * Returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can&#95;recognize&#95;speech&quot;) is true.
      *
      * @param version Version of the speech recognition library built into the application; must be positive.
      */
@@ -7367,6 +7512,19 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getTonWalletSecretPhrase(password: String): TdlResult<TonWalletSecretPhrase>
 
     /**
+     * Returns a transaction for staking of TON Grams from the TON wallet of the current user; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&#95;staking&quot;). The staked amount is 1000000000 less than the amount attached to the transaction; the rest will be returned to the wallet.
+     *
+     * @param amount The amount to be attached to the transaction, in the smallest units of TON Grams; must be greater than 1000000000. Ignored if stakeAll is true.
+     * @param stakeAll Pass true to stake the whole balance of the wallet except the amount reserved for a future withdrawal.
+     */
+    public abstract suspend fun getTonWalletStakeTransaction(amount: Long, stakeAll: Boolean): TdlResult<TonWalletStakingTransaction>
+
+    /**
+     * Returns information about staking of TON Grams from the TON wallet of the current user; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&#95;staking&quot;). The information may be up to 2 minutes old. The method must be called again 3-5 seconds after a staking transaction is sent.
+     */
+    public abstract suspend fun getTonWalletStakingInfo(): TdlResult<TonWalletStakingInfo>
+
+    /**
      * Returns a TON wallet transaction by its identifier.
      *
      * @param transactionId Identifier of the transaction.
@@ -7392,6 +7550,14 @@ public abstract class TdlClient internal constructor() {
         offset: String,
         limit: Int,
     ): TdlResult<TonWalletTransactions>
+
+    /**
+     * Returns a transaction for withdrawal of staked TON Grams to the TON wallet of the current user; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&#95;staking&quot;). The withdrawn TON Grams are either received immediately or added to tonWalletStakingInfo.pendingAmount and received automatically after the end of the current staking round.
+     *
+     * @param amount The amount to withdraw, in the smallest units of TON Grams. Ignored if withdrawAll is true.
+     * @param withdrawAll Pass true to withdraw all staked TON Grams.
+     */
+    public abstract suspend fun getTonWalletUnstakeTransaction(amount: Long, withdrawAll: Boolean): TdlResult<TonWalletStakingTransaction>
 
     /**
      * Returns a list of frequently used chats.
@@ -7897,6 +8063,13 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun logOut(): TdlResult<Ok>
 
     /**
+     * Removes the spam mark from a chat that was automatically marked as spam. The chat is moved to the main chat list and its notification settings are reset to the default.
+     *
+     * @param chatId Chat identifier.
+     */
+    public abstract suspend fun markChatAsNotSpam(chatId: Long): TdlResult<Ok>
+
+    /**
      * Marks tasks of a checklist in a message as done or not done.
      *
      * @param chatId Identifier of the chat with the message.
@@ -8303,6 +8476,14 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Data>
 
     /**
+     * Marks messages in the newsfeed as read up to the specified position.
+     *
+     * @param chatFolderId Identifier of the chat folder whose newsfeed is read; pass 0 to read the newsfeed of all joined channels.
+     * @param position Position of the last read message in the newsfeed.
+     */
+    public abstract suspend fun readNewsfeed(chatFolderId: Int, position: NewsfeedPosition): TdlResult<Ok>
+
+    /**
      * Re-adds quick reply messages that failed to add. Can be called only for messages for which messageSendingStateFailed.canRetry is true and after the time specified in messageSendingStateFailed.retryAfter has passed. If a message is re-added, the corresponding message that failed to send is deleted. Returns the sent messages in the same order as the message identifiers passed in messageIds. If a message can't be re-added, null will be returned instead of the message.
      *
      * @param shortcutName Name of the target shortcut.
@@ -8319,7 +8500,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun recognizeSpeech(chatId: Long, messageId: Long): TdlResult<Ok>
 
     /**
-     * Recognizes speech in an audio file and returns the recognized text; can be used only if getOption(&quot;can&#95;recognize&#95;speech&quot;) or speech recognition trial is available; must not be used in secret chats. The file must be in OGG format with the Opus codec and must have a size of up to 1 MB.
+     * Recognizes speech in an audio file and returns the recognized text; for Telegram Premium users only, unless a speech recognition trial is available; must not be used in secret chats. The file must be in OGG format with the Opus codec and must have a size of up to 1 MB.
      *
      * @param audioFile The audio file.
      * @param recognitionId Unique identifier of the speech recognition, which will be used in updateSpeechRecognitionInFile to send partially recognized text; pass 0 if partial results aren't needed.
@@ -8852,6 +9033,14 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
+     * Reports a sponsored message from the newsfeed to Telegram moderators.
+     *
+     * @param messageId Identifier of the sponsored message.
+     * @param optionId Option identifier chosen by the user; leave empty for the initial request.
+     */
+    public abstract suspend fun reportNewsfeedSponsoredMessage(messageId: Long, optionId: ByteArray): TdlResult<ReportSponsoredResult>
+
+    /**
      * Reports that the authentication code wasn't delivered via SMS to the specified phone number; for official mobile applications only.
      *
      * @param mobileNetworkCode Current mobile network code.
@@ -9204,21 +9393,25 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<FoundFileDownloads>
 
     /**
-     * Returns upgraded gifts that can be bought from other owners using sendResoldGift or getGiftOnChainPurchaseTransaction.
+     * Returns upgraded gifts that can be bought from other owners using sendResoldGift or getGiftOnChainPurchaseTransaction. If more than one gift identifier is specified, then the rarity of the attributes in giftsForResale.models, giftsForResale.symbols, and giftsForResale.backdrops is upgradedGiftAttributeRarityPerMille with perMille == 0 and must not be shown.
      *
-     * @param giftId Identifier of the regular gift that was upgraded to a unique gift.
+     * @param giftIds Identifiers of the regular gifts that were upgraded to unique gifts; 1-getOption(&quot;gift&#95;resale&#95;search&#95;gift&#95;count&#95;max&quot;) identifiers.
+     * @param query Query to search for in names of models, symbols, and backdrops of the gifts; may be empty to return all gifts.
      * @param order Order in which the results will be sorted.
-     * @param forCrafting Pass true to get only gifts suitable for crafting.
+     * @param reverseOrder Pass true to sort the results in the reverse order.
+     * @param forCrafting Pass true to get only gifts suitable for crafting; must be false if more than one gift identifier is specified, query is non-empty, or reverseOrder is true.
      * @param forStars Pass true to get gifts that can be bought using Telegram Stars. If none of forStars, forGrams, and forFragment is true, then gifts that can be bought using Telegram Stars or TON Grams are returned, except gifts sold on-chain. The filter must be shown only if getOption(&quot;show&#95;gift&#95;resale&#95;star&#95;filter&quot;) is true and must be selected by default if getOption(&quot;select&#95;gift&#95;resale&#95;star&#95;filter&#95;by&#95;default&quot;) is true.
      * @param forGrams Pass true to get gifts that can be bought using TON Grams, including gifts sold on-chain using a fixed-price sale contract if getOption(&quot;can&#95;buy&#95;on&#95;chain&#95;fixed&#95;price&#95;gifts&quot;) is true. The filter must be shown only if getOption(&quot;show&#95;gift&#95;resale&#95;gram&#95;filter&quot;) is true and must be selected by default if getOption(&quot;select&#95;gift&#95;resale&#95;gram&#95;filter&#95;by&#95;default&quot;) is true.
-     * @param forFragment Pass true to get gifts sold on-chain on Fragment; may be true only if getOption(&quot;can&#95;buy&#95;on&#95;chain&#95;gifts&quot;) is true. Must be false if forCrafting is true or if the gift will be bought for another user or a channel chat.
-     * @param attributes Attributes used to filter gifts. If multiple attributes of the same type are specified, then all of them are allowed. If no attributes of a specific type are specified, then all values for this attribute type are allowed.
+     * @param forFragment Pass true to get gifts sold on-chain on Fragment; may be true only if getOption(&quot;can&#95;buy&#95;on&#95;chain&#95;gifts&quot;) is true. Must be false if forCrafting is true or if the gift will be bought for another user or a channel chat. Must be false if more than one gift identifier is specified, query is non-empty, or reverseOrder is true.
+     * @param attributes Attributes used to filter gifts. If multiple attributes of the same type are specified, then all of them are allowed. If no attributes of a specific type are specified, then all values for this attribute type are allowed. Model attributes must not be specified if more than one gift identifier is specified.
      * @param offset Offset of the first entry to return as received from the previous request with the same order and attributes; use an empty string to get the first chunk of results.
      * @param limit The maximum number of gifts to return.
      */
     public abstract suspend fun searchGiftsForResale(
-        giftId: Long,
+        giftIds: LongArray,
+        query: String,
         order: GiftForResaleOrder,
+        reverseOrder: Boolean,
         forCrafting: Boolean,
         forStars: Boolean,
         forGrams: Boolean,
@@ -9391,6 +9584,14 @@ public abstract class TdlClient internal constructor() {
         typeFilter: SearchChatTypeFilter? = null,
         limit: Int,
     ): TdlResult<Chats>
+
+    /**
+     * Returns recommended messages from channels for the newsfeed that are relevant to a query. Can be used only if getOption(&quot;is&#95;newsfeed&#95;available&quot;). If getOption(&quot;need&#95;premium&#95;for&#95;newsfeed&quot;), then the method can be used only by Telegram Premium users.
+     *
+     * @param query Query to search for; must be non-empty.
+     * @param limit The maximum number of messages to be returned; 1-200.
+     */
+    public abstract suspend fun searchRecommendedNewsfeed(query: String, limit: Int): TdlResult<NewsfeedRecommendations>
 
     /**
      * Searches for messages tagged by the given reaction and with the given words in the Saved Messages chat; for Telegram Premium users only. Returns the results in reverse chronological order, i.e., in order of decreasing message.id. For optimal performance, the number of returned messages is chosen by TDLib and can be smaller than the specified limit.
@@ -9696,7 +9897,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Sends an on-chain offer to purchase an upgraded gift for TON Grams; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;). Returns the transaction that must be sent from the TON wallet of the current user to create the offer. The offer is created only after the transaction is executed on the TON blockchain.
+     * Sends an on-chain offer to purchase an upgraded gift for TON Grams; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;) and getOption(&quot;can&#95;send&#95;on&#95;chain&#95;gift&#95;purchase&#95;offers&quot;). Returns the transaction that must be sent from the TON wallet of the current user to create the offer. The offer is created only after the transaction is executed on the TON blockchain.
      *
      * @param giftName Name of the upgraded gift.
      * @param gramAmount The price offered for the gift, in the smallest units of TON Grams; must be at least upgradedGift.minOnChainPurchaseOfferGramAmount.
@@ -9802,8 +10003,10 @@ public abstract class TdlClient internal constructor() {
      * @param messageId The identifier of the message being viewed.
      * @param timeInViewMs The amount of time the message was seen by at least 1 pixel, in milliseconds.
      * @param activeTimeInViewMs The amount of time the message was seen by at least 1 pixel within 15 seconds after any action from the user, in milliseconds.
-     * @param heightToViewportRatioPerMille The ratio of the post height to the viewport height in 1/1000 fractions.
-     * @param seenRangeRatioPerMille The ratio of the viewed post height to the full post height in 1/1000 fractions; 0-1000.
+     * @param heightToViewportRatioPerMille The ratio of the full message height to the viewport height in 1/1000 fractions, even for message previews; 0 if the full message height is unknown.
+     * @param seenRangeRatioPerMille The ratio of the viewed message height to the full message height in 1/1000 fractions; 0-1000; 0 if the full message height is unknown.
+     * @param source Source of the message view; pass null if unknown.
+     * @param recommendation The newsfeed recommendation that led to the message view; pass null if the view isn't related to a recommendation.
      */
     public abstract suspend fun sendMessageViewMetrics(
         chatId: Long,
@@ -9812,6 +10015,27 @@ public abstract class TdlClient internal constructor() {
         activeTimeInViewMs: Int,
         heightToViewportRatioPerMille: Int,
         seenRangeRatioPerMille: Int,
+        source: MessageSource? = null,
+        recommendation: NewsfeedRecommendation? = null,
+    ): TdlResult<Ok>
+
+    /**
+     * Informs TDLib about an action with a message or a chat from the newsfeed that can't be observed by the server.
+     *
+     * @param chatId Identifier of the channel chat.
+     * @param messageId Identifier of the message; pass 0 for newsfeedActionHideChat and newsfeedActionOpenChat if the action isn't related to a message.
+     * @param action The action.
+     * @param durationMs Duration of the action, in milliseconds; for example, the time before returning to the app after a link was opened or the duration of media viewing; 0 if unknown.
+     * @param source Source of the action; pass null if unknown.
+     * @param recommendation The newsfeed recommendation that led to the action; pass null if the action isn't related to a recommendation.
+     */
+    public abstract suspend fun sendNewsfeedEvent(
+        chatId: Long,
+        messageId: Long,
+        action: NewsfeedAction,
+        durationMs: Int,
+        source: MessageSource? = null,
+        recommendation: NewsfeedRecommendation? = null,
     ): TdlResult<Ok>
 
     /**
@@ -9955,7 +10179,7 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
-     * Sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;). Use the method to send transactions described by upgradedGiftDepositInfo, giftOnChainPurchaseOfferTransaction, and GiftOnChainSaleTransaction objects.
+     * Sends a transaction signed by the application from the TON wallet of the current user without adding a message about it to any chat; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;). Use the method to send transactions described by GiftOnChainSaleTransaction, giftOnChainPurchaseOfferTransaction, tonWalletStakingTransaction, and upgradedGiftDepositInfo objects.
      *
      * @param regularTransactionData Serialized signed data for a regular transaction.
      * @param gaslessTransactionData Serialized signed data for a gasless transaction; pass an empty string to force a regular transaction.
@@ -10548,6 +10772,19 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
+     * Changes administrator rights of a user in a community; requires canPromoteMembers administrator right in the community.
+     *
+     * @param communityId Identifier of the community.
+     * @param userId Identifier of the user.
+     * @param rights New administrator rights of the user; pass null or rights with all fields set to false to demote the user.
+     */
+    public abstract suspend fun setCommunityMemberAdministratorRights(
+        communityId: Long,
+        userId: Long,
+        rights: CommunityAdministratorRights? = null,
+    ): TdlResult<Ok>
+
+    /**
      * Changes the name of the given community; requires canChangeInfo administrator right in the community.
      *
      * @param communityId Identifier of the community.
@@ -10932,6 +11169,26 @@ public abstract class TdlClient internal constructor() {
      * @param settings New settings.
      */
     public abstract suspend fun setNewChatPrivacySettings(settings: NewChatPrivacySettings): TdlResult<Ok>
+
+    /**
+     * Changes the list of interest categories chosen by the current user, which are used to recommend messages for the newsfeed.
+     *
+     * @param categoryIds Identifiers of the chosen interest categories; replaces the previously chosen categories.
+     */
+    public abstract suspend fun setNewsfeedInterestCategories(categoryIds: IntArray): TdlResult<Ok>
+
+    /**
+     * Informs the server whether a recommended message from the newsfeed is interesting to the current user. The information is used to improve recommendations.
+     *
+     * @param chatId Identifier of the channel chat that sent the message.
+     * @param messageId Identifier of the message.
+     * @param isInteresting Pass true if the message is interesting to the user; pass false if the message isn't interesting to the user.
+     */
+    public abstract suspend fun setNewsfeedMessageInterest(
+        chatId: Long,
+        messageId: Long,
+        isInteresting: Boolean,
+    ): TdlResult<Ok>
 
     /**
      * Sets the value of an option. (Check the list of available options on https://core.telegram.org/tdlib/options.) Only writable options can be set. Can be called before authorization.
@@ -11720,6 +11977,14 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun toggleChatHasProtectedContent(chatId: Long, hasProtectedContent: Boolean): TdlResult<Ok>
 
     /**
+     * Changes whether a channel chat is hidden from chat lists, so that its messages are shown only in the newsfeed. Can be used to join a channel to show it only in the newsfeed. Can be used only if getOption(&quot;is&#95;newsfeed&#95;available&quot;). If getOption(&quot;need&#95;premium&#95;for&#95;newsfeed&quot;), then the method can be used only by Telegram Premium users.
+     *
+     * @param chatId Chat identifier of the channel.
+     * @param isHiddenFromChatLists Pass true to hide the channel from chat lists; pass false to show it in chat lists.
+     */
+    public abstract suspend fun toggleChatIsHiddenFromChatLists(chatId: Long, isHiddenFromChatLists: Boolean): TdlResult<ChatJoinResult>
+
+    /**
      * Changes the marked as unread state of a chat.
      *
      * @param chatId Chat identifier.
@@ -12266,6 +12531,13 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<Ok>
 
     /**
+     * Informs TDLib that the user viewed a sponsored message from the newsfeed.
+     *
+     * @param messageId Identifier of the sponsored message.
+     */
+    public abstract suspend fun viewNewsfeedSponsoredMessage(messageId: Long): TdlResult<Ok>
+
+    /**
      * Informs TDLib that the user viewed detailed information about a Premium feature on the Premium features screen.
      *
      * @param feature The viewed premium feature.
@@ -12315,12 +12587,12 @@ public abstract class TdlClient internal constructor() {
         /**
          * The Git commit hash of the TDLib.
          */
-        public const val TDL_GIT_COMMIT_HASH: String = "f10611ee1f03f91ddae8185483a1ccfd3d664668"
+        public const val TDL_GIT_COMMIT_HASH: String = "13dc0eb1222c037858df722cb0141ec436bb23b2"
 
         /**
          * The version of the TDLib.
          */
-        public const val TDL_VERSION: String = "1.8.71"
+        public const val TDL_VERSION: String = "1.8.72"
 
         /**
          * Creates a new instance of the [TdlClient].

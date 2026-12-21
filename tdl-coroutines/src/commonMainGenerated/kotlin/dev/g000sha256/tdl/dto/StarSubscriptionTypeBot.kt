@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -26,13 +26,13 @@ import kotlin.String
  *
  * @property isCanceledByBot True, if the subscription was canceled by the bot and can't be extended.
  * @property title Subscription invoice title.
- * @property photo Subscription invoice photo.
+ * @property photo Subscription invoice photo; may be null.
  * @property invoiceLink The link to the subscription invoice.
  */
 public class StarSubscriptionTypeBot public constructor(
     public val isCanceledByBot: Boolean,
     public val title: String,
-    public val photo: Photo,
+    public val photo: Photo?,
     public val invoiceLink: String,
 ) : StarSubscriptionType() {
     override fun equals(other: Any?): Boolean {

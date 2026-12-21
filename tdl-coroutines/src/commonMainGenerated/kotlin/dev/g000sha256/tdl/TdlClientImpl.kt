@@ -69,6 +69,7 @@ import dev.g000sha256.tdl.dto.BusinessMessage
 import dev.g000sha256.tdl.dto.BusinessMessages
 import dev.g000sha256.tdl.dto.BusinessOpeningHours
 import dev.g000sha256.tdl.dto.CallId
+import dev.g000sha256.tdl.dto.CallPacketRecoveryModel
 import dev.g000sha256.tdl.dto.CallProblem
 import dev.g000sha256.tdl.dto.CallProtocol
 import dev.g000sha256.tdl.dto.CallbackQueryAnswer
@@ -129,6 +130,9 @@ import dev.g000sha256.tdl.dto.CollectibleItemInfo
 import dev.g000sha256.tdl.dto.CollectibleItemType
 import dev.g000sha256.tdl.dto.Communities
 import dev.g000sha256.tdl.dto.CommunityAddChatRequests
+import dev.g000sha256.tdl.dto.CommunityAdministratorRights
+import dev.g000sha256.tdl.dto.CommunityAdministrators
+import dev.g000sha256.tdl.dto.CommunityBannedMembers
 import dev.g000sha256.tdl.dto.CommunityFullInfo
 import dev.g000sha256.tdl.dto.CommunityId
 import dev.g000sha256.tdl.dto.CommunityMemberChats
@@ -290,6 +294,12 @@ import dev.g000sha256.tdl.dto.NetworkStatisticsEntry
 import dev.g000sha256.tdl.dto.NetworkType
 import dev.g000sha256.tdl.dto.NewChatPrivacySettings
 import dev.g000sha256.tdl.dto.NewSticker
+import dev.g000sha256.tdl.dto.NewsfeedAction
+import dev.g000sha256.tdl.dto.NewsfeedInterestCategories
+import dev.g000sha256.tdl.dto.NewsfeedPosition
+import dev.g000sha256.tdl.dto.NewsfeedRecommendation
+import dev.g000sha256.tdl.dto.NewsfeedRecommendations
+import dev.g000sha256.tdl.dto.NewsfeedSponsoredMessages
 import dev.g000sha256.tdl.dto.NotificationSettingsScope
 import dev.g000sha256.tdl.dto.NotificationSound
 import dev.g000sha256.tdl.dto.NotificationSounds
@@ -439,6 +449,8 @@ import dev.g000sha256.tdl.dto.TonWalletCard
 import dev.g000sha256.tdl.dto.TonWalletOwnershipProof
 import dev.g000sha256.tdl.dto.TonWalletOwnershipProofChallenge
 import dev.g000sha256.tdl.dto.TonWalletSecretPhrase
+import dev.g000sha256.tdl.dto.TonWalletStakingInfo
+import dev.g000sha256.tdl.dto.TonWalletStakingTransaction
 import dev.g000sha256.tdl.dto.TonWalletTransaction
 import dev.g000sha256.tdl.dto.TonWalletTransactions
 import dev.g000sha256.tdl.dto.TonWalletTransferResult
@@ -484,6 +496,7 @@ import dev.g000sha256.tdl.dto.UpdateChatFolders
 import dev.g000sha256.tdl.dto.UpdateChatHasProtectedContent
 import dev.g000sha256.tdl.dto.UpdateChatHasScheduledMessages
 import dev.g000sha256.tdl.dto.UpdateChatHasWelcomeMessages
+import dev.g000sha256.tdl.dto.UpdateChatIsMarkedAsSpam
 import dev.g000sha256.tdl.dto.UpdateChatIsMarkedAsUnread
 import dev.g000sha256.tdl.dto.UpdateChatIsTranslatable
 import dev.g000sha256.tdl.dto.UpdateChatJoinResult
@@ -564,6 +577,7 @@ import dev.g000sha256.tdl.dto.UpdateMessageSendFailed
 import dev.g000sha256.tdl.dto.UpdateMessageSendSucceeded
 import dev.g000sha256.tdl.dto.UpdateMessageSuggestedPostInfo
 import dev.g000sha256.tdl.dto.UpdateMessageUnreadReactions
+import dev.g000sha256.tdl.dto.UpdateNewBotProfileWidgetQuery
 import dev.g000sha256.tdl.dto.UpdateNewBusinessCallbackQuery
 import dev.g000sha256.tdl.dto.UpdateNewBusinessMessage
 import dev.g000sha256.tdl.dto.UpdateNewCallSignalingData
@@ -585,6 +599,7 @@ import dev.g000sha256.tdl.dto.UpdateNewPreCheckoutQuery
 import dev.g000sha256.tdl.dto.UpdateNewShippingQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetCopyQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetQuery
+import dev.g000sha256.tdl.dto.UpdateNewsfeedReadPosition
 import dev.g000sha256.tdl.dto.UpdateNotification
 import dev.g000sha256.tdl.dto.UpdateNotificationGroup
 import dev.g000sha256.tdl.dto.UpdateOption
@@ -789,6 +804,7 @@ import dev.g000sha256.tdl.function.ClearRecentlyFoundChats
 import dev.g000sha256.tdl.function.ClearSearchedForTags
 import dev.g000sha256.tdl.function.ClickAnimatedEmojiMessage
 import dev.g000sha256.tdl.function.ClickChatSponsoredMessage
+import dev.g000sha256.tdl.function.ClickNewsfeedSponsoredMessage
 import dev.g000sha256.tdl.function.ClickPremiumSubscriptionButton
 import dev.g000sha256.tdl.function.ClickVideoMessageAdvertisement
 import dev.g000sha256.tdl.function.Close
@@ -905,6 +921,8 @@ import dev.g000sha256.tdl.function.DisplayUpgradedGift
 import dev.g000sha256.tdl.function.DownloadFile
 import dev.g000sha256.tdl.function.DropGiftOriginalDetails
 import dev.g000sha256.tdl.function.EditBotMediaPreview
+import dev.g000sha256.tdl.function.EditBotProfileWidgetChatData
+import dev.g000sha256.tdl.function.EditBotProfileWidgetData
 import dev.g000sha256.tdl.function.EditBusinessChatLink
 import dev.g000sha256.tdl.function.EditBusinessMessageCaption
 import dev.g000sha256.tdl.function.EditBusinessMessageChecklist
@@ -985,6 +1003,8 @@ import dev.g000sha256.tdl.function.GetBotInfoShortDescription
 import dev.g000sha256.tdl.function.GetBotMediaPreviewInfo
 import dev.g000sha256.tdl.function.GetBotMediaPreviews
 import dev.g000sha256.tdl.function.GetBotName
+import dev.g000sha256.tdl.function.GetBotProfileWidgetPublicData
+import dev.g000sha256.tdl.function.GetBotProfileWidgetQueryAnswer
 import dev.g000sha256.tdl.function.GetBotSimilarBotCount
 import dev.g000sha256.tdl.function.GetBotSimilarBots
 import dev.g000sha256.tdl.function.GetBusinessAccountStarAmount
@@ -993,6 +1013,7 @@ import dev.g000sha256.tdl.function.GetBusinessChatLinks
 import dev.g000sha256.tdl.function.GetBusinessConnectedBot
 import dev.g000sha256.tdl.function.GetBusinessConnection
 import dev.g000sha256.tdl.function.GetBusinessFeatures
+import dev.g000sha256.tdl.function.GetCallPacketRecoveryModel
 import dev.g000sha256.tdl.function.GetCallbackQueryAnswer
 import dev.g000sha256.tdl.function.GetCallbackQueryMessage
 import dev.g000sha256.tdl.function.GetChat
@@ -1049,6 +1070,8 @@ import dev.g000sha256.tdl.function.GetCloseFriends
 import dev.g000sha256.tdl.function.GetCollectibleItemInfo
 import dev.g000sha256.tdl.function.GetCommands
 import dev.g000sha256.tdl.function.GetCommunityAddChatRequests
+import dev.g000sha256.tdl.function.GetCommunityAdministrators
+import dev.g000sha256.tdl.function.GetCommunityBannedMembers
 import dev.g000sha256.tdl.function.GetCommunityFullInfo
 import dev.g000sha256.tdl.function.GetCommunityMemberChats
 import dev.g000sha256.tdl.function.GetConnectedAffiliateProgram
@@ -1174,6 +1197,9 @@ import dev.g000sha256.tdl.function.GetMessageViewers
 import dev.g000sha256.tdl.function.GetMessages
 import dev.g000sha256.tdl.function.GetNetworkStatistics
 import dev.g000sha256.tdl.function.GetNewChatPrivacySettings
+import dev.g000sha256.tdl.function.GetNewsfeed
+import dev.g000sha256.tdl.function.GetNewsfeedInterestCategories
+import dev.g000sha256.tdl.function.GetNewsfeedSponsoredMessages
 import dev.g000sha256.tdl.function.GetOauthLinkInfo
 import dev.g000sha256.tdl.function.GetOnRampPaymentAvailability
 import dev.g000sha256.tdl.function.GetOnRampPaymentLimits
@@ -1222,6 +1248,7 @@ import dev.g000sha256.tdl.function.GetRecentlyOpenedChats
 import dev.g000sha256.tdl.function.GetRecentlyVisitedTMeUrls
 import dev.g000sha256.tdl.function.GetRecommendedChatFolders
 import dev.g000sha256.tdl.function.GetRecommendedChats
+import dev.g000sha256.tdl.function.GetRecommendedNewsfeed
 import dev.g000sha256.tdl.function.GetRecoveryEmailAddress
 import dev.g000sha256.tdl.function.GetRemoteFile
 import dev.g000sha256.tdl.function.GetRepliedMessage
@@ -1291,9 +1318,12 @@ import dev.g000sha256.tdl.function.GetTonWalletCardBackgroundGiftCollectionNames
 import dev.g000sha256.tdl.function.GetTonWalletNfts
 import dev.g000sha256.tdl.function.GetTonWalletOwnershipProofChallenge
 import dev.g000sha256.tdl.function.GetTonWalletSecretPhrase
+import dev.g000sha256.tdl.function.GetTonWalletStakeTransaction
+import dev.g000sha256.tdl.function.GetTonWalletStakingInfo
 import dev.g000sha256.tdl.function.GetTonWalletTransaction
 import dev.g000sha256.tdl.function.GetTonWalletTransactionByMsgHash
 import dev.g000sha256.tdl.function.GetTonWalletTransactions
+import dev.g000sha256.tdl.function.GetTonWalletUnstakeTransaction
 import dev.g000sha256.tdl.function.GetTopChats
 import dev.g000sha256.tdl.function.GetTrendingStickerSets
 import dev.g000sha256.tdl.function.GetUpgradedGift
@@ -1352,6 +1382,7 @@ import dev.g000sha256.tdl.function.LoadSavedMessagesTopics
 import dev.g000sha256.tdl.function.LoadTonWalletGaslessTransfersInfo
 import dev.g000sha256.tdl.function.LoadTonWalletState
 import dev.g000sha256.tdl.function.LogOut
+import dev.g000sha256.tdl.function.MarkChatAsNotSpam
 import dev.g000sha256.tdl.function.MarkChecklistTasksAsDone
 import dev.g000sha256.tdl.function.MintGift
 import dev.g000sha256.tdl.function.OpenBotSimilarBot
@@ -1390,6 +1421,7 @@ import dev.g000sha256.tdl.function.ReadAllForumTopicReactions
 import dev.g000sha256.tdl.function.ReadBusinessMessage
 import dev.g000sha256.tdl.function.ReadChatList
 import dev.g000sha256.tdl.function.ReadFilePart
+import dev.g000sha256.tdl.function.ReadNewsfeed
 import dev.g000sha256.tdl.function.ReaddQuickReplyShortcutMessages
 import dev.g000sha256.tdl.function.RecognizeSpeech
 import dev.g000sha256.tdl.function.RecognizeSpeechInFile
@@ -1450,6 +1482,7 @@ import dev.g000sha256.tdl.function.ReportChat
 import dev.g000sha256.tdl.function.ReportChatPhoto
 import dev.g000sha256.tdl.function.ReportChatSponsoredMessage
 import dev.g000sha256.tdl.function.ReportMessageReactions
+import dev.g000sha256.tdl.function.ReportNewsfeedSponsoredMessage
 import dev.g000sha256.tdl.function.ReportPhoneNumberCodeMissing
 import dev.g000sha256.tdl.function.ReportSponsoredChat
 import dev.g000sha256.tdl.function.ReportStory
@@ -1503,6 +1536,7 @@ import dev.g000sha256.tdl.function.SearchPublicStoriesByTag
 import dev.g000sha256.tdl.function.SearchPublicStoriesByVenue
 import dev.g000sha256.tdl.function.SearchQuote
 import dev.g000sha256.tdl.function.SearchRecentlyFoundChats
+import dev.g000sha256.tdl.function.SearchRecommendedNewsfeed
 import dev.g000sha256.tdl.function.SearchSavedMessages
 import dev.g000sha256.tdl.function.SearchSecretMessages
 import dev.g000sha256.tdl.function.SearchStickerSet
@@ -1534,6 +1568,7 @@ import dev.g000sha256.tdl.function.SendInlineQueryResultMessage
 import dev.g000sha256.tdl.function.SendMessage
 import dev.g000sha256.tdl.function.SendMessageAlbum
 import dev.g000sha256.tdl.function.SendMessageViewMetrics
+import dev.g000sha256.tdl.function.SendNewsfeedEvent
 import dev.g000sha256.tdl.function.SendPassportAuthorizationForm
 import dev.g000sha256.tdl.function.SendPaymentForm
 import dev.g000sha256.tdl.function.SendPhoneNumberCode
@@ -1606,6 +1641,7 @@ import dev.g000sha256.tdl.function.SetChatTheme
 import dev.g000sha256.tdl.function.SetChatTitle
 import dev.g000sha256.tdl.function.SetCloseFriends
 import dev.g000sha256.tdl.function.SetCommands
+import dev.g000sha256.tdl.function.SetCommunityMemberAdministratorRights
 import dev.g000sha256.tdl.function.SetCommunityName
 import dev.g000sha256.tdl.function.SetCommunityNotificationSettings
 import dev.g000sha256.tdl.function.SetCommunityPermissions
@@ -1647,6 +1683,8 @@ import dev.g000sha256.tdl.function.SetMessageSenderBotVerification
 import dev.g000sha256.tdl.function.SetName
 import dev.g000sha256.tdl.function.SetNetworkType
 import dev.g000sha256.tdl.function.SetNewChatPrivacySettings
+import dev.g000sha256.tdl.function.SetNewsfeedInterestCategories
+import dev.g000sha256.tdl.function.SetNewsfeedMessageInterest
 import dev.g000sha256.tdl.function.SetOption
 import dev.g000sha256.tdl.function.SetPaidMessageReactionType
 import dev.g000sha256.tdl.function.SetPassportElement
@@ -1732,6 +1770,7 @@ import dev.g000sha256.tdl.function.ToggleChatDefaultDisableNotification
 import dev.g000sha256.tdl.function.ToggleChatFolderTags
 import dev.g000sha256.tdl.function.ToggleChatGiftNotifications
 import dev.g000sha256.tdl.function.ToggleChatHasProtectedContent
+import dev.g000sha256.tdl.function.ToggleChatIsHiddenFromChatLists
 import dev.g000sha256.tdl.function.ToggleChatIsMarkedAsUnread
 import dev.g000sha256.tdl.function.ToggleChatIsPinned
 import dev.g000sha256.tdl.function.ToggleChatIsTranslatable
@@ -1785,6 +1824,7 @@ import dev.g000sha256.tdl.function.UpgradeGift
 import dev.g000sha256.tdl.function.UploadStickerFile
 import dev.g000sha256.tdl.function.ValidateOrderInfo
 import dev.g000sha256.tdl.function.ViewMessages
+import dev.g000sha256.tdl.function.ViewNewsfeedSponsoredMessage
 import dev.g000sha256.tdl.function.ViewPremiumFeature
 import dev.g000sha256.tdl.function.ViewSponsoredChat
 import dev.g000sha256.tdl.function.ViewTrendingStickerSets
@@ -1959,6 +1999,9 @@ internal class TdlClientImpl internal constructor(
     override val chatIsMarkedAsUnreadUpdates: Flow<UpdateChatIsMarkedAsUnread>
         get() = repository.updates.filterIsInstance()
 
+    override val chatIsMarkedAsSpamUpdates: Flow<UpdateChatIsMarkedAsSpam>
+        get() = repository.updates.filterIsInstance()
+
     override val chatViewAsTopicsUpdates: Flow<UpdateChatViewAsTopics>
         get() = repository.updates.filterIsInstance()
 
@@ -1972,6 +2015,9 @@ internal class TdlClientImpl internal constructor(
         get() = repository.updates.filterIsInstance()
 
     override val chatFoldersUpdates: Flow<UpdateChatFolders>
+        get() = repository.updates.filterIsInstance()
+
+    override val newsfeedReadPositionUpdates: Flow<UpdateNewsfeedReadPosition>
         get() = repository.updates.filterIsInstance()
 
     override val chatOnlineMemberCountUpdates: Flow<UpdateChatOnlineMemberCount>
@@ -2374,6 +2420,9 @@ internal class TdlClientImpl internal constructor(
         get() = repository.updates.filterIsInstance()
 
     override val newWidgetCopyQueryUpdates: Flow<UpdateNewWidgetCopyQuery>
+        get() = repository.updates.filterIsInstance()
+
+    override val newBotProfileWidgetQueryUpdates: Flow<UpdateNewBotProfileWidgetQuery>
         get() = repository.updates.filterIsInstance()
 
     override val newShippingQueryUpdates: Flow<UpdateNewShippingQuery>
@@ -3452,6 +3501,19 @@ internal class TdlClientImpl internal constructor(
     ): TdlResult<Ok> {
         val function = ClickChatSponsoredMessage(
             chatId = chatId,
+            messageId = messageId,
+            isMediaClick = isMediaClick,
+            fromFullscreen = fromFullscreen,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun clickNewsfeedSponsoredMessage(
+        messageId: Long,
+        isMediaClick: Boolean,
+        fromFullscreen: Boolean,
+    ): TdlResult<Ok> {
+        val function = ClickNewsfeedSponsoredMessage(
             messageId = messageId,
             isMediaClick = isMediaClick,
             fromFullscreen = fromFullscreen,
@@ -4564,6 +4626,22 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
+    override suspend fun editBotProfileWidgetChatData(userId: Long, chatData: String): TdlResult<Ok> {
+        val function = EditBotProfileWidgetChatData(
+            userId = userId,
+            chatData = chatData,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun editBotProfileWidgetData(publicData: String, cacheTime: Int): TdlResult<Ok> {
+        val function = EditBotProfileWidgetData(
+            publicData = publicData,
+            cacheTime = cacheTime,
+        )
+        return repository.send(function = function)
+    }
+
     override suspend fun editBusinessChatLink(link: String, linkInfo: InputBusinessChatLink): TdlResult<BusinessChatLink> {
         val function = EditBusinessChatLink(
             link = link,
@@ -5451,6 +5529,26 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
+    override suspend fun getBotProfileWidgetPublicData(botUserId: Long): TdlResult<WidgetPublicData> {
+        val function = GetBotProfileWidgetPublicData(
+            botUserId = botUserId,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun getBotProfileWidgetQueryAnswer(
+        botUserId: Long,
+        queryType: WidgetQueryType,
+        data: ByteArray,
+    ): TdlResult<WidgetQueryAnswer> {
+        val function = GetBotProfileWidgetQueryAnswer(
+            botUserId = botUserId,
+            queryType = queryType,
+            data = data,
+        )
+        return repository.send(function = function)
+    }
+
     override suspend fun getBotSimilarBotCount(botUserId: Long, returnLocal: Boolean): TdlResult<Count> {
         val function = GetBotSimilarBotCount(
             botUserId = botUserId,
@@ -5500,6 +5598,13 @@ internal class TdlClientImpl internal constructor(
     override suspend fun getBusinessFeatures(source: BusinessFeature?): TdlResult<BusinessFeatures> {
         val function = GetBusinessFeatures(
             source = source,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun getCallPacketRecoveryModel(version: Int): TdlResult<CallPacketRecoveryModel> {
+        val function = GetCallPacketRecoveryModel(
+            version = version,
         )
         return repository.send(function = function)
     }
@@ -6049,6 +6154,28 @@ internal class TdlClientImpl internal constructor(
     ): TdlResult<CommunityAddChatRequests> {
         val function = GetCommunityAddChatRequests(
             communityId = communityId,
+            offset = offset,
+            limit = limit,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun getCommunityAdministrators(communityId: Long): TdlResult<CommunityAdministrators> {
+        val function = GetCommunityAdministrators(
+            communityId = communityId,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun getCommunityBannedMembers(
+        communityId: Long,
+        query: String,
+        offset: Int,
+        limit: Int,
+    ): TdlResult<CommunityBannedMembers> {
+        val function = GetCommunityBannedMembers(
+            communityId = communityId,
+            query = query,
             offset = offset,
             limit = limit,
         )
@@ -7105,6 +7232,35 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
+    override suspend fun getNewsfeed(
+        chatFolderId: Int,
+        fromPosition: NewsfeedPosition?,
+        fromReadPosition: Boolean,
+        offset: Int,
+        limit: Int,
+    ): TdlResult<Messages> {
+        val function = GetNewsfeed(
+            chatFolderId = chatFolderId,
+            fromPosition = fromPosition,
+            fromReadPosition = fromReadPosition,
+            offset = offset,
+            limit = limit,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun getNewsfeedInterestCategories(): TdlResult<NewsfeedInterestCategories> {
+        val function = GetNewsfeedInterestCategories()
+        return repository.send(function = function)
+    }
+
+    override suspend fun getNewsfeedSponsoredMessages(forRecommendations: Boolean): TdlResult<NewsfeedSponsoredMessages> {
+        val function = GetNewsfeedSponsoredMessages(
+            forRecommendations = forRecommendations,
+        )
+        return repository.send(function = function)
+    }
+
     override suspend fun getOauthLinkInfo(url: String, inAppOrigin: String): TdlResult<OauthLinkInfo> {
         val function = GetOauthLinkInfo(
             url = url,
@@ -7507,6 +7663,14 @@ internal class TdlClientImpl internal constructor(
 
     override suspend fun getRecommendedChats(): TdlResult<Chats> {
         val function = GetRecommendedChats()
+        return repository.send(function = function)
+    }
+
+    override suspend fun getRecommendedNewsfeed(limit: Int, refresh: Boolean): TdlResult<NewsfeedRecommendations> {
+        val function = GetRecommendedNewsfeed(
+            limit = limit,
+            refresh = refresh,
+        )
         return repository.send(function = function)
     }
 
@@ -8066,6 +8230,19 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
+    override suspend fun getTonWalletStakeTransaction(amount: Long, stakeAll: Boolean): TdlResult<TonWalletStakingTransaction> {
+        val function = GetTonWalletStakeTransaction(
+            amount = amount,
+            stakeAll = stakeAll,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun getTonWalletStakingInfo(): TdlResult<TonWalletStakingInfo> {
+        val function = GetTonWalletStakingInfo()
+        return repository.send(function = function)
+    }
+
     override suspend fun getTonWalletTransaction(transactionId: String): TdlResult<TonWalletTransaction> {
         val function = GetTonWalletTransaction(
             transactionId = transactionId,
@@ -8089,6 +8266,14 @@ internal class TdlClientImpl internal constructor(
             direction = direction,
             offset = offset,
             limit = limit,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun getTonWalletUnstakeTransaction(amount: Long, withdrawAll: Boolean): TdlResult<TonWalletStakingTransaction> {
+        val function = GetTonWalletUnstakeTransaction(
+            amount = amount,
+            withdrawAll = withdrawAll,
         )
         return repository.send(function = function)
     }
@@ -8596,6 +8781,13 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
+    override suspend fun markChatAsNotSpam(chatId: Long): TdlResult<Ok> {
+        val function = MarkChatAsNotSpam(
+            chatId = chatId,
+        )
+        return repository.send(function = function)
+    }
+
     override suspend fun markChecklistTasksAsDone(
         chatId: Long,
         messageId: Long,
@@ -8998,6 +9190,14 @@ internal class TdlClientImpl internal constructor(
             fileId = fileId,
             offset = offset,
             count = count,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun readNewsfeed(chatFolderId: Int, position: NewsfeedPosition): TdlResult<Ok> {
+        val function = ReadNewsfeed(
+            chatFolderId = chatFolderId,
+            position = position,
         )
         return repository.send(function = function)
     }
@@ -9551,6 +9751,14 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
+    override suspend fun reportNewsfeedSponsoredMessage(messageId: Long, optionId: ByteArray): TdlResult<ReportSponsoredResult> {
+        val function = ReportNewsfeedSponsoredMessage(
+            messageId = messageId,
+            optionId = optionId,
+        )
+        return repository.send(function = function)
+    }
+
     override suspend fun reportPhoneNumberCodeMissing(mobileNetworkCode: String): TdlResult<Ok> {
         val function = ReportPhoneNumberCodeMissing(
             mobileNetworkCode = mobileNetworkCode,
@@ -9904,8 +10112,10 @@ internal class TdlClientImpl internal constructor(
     }
 
     override suspend fun searchGiftsForResale(
-        giftId: Long,
+        giftIds: LongArray,
+        query: String,
         order: GiftForResaleOrder,
+        reverseOrder: Boolean,
         forCrafting: Boolean,
         forStars: Boolean,
         forGrams: Boolean,
@@ -9915,8 +10125,10 @@ internal class TdlClientImpl internal constructor(
         limit: Int,
     ): TdlResult<GiftsForResale> {
         val function = SearchGiftsForResale(
-            giftId = giftId,
+            giftIds = giftIds,
+            query = query,
             order = order,
+            reverseOrder = reverseOrder,
             forCrafting = forCrafting,
             forStars = forStars,
             forGrams = forGrams,
@@ -10087,6 +10299,14 @@ internal class TdlClientImpl internal constructor(
         val function = SearchRecentlyFoundChats(
             query = query,
             typeFilter = typeFilter,
+            limit = limit,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun searchRecommendedNewsfeed(query: String, limit: Int): TdlResult<NewsfeedRecommendations> {
+        val function = SearchRecommendedNewsfeed(
+            query = query,
             limit = limit,
         )
         return repository.send(function = function)
@@ -10502,6 +10722,8 @@ internal class TdlClientImpl internal constructor(
         activeTimeInViewMs: Int,
         heightToViewportRatioPerMille: Int,
         seenRangeRatioPerMille: Int,
+        source: MessageSource?,
+        recommendation: NewsfeedRecommendation?,
     ): TdlResult<Ok> {
         val function = SendMessageViewMetrics(
             chatId = chatId,
@@ -10510,6 +10732,27 @@ internal class TdlClientImpl internal constructor(
             activeTimeInViewMs = activeTimeInViewMs,
             heightToViewportRatioPerMille = heightToViewportRatioPerMille,
             seenRangeRatioPerMille = seenRangeRatioPerMille,
+            source = source,
+            recommendation = recommendation,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun sendNewsfeedEvent(
+        chatId: Long,
+        messageId: Long,
+        action: NewsfeedAction,
+        durationMs: Int,
+        source: MessageSource?,
+        recommendation: NewsfeedRecommendation?,
+    ): TdlResult<Ok> {
+        val function = SendNewsfeedEvent(
+            chatId = chatId,
+            messageId = messageId,
+            action = action,
+            durationMs = durationMs,
+            source = source,
+            recommendation = recommendation,
         )
         return repository.send(function = function)
     }
@@ -11247,6 +11490,19 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
+    override suspend fun setCommunityMemberAdministratorRights(
+        communityId: Long,
+        userId: Long,
+        rights: CommunityAdministratorRights?,
+    ): TdlResult<Ok> {
+        val function = SetCommunityMemberAdministratorRights(
+            communityId = communityId,
+            userId = userId,
+            rights = rights,
+        )
+        return repository.send(function = function)
+    }
+
     override suspend fun setCommunityName(communityId: Long, name: String): TdlResult<Ok> {
         val function = SetCommunityName(
             communityId = communityId,
@@ -11629,6 +11885,26 @@ internal class TdlClientImpl internal constructor(
     override suspend fun setNewChatPrivacySettings(settings: NewChatPrivacySettings): TdlResult<Ok> {
         val function = SetNewChatPrivacySettings(
             settings = settings,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun setNewsfeedInterestCategories(categoryIds: IntArray): TdlResult<Ok> {
+        val function = SetNewsfeedInterestCategories(
+            categoryIds = categoryIds,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun setNewsfeedMessageInterest(
+        chatId: Long,
+        messageId: Long,
+        isInteresting: Boolean,
+    ): TdlResult<Ok> {
+        val function = SetNewsfeedMessageInterest(
+            chatId = chatId,
+            messageId = messageId,
+            isInteresting = isInteresting,
         )
         return repository.send(function = function)
     }
@@ -12419,6 +12695,14 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
+    override suspend fun toggleChatIsHiddenFromChatLists(chatId: Long, isHiddenFromChatLists: Boolean): TdlResult<ChatJoinResult> {
+        val function = ToggleChatIsHiddenFromChatLists(
+            chatId = chatId,
+            isHiddenFromChatLists = isHiddenFromChatLists,
+        )
+        return repository.send(function = function)
+    }
+
     override suspend fun toggleChatIsMarkedAsUnread(chatId: Long, isMarkedAsUnread: Boolean): TdlResult<Ok> {
         val function = ToggleChatIsMarkedAsUnread(
             chatId = chatId,
@@ -12961,6 +13245,13 @@ internal class TdlClientImpl internal constructor(
             messageIds = messageIds,
             source = source,
             forceRead = forceRead,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun viewNewsfeedSponsoredMessage(messageId: Long): TdlResult<Ok> {
+        val function = ViewNewsfeedSponsoredMessage(
+            messageId = messageId,
         )
         return repository.send(function = function)
     }

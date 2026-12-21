@@ -24,10 +24,10 @@ import kotlin.String
 /**
  * The user is unregistered and needs to accept the terms of service and enter their first name and last name to finish registration. Call registerUser to accept the terms of service and provide the data.
  *
- * @property termsOfService Telegram terms of service.
+ * @property termsOfService Telegram terms of service; may be null if there are no terms of service to accept.
  */
 public class AuthorizationStateWaitRegistration public constructor(
-    public val termsOfService: TermsOfService,
+    public val termsOfService: TermsOfService?,
 ) : AuthorizationState() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

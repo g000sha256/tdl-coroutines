@@ -130,6 +130,7 @@ import dev.g000sha256.tdl.function.ClearRecentlyFoundChats
 import dev.g000sha256.tdl.function.ClearSearchedForTags
 import dev.g000sha256.tdl.function.ClickAnimatedEmojiMessage
 import dev.g000sha256.tdl.function.ClickChatSponsoredMessage
+import dev.g000sha256.tdl.function.ClickNewsfeedSponsoredMessage
 import dev.g000sha256.tdl.function.ClickPremiumSubscriptionButton
 import dev.g000sha256.tdl.function.ClickVideoMessageAdvertisement
 import dev.g000sha256.tdl.function.Close
@@ -246,6 +247,8 @@ import dev.g000sha256.tdl.function.DisplayUpgradedGift
 import dev.g000sha256.tdl.function.DownloadFile
 import dev.g000sha256.tdl.function.DropGiftOriginalDetails
 import dev.g000sha256.tdl.function.EditBotMediaPreview
+import dev.g000sha256.tdl.function.EditBotProfileWidgetChatData
+import dev.g000sha256.tdl.function.EditBotProfileWidgetData
 import dev.g000sha256.tdl.function.EditBusinessChatLink
 import dev.g000sha256.tdl.function.EditBusinessMessageCaption
 import dev.g000sha256.tdl.function.EditBusinessMessageChecklist
@@ -326,6 +329,8 @@ import dev.g000sha256.tdl.function.GetBotInfoShortDescription
 import dev.g000sha256.tdl.function.GetBotMediaPreviewInfo
 import dev.g000sha256.tdl.function.GetBotMediaPreviews
 import dev.g000sha256.tdl.function.GetBotName
+import dev.g000sha256.tdl.function.GetBotProfileWidgetPublicData
+import dev.g000sha256.tdl.function.GetBotProfileWidgetQueryAnswer
 import dev.g000sha256.tdl.function.GetBotSimilarBotCount
 import dev.g000sha256.tdl.function.GetBotSimilarBots
 import dev.g000sha256.tdl.function.GetBusinessAccountStarAmount
@@ -334,6 +339,7 @@ import dev.g000sha256.tdl.function.GetBusinessChatLinks
 import dev.g000sha256.tdl.function.GetBusinessConnectedBot
 import dev.g000sha256.tdl.function.GetBusinessConnection
 import dev.g000sha256.tdl.function.GetBusinessFeatures
+import dev.g000sha256.tdl.function.GetCallPacketRecoveryModel
 import dev.g000sha256.tdl.function.GetCallbackQueryAnswer
 import dev.g000sha256.tdl.function.GetCallbackQueryMessage
 import dev.g000sha256.tdl.function.GetChat
@@ -390,6 +396,8 @@ import dev.g000sha256.tdl.function.GetCloseFriends
 import dev.g000sha256.tdl.function.GetCollectibleItemInfo
 import dev.g000sha256.tdl.function.GetCommands
 import dev.g000sha256.tdl.function.GetCommunityAddChatRequests
+import dev.g000sha256.tdl.function.GetCommunityAdministrators
+import dev.g000sha256.tdl.function.GetCommunityBannedMembers
 import dev.g000sha256.tdl.function.GetCommunityFullInfo
 import dev.g000sha256.tdl.function.GetCommunityMemberChats
 import dev.g000sha256.tdl.function.GetConnectedAffiliateProgram
@@ -515,6 +523,9 @@ import dev.g000sha256.tdl.function.GetMessageViewers
 import dev.g000sha256.tdl.function.GetMessages
 import dev.g000sha256.tdl.function.GetNetworkStatistics
 import dev.g000sha256.tdl.function.GetNewChatPrivacySettings
+import dev.g000sha256.tdl.function.GetNewsfeed
+import dev.g000sha256.tdl.function.GetNewsfeedInterestCategories
+import dev.g000sha256.tdl.function.GetNewsfeedSponsoredMessages
 import dev.g000sha256.tdl.function.GetOauthLinkInfo
 import dev.g000sha256.tdl.function.GetOnRampPaymentAvailability
 import dev.g000sha256.tdl.function.GetOnRampPaymentLimits
@@ -563,6 +574,7 @@ import dev.g000sha256.tdl.function.GetRecentlyOpenedChats
 import dev.g000sha256.tdl.function.GetRecentlyVisitedTMeUrls
 import dev.g000sha256.tdl.function.GetRecommendedChatFolders
 import dev.g000sha256.tdl.function.GetRecommendedChats
+import dev.g000sha256.tdl.function.GetRecommendedNewsfeed
 import dev.g000sha256.tdl.function.GetRecoveryEmailAddress
 import dev.g000sha256.tdl.function.GetRemoteFile
 import dev.g000sha256.tdl.function.GetRepliedMessage
@@ -632,9 +644,12 @@ import dev.g000sha256.tdl.function.GetTonWalletCardBackgroundGiftCollectionNames
 import dev.g000sha256.tdl.function.GetTonWalletNfts
 import dev.g000sha256.tdl.function.GetTonWalletOwnershipProofChallenge
 import dev.g000sha256.tdl.function.GetTonWalletSecretPhrase
+import dev.g000sha256.tdl.function.GetTonWalletStakeTransaction
+import dev.g000sha256.tdl.function.GetTonWalletStakingInfo
 import dev.g000sha256.tdl.function.GetTonWalletTransaction
 import dev.g000sha256.tdl.function.GetTonWalletTransactionByMsgHash
 import dev.g000sha256.tdl.function.GetTonWalletTransactions
+import dev.g000sha256.tdl.function.GetTonWalletUnstakeTransaction
 import dev.g000sha256.tdl.function.GetTopChats
 import dev.g000sha256.tdl.function.GetTrendingStickerSets
 import dev.g000sha256.tdl.function.GetUpgradedGift
@@ -693,6 +708,7 @@ import dev.g000sha256.tdl.function.LoadSavedMessagesTopics
 import dev.g000sha256.tdl.function.LoadTonWalletGaslessTransfersInfo
 import dev.g000sha256.tdl.function.LoadTonWalletState
 import dev.g000sha256.tdl.function.LogOut
+import dev.g000sha256.tdl.function.MarkChatAsNotSpam
 import dev.g000sha256.tdl.function.MarkChecklistTasksAsDone
 import dev.g000sha256.tdl.function.MintGift
 import dev.g000sha256.tdl.function.OpenBotSimilarBot
@@ -731,6 +747,7 @@ import dev.g000sha256.tdl.function.ReadAllForumTopicReactions
 import dev.g000sha256.tdl.function.ReadBusinessMessage
 import dev.g000sha256.tdl.function.ReadChatList
 import dev.g000sha256.tdl.function.ReadFilePart
+import dev.g000sha256.tdl.function.ReadNewsfeed
 import dev.g000sha256.tdl.function.ReaddQuickReplyShortcutMessages
 import dev.g000sha256.tdl.function.RecognizeSpeech
 import dev.g000sha256.tdl.function.RecognizeSpeechInFile
@@ -791,6 +808,7 @@ import dev.g000sha256.tdl.function.ReportChat
 import dev.g000sha256.tdl.function.ReportChatPhoto
 import dev.g000sha256.tdl.function.ReportChatSponsoredMessage
 import dev.g000sha256.tdl.function.ReportMessageReactions
+import dev.g000sha256.tdl.function.ReportNewsfeedSponsoredMessage
 import dev.g000sha256.tdl.function.ReportPhoneNumberCodeMissing
 import dev.g000sha256.tdl.function.ReportSponsoredChat
 import dev.g000sha256.tdl.function.ReportStory
@@ -844,6 +862,7 @@ import dev.g000sha256.tdl.function.SearchPublicStoriesByTag
 import dev.g000sha256.tdl.function.SearchPublicStoriesByVenue
 import dev.g000sha256.tdl.function.SearchQuote
 import dev.g000sha256.tdl.function.SearchRecentlyFoundChats
+import dev.g000sha256.tdl.function.SearchRecommendedNewsfeed
 import dev.g000sha256.tdl.function.SearchSavedMessages
 import dev.g000sha256.tdl.function.SearchSecretMessages
 import dev.g000sha256.tdl.function.SearchStickerSet
@@ -875,6 +894,7 @@ import dev.g000sha256.tdl.function.SendInlineQueryResultMessage
 import dev.g000sha256.tdl.function.SendMessage
 import dev.g000sha256.tdl.function.SendMessageAlbum
 import dev.g000sha256.tdl.function.SendMessageViewMetrics
+import dev.g000sha256.tdl.function.SendNewsfeedEvent
 import dev.g000sha256.tdl.function.SendPassportAuthorizationForm
 import dev.g000sha256.tdl.function.SendPaymentForm
 import dev.g000sha256.tdl.function.SendPhoneNumberCode
@@ -947,6 +967,7 @@ import dev.g000sha256.tdl.function.SetChatTheme
 import dev.g000sha256.tdl.function.SetChatTitle
 import dev.g000sha256.tdl.function.SetCloseFriends
 import dev.g000sha256.tdl.function.SetCommands
+import dev.g000sha256.tdl.function.SetCommunityMemberAdministratorRights
 import dev.g000sha256.tdl.function.SetCommunityName
 import dev.g000sha256.tdl.function.SetCommunityNotificationSettings
 import dev.g000sha256.tdl.function.SetCommunityPermissions
@@ -988,6 +1009,8 @@ import dev.g000sha256.tdl.function.SetMessageSenderBotVerification
 import dev.g000sha256.tdl.function.SetName
 import dev.g000sha256.tdl.function.SetNetworkType
 import dev.g000sha256.tdl.function.SetNewChatPrivacySettings
+import dev.g000sha256.tdl.function.SetNewsfeedInterestCategories
+import dev.g000sha256.tdl.function.SetNewsfeedMessageInterest
 import dev.g000sha256.tdl.function.SetOption
 import dev.g000sha256.tdl.function.SetPaidMessageReactionType
 import dev.g000sha256.tdl.function.SetPassportElement
@@ -1073,6 +1096,7 @@ import dev.g000sha256.tdl.function.ToggleChatDefaultDisableNotification
 import dev.g000sha256.tdl.function.ToggleChatFolderTags
 import dev.g000sha256.tdl.function.ToggleChatGiftNotifications
 import dev.g000sha256.tdl.function.ToggleChatHasProtectedContent
+import dev.g000sha256.tdl.function.ToggleChatIsHiddenFromChatLists
 import dev.g000sha256.tdl.function.ToggleChatIsMarkedAsUnread
 import dev.g000sha256.tdl.function.ToggleChatIsPinned
 import dev.g000sha256.tdl.function.ToggleChatIsTranslatable
@@ -1126,6 +1150,7 @@ import dev.g000sha256.tdl.function.UpgradeGift
 import dev.g000sha256.tdl.function.UploadStickerFile
 import dev.g000sha256.tdl.function.ValidateOrderInfo
 import dev.g000sha256.tdl.function.ViewMessages
+import dev.g000sha256.tdl.function.ViewNewsfeedSponsoredMessage
 import dev.g000sha256.tdl.function.ViewPremiumFeature
 import dev.g000sha256.tdl.function.ViewSponsoredChat
 import dev.g000sha256.tdl.function.ViewTrendingStickerSets
@@ -1253,6 +1278,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is ClearSearchedForTags -> return serialize(requestId = requestId, function = function)
         is ClickAnimatedEmojiMessage -> return serialize(requestId = requestId, function = function)
         is ClickChatSponsoredMessage -> return serialize(requestId = requestId, function = function)
+        is ClickNewsfeedSponsoredMessage -> return serialize(requestId = requestId, function = function)
         is ClickPremiumSubscriptionButton -> return serialize(requestId = requestId, function = function)
         is ClickVideoMessageAdvertisement -> return serialize(requestId = requestId, function = function)
         is Close -> return serialize(requestId = requestId, function = function)
@@ -1369,6 +1395,8 @@ internal fun serialize(function: Any, requestId: Long): String {
         is DownloadFile -> return serialize(requestId = requestId, function = function)
         is DropGiftOriginalDetails -> return serialize(requestId = requestId, function = function)
         is EditBotMediaPreview -> return serialize(requestId = requestId, function = function)
+        is EditBotProfileWidgetChatData -> return serialize(requestId = requestId, function = function)
+        is EditBotProfileWidgetData -> return serialize(requestId = requestId, function = function)
         is EditBusinessChatLink -> return serialize(requestId = requestId, function = function)
         is EditBusinessMessageCaption -> return serialize(requestId = requestId, function = function)
         is EditBusinessMessageChecklist -> return serialize(requestId = requestId, function = function)
@@ -1449,6 +1477,8 @@ internal fun serialize(function: Any, requestId: Long): String {
         is GetBotMediaPreviewInfo -> return serialize(requestId = requestId, function = function)
         is GetBotMediaPreviews -> return serialize(requestId = requestId, function = function)
         is GetBotName -> return serialize(requestId = requestId, function = function)
+        is GetBotProfileWidgetPublicData -> return serialize(requestId = requestId, function = function)
+        is GetBotProfileWidgetQueryAnswer -> return serialize(requestId = requestId, function = function)
         is GetBotSimilarBotCount -> return serialize(requestId = requestId, function = function)
         is GetBotSimilarBots -> return serialize(requestId = requestId, function = function)
         is GetBusinessAccountStarAmount -> return serialize(requestId = requestId, function = function)
@@ -1457,6 +1487,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is GetBusinessConnectedBot -> return serialize(requestId = requestId, function = function)
         is GetBusinessConnection -> return serialize(requestId = requestId, function = function)
         is GetBusinessFeatures -> return serialize(requestId = requestId, function = function)
+        is GetCallPacketRecoveryModel -> return serialize(requestId = requestId, function = function)
         is GetCallbackQueryAnswer -> return serialize(requestId = requestId, function = function)
         is GetCallbackQueryMessage -> return serialize(requestId = requestId, function = function)
         is GetChat -> return serialize(requestId = requestId, function = function)
@@ -1513,6 +1544,8 @@ internal fun serialize(function: Any, requestId: Long): String {
         is GetCollectibleItemInfo -> return serialize(requestId = requestId, function = function)
         is GetCommands -> return serialize(requestId = requestId, function = function)
         is GetCommunityAddChatRequests -> return serialize(requestId = requestId, function = function)
+        is GetCommunityAdministrators -> return serialize(requestId = requestId, function = function)
+        is GetCommunityBannedMembers -> return serialize(requestId = requestId, function = function)
         is GetCommunityFullInfo -> return serialize(requestId = requestId, function = function)
         is GetCommunityMemberChats -> return serialize(requestId = requestId, function = function)
         is GetConnectedAffiliateProgram -> return serialize(requestId = requestId, function = function)
@@ -1638,6 +1671,9 @@ internal fun serialize(function: Any, requestId: Long): String {
         is GetMessages -> return serialize(requestId = requestId, function = function)
         is GetNetworkStatistics -> return serialize(requestId = requestId, function = function)
         is GetNewChatPrivacySettings -> return serialize(requestId = requestId, function = function)
+        is GetNewsfeed -> return serialize(requestId = requestId, function = function)
+        is GetNewsfeedInterestCategories -> return serialize(requestId = requestId, function = function)
+        is GetNewsfeedSponsoredMessages -> return serialize(requestId = requestId, function = function)
         is GetOauthLinkInfo -> return serialize(requestId = requestId, function = function)
         is GetOnRampPaymentAvailability -> return serialize(requestId = requestId, function = function)
         is GetOnRampPaymentLimits -> return serialize(requestId = requestId, function = function)
@@ -1686,6 +1722,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is GetRecentlyVisitedTMeUrls -> return serialize(requestId = requestId, function = function)
         is GetRecommendedChatFolders -> return serialize(requestId = requestId, function = function)
         is GetRecommendedChats -> return serialize(requestId = requestId, function = function)
+        is GetRecommendedNewsfeed -> return serialize(requestId = requestId, function = function)
         is GetRecoveryEmailAddress -> return serialize(requestId = requestId, function = function)
         is GetRemoteFile -> return serialize(requestId = requestId, function = function)
         is GetRepliedMessage -> return serialize(requestId = requestId, function = function)
@@ -1755,9 +1792,12 @@ internal fun serialize(function: Any, requestId: Long): String {
         is GetTonWalletNfts -> return serialize(requestId = requestId, function = function)
         is GetTonWalletOwnershipProofChallenge -> return serialize(requestId = requestId, function = function)
         is GetTonWalletSecretPhrase -> return serialize(requestId = requestId, function = function)
+        is GetTonWalletStakeTransaction -> return serialize(requestId = requestId, function = function)
+        is GetTonWalletStakingInfo -> return serialize(requestId = requestId, function = function)
         is GetTonWalletTransaction -> return serialize(requestId = requestId, function = function)
         is GetTonWalletTransactionByMsgHash -> return serialize(requestId = requestId, function = function)
         is GetTonWalletTransactions -> return serialize(requestId = requestId, function = function)
+        is GetTonWalletUnstakeTransaction -> return serialize(requestId = requestId, function = function)
         is GetTopChats -> return serialize(requestId = requestId, function = function)
         is GetTrendingStickerSets -> return serialize(requestId = requestId, function = function)
         is GetUpgradedGift -> return serialize(requestId = requestId, function = function)
@@ -1816,6 +1856,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is LoadTonWalletGaslessTransfersInfo -> return serialize(requestId = requestId, function = function)
         is LoadTonWalletState -> return serialize(requestId = requestId, function = function)
         is LogOut -> return serialize(requestId = requestId, function = function)
+        is MarkChatAsNotSpam -> return serialize(requestId = requestId, function = function)
         is MarkChecklistTasksAsDone -> return serialize(requestId = requestId, function = function)
         is MintGift -> return serialize(requestId = requestId, function = function)
         is OpenBotSimilarBot -> return serialize(requestId = requestId, function = function)
@@ -1854,6 +1895,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is ReadBusinessMessage -> return serialize(requestId = requestId, function = function)
         is ReadChatList -> return serialize(requestId = requestId, function = function)
         is ReadFilePart -> return serialize(requestId = requestId, function = function)
+        is ReadNewsfeed -> return serialize(requestId = requestId, function = function)
         is ReaddQuickReplyShortcutMessages -> return serialize(requestId = requestId, function = function)
         is RecognizeSpeech -> return serialize(requestId = requestId, function = function)
         is RecognizeSpeechInFile -> return serialize(requestId = requestId, function = function)
@@ -1914,6 +1956,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is ReportChatPhoto -> return serialize(requestId = requestId, function = function)
         is ReportChatSponsoredMessage -> return serialize(requestId = requestId, function = function)
         is ReportMessageReactions -> return serialize(requestId = requestId, function = function)
+        is ReportNewsfeedSponsoredMessage -> return serialize(requestId = requestId, function = function)
         is ReportPhoneNumberCodeMissing -> return serialize(requestId = requestId, function = function)
         is ReportSponsoredChat -> return serialize(requestId = requestId, function = function)
         is ReportStory -> return serialize(requestId = requestId, function = function)
@@ -1967,6 +2010,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is SearchPublicStoriesByVenue -> return serialize(requestId = requestId, function = function)
         is SearchQuote -> return serialize(requestId = requestId, function = function)
         is SearchRecentlyFoundChats -> return serialize(requestId = requestId, function = function)
+        is SearchRecommendedNewsfeed -> return serialize(requestId = requestId, function = function)
         is SearchSavedMessages -> return serialize(requestId = requestId, function = function)
         is SearchSecretMessages -> return serialize(requestId = requestId, function = function)
         is SearchStickerSet -> return serialize(requestId = requestId, function = function)
@@ -1998,6 +2042,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is SendMessage -> return serialize(requestId = requestId, function = function)
         is SendMessageAlbum -> return serialize(requestId = requestId, function = function)
         is SendMessageViewMetrics -> return serialize(requestId = requestId, function = function)
+        is SendNewsfeedEvent -> return serialize(requestId = requestId, function = function)
         is SendPassportAuthorizationForm -> return serialize(requestId = requestId, function = function)
         is SendPaymentForm -> return serialize(requestId = requestId, function = function)
         is SendPhoneNumberCode -> return serialize(requestId = requestId, function = function)
@@ -2070,6 +2115,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is SetChatTitle -> return serialize(requestId = requestId, function = function)
         is SetCloseFriends -> return serialize(requestId = requestId, function = function)
         is SetCommands -> return serialize(requestId = requestId, function = function)
+        is SetCommunityMemberAdministratorRights -> return serialize(requestId = requestId, function = function)
         is SetCommunityName -> return serialize(requestId = requestId, function = function)
         is SetCommunityNotificationSettings -> return serialize(requestId = requestId, function = function)
         is SetCommunityPermissions -> return serialize(requestId = requestId, function = function)
@@ -2111,6 +2157,8 @@ internal fun serialize(function: Any, requestId: Long): String {
         is SetName -> return serialize(requestId = requestId, function = function)
         is SetNetworkType -> return serialize(requestId = requestId, function = function)
         is SetNewChatPrivacySettings -> return serialize(requestId = requestId, function = function)
+        is SetNewsfeedInterestCategories -> return serialize(requestId = requestId, function = function)
+        is SetNewsfeedMessageInterest -> return serialize(requestId = requestId, function = function)
         is SetOption -> return serialize(requestId = requestId, function = function)
         is SetPaidMessageReactionType -> return serialize(requestId = requestId, function = function)
         is SetPassportElement -> return serialize(requestId = requestId, function = function)
@@ -2196,6 +2244,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is ToggleChatFolderTags -> return serialize(requestId = requestId, function = function)
         is ToggleChatGiftNotifications -> return serialize(requestId = requestId, function = function)
         is ToggleChatHasProtectedContent -> return serialize(requestId = requestId, function = function)
+        is ToggleChatIsHiddenFromChatLists -> return serialize(requestId = requestId, function = function)
         is ToggleChatIsMarkedAsUnread -> return serialize(requestId = requestId, function = function)
         is ToggleChatIsPinned -> return serialize(requestId = requestId, function = function)
         is ToggleChatIsTranslatable -> return serialize(requestId = requestId, function = function)
@@ -2249,6 +2298,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is UploadStickerFile -> return serialize(requestId = requestId, function = function)
         is ValidateOrderInfo -> return serialize(requestId = requestId, function = function)
         is ViewMessages -> return serialize(requestId = requestId, function = function)
+        is ViewNewsfeedSponsoredMessage -> return serialize(requestId = requestId, function = function)
         is ViewPremiumFeature -> return serialize(requestId = requestId, function = function)
         is ViewSponsoredChat -> return serialize(requestId = requestId, function = function)
         is ViewTrendingStickerSets -> return serialize(requestId = requestId, function = function)
@@ -3258,6 +3308,16 @@ private fun serialize(requestId: Long, function: ClickChatSponsoredMessage): Str
         put(key = "@type", string = "clickChatSponsoredMessage")
         put(key = "@extra", long = requestId)
         put(key = "chat_id", long = function.chatId)
+        put(key = "message_id", long = function.messageId)
+        put(key = "is_media_click", boolean = function.isMediaClick)
+        put(key = "from_fullscreen", boolean = function.fromFullscreen)
+    }
+}
+
+private fun serialize(requestId: Long, function: ClickNewsfeedSponsoredMessage): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "clickNewsfeedSponsoredMessage")
+        put(key = "@extra", long = requestId)
         put(key = "message_id", long = function.messageId)
         put(key = "is_media_click", boolean = function.isMediaClick)
         put(key = "from_fullscreen", boolean = function.fromFullscreen)
@@ -4322,6 +4382,24 @@ private fun serialize(requestId: Long, function: EditBotMediaPreview): String {
     }
 }
 
+private fun serialize(requestId: Long, function: EditBotProfileWidgetChatData): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "editBotProfileWidgetChatData")
+        put(key = "@extra", long = requestId)
+        put(key = "user_id", long = function.userId)
+        put(key = "chat_data", string = function.chatData)
+    }
+}
+
+private fun serialize(requestId: Long, function: EditBotProfileWidgetData): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "editBotProfileWidgetData")
+        put(key = "@extra", long = requestId)
+        put(key = "public_data", string = function.publicData)
+        put(key = "cache_time", int = function.cacheTime)
+    }
+}
+
 private fun serialize(requestId: Long, function: EditBusinessChatLink): String {
     return buildJsonObjectString {
         put(key = "@type", string = "editBusinessChatLink")
@@ -5091,6 +5169,24 @@ private fun serialize(requestId: Long, function: GetBotName): String {
     }
 }
 
+private fun serialize(requestId: Long, function: GetBotProfileWidgetPublicData): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getBotProfileWidgetPublicData")
+        put(key = "@extra", long = requestId)
+        put(key = "bot_user_id", long = function.botUserId)
+    }
+}
+
+private fun serialize(requestId: Long, function: GetBotProfileWidgetQueryAnswer): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getBotProfileWidgetQueryAnswer")
+        put(key = "@extra", long = requestId)
+        put(key = "bot_user_id", long = function.botUserId)
+        put(key = "query_type", value = function.queryType) { data -> serialize(dto = data) }
+        put(key = "data", bytes = function.data)
+    }
+}
+
 private fun serialize(requestId: Long, function: GetBotSimilarBotCount): String {
     return buildJsonObjectString {
         put(key = "@type", string = "getBotSimilarBotCount")
@@ -5151,6 +5247,14 @@ private fun serialize(requestId: Long, function: GetBusinessFeatures): String {
         put(key = "@type", string = "getBusinessFeatures")
         put(key = "@extra", long = requestId)
         put(key = "source", value = function.source) { data -> serialize(dto = data) }
+    }
+}
+
+private fun serialize(requestId: Long, function: GetCallPacketRecoveryModel): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getCallPacketRecoveryModel")
+        put(key = "@extra", long = requestId)
+        put(key = "version", int = function.version)
     }
 }
 
@@ -5665,6 +5769,25 @@ private fun serialize(requestId: Long, function: GetCommunityAddChatRequests): S
         put(key = "@extra", long = requestId)
         put(key = "community_id", long = function.communityId)
         put(key = "offset", string = function.offset)
+        put(key = "limit", int = function.limit)
+    }
+}
+
+private fun serialize(requestId: Long, function: GetCommunityAdministrators): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getCommunityAdministrators")
+        put(key = "@extra", long = requestId)
+        put(key = "community_id", long = function.communityId)
+    }
+}
+
+private fun serialize(requestId: Long, function: GetCommunityBannedMembers): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getCommunityBannedMembers")
+        put(key = "@extra", long = requestId)
+        put(key = "community_id", long = function.communityId)
+        put(key = "query", string = function.query)
+        put(key = "offset", int = function.offset)
         put(key = "limit", int = function.limit)
     }
 }
@@ -6748,6 +6871,33 @@ private fun serialize(requestId: Long, function: GetNewChatPrivacySettings): Str
     }
 }
 
+private fun serialize(requestId: Long, function: GetNewsfeed): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getNewsfeed")
+        put(key = "@extra", long = requestId)
+        put(key = "chat_folder_id", int = function.chatFolderId)
+        put(key = "from_position", value = function.fromPosition) { data -> serialize(dto = data) }
+        put(key = "from_read_position", boolean = function.fromReadPosition)
+        put(key = "offset", int = function.offset)
+        put(key = "limit", int = function.limit)
+    }
+}
+
+private fun serialize(requestId: Long, function: GetNewsfeedInterestCategories): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getNewsfeedInterestCategories")
+        put(key = "@extra", long = requestId)
+    }
+}
+
+private fun serialize(requestId: Long, function: GetNewsfeedSponsoredMessages): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getNewsfeedSponsoredMessages")
+        put(key = "@extra", long = requestId)
+        put(key = "for_recommendations", boolean = function.forRecommendations)
+    }
+}
+
 private fun serialize(requestId: Long, function: GetOauthLinkInfo): String {
     return buildJsonObjectString {
         put(key = "@type", string = "getOauthLinkInfo")
@@ -7161,6 +7311,15 @@ private fun serialize(requestId: Long, function: GetRecommendedChats): String {
     return buildJsonObjectString {
         put(key = "@type", string = "getRecommendedChats")
         put(key = "@extra", long = requestId)
+    }
+}
+
+private fun serialize(requestId: Long, function: GetRecommendedNewsfeed): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getRecommendedNewsfeed")
+        put(key = "@extra", long = requestId)
+        put(key = "limit", int = function.limit)
+        put(key = "refresh", boolean = function.refresh)
     }
 }
 
@@ -7743,6 +7902,22 @@ private fun serialize(requestId: Long, function: GetTonWalletSecretPhrase): Stri
     }
 }
 
+private fun serialize(requestId: Long, function: GetTonWalletStakeTransaction): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getTonWalletStakeTransaction")
+        put(key = "@extra", long = requestId)
+        put(key = "amount", long = function.amount)
+        put(key = "stake_all", boolean = function.stakeAll)
+    }
+}
+
+private fun serialize(requestId: Long, function: GetTonWalletStakingInfo): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getTonWalletStakingInfo")
+        put(key = "@extra", long = requestId)
+    }
+}
+
 private fun serialize(requestId: Long, function: GetTonWalletTransaction): String {
     return buildJsonObjectString {
         put(key = "@type", string = "getTonWalletTransaction")
@@ -7766,6 +7941,15 @@ private fun serialize(requestId: Long, function: GetTonWalletTransactions): Stri
         put(key = "direction", value = function.direction) { data -> serialize(dto = data) }
         put(key = "offset", string = function.offset)
         put(key = "limit", int = function.limit)
+    }
+}
+
+private fun serialize(requestId: Long, function: GetTonWalletUnstakeTransaction): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getTonWalletUnstakeTransaction")
+        put(key = "@extra", long = requestId)
+        put(key = "amount", long = function.amount)
+        put(key = "withdraw_all", boolean = function.withdrawAll)
     }
 }
 
@@ -8275,6 +8459,14 @@ private fun serialize(requestId: Long, function: LogOut): String {
     }
 }
 
+private fun serialize(requestId: Long, function: MarkChatAsNotSpam): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "markChatAsNotSpam")
+        put(key = "@extra", long = requestId)
+        put(key = "chat_id", long = function.chatId)
+    }
+}
+
 private fun serialize(requestId: Long, function: MarkChecklistTasksAsDone): String {
     return buildJsonObjectString {
         put(key = "@type", string = "markChecklistTasksAsDone")
@@ -8639,6 +8831,15 @@ private fun serialize(requestId: Long, function: ReadFilePart): String {
         put(key = "file_id", int = function.fileId)
         put(key = "offset", long = function.offset)
         put(key = "count", long = function.count)
+    }
+}
+
+private fun serialize(requestId: Long, function: ReadNewsfeed): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "readNewsfeed")
+        put(key = "@extra", long = requestId)
+        put(key = "chat_folder_id", int = function.chatFolderId)
+        put(key = "position", value = function.position) { data -> serialize(dto = data) }
     }
 }
 
@@ -9179,6 +9380,15 @@ private fun serialize(requestId: Long, function: ReportMessageReactions): String
     }
 }
 
+private fun serialize(requestId: Long, function: ReportNewsfeedSponsoredMessage): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "reportNewsfeedSponsoredMessage")
+        put(key = "@extra", long = requestId)
+        put(key = "message_id", long = function.messageId)
+        put(key = "option_id", bytes = function.optionId)
+    }
+}
+
 private fun serialize(requestId: Long, function: ReportPhoneNumberCodeMissing): String {
     return buildJsonObjectString {
         put(key = "@type", string = "reportPhoneNumberCodeMissing")
@@ -9529,8 +9739,10 @@ private fun serialize(requestId: Long, function: SearchGiftsForResale): String {
     return buildJsonObjectString {
         put(key = "@type", string = "searchGiftsForResale")
         put(key = "@extra", long = requestId)
-        put(key = "gift_id", long = function.giftId)
+        put(key = "gift_ids", longs = function.giftIds)
+        put(key = "query", string = function.query)
         put(key = "order", value = function.order) { data -> serialize(dto = data) }
+        put(key = "reverse_order", boolean = function.reverseOrder)
         put(key = "for_crafting", boolean = function.forCrafting)
         put(key = "for_stars", boolean = function.forStars)
         put(key = "for_grams", boolean = function.forGrams)
@@ -9670,6 +9882,15 @@ private fun serialize(requestId: Long, function: SearchRecentlyFoundChats): Stri
         put(key = "@extra", long = requestId)
         put(key = "query", string = function.query)
         put(key = "type_filter", value = function.typeFilter) { data -> serialize(dto = data) }
+        put(key = "limit", int = function.limit)
+    }
+}
+
+private fun serialize(requestId: Long, function: SearchRecommendedNewsfeed): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "searchRecommendedNewsfeed")
+        put(key = "@extra", long = requestId)
+        put(key = "query", string = function.query)
         put(key = "limit", int = function.limit)
     }
 }
@@ -10008,6 +10229,21 @@ private fun serialize(requestId: Long, function: SendMessageViewMetrics): String
         put(key = "active_time_in_view_ms", int = function.activeTimeInViewMs)
         put(key = "height_to_viewport_ratio_per_mille", int = function.heightToViewportRatioPerMille)
         put(key = "seen_range_ratio_per_mille", int = function.seenRangeRatioPerMille)
+        put(key = "source", value = function.source) { data -> serialize(dto = data) }
+        put(key = "recommendation", value = function.recommendation) { data -> serialize(dto = data) }
+    }
+}
+
+private fun serialize(requestId: Long, function: SendNewsfeedEvent): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "sendNewsfeedEvent")
+        put(key = "@extra", long = requestId)
+        put(key = "chat_id", long = function.chatId)
+        put(key = "message_id", long = function.messageId)
+        put(key = "action", value = function.action) { data -> serialize(dto = data) }
+        put(key = "duration_ms", int = function.durationMs)
+        put(key = "source", value = function.source) { data -> serialize(dto = data) }
+        put(key = "recommendation", value = function.recommendation) { data -> serialize(dto = data) }
     }
 }
 
@@ -10693,6 +10929,16 @@ private fun serialize(requestId: Long, function: SetCommands): String {
     }
 }
 
+private fun serialize(requestId: Long, function: SetCommunityMemberAdministratorRights): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "setCommunityMemberAdministratorRights")
+        put(key = "@extra", long = requestId)
+        put(key = "community_id", long = function.communityId)
+        put(key = "user_id", long = function.userId)
+        put(key = "rights", value = function.rights) { data -> serialize(dto = data) }
+    }
+}
+
 private fun serialize(requestId: Long, function: SetCommunityName): String {
     return buildJsonObjectString {
         put(key = "@type", string = "setCommunityName")
@@ -11063,6 +11309,24 @@ private fun serialize(requestId: Long, function: SetNewChatPrivacySettings): Str
         put(key = "@type", string = "setNewChatPrivacySettings")
         put(key = "@extra", long = requestId)
         put(key = "settings", value = function.settings) { data -> serialize(dto = data) }
+    }
+}
+
+private fun serialize(requestId: Long, function: SetNewsfeedInterestCategories): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "setNewsfeedInterestCategories")
+        put(key = "@extra", long = requestId)
+        put(key = "category_ids", ints = function.categoryIds)
+    }
+}
+
+private fun serialize(requestId: Long, function: SetNewsfeedMessageInterest): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "setNewsfeedMessageInterest")
+        put(key = "@extra", long = requestId)
+        put(key = "chat_id", long = function.chatId)
+        put(key = "message_id", long = function.messageId)
+        put(key = "is_interesting", boolean = function.isInteresting)
     }
 }
 
@@ -11843,6 +12107,15 @@ private fun serialize(requestId: Long, function: ToggleChatHasProtectedContent):
     }
 }
 
+private fun serialize(requestId: Long, function: ToggleChatIsHiddenFromChatLists): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "toggleChatIsHiddenFromChatLists")
+        put(key = "@extra", long = requestId)
+        put(key = "chat_id", long = function.chatId)
+        put(key = "is_hidden_from_chat_lists", boolean = function.isHiddenFromChatLists)
+    }
+}
+
 private fun serialize(requestId: Long, function: ToggleChatIsMarkedAsUnread): String {
     return buildJsonObjectString {
         put(key = "@type", string = "toggleChatIsMarkedAsUnread")
@@ -12343,6 +12616,14 @@ private fun serialize(requestId: Long, function: ViewMessages): String {
         put(key = "message_ids", longs = function.messageIds)
         put(key = "source", value = function.source) { data -> serialize(dto = data) }
         put(key = "force_read", boolean = function.forceRead)
+    }
+}
+
+private fun serialize(requestId: Long, function: ViewNewsfeedSponsoredMessage): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "viewNewsfeedSponsoredMessage")
+        put(key = "@extra", long = requestId)
+        put(key = "message_id", long = function.messageId)
     }
 }
 

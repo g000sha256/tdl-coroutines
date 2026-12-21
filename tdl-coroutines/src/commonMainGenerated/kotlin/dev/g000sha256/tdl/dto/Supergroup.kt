@@ -36,6 +36,7 @@ import kotlin.String
  * @property hasLocation True, if the supergroup is connected to a location, i.e., the supergroup is a location-based supergroup.
  * @property signMessages True, if messages sent to the channel contain the name of the sender. This field is only applicable to channels.
  * @property showMessageSender True, if messages sent to the channel have information about the sender user. This field is only applicable to channels.
+ * @property isHiddenFromChatLists True, if the channel isn't shown in chat lists because the current user joined it only for the newsfeed. This field is only applicable to channels.
  * @property joinToSendMessages True, if users need to join the supergroup before they can send messages. May be false only for discussion supergroups and channel direct messages groups.
  * @property joinByRequest True, if all users directly joining the supergroup need to be approved by supergroup administrators.
  * @property isSlowModeEnabled True, if the slow mode is enabled in the supergroup.
@@ -64,6 +65,7 @@ public class Supergroup public constructor(
     public val hasLocation: Boolean,
     public val signMessages: Boolean,
     public val showMessageSender: Boolean,
+    public val isHiddenFromChatLists: Boolean,
     public val joinToSendMessages: Boolean,
     public val joinByRequest: Boolean,
     public val isSlowModeEnabled: Boolean,
@@ -124,6 +126,9 @@ public class Supergroup public constructor(
         if (other.showMessageSender != showMessageSender) {
             return false
         }
+        if (other.isHiddenFromChatLists != isHiddenFromChatLists) {
+            return false
+        }
         if (other.joinToSendMessages != joinToSendMessages) {
             return false
         }
@@ -182,6 +187,7 @@ public class Supergroup public constructor(
         hashCode = 31 * hashCode + hasLocation.hashCode()
         hashCode = 31 * hashCode + signMessages.hashCode()
         hashCode = 31 * hashCode + showMessageSender.hashCode()
+        hashCode = 31 * hashCode + isHiddenFromChatLists.hashCode()
         hashCode = 31 * hashCode + joinToSendMessages.hashCode()
         hashCode = 31 * hashCode + joinByRequest.hashCode()
         hashCode = 31 * hashCode + isSlowModeEnabled.hashCode()
@@ -236,6 +242,9 @@ public class Supergroup public constructor(
             append(", ")
             append("showMessageSender=")
             append(showMessageSender)
+            append(", ")
+            append("isHiddenFromChatLists=")
+            append(isHiddenFromChatLists)
             append(", ")
             append("joinToSendMessages=")
             append(joinToSendMessages)
