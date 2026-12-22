@@ -17,6 +17,24 @@ plugins {
 
 private val packageName = "dev.g000sha256.tdl"
 
+private val licensesRelativePath = "META-INF/tdl-coroutines"
+
+private val licensesFileTree = fileTree(baseDir = rootDir) {
+    include("LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/*.txt")
+}
+
+tasks
+    .withType<Zip>()
+    .configureEach {
+        if (name == "allMetadataJar" || name.endsWith(suffix = "MetadataElements")) {
+            return@configureEach
+        }
+
+        from(licensesFileTree) {
+            into(licensesRelativePath)
+        }
+    }
+
 kotlin {
     explicitApi()
     jvmToolchain(jdkVersion = 11)
@@ -366,6 +384,22 @@ private fun KotlinTargetWithBinaries<*, AbstractKotlinNativeBinaryContainer>.con
             baseName = "TDLCoroutines"
             isStatic = true
             binaryOption(name = "bundleId", value = packageName)
+
+            val frameworkLicensesDirectoryProvider = linkTaskProvider
+                .flatMap { linkTask -> linkTask.outputFile }
+                .map { frameworkDirectory -> frameworkDirectory.resolve(relative = "Resources/$licensesRelativePath") }
+
+            val syncLicensesTaskProvider = tasks.register<Sync>(name = "${linkTaskName}Licenses") {
+                description = "Copies licenses and third-party notices into the Apple framework"
+                group = "build"
+
+                from(licensesFileTree)
+                into(frameworkLicensesDirectoryProvider)
+            }
+
+            linkTaskProvider.configure {
+                finalizedBy(syncLicensesTaskProvider)
+            }
         }
     }
 }
