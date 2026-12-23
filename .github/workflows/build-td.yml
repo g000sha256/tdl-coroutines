@@ -160,7 +160,6 @@ env:
   TDL_TVOS_DEPLOYMENT_TARGET: '15.0'
   TDL_WATCHOS_DEPLOYMENT_TARGET: '8.0'
   TDL_WATCHOS_DEPLOYMENT_TARGET_ARM: '26.0'
-  TDL_ZLIB_VERSION: 'v1.3.1'
   TD_API_JAVA_PACKAGE: 'dev/g000sha256/tdl/internal'
 
 jobs:
@@ -892,11 +891,7 @@ jobs:
         uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
-        uses: actions/checkout@v7
-        with:
-          repository: madler/zlib
-          ref: ${{ env.TDL_ZLIB_VERSION }}
-          path: native-dependencies/zlib
+        uses: ./.github/actions/checkout-zlib
 
       - name: Clean submodule
         run: git -C td clean -ffdx
@@ -960,8 +955,8 @@ jobs:
             -DCMAKE_AR="$KONAN_TOOLCHAIN/$KONAN_TARGET_TRIPLE/bin/ar" \
             -DCMAKE_RANLIB="$KONAN_TOOLCHAIN/$KONAN_TARGET_TRIPLE/bin/ranlib" \
             -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
-            -DBUILD_SHARED_LIBS=OFF \
-            -DZLIB_BUILD_EXAMPLES=OFF
+            -DZLIB_BUILD_SHARED=OFF \
+            -DZLIB_BUILD_TESTING=OFF
           cmake --build "native-dependencies/zlib/build-linux-$TDL_LINUX_ARCH" --target install --parallel
 
       - name: Build TDLib
@@ -1080,11 +1075,7 @@ jobs:
         uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
-        uses: actions/checkout@v7
-        with:
-          repository: madler/zlib
-          ref: ${{ env.TDL_ZLIB_VERSION }}
-          path: native-dependencies/zlib
+        uses: ./.github/actions/checkout-zlib
 
       - name: Set up Java
         uses: ./.github/actions/set-up-java
@@ -1208,11 +1199,7 @@ jobs:
         uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
-        uses: actions/checkout@v7
-        with:
-          repository: madler/zlib
-          ref: ${{ env.TDL_ZLIB_VERSION }}
-          path: native-dependencies/zlib
+        uses: ./.github/actions/checkout-zlib
 
       - name: Clean submodule
         run: |
@@ -1280,11 +1267,7 @@ jobs:
         uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
-        uses: actions/checkout@v7
-        with:
-          repository: madler/zlib
-          ref: ${{ env.TDL_ZLIB_VERSION }}
-          path: native-dependencies/zlib
+        uses: ./.github/actions/checkout-zlib
 
       - name: Clean submodule
         run: |
@@ -1358,11 +1341,7 @@ jobs:
         uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
-        uses: actions/checkout@v7
-        with:
-          repository: madler/zlib
-          ref: ${{ env.TDL_ZLIB_VERSION }}
-          path: native-dependencies/zlib
+        uses: ./.github/actions/checkout-zlib
 
       - name: Clean submodule
         run: |
@@ -1430,11 +1409,7 @@ jobs:
         uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
-        uses: actions/checkout@v7
-        with:
-          repository: madler/zlib
-          ref: ${{ env.TDL_ZLIB_VERSION }}
-          path: native-dependencies/zlib
+        uses: ./.github/actions/checkout-zlib
 
       - name: Clean submodule
         run: |
@@ -1508,11 +1483,7 @@ jobs:
         uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
-        uses: actions/checkout@v7
-        with:
-          repository: madler/zlib
-          ref: ${{ env.TDL_ZLIB_VERSION }}
-          path: native-dependencies/zlib
+        uses: ./.github/actions/checkout-zlib
 
       - name: Set up dependencies
         run: brew install gperf cmake coreutils
@@ -1581,11 +1552,7 @@ jobs:
         uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
-        uses: actions/checkout@v7
-        with:
-          repository: madler/zlib
-          ref: ${{ env.TDL_ZLIB_VERSION }}
-          path: native-dependencies/zlib
+        uses: ./.github/actions/checkout-zlib
 
       - name: Clean submodule
         run: |
@@ -1653,11 +1620,7 @@ jobs:
         uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
-        uses: actions/checkout@v7
-        with:
-          repository: madler/zlib
-          ref: ${{ env.TDL_ZLIB_VERSION }}
-          path: native-dependencies/zlib
+        uses: ./.github/actions/checkout-zlib
 
       - name: Clean submodule
         run: |
@@ -1731,11 +1694,7 @@ jobs:
         uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
-        uses: actions/checkout@v7
-        with:
-          repository: madler/zlib
-          ref: ${{ env.TDL_ZLIB_VERSION }}
-          path: native-dependencies/zlib
+        uses: ./.github/actions/checkout-zlib
 
       - name: Clean submodule
         run: |
@@ -1803,11 +1762,7 @@ jobs:
         uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
-        uses: actions/checkout@v7
-        with:
-          repository: madler/zlib
-          ref: ${{ env.TDL_ZLIB_VERSION }}
-          path: native-dependencies/zlib
+        uses: ./.github/actions/checkout-zlib
 
       - name: Clean submodule
         run: |
@@ -1875,11 +1830,7 @@ jobs:
         uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
-        uses: actions/checkout@v7
-        with:
-          repository: madler/zlib
-          ref: ${{ env.TDL_ZLIB_VERSION }}
-          path: native-dependencies/zlib
+        uses: ./.github/actions/checkout-zlib
 
       - name: Clean submodule
         run: |
@@ -1947,11 +1898,7 @@ jobs:
         uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
-        uses: actions/checkout@v7
-        with:
-          repository: madler/zlib
-          ref: ${{ env.TDL_ZLIB_VERSION }}
-          path: native-dependencies/zlib
+        uses: ./.github/actions/checkout-zlib
 
       - name: Clean submodule
         run: |
@@ -2025,11 +1972,7 @@ jobs:
         uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
-        uses: actions/checkout@v7
-        with:
-          repository: madler/zlib
-          ref: ${{ env.TDL_ZLIB_VERSION }}
-          path: native-dependencies/zlib
+        uses: ./.github/actions/checkout-zlib
 
       - name: Clean submodule
         run: |

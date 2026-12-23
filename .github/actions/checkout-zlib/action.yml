@@ -1,0 +1,12 @@
+name: Checkout zlib
+description: Fetch the pinned zlib sources for native builds
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v7
+      with:
+        repository: madler/zlib
+        ref: v1.4
+        path: native-dependencies/zlib
+        persist-credentials: false
