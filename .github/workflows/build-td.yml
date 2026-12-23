@@ -332,7 +332,7 @@ jobs:
           cp -r td/example/android/tdlib/libs/* tdl-coroutines/generated/android
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/android/*/*.so
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/android/*/*.so
 
       - name: Verify
         uses: reactivecircus/android-emulator-runner@v2
@@ -408,7 +408,7 @@ jobs:
         run: strip --strip-unneeded tdl-coroutines/generated/jvm/linux/arm64/*.so
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/jvm/linux/arm64/*.so
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/jvm/linux/arm64/*.so
 
       - name: Verify
         run: ./gradlew :example:verification:app:jvm:run
@@ -480,7 +480,7 @@ jobs:
         run: strip --strip-unneeded tdl-coroutines/generated/jvm/linux/x64/*.so
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/jvm/linux/x64/*.so
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/jvm/linux/x64/*.so
 
       - name: Verify
         run: ./gradlew :example:verification:app:jvm:run
@@ -560,7 +560,7 @@ jobs:
         run: strip -x -S tdl-coroutines/generated/jvm/macos/arm64/*.dylib
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/jvm/macos/arm64/*.dylib
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/jvm/macos/arm64/*.dylib
 
       - name: Verify
         run: ./gradlew :example:verification:app:jvm:run
@@ -635,7 +635,7 @@ jobs:
         run: strip -x -S tdl-coroutines/generated/jvm/macos/x64/*.dylib
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/jvm/macos/x64/*.dylib
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/jvm/macos/x64/*.dylib
 
       - name: Verify
         run: ./gradlew :example:verification:app:jvm:run
@@ -706,7 +706,8 @@ jobs:
           Copy-Item td/tdlib/bin/*.dll -Destination tdl-coroutines/generated/jvm/windows/arm64
 
       - name: SHA256 checksums
-        run: Get-FileHash tdl-coroutines/generated/jvm/windows/arm64/*.dll -Algorithm SHA256
+        shell: bash
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/jvm/windows/arm64/*.dll
 
       - name: Set up Java
         uses: ./.github/actions/set-up-java
@@ -780,7 +781,8 @@ jobs:
           Copy-Item td/tdlib/bin/*.dll -Destination tdl-coroutines/generated/jvm/windows/x64
 
       - name: SHA256 checksums
-        run: Get-FileHash tdl-coroutines/generated/jvm/windows/x64/*.dll -Algorithm SHA256
+        shell: bash
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/jvm/windows/x64/*.dll
 
       - name: Set up Java
         uses: ./.github/actions/set-up-java
@@ -984,7 +986,7 @@ jobs:
           cp "td/build-linux-$TDL_LINUX_ARCH/libtdjson.a" "$DEST/libs/"
 
       - name: SHA256 checksums
-        run: shasum -a 256 "tdl-coroutines/generated/linux/$TDL_LINUX_ARCH/libs/"*.a
+        run: bash .github/scripts/print-checksums.sh "tdl-coroutines/generated/linux/$TDL_LINUX_ARCH/libs/"*.a
 
       - name: Build verification executable
         run: ./gradlew ":example:verification:app:linux:${TDL_VERIFICATION_TASK}"
@@ -1175,7 +1177,7 @@ jobs:
 
       - name: SHA256 checksums
         shell: msys2 {0}
-        run: sha256sum tdl-coroutines/generated/windows/x64/libs/*.a
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/windows/x64/libs/*.a
 
       - name: Verify
         run: ./gradlew.bat :example:verification:app:windows:runReleaseExecutableMingwX64
@@ -1247,7 +1249,7 @@ jobs:
             "$RUNNER_TEMP/openssl-ios-arm64/install" "$RUNNER_TEMP/zlib-ios-arm64/install"
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/ios/arm64/libs/*.a
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/ios/arm64/libs/*.a
 
       - name: Commit and push
         if: github.event_name == 'push' || inputs.commit
@@ -1316,7 +1318,7 @@ jobs:
             "$RUNNER_TEMP/openssl-ios-arm64Simulator/install" "$RUNNER_TEMP/zlib-ios-arm64Simulator/install"
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/ios/arm64Simulator/libs/*.a
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/ios/arm64Simulator/libs/*.a
 
       - name: Set up Java
         uses: ./.github/actions/set-up-java
@@ -1391,7 +1393,7 @@ jobs:
             "$RUNNER_TEMP/openssl-ios-x64Simulator/install" "$RUNNER_TEMP/zlib-ios-x64Simulator/install"
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/ios/x64Simulator/libs/*.a
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/ios/x64Simulator/libs/*.a
 
       - name: Commit and push
         if: github.event_name == 'push' || inputs.commit
@@ -1460,7 +1462,7 @@ jobs:
             "$RUNNER_TEMP/openssl-macos-arm64/install" "$RUNNER_TEMP/zlib-macos-arm64/install"
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/macos/arm64/libs/*.a
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/macos/arm64/libs/*.a
 
       - name: Set up Java
         uses: ./.github/actions/set-up-java
@@ -1530,7 +1532,7 @@ jobs:
             "$RUNNER_TEMP/openssl-macos-x64/install" "$RUNNER_TEMP/zlib-macos-x64/install"
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/macos/x64/libs/*.a
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/macos/x64/libs/*.a
 
       - name: Set up Java
         uses: ./.github/actions/set-up-java
@@ -1605,7 +1607,7 @@ jobs:
             "$RUNNER_TEMP/openssl-tvos-arm64/install" "$RUNNER_TEMP/zlib-tvos-arm64/install"
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/tvos/arm64/libs/*.a
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/tvos/arm64/libs/*.a
 
       - name: Commit and push
         if: github.event_name == 'push' || inputs.commit
@@ -1674,7 +1676,7 @@ jobs:
             "$RUNNER_TEMP/openssl-tvos-arm64Simulator/install" "$RUNNER_TEMP/zlib-tvos-arm64Simulator/install"
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/tvos/arm64Simulator/libs/*.a
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/tvos/arm64Simulator/libs/*.a
 
       - name: Set up Java
         uses: ./.github/actions/set-up-java
@@ -1749,7 +1751,7 @@ jobs:
             "$RUNNER_TEMP/openssl-tvos-x64Simulator/install" "$RUNNER_TEMP/zlib-tvos-x64Simulator/install"
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/tvos/x64Simulator/libs/*.a
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/tvos/x64Simulator/libs/*.a
 
       - name: Commit and push
         if: github.event_name == 'push' || inputs.commit
@@ -1818,7 +1820,7 @@ jobs:
             "$RUNNER_TEMP/openssl-watchos-arm64/install" "$RUNNER_TEMP/zlib-watchos-arm64/install"
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/watchos/arm64/libs/*.a
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/watchos/arm64/libs/*.a
 
       - name: Commit and push
         if: github.event_name == 'push' || inputs.commit
@@ -1887,7 +1889,7 @@ jobs:
             "$RUNNER_TEMP/openssl-watchos-arm64-32/install" "$RUNNER_TEMP/zlib-watchos-arm64-32/install"
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/watchos/arm64_32/libs/*.a
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/watchos/arm64_32/libs/*.a
 
       - name: Commit and push
         if: github.event_name == 'push' || inputs.commit
@@ -1956,7 +1958,7 @@ jobs:
             "$RUNNER_TEMP/openssl-watchos-arm64Simulator/install" "$RUNNER_TEMP/zlib-watchos-arm64Simulator/install"
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/watchos/arm64Simulator/libs/*.a
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/watchos/arm64Simulator/libs/*.a
 
       - name: Set up Java
         uses: ./.github/actions/set-up-java
@@ -2031,7 +2033,7 @@ jobs:
             "$RUNNER_TEMP/openssl-watchos-x64Simulator/install" "$RUNNER_TEMP/zlib-watchos-x64Simulator/install"
 
       - name: SHA256 checksums
-        run: shasum -a 256 tdl-coroutines/generated/watchos/x64Simulator/libs/*.a
+        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/watchos/x64Simulator/libs/*.a
 
       - name: Commit and push
         if: github.event_name == 'push' || inputs.commit
