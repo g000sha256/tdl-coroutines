@@ -14,7 +14,8 @@ cmake_args=(
   "-DCMAKE_OSX_ARCHITECTURES=$architecture"
   "-DCMAKE_OSX_DEPLOYMENT_TARGET=$deployment_target"
   "-DCMAKE_INSTALL_PREFIX=$build_directory/install"
-  -DZLIB_BUILD_EXAMPLES=OFF
+  -DZLIB_BUILD_SHARED=OFF
+  -DZLIB_BUILD_TESTING=OFF
 )
 
 case "$sdk" in
