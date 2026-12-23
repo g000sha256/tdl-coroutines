@@ -134,6 +134,7 @@ The [release workflow](.github/workflows/build-and-publish.yml) packages the bin
 Open your [release tag](https://github.com/g000sha256/tdl-coroutines/tags) and follow the file history under
 `tdl-coroutines/generated` to the pull request and commits. The SHA-256 of the native library inside the JAR, AAR or
 KLIB should match both the **SHA256 checksums** build log and the `oid sha256:` value in Git LFS.
+When the log lists a byte count next to the hash and file path, compare it with the `size` field in the Git LFS pointer.
 
 For iOS ARM64, [PR #218](https://github.com/g000sha256/tdl-coroutines/pull/218) includes the
 [TDLib update](https://github.com/g000sha256/tdl-coroutines/commit/8077d39137c9caf0591ff640faa377c7ee9d7ef3)
