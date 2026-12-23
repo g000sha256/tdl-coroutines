@@ -889,11 +889,7 @@ jobs:
         uses: ./.github/actions/apply-generated-api
 
       - name: Checkout OpenSSL
-        uses: actions/checkout@v7
-        with:
-          repository: openssl/openssl
-          ref: openssl-3.0.16
-          path: native-dependencies/openssl
+        uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
         uses: actions/checkout@v7
@@ -1081,11 +1077,7 @@ jobs:
         uses: ./.github/actions/apply-generated-api
 
       - name: Checkout OpenSSL
-        uses: actions/checkout@v7
-        with:
-          repository: openssl/openssl
-          ref: openssl-3.5.10
-          path: native-dependencies/openssl
+        uses: ./.github/actions/checkout-openssl
 
       - name: Checkout zlib
         uses: actions/checkout@v7
@@ -1212,6 +1204,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
       - name: Checkout zlib
         uses: actions/checkout@v7
         with:
@@ -1229,8 +1224,8 @@ jobs:
 
       - name: Build OpenSSL
         run: |
-          bash .github/scripts/build-openssl-apple.sh \
-            "$RUNNER_TEMP/openssl-ios-arm64" \
+          bash .github/scripts/build-openssl-apple-native.sh \
+            native-dependencies/openssl "$RUNNER_TEMP/openssl-ios-arm64" \
             iphoneos arm64 "$TDL_IOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
@@ -1281,6 +1276,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
       - name: Checkout zlib
         uses: actions/checkout@v7
         with:
@@ -1298,8 +1296,8 @@ jobs:
 
       - name: Build OpenSSL
         run: |
-          bash .github/scripts/build-openssl-apple.sh \
-            "$RUNNER_TEMP/openssl-ios-arm64Simulator" \
+          bash .github/scripts/build-openssl-apple-native.sh \
+            native-dependencies/openssl "$RUNNER_TEMP/openssl-ios-arm64Simulator" \
             iphonesimulator arm64 "$TDL_IOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
@@ -1356,6 +1354,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
       - name: Checkout zlib
         uses: actions/checkout@v7
         with:
@@ -1373,8 +1374,8 @@ jobs:
 
       - name: Build OpenSSL
         run: |
-          bash .github/scripts/build-openssl-apple.sh \
-            "$RUNNER_TEMP/openssl-ios-x64Simulator" \
+          bash .github/scripts/build-openssl-apple-native.sh \
+            native-dependencies/openssl "$RUNNER_TEMP/openssl-ios-x64Simulator" \
             iphonesimulator x86_64 "$TDL_IOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
@@ -1425,6 +1426,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
       - name: Checkout zlib
         uses: actions/checkout@v7
         with:
@@ -1442,8 +1446,8 @@ jobs:
 
       - name: Build OpenSSL
         run: |
-          bash .github/scripts/build-openssl-apple.sh \
-            "$RUNNER_TEMP/openssl-macos-arm64" \
+          bash .github/scripts/build-openssl-apple-native.sh \
+            native-dependencies/openssl "$RUNNER_TEMP/openssl-macos-arm64" \
             macosx arm64 "$TDL_MACOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
@@ -1500,6 +1504,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
       - name: Checkout zlib
         uses: actions/checkout@v7
         with:
@@ -1512,8 +1519,8 @@ jobs:
 
       - name: Build OpenSSL
         run: |
-          bash .github/scripts/build-openssl-apple.sh \
-            "$RUNNER_TEMP/openssl-macos-x64" \
+          bash .github/scripts/build-openssl-apple-native.sh \
+            native-dependencies/openssl "$RUNNER_TEMP/openssl-macos-x64" \
             macosx x86_64 "$TDL_MACOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
@@ -1570,6 +1577,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
       - name: Checkout zlib
         uses: actions/checkout@v7
         with:
@@ -1587,8 +1597,8 @@ jobs:
 
       - name: Build OpenSSL
         run: |
-          bash .github/scripts/build-openssl-apple.sh \
-            "$RUNNER_TEMP/openssl-tvos-arm64" \
+          bash .github/scripts/build-openssl-apple-native.sh \
+            native-dependencies/openssl "$RUNNER_TEMP/openssl-tvos-arm64" \
             appletvos arm64 "$TDL_TVOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
@@ -1639,6 +1649,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
       - name: Checkout zlib
         uses: actions/checkout@v7
         with:
@@ -1656,8 +1669,8 @@ jobs:
 
       - name: Build OpenSSL
         run: |
-          bash .github/scripts/build-openssl-apple.sh \
-            "$RUNNER_TEMP/openssl-tvos-arm64Simulator" \
+          bash .github/scripts/build-openssl-apple-native.sh \
+            native-dependencies/openssl "$RUNNER_TEMP/openssl-tvos-arm64Simulator" \
             appletvsimulator arm64 "$TDL_TVOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
@@ -1714,6 +1727,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
       - name: Checkout zlib
         uses: actions/checkout@v7
         with:
@@ -1731,8 +1747,8 @@ jobs:
 
       - name: Build OpenSSL
         run: |
-          bash .github/scripts/build-openssl-apple.sh \
-            "$RUNNER_TEMP/openssl-tvos-x64Simulator" \
+          bash .github/scripts/build-openssl-apple-native.sh \
+            native-dependencies/openssl "$RUNNER_TEMP/openssl-tvos-x64Simulator" \
             appletvsimulator x86_64 "$TDL_TVOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
@@ -1783,6 +1799,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
       - name: Checkout zlib
         uses: actions/checkout@v7
         with:
@@ -1800,8 +1819,8 @@ jobs:
 
       - name: Build OpenSSL
         run: |
-          bash .github/scripts/build-openssl-apple.sh \
-            "$RUNNER_TEMP/openssl-watchos-arm64" \
+          bash .github/scripts/build-openssl-apple-native.sh \
+            native-dependencies/openssl "$RUNNER_TEMP/openssl-watchos-arm64" \
             watchos arm64 "$TDL_WATCHOS_DEPLOYMENT_TARGET_ARM"
 
       - name: Build zlib
@@ -1852,6 +1871,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
       - name: Checkout zlib
         uses: actions/checkout@v7
         with:
@@ -1869,8 +1891,8 @@ jobs:
 
       - name: Build OpenSSL
         run: |
-          bash .github/scripts/build-openssl-apple.sh \
-            "$RUNNER_TEMP/openssl-watchos-arm64-32" \
+          bash .github/scripts/build-openssl-apple-native.sh \
+            native-dependencies/openssl "$RUNNER_TEMP/openssl-watchos-arm64-32" \
             watchos arm64_32 "$TDL_WATCHOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
@@ -1921,6 +1943,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
       - name: Checkout zlib
         uses: actions/checkout@v7
         with:
@@ -1938,8 +1963,8 @@ jobs:
 
       - name: Build OpenSSL
         run: |
-          bash .github/scripts/build-openssl-apple.sh \
-            "$RUNNER_TEMP/openssl-watchos-arm64Simulator" \
+          bash .github/scripts/build-openssl-apple-native.sh \
+            native-dependencies/openssl "$RUNNER_TEMP/openssl-watchos-arm64Simulator" \
             watchsimulator arm64 "$TDL_WATCHOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
@@ -1996,6 +2021,9 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
       - name: Checkout zlib
         uses: actions/checkout@v7
         with:
@@ -2013,8 +2041,8 @@ jobs:
 
       - name: Build OpenSSL
         run: |
-          bash .github/scripts/build-openssl-apple.sh \
-            "$RUNNER_TEMP/openssl-watchos-x64Simulator" \
+          bash .github/scripts/build-openssl-apple-native.sh \
+            native-dependencies/openssl "$RUNNER_TEMP/openssl-watchos-x64Simulator" \
             watchsimulator x86_64 "$TDL_WATCHOS_DEPLOYMENT_TARGET"
 
       - name: Build zlib
