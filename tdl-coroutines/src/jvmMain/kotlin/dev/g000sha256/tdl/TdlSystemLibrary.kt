@@ -42,28 +42,8 @@ internal fun loadSystemLibrary() {
         is OsName.Windows -> {
             val osArch = getOsArch()
             when (osArch) {
-                is OsArch.Arm64 -> {
-                    load(
-                        platform = "windows/arm64",
-                        libraryNames = buildList {
-                            add(element = "libcrypto-3-arm64.dll")
-                            add(element = "libssl-3-arm64.dll")
-                            add(element = "libz.dll")
-                            add(element = "tdjsonjava.dll")
-                        },
-                    )
-                }
-                is OsArch.X64 -> {
-                    load(
-                        platform = "windows/x64",
-                        libraryNames = buildList {
-                            add(element = "libcrypto-3-x64.dll")
-                            add(element = "libssl-3-x64.dll")
-                            add(element = "libz.dll")
-                            add(element = "tdjsonjava.dll")
-                        },
-                    )
-                }
+                is OsArch.Arm64 -> load(platform = "windows/arm64", libraryName = "tdjsonjava.dll")
+                is OsArch.X64 -> load(platform = "windows/x64", libraryName = "tdjsonjava.dll")
                 is OsArch.Unknown -> error(message = "Unknown OS arch: ${osArch.arch}")
             }
         }
@@ -97,32 +77,17 @@ private fun getSystemProperty(key: String): String {
         .lowercase()
 }
 
+@Suppress("UnsafeDynamicallyLoadedCode")
 private fun load(platform: String, libraryName: String) {
-    load(
-        platform = platform,
-        libraryNames = listOf(element = libraryName),
-    )
-}
-
-private fun load(platform: String, libraryNames: List<String>) {
     platform
         .replace(oldChar = '/', newChar = '-')
         .let { prefix -> createTempDirectory(prefix = prefix) }
         .toFile()
         .also { directory -> directory.deleteOnExit() }
-        .also { directory -> load(libraryNames = libraryNames, directory = directory, platform = platform) }
-}
-
-@Suppress("UnsafeDynamicallyLoadedCode")
-private fun load(libraryNames: List<String>, directory: File, platform: String) {
-    libraryNames.forEach { libraryName ->
-        val file = File(directory, libraryName)
-        file.deleteOnExit()
-
-        copyTo(platform = platform, libraryName = libraryName, file = file)
-
-        System.load(file.absolutePath)
-    }
+        .let { directory -> File(directory, libraryName) }
+        .also { file -> file.deleteOnExit() }
+        .also { file -> copyTo(platform = platform, libraryName = libraryName, file = file) }
+        .also { file -> System.load(file.absolutePath) }
 }
 
 private fun copyTo(platform: String, libraryName: String, file: File) {

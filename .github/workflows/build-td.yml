@@ -679,7 +679,6 @@ jobs:
 
     env:
       SOURCE_DATE_EPOCH: "1"
-      VCPKG_KEEP_ENV_VARS: "SOURCE_DATE_EPOCH"
 
     steps:
       - name: Checkout
@@ -693,43 +692,33 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
-      - name: Set up dependencies
-        run: |
-          git clone https://github.com/Microsoft/vcpkg.git
-          cd vcpkg
-          ./bootstrap-vcpkg.bat
-          $triplet = "triplets/arm64-windows.cmake"
-          Add-Content $triplet "`nset(VCPKG_LINKER_FLAGS `"/Brepro`")"
-          ./vcpkg.exe install gperf:arm64-windows openssl:arm64-windows zlib:arm64-windows
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
+      - name: Checkout zlib
+        uses: ./.github/actions/checkout-zlib
+
+      - name: Set up Java
+        uses: ./.github/actions/set-up-java
 
       - name: Apply patch
         run: git apply .github/patches/jvm-package.patch
 
-      - name: Build TDLib
-        run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -A ARM64 -DCMAKE_INSTALL_PREFIX:PATH=../example/java/td -DTD_ENABLE_JNI=ON -DCMAKE_TOOLCHAIN_FILE:FILEPATH=../../vcpkg/scripts/buildsystems/vcpkg.cmake -DCMAKE_SHARED_LINKER_FLAGS="/Brepro" ..
-          cmake --build . --target install --config Release
-          cd ../example/java
-          mkdir build
-          cd build
-          cmake -A ARM64 -DCMAKE_INSTALL_PREFIX:PATH=../../../tdlib -DCMAKE_TOOLCHAIN_FILE:FILEPATH=../../../../vcpkg/scripts/buildsystems/vcpkg.cmake -DTd_DIR:PATH=$(Resolve-Path ../td/lib/cmake/Td) -DTD_JSON_JAVA=ON -DCMAKE_SHARED_LINKER_FLAGS="/Brepro" ..
-          cmake --build . --target install --config Release
+      - name: Build OpenSSL, zlib and TDLib
+        run: ./.github/scripts/build-td-jvm-windows.ps1 -Architecture arm64
 
       - name: Copy files
         run: |
-          Remove-Item -ErrorAction SilentlyContinue -Recurse tdl-coroutines/generated/jvm/windows/arm64
-          New-Item -Force -ItemType Directory -Path tdl-coroutines/generated/jvm/windows/arm64
-          Copy-Item td/tdlib/bin/*.dll -Destination tdl-coroutines/generated/jvm/windows/arm64
+          $destination = "tdl-coroutines/generated/jvm/windows/arm64"
+          if (Test-Path $destination) {
+            Remove-Item -Recurse -Force $destination
+          }
+          New-Item -ItemType Directory -Path $destination
+          Copy-Item td/tdlib/bin/tdjsonjava.dll -Destination $destination
 
       - name: SHA256 checksums
         shell: bash
         run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/jvm/windows/arm64/*.dll
-
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
 
       - name: Verify
         run: ./gradlew.bat :example:verification:app:jvm:run
@@ -754,7 +743,6 @@ jobs:
 
     env:
       SOURCE_DATE_EPOCH: "1"
-      VCPKG_KEEP_ENV_VARS: "SOURCE_DATE_EPOCH"
 
     steps:
       - name: Checkout
@@ -768,43 +756,33 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
-      - name: Set up dependencies
-        run: |
-          git clone https://github.com/Microsoft/vcpkg.git
-          cd vcpkg
-          ./bootstrap-vcpkg.bat
-          $triplet = "triplets/x64-windows.cmake"
-          Add-Content $triplet "`nset(VCPKG_LINKER_FLAGS `"/Brepro`")"
-          ./vcpkg.exe install gperf:x64-windows openssl:x64-windows zlib:x64-windows
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
+      - name: Checkout zlib
+        uses: ./.github/actions/checkout-zlib
+
+      - name: Set up Java
+        uses: ./.github/actions/set-up-java
 
       - name: Apply patch
         run: git apply .github/patches/jvm-package.patch
 
-      - name: Build TDLib
-        run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -A x64 -DCMAKE_INSTALL_PREFIX:PATH=../example/java/td -DTD_ENABLE_JNI=ON -DCMAKE_TOOLCHAIN_FILE:FILEPATH=../../vcpkg/scripts/buildsystems/vcpkg.cmake -DCMAKE_SHARED_LINKER_FLAGS="/Brepro" ..
-          cmake --build . --target install --config Release
-          cd ../example/java
-          mkdir build
-          cd build
-          cmake -A x64 -DCMAKE_INSTALL_PREFIX:PATH=../../../tdlib -DCMAKE_TOOLCHAIN_FILE:FILEPATH=../../../../vcpkg/scripts/buildsystems/vcpkg.cmake -DTd_DIR:PATH=$(Resolve-Path ../td/lib/cmake/Td) -DTD_JSON_JAVA=ON -DCMAKE_SHARED_LINKER_FLAGS="/Brepro" ..
-          cmake --build . --target install --config Release
+      - name: Build OpenSSL, zlib and TDLib
+        run: ./.github/scripts/build-td-jvm-windows.ps1 -Architecture x64
 
       - name: Copy files
         run: |
-          Remove-Item -ErrorAction SilentlyContinue -Recurse tdl-coroutines/generated/jvm/windows/x64
-          New-Item -Force -ItemType Directory -Path tdl-coroutines/generated/jvm/windows/x64
-          Copy-Item td/tdlib/bin/*.dll -Destination tdl-coroutines/generated/jvm/windows/x64
+          $destination = "tdl-coroutines/generated/jvm/windows/x64"
+          if (Test-Path $destination) {
+            Remove-Item -Recurse -Force $destination
+          }
+          New-Item -ItemType Directory -Path $destination
+          Copy-Item td/tdlib/bin/tdjsonjava.dll -Destination $destination
 
       - name: SHA256 checksums
         shell: bash
         run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/jvm/windows/x64/*.dll
-
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
 
       - name: Verify
         run: ./gradlew.bat :example:verification:app:jvm:run
