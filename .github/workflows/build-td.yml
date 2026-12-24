@@ -370,6 +370,12 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
+      - name: Checkout zlib
+        uses: ./.github/actions/checkout-zlib
+
       - name: Set up Java
         uses: ./.github/actions/set-up-java
 
@@ -379,23 +385,20 @@ jobs:
           tools: none
 
       - name: Set up dependencies
-        run: sudo apt-get install make git zlib1g-dev libssl-dev gperf cmake g++
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y make gperf cmake g++
 
       - name: Apply patch
         run: git apply .github/patches/jvm-package.patch
 
+      - name: Build OpenSSL and zlib
+        run: bash .github/scripts/build-dependencies-jvm-linux.sh linux-aarch64 "$RUNNER_TEMP/jvm-linux-deps"
+
       - name: Build TDLib
         run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=../example/java/td -DTD_ENABLE_JNI=ON ..
-          cmake --build . --target install
-          cd ../example/java
-          mkdir build
-          cd build
-          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=../../../tdlib -DTd_DIR:PATH=$(readlink -e ../td/lib/cmake/Td) -DTD_JSON_JAVA=ON -DCMAKE_SHARED_LINKER_FLAGS="-Wl,--exclude-libs,ALL,--gc-sections" ..
-          cmake --build . --target install
+          bash .github/scripts/build-td-jvm.sh \
+            "$RUNNER_TEMP/jvm-linux-deps/openssl" "$RUNNER_TEMP/jvm-linux-deps/zlib"
 
       - name: Copy files
         run: |
@@ -442,6 +445,12 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
+      - name: Checkout zlib
+        uses: ./.github/actions/checkout-zlib
+
       - name: Set up Java
         uses: ./.github/actions/set-up-java
 
@@ -451,23 +460,20 @@ jobs:
           tools: none
 
       - name: Set up dependencies
-        run: sudo apt-get install make git zlib1g-dev libssl-dev gperf cmake g++
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y make gperf cmake g++
 
       - name: Apply patch
         run: git apply .github/patches/jvm-package.patch
 
+      - name: Build OpenSSL and zlib
+        run: bash .github/scripts/build-dependencies-jvm-linux.sh linux-x86_64 "$RUNNER_TEMP/jvm-linux-deps"
+
       - name: Build TDLib
         run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=../example/java/td -DTD_ENABLE_JNI=ON ..
-          cmake --build . --target install
-          cd ../example/java
-          mkdir build
-          cd build
-          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX:PATH=../../../tdlib -DTd_DIR:PATH=$(readlink -e ../td/lib/cmake/Td) -DTD_JSON_JAVA=ON -DCMAKE_SHARED_LINKER_FLAGS="-Wl,--exclude-libs,ALL,--gc-sections" ..
-          cmake --build . --target install
+          bash .github/scripts/build-td-jvm.sh \
+            "$RUNNER_TEMP/jvm-linux-deps/openssl" "$RUNNER_TEMP/jvm-linux-deps/zlib"
 
       - name: Copy files
         run: |
