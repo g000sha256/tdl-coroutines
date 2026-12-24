@@ -514,6 +514,12 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
+      - name: Checkout zlib
+        uses: ./.github/actions/checkout-zlib
+
       - name: Clean submodule
         run: |
           cd td
@@ -523,7 +529,7 @@ jobs:
         uses: ./.github/actions/set-up-java
 
       - name: Set up dependencies
-        run: brew install gperf cmake coreutils
+        run: brew install gperf cmake
 
       - name: Apply patches
         run: |
@@ -531,23 +537,24 @@ jobs:
           git apply .github/patches/jvm-package.patch
 
       - name: Build OpenSSL
-        run: bash .github/scripts/build-openssl-apple.sh td/build-apple/macosx-arm64/openssl macosx arm64 "$TDL_MACOS_DEPLOYMENT_TARGET"
+        run: |
+          bash .github/scripts/build-openssl-apple-native.sh \
+            native-dependencies/openssl "$RUNNER_TEMP/openssl-jvm-macos-arm64" \
+            macosx arm64 "$TDL_MACOS_DEPLOYMENT_TARGET"
+
+      - name: Build zlib
+        run: |
+          bash .github/scripts/build-zlib-apple.sh \
+            native-dependencies/zlib "$RUNNER_TEMP/zlib-jvm-macos-arm64" \
+            macosx arm64 "$TDL_MACOS_DEPLOYMENT_TARGET"
 
       - name: Set up native build jobs
         uses: ./.github/actions/set-up-build-jobs
 
       - name: Build TDLib
         run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=${TDL_MACOS_DEPLOYMENT_TARGET} -DOPENSSL_ROOT_DIR:PATH="${GITHUB_WORKSPACE}/td/build-apple/macosx-arm64/openssl/install" -DOPENSSL_USE_STATIC_LIBS:BOOL=TRUE -DCMAKE_INSTALL_PREFIX:PATH=../example/java/td -DTD_ENABLE_JNI=ON ..
-          cmake --build . --target install
-          cd ../example/java
-          mkdir build
-          cd build
-          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=${TDL_MACOS_DEPLOYMENT_TARGET} -DCMAKE_INSTALL_PREFIX:PATH=../../../tdlib -DTd_DIR:PATH=$(greadlink -e ../td/lib/cmake/Td) -DTD_JSON_JAVA=ON -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-exported_symbol,_JNI_OnLoad,-dead_strip" ..
-          cmake --build . --target install
+          bash .github/scripts/build-td-jvm.sh \
+            "$RUNNER_TEMP/openssl-jvm-macos-arm64/install" "$RUNNER_TEMP/zlib-jvm-macos-arm64/install" arm64
 
       - name: Copy files
         run: |
@@ -594,11 +601,17 @@ jobs:
         if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
         uses: ./.github/actions/apply-generated-api
 
+      - name: Checkout OpenSSL
+        uses: ./.github/actions/checkout-openssl
+
+      - name: Checkout zlib
+        uses: ./.github/actions/checkout-zlib
+
       - name: Set up Java
         uses: ./.github/actions/set-up-java
 
       - name: Set up dependencies
-        run: brew install gperf cmake coreutils
+        run: brew install gperf cmake
 
       - name: Apply patches
         run: |
@@ -606,23 +619,24 @@ jobs:
           git apply .github/patches/jvm-package.patch
 
       - name: Build OpenSSL
-        run: bash .github/scripts/build-openssl-apple.sh td/build-apple/macosx-x86_64/openssl macosx x86_64 "$TDL_MACOS_DEPLOYMENT_TARGET"
+        run: |
+          bash .github/scripts/build-openssl-apple-native.sh \
+            native-dependencies/openssl "$RUNNER_TEMP/openssl-jvm-macos-x64" \
+            macosx x86_64 "$TDL_MACOS_DEPLOYMENT_TARGET"
+
+      - name: Build zlib
+        run: |
+          bash .github/scripts/build-zlib-apple.sh \
+            native-dependencies/zlib "$RUNNER_TEMP/zlib-jvm-macos-x64" \
+            macosx x86_64 "$TDL_MACOS_DEPLOYMENT_TARGET"
 
       - name: Set up native build jobs
         uses: ./.github/actions/set-up-build-jobs
 
       - name: Build TDLib
         run: |
-          cd td
-          mkdir build
-          cd build
-          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=${TDL_MACOS_DEPLOYMENT_TARGET} -DOPENSSL_ROOT_DIR:PATH="${GITHUB_WORKSPACE}/td/build-apple/macosx-x86_64/openssl/install" -DOPENSSL_USE_STATIC_LIBS:BOOL=TRUE -DCMAKE_INSTALL_PREFIX:PATH=../example/java/td -DTD_ENABLE_JNI=ON ..
-          cmake --build . --target install
-          cd ../example/java
-          mkdir build
-          cd build
-          cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_DEPLOYMENT_TARGET=${TDL_MACOS_DEPLOYMENT_TARGET} -DCMAKE_INSTALL_PREFIX:PATH=../../../tdlib -DTd_DIR:PATH=$(greadlink -e ../td/lib/cmake/Td) -DTD_JSON_JAVA=ON -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-exported_symbol,_JNI_OnLoad,-dead_strip" ..
-          cmake --build . --target install
+          bash .github/scripts/build-td-jvm.sh \
+            "$RUNNER_TEMP/openssl-jvm-macos-x64/install" "$RUNNER_TEMP/zlib-jvm-macos-x64/install" x86_64
 
       - name: Copy files
         run: |
