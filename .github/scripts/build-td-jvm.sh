@@ -4,13 +4,23 @@ set -euo pipefail
 
 openssl_dir="${1:?OpenSSL install directory is required}"
 zlib_dir="${2:?zlib install directory is required}"
-architecture="${3:?macOS architecture is required}"
-
-cmake_args=(
-  -DCMAKE_BUILD_TYPE=Release
-  "-DCMAKE_OSX_ARCHITECTURES=$architecture"
-  "-DCMAKE_OSX_DEPLOYMENT_TARGET=$TDL_MACOS_DEPLOYMENT_TARGET"
-)
+cmake_args=(-DCMAKE_BUILD_TYPE=Release)
+case "$(uname -s)" in
+  Darwin)
+    architecture="${3:?macOS architecture is required}"
+    cmake_args+=(
+      "-DCMAKE_OSX_ARCHITECTURES=$architecture"
+      "-DCMAKE_OSX_DEPLOYMENT_TARGET=$TDL_MACOS_DEPLOYMENT_TARGET"
+    )
+    linker_flags="-Wl,-exported_symbol,_JNI_OnLoad,-dead_strip"
+    inspect=(otool -L td/tdlib/bin/libtdjsonjava.dylib)
+    ;;
+  Linux)
+    linker_flags="-Wl,--exclude-libs,ALL,--gc-sections"
+    inspect=(readelf -d td/tdlib/bin/libtdjsonjava.so)
+    ;;
+  *) echo "Unsupported JVM host: $(uname -s)" >&2; exit 1 ;;
+esac
 
 cmake -S td -B td/build "${cmake_args[@]}" \
   "-DCMAKE_INSTALL_PREFIX=$PWD/td/example/java/td" \
@@ -28,10 +38,10 @@ cmake -S td/example/java -B td/example/java/build "${cmake_args[@]}" \
   "-DCMAKE_INSTALL_PREFIX=$PWD/td/tdlib" \
   "-DTd_DIR=$PWD/td/example/java/td/lib/cmake/Td" \
   -DTD_JSON_JAVA=ON \
-  -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-exported_symbol,_JNI_OnLoad,-dead_strip"
+  "-DCMAKE_SHARED_LINKER_FLAGS=$linker_flags"
 cmake --build td/example/java/build --target install
 
-imports="$(otool -L td/tdlib/bin/libtdjsonjava.dylib)"
+imports="$("${inspect[@]}")"
 echo "$imports"
 if grep -Eq 'lib(crypto|ssl|z)\.' <<< "$imports"; then
   echo "::error::The JNI library dynamically links OpenSSL or zlib"
