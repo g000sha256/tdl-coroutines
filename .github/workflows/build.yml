@@ -5,19 +5,17 @@ on:
     branches:
       - develop
 
-    types:
-      - opened
-      - synchronize
-      - reopened
+defaults:
+  run:
+    shell: bash
 
 jobs:
   build:
     name: Build
     if: ${{ !contains(github.event.pull_request.title, '[skip build]') }}
     runs-on: self-hosted
-
     steps:
-      - name: Checkout
+      - name: Check out repository
         uses: actions/checkout@v7
         with:
           lfs: true
@@ -26,46 +24,10 @@ jobs:
         uses: ./.github/actions/set-up-java
 
       - name: Assemble libraries
-        run: |
-          ./gradlew \
-            :tdl-coroutines:bundleAndroidMainAar \
-            :tdl-coroutines:iosArm64Cinterop-mainKlib \
-            :tdl-coroutines:iosArm64Klib \
-            :tdl-coroutines:iosSimulatorArm64Cinterop-mainKlib \
-            :tdl-coroutines:iosSimulatorArm64Klib \
-            :tdl-coroutines:iosX64Cinterop-mainKlib \
-            :tdl-coroutines:iosX64Klib \
-            :tdl-coroutines:jvmJar \
-            :tdl-coroutines:linuxArm64Cinterop-mainKlib \
-            :tdl-coroutines:linuxArm64Klib \
-            :tdl-coroutines:linuxX64Cinterop-mainKlib \
-            :tdl-coroutines:linuxX64Klib \
-            :tdl-coroutines:macosArm64Cinterop-mainKlib \
-            :tdl-coroutines:macosArm64Klib \
-            :tdl-coroutines:macosX64Cinterop-mainKlib \
-            :tdl-coroutines:macosX64Klib \
-            :tdl-coroutines:mingwX64Cinterop-mainKlib \
-            :tdl-coroutines:mingwX64Klib \
-            :tdl-coroutines:tvosArm64Cinterop-mainKlib \
-            :tdl-coroutines:tvosArm64Klib \
-            :tdl-coroutines:tvosSimulatorArm64Cinterop-mainKlib \
-            :tdl-coroutines:tvosSimulatorArm64Klib \
-            :tdl-coroutines:tvosX64Cinterop-mainKlib \
-            :tdl-coroutines:tvosX64Klib \
-            :tdl-coroutines:watchosArm64Cinterop-mainKlib \
-            :tdl-coroutines:watchosArm64Klib \
-            :tdl-coroutines:watchosDeviceArm64Cinterop-mainKlib \
-            :tdl-coroutines:watchosDeviceArm64Klib \
-            :tdl-coroutines:watchosSimulatorArm64Cinterop-mainKlib \
-            :tdl-coroutines:watchosSimulatorArm64Klib \
-            :tdl-coroutines:watchosX64Cinterop-mainKlib \
-            :tdl-coroutines:watchosX64Klib
+        uses: ./.github/actions/assemble-libraries
 
       - name: Assemble examples
-        run: |
-          ./gradlew \
-            :example:demo:android:assembleRelease \
-            :example:demo:jvm:assemble
+        run: ./gradlew :example:demo:android:assembleRelease :example:demo:jvm:assemble
 
-      - name: Check API compatibility
+      - name: Check Kotlin ABI compatibility
         run: ./gradlew :tdl-coroutines:checkKotlinAbi

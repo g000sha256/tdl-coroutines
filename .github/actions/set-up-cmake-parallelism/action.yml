@@ -1,10 +1,10 @@
-name: Set up native build jobs
-description: Set CMake parallelism from the Mac runner's CPU and memory
+name: Set up CMake parallelism
+description: Set the number of parallel CMake jobs based on the macOS runner's CPU count and memory
 
 runs:
   using: composite
   steps:
-    - name: Set CMake build parallelism
+    - name: Set up CMake parallelism
       shell: bash
       run: |
         cpu_count=$(getconf _NPROCESSORS_ONLN)

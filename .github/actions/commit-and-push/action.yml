@@ -1,4 +1,5 @@
 name: Commit and push
+description: Commit generated files and push them to the current branch
 
 inputs:
   message:
@@ -6,49 +7,52 @@ inputs:
     required: true
 
   add:
-    description: Files to add
+    description: Paths to stage, one per line
     required: true
 
 runs:
   using: composite
   steps:
     - name: Commit and push
-      shell: bash
       env:
         INPUT_MESSAGE: ${{ inputs.message }}
         INPUT_ADD: ${{ inputs.add }}
 
+      shell: bash
       run: |
         git config user.name "GitHub"
         git config user.email "noreply@github.com"
 
-        echo "$INPUT_ADD" | sed 's/^- //' | while read file; do
-          if [ -n "$file" ]; then
-            git add "$file"
+        while IFS= read -r path; do
+          if [[ -n "$path" ]]; then
+            git add -- "$path"
           fi
-        done
+        done <<< "$INPUT_ADD"
 
         if git diff --cached --quiet; then
-          echo "⏭️ No changes to commit"
+          echo "No changes to commit"
           exit 0
         fi
 
         git commit -m "$INPUT_MESSAGE" --author="Georgii Ippolitov <github@g000sha256.dev>"
 
-        for attempt in 1 2 3; do
-          if [ "$attempt" -gt 1 ]; then
-            sleep 10
-          fi
+        max_attempts=3
+        for ((attempt = 1; attempt <= max_attempts; attempt++)); do
           if ! git pull --rebase; then
-            echo "❌ Rebase failed"
+            echo "::error::Git pull --rebase failed"
             exit 1
           fi
+
           if git push; then
-            echo "✅ Push succeeded"
+            echo "Push succeeded"
             exit 0
           fi
-          echo "⚠️ Push attempt $attempt failed"
+
+          if (( attempt < max_attempts )); then
+            echo "::warning::Push attempt $attempt failed"
+            sleep 10
+          fi
         done
 
-        echo "❌ Push failed after 3 attempts"
+        echo "::error::Push failed after $max_attempts attempts"
         exit 1

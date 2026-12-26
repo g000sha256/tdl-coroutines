@@ -63,6 +63,6 @@ cmake --build td/example/java/build --target install --config Release
 
 $imports = dumpbin /DEPENDENTS td/tdlib/bin/tdjsonjava.dll
 $imports
-if ($imports -match '^\s*(libcrypto|libssl|libz|zlib).*\.dll\s*$') {
-    throw "The JNI library dynamically links OpenSSL or zlib"
+if ($imports -match '^\s*(libcrypto|libssl|libz|zlib|z)(?:[-_.0-9][\w.-]*)?\.dll\s*$') {
+    throw "The JNI library dynamically links to OpenSSL or zlib"
 }

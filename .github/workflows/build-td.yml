@@ -4,234 +4,208 @@ on:
   push:
     branches:
       - build-td
+
     paths:
       - td
 
   workflow_dispatch:
     inputs:
       commit:
-        description: 'Commit and push API and binaries (disable for verification only)'
-        required: false
+        description: 'Commit and push generated API and binaries'
         type: boolean
         default: false
 
       run-generator:
-        description: 'Run generator'
-        required: false
+        description: 'Run API generator'
         type: boolean
         default: true
 
       build-android:
         description: 'Build Android'
-        required: false
         type: boolean
         default: false
 
       build-jvm-linux-arm64:
         description: 'Build JVM Linux ARM64'
-        required: false
         type: boolean
         default: false
 
       build-jvm-linux-x64:
         description: 'Build JVM Linux x64'
-        required: false
         type: boolean
         default: false
 
       build-jvm-macos-arm64:
         description: 'Build JVM macOS ARM64'
-        required: false
         type: boolean
         default: false
 
       build-jvm-macos-x64:
         description: 'Build JVM macOS x64'
-        required: false
         type: boolean
         default: false
 
       build-jvm-windows-arm64:
         description: 'Build JVM Windows ARM64'
-        required: false
         type: boolean
         default: false
 
       build-jvm-windows-x64:
         description: 'Build JVM Windows x64'
-        required: false
         type: boolean
         default: false
 
       build-ios-arm64:
         description: 'Build iOS ARM64'
-        required: false
         type: boolean
         default: false
 
       build-ios-arm64-simulator:
         description: 'Build iOS ARM64 Simulator'
-        required: false
         type: boolean
         default: false
 
       build-ios-x64-simulator:
         description: 'Build iOS x64 Simulator'
-        required: false
         type: boolean
         default: false
 
       build-linux-arm64:
         description: 'Build Linux ARM64'
-        required: false
         type: boolean
         default: false
 
       build-linux-x64:
         description: 'Build Linux x64'
-        required: false
         type: boolean
         default: false
 
       build-macos-arm64:
         description: 'Build macOS ARM64'
-        required: false
         type: boolean
         default: false
 
       build-macos-x64:
         description: 'Build macOS x64'
-        required: false
         type: boolean
         default: false
 
       build-tvos-arm64:
         description: 'Build tvOS ARM64'
-        required: false
         type: boolean
         default: false
 
       build-tvos-arm64-simulator:
         description: 'Build tvOS ARM64 Simulator'
-        required: false
         type: boolean
         default: false
 
       build-tvos-x64-simulator:
         description: 'Build tvOS x64 Simulator'
-        required: false
         type: boolean
         default: false
 
       build-watchos-arm64:
         description: 'Build watchOS ARM64'
-        required: false
         type: boolean
         default: false
 
       build-watchos-arm64-32:
         description: 'Build watchOS ARM64_32'
-        required: false
         type: boolean
         default: false
 
       build-watchos-arm64-simulator:
         description: 'Build watchOS ARM64 Simulator'
-        required: false
         type: boolean
         default: false
 
       build-watchos-x64-simulator:
         description: 'Build watchOS x64 Simulator'
-        required: false
         type: boolean
         default: false
 
       build-windows-x64:
         description: 'Build Windows x64'
-        required: false
         type: boolean
         default: false
 
 env:
   TDL_CHECKOUT_REF: ${{ github.event_name == 'workflow_dispatch' && inputs.commit == false && github.sha || github.ref_name }}
+
   TDL_ANDROID_API_LEVEL: '23'
   TDL_ANDROID_NDK_VERSION: '23.2.8568313'
   TDL_ANDROID_CMAKE_VERSION: '3.22.1'
   TDL_ANDROID_CMDLINE_TOOLS_VERSION: '13114758'
+
   TDL_IOS_DEPLOYMENT_TARGET: '15.0'
   TDL_MACOS_DEPLOYMENT_TARGET: '11.0'
   TDL_TVOS_DEPLOYMENT_TARGET: '15.0'
   TDL_WATCHOS_DEPLOYMENT_TARGET: '8.0'
-  TDL_WATCHOS_DEPLOYMENT_TARGET_ARM: '26.0'
+  TDL_WATCHOS_DEPLOYMENT_TARGET_ARM64: '26.0'
+
   TD_API_JAVA_PACKAGE: 'dev/g000sha256/tdl/internal'
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
-  validate-inputs:
-    name: Reject empty selection
-    if: >-
-      github.event_name == 'workflow_dispatch' &&
-      !(
-        inputs.run-generator ||
-        inputs.build-android ||
-        inputs.build-jvm-linux-arm64 ||
-        inputs.build-jvm-linux-x64 ||
-        inputs.build-jvm-macos-arm64 ||
-        inputs.build-jvm-macos-x64 ||
-        inputs.build-jvm-windows-arm64 ||
-        inputs.build-jvm-windows-x64 ||
-        inputs.build-ios-arm64 ||
-        inputs.build-ios-arm64-simulator ||
-        inputs.build-ios-x64-simulator ||
-        inputs.build-linux-arm64 ||
-        inputs.build-linux-x64 ||
-        inputs.build-macos-arm64 ||
-        inputs.build-macos-x64 ||
-        inputs.build-tvos-arm64 ||
-        inputs.build-tvos-arm64-simulator ||
-        inputs.build-tvos-x64-simulator ||
-        inputs.build-watchos-arm64 ||
-        inputs.build-watchos-arm64-32 ||
-        inputs.build-watchos-arm64-simulator ||
-        inputs.build-watchos-x64-simulator ||
-        inputs.build-windows-x64
-      )
+  select-targets:
+    name: Select targets
     runs-on: ubuntu-22.04
-    permissions: { }
+    permissions:
+      contents: read
+
+    outputs:
+      jvm-linux: ${{ steps.select.outputs.jvm-linux }}
+      jvm-macos: ${{ steps.select.outputs.jvm-macos }}
+      jvm-windows: ${{ steps.select.outputs.jvm-windows }}
+      apple: ${{ steps.select.outputs.apple }}
+      linux: ${{ steps.select.outputs.linux }}
 
     steps:
-      - name: Report empty selection
-        run: |
-          echo "::error::Select 'run-generator' or at least one 'build-*' platform."
-          exit 1
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+
+      - name: Select targets
+        id: select
+        env:
+          INPUTS: ${{ toJSON(inputs) }}
+
+        run: python3 .github/scripts/select-targets.py
 
   run-generator:
-    name: Run generator
-    if: github.event_name == 'push' || inputs.run-generator
+    name: Run API generator
+    if: ${{ github.event_name == 'push' || inputs.run-generator }}
     runs-on: self-hosted
     permissions:
       contents: write
 
     steps:
-      - name: Checkout
+      - &checkout-td
+        name: Check out repository
         uses: actions/checkout@v7
         with:
           ref: ${{ env.TDL_CHECKOUT_REF }}
           lfs: true
           submodules: true
 
-      - name: Clean submodule
-        run: |
-          cd td
-          git clean -ffdx
+      - &clean-td
+        name: Clean submodule
+        run: git -C td clean -ffdx
 
-      - name: Set up Java
+      - &set-up-java
+        name: Set up Java
         uses: ./.github/actions/set-up-java
 
-      - name: Assemble generator
+      - name: Assemble API generator
         run: ./gradlew :tdl-coroutines-generator:assemble
 
-      - name: Run generator
+      - name: Run API generator
         run: ./gradlew :tdl-coroutines-generator:run
 
       - name: Copy JSON client header
@@ -239,11 +213,11 @@ jobs:
           mkdir -p tdl-coroutines/cinterop/include
           cp td/td/telegram/td_json_client.h tdl-coroutines/cinterop/include/
 
-      - name: Dump API
+      - name: Update Kotlin ABI dump
         run: ./gradlew :tdl-coroutines:updateKotlinAbi
 
       - name: Prepare generated API patch
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.commit == false }}
         run: |
           git add --all -- \
             README.md \
@@ -253,7 +227,7 @@ jobs:
           git diff --cached --binary --full-index > generated-api.patch
 
       - name: Upload generated API patch
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.commit == false }}
         uses: actions/upload-artifact@v7
         with:
           name: generated-api
@@ -263,55 +237,49 @@ jobs:
           retention-days: 1
 
       - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
+        if: ${{ github.event_name == 'push' || inputs.commit }}
         uses: ./.github/actions/commit-and-push
         with:
           message: Update API
           add: |
-            - tdl-coroutines
-            - README.md
+            tdl-coroutines
+            README.md
 
   build-android:
     name: Build Android
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-android)
+    if: ${{ !cancelled() && !failure() && (github.event_name == 'push' || inputs.build-android) }}
     needs: run-generator
     runs-on: self-hosted
     permissions:
       contents: write
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
+    env:
+      TDL_DESTINATION: tdl-coroutines/generated/android
 
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
+    steps:
+      - *checkout-td
+
+      - &apply-generated-api
+        name: Apply generated API
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator }}
         uses: ./.github/actions/apply-generated-api
 
-      - name: Checkout OpenSSL
+      - &checkout-openssl
+        name: Check out OpenSSL
         uses: ./.github/actions/checkout-openssl
 
-      - name: Checkout zlib
+      - &checkout-zlib
+        name: Check out zlib
         uses: ./.github/actions/checkout-zlib
 
-      - name: Clean submodule
-        run: |
-          cd td
-          git clean -ffdx
+      - *clean-td
 
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
+      - *set-up-java
 
-      - name: Set up dependencies
+      - name: Install build dependencies
         run: brew install gperf php
 
-      - name: Fetch Android SDK
+      - name: Install Android NDK and CMake
         run: bash .github/scripts/android/fetch-sdk.sh
 
       - name: Build OpenSSL
@@ -323,14 +291,14 @@ jobs:
       - name: Build TDLib
         run: bash .github/scripts/android/build-td.sh
 
-      - name: Copy files
+      - name: Copy libraries
         run: |
-          rm -rf tdl-coroutines/generated/android
-          mkdir -p tdl-coroutines/generated/android
-          cp -r td/build-android/libs/* tdl-coroutines/generated/android
+          rm -rf "$TDL_DESTINATION"
+          mkdir -p "$TDL_DESTINATION"
+          cp -r td/build-android/libs/* "$TDL_DESTINATION/"
 
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/android/*/*.so
+      - name: SHA-256 checksums
+        run: bash .github/scripts/print-checksums.sh "$TDL_DESTINATION"/*/*.so
 
       - name: Verify
         uses: reactivecircus/android-emulator-runner@v2
@@ -340,521 +308,282 @@ jobs:
           script: bash .github/scripts/verify-android.sh
 
       - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
+        if: ${{ github.event_name == 'push' || inputs.commit }}
         uses: ./.github/actions/commit-and-push
         with:
           message: TDLib for Android
-          add: tdl-coroutines
+          add: ${{ env.TDL_DESTINATION }}
 
-  build-jvm-linux-arm64:
-    name: Build JVM Linux ARM64
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-jvm-linux-arm64)
-    needs: run-generator
-    runs-on: ubuntu-22.04-arm
+  build-jvm-linux:
+    name: Build ${{ matrix.name }}
+    if: ${{ !cancelled() && !failure() && needs.select-targets.outputs.jvm-linux != '' }}
+    needs: [ select-targets, run-generator ]
+    runs-on: ${{ matrix.runner }}
     permissions:
       contents: write
 
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select-targets.outputs.jvm-linux) }}
+
+    env:
+      TDL_DESTINATION: tdl-coroutines/generated/jvm/linux/${{ matrix.arch }}
+      TDL_LIBRARY: libtdjsonjava.so
+
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
+      - *checkout-td
 
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
+      - *apply-generated-api
 
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
+      - *checkout-openssl
 
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
+      - *checkout-zlib
 
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
+      - *set-up-java
 
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
           tools: none
 
-      - name: Set up dependencies
+      - name: Install build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y make gperf cmake g++
 
-      - name: Apply patch
+      - &apply-jvm-patch
+        name: Apply JVM package patch
         run: git apply .github/patches/jvm-package.patch
 
       - name: Build OpenSSL and zlib
-        run: bash .github/scripts/build-dependencies-jvm-linux.sh linux-aarch64 "$RUNNER_TEMP/jvm-linux-deps"
+        run: bash .github/scripts/build-dependencies-jvm-linux.sh "${{ matrix.openssl }}" "$RUNNER_TEMP/jvm-linux-deps"
 
       - name: Build TDLib
         run: |
           bash .github/scripts/build-td-jvm.sh \
             "$RUNNER_TEMP/jvm-linux-deps/openssl" "$RUNNER_TEMP/jvm-linux-deps/zlib"
 
-      - name: Copy files
+      - &copy-jvm
+        name: Copy libraries
         run: |
-          rm -rf tdl-coroutines/generated/jvm/linux/arm64
-          mkdir -p tdl-coroutines/generated/jvm/linux/arm64
-          cp td/tdlib/bin/*.so tdl-coroutines/generated/jvm/linux/arm64
+          rm -rf "$TDL_DESTINATION"
+          mkdir -p "$TDL_DESTINATION"
+          cp "td/tdlib/bin/$TDL_LIBRARY" "$TDL_DESTINATION/"
 
       - name: Strip symbols
-        run: strip --strip-unneeded tdl-coroutines/generated/jvm/linux/arm64/*.so
+        run: strip --strip-unneeded "$TDL_DESTINATION/$TDL_LIBRARY"
 
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/jvm/linux/arm64/*.so
+      - &checksums-jvm
+        name: SHA-256 checksums
+        run: bash .github/scripts/print-checksums.sh "$TDL_DESTINATION/$TDL_LIBRARY"
 
-      - name: Verify
+      - &verify-jvm
+        name: Verify
         run: ./gradlew :example:verification:app:jvm:run
 
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
+      - &commit-target
+        name: Commit and push
+        if: ${{ github.event_name == 'push' || inputs.commit }}
         uses: ./.github/actions/commit-and-push
         with:
-          message: TDLib for JVM Linux ARM64
-          add: tdl-coroutines
+          message: TDLib for ${{ matrix.name }}
+          add: ${{ env.TDL_DESTINATION }}
 
-  build-jvm-linux-x64:
-    name: Build JVM Linux x64
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-jvm-linux-x64)
-    needs: run-generator
-    runs-on: ubuntu-22.04
+  build-jvm-macos:
+    name: Build ${{ matrix.name }}
+    if: ${{ !cancelled() && !failure() && needs.select-targets.outputs.jvm-macos != '' }}
+    needs: [ select-targets, run-generator ]
+    runs-on: ${{ matrix.runner }}
     permissions:
       contents: write
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select-targets.outputs.jvm-macos) }}
 
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
+    env:
+      TDL_DESTINATION: tdl-coroutines/generated/${{ matrix.directory }}
+      TDL_LIBRARY: libtdjsonjava.dylib
 
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
-
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
-
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
-
-      - name: Set up PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          tools: none
-
-      - name: Set up dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y make gperf cmake g++
-
-      - name: Apply patch
-        run: git apply .github/patches/jvm-package.patch
-
-      - name: Build OpenSSL and zlib
-        run: bash .github/scripts/build-dependencies-jvm-linux.sh linux-x86_64 "$RUNNER_TEMP/jvm-linux-deps"
-
-      - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-jvm.sh \
-            "$RUNNER_TEMP/jvm-linux-deps/openssl" "$RUNNER_TEMP/jvm-linux-deps/zlib"
-
-      - name: Copy files
-        run: |
-          rm -rf tdl-coroutines/generated/jvm/linux/x64
-          mkdir -p tdl-coroutines/generated/jvm/linux/x64
-          cp td/tdlib/bin/*.so tdl-coroutines/generated/jvm/linux/x64
-
-      - name: Strip symbols
-        run: strip --strip-unneeded tdl-coroutines/generated/jvm/linux/x64/*.so
-
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/jvm/linux/x64/*.so
-
-      - name: Verify
-        run: ./gradlew :example:verification:app:jvm:run
-
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for JVM Linux x64
-          add: tdl-coroutines
-
-  build-jvm-macos-arm64:
-    name: Build JVM macOS ARM64
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-jvm-macos-arm64)
-    needs: run-generator
-    runs-on: self-hosted
-    permissions:
-      contents: write
+      TDL_DEPLOYMENT_TARGET: ${{ matrix.deployment }}
+      TDL_SDK: macosx
+      TDL_ARCH: ${{ matrix.arch }}
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
+      - *checkout-td
 
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
+      - *apply-generated-api
 
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
+      - *checkout-openssl
 
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
+      - *checkout-zlib
 
-      - name: Clean submodule
-        run: |
-          cd td
-          git clean -ffdx
+      - &clean-self-hosted
+        name: Clean submodule
+        if: ${{ matrix.runner == 'self-hosted' }}
+        run: git -C td clean -ffdx
 
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
+      - *set-up-java
 
-      - name: Set up dependencies
+      - &install-apple-dependencies
+        name: Install build dependencies
         run: brew install gperf cmake
 
-      - name: Apply patches
+      - name: Apply JVM patches
         run: |
           git apply .github/patches/jvm-no-libjvm.patch
           git apply .github/patches/jvm-package.patch
 
-      - name: Build OpenSSL
+      - &openssl-apple
+        name: Build OpenSSL
         run: |
-          bash .github/scripts/build-openssl-apple-native.sh \
-            native-dependencies/openssl "$RUNNER_TEMP/openssl-jvm-macos-arm64" \
-            macosx arm64 "$TDL_MACOS_DEPLOYMENT_TARGET"
+          bash .github/scripts/build-openssl-apple.sh \
+            native-dependencies/openssl "$RUNNER_TEMP/openssl" \
+            "$TDL_SDK" "$TDL_ARCH" "$TDL_DEPLOYMENT_TARGET"
 
-      - name: Build zlib
+      - &zlib-apple
+        name: Build zlib
         run: |
           bash .github/scripts/build-zlib-apple.sh \
-            native-dependencies/zlib "$RUNNER_TEMP/zlib-jvm-macos-arm64" \
-            macosx arm64 "$TDL_MACOS_DEPLOYMENT_TARGET"
+            native-dependencies/zlib "$RUNNER_TEMP/zlib" \
+            "$TDL_SDK" "$TDL_ARCH" "$TDL_DEPLOYMENT_TARGET"
 
-      - name: Set up native build jobs
-        uses: ./.github/actions/set-up-build-jobs
+      - &set-up-cmake-parallelism
+        name: Set up CMake parallelism
+        uses: ./.github/actions/set-up-cmake-parallelism
 
       - name: Build TDLib
         run: |
           bash .github/scripts/build-td-jvm.sh \
-            "$RUNNER_TEMP/openssl-jvm-macos-arm64/install" "$RUNNER_TEMP/zlib-jvm-macos-arm64/install" arm64
+            "$RUNNER_TEMP/openssl/install" "$RUNNER_TEMP/zlib/install" "$TDL_ARCH"
 
-      - name: Copy files
-        run: |
-          rm -rf tdl-coroutines/generated/jvm/macos/arm64
-          mkdir -p tdl-coroutines/generated/jvm/macos/arm64
-          cp td/tdlib/bin/*.dylib tdl-coroutines/generated/jvm/macos/arm64
+      - *copy-jvm
 
       - name: Strip symbols
-        run: strip -x -S tdl-coroutines/generated/jvm/macos/arm64/*.dylib
+        run: strip -x -S "$TDL_DESTINATION/$TDL_LIBRARY"
 
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/jvm/macos/arm64/*.dylib
+      - *checksums-jvm
 
-      - name: Verify
-        run: ./gradlew :example:verification:app:jvm:run
+      - *verify-jvm
 
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for JVM macOS ARM64
-          add: tdl-coroutines
+      - *commit-target
 
-  build-jvm-macos-x64:
-    name: Build JVM macOS x64
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-jvm-macos-x64)
-    needs: run-generator
-    runs-on: macos-26-intel
+  build-jvm-windows:
+    name: Build ${{ matrix.name }}
+    if: ${{ !cancelled() && !failure() && needs.select-targets.outputs.jvm-windows != '' }}
+    needs: [ select-targets, run-generator ]
+    runs-on: ${{ matrix.runner }}
     permissions:
       contents: write
 
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select-targets.outputs.jvm-windows) }}
+
+    env:
+      SOURCE_DATE_EPOCH: '1'
+
+      TDL_DESTINATION: tdl-coroutines/generated/jvm/windows/${{ matrix.arch }}
+      TDL_LIBRARY: tdjsonjava.dll
+
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
+      - *checkout-td
 
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
+      - *apply-generated-api
 
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
+      - *checkout-openssl
 
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
+      - *checkout-zlib
 
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
+      - *set-up-java
 
-      - name: Set up dependencies
-        run: brew install gperf cmake
+      - *apply-jvm-patch
 
-      - name: Apply patches
-        run: |
-          git apply .github/patches/jvm-no-libjvm.patch
-          git apply .github/patches/jvm-package.patch
+      - name: Build OpenSSL, zlib and TDLib
+        shell: pwsh
+        run: ./.github/scripts/build-td-jvm-windows.ps1 -Architecture ${{ matrix.arch }}
 
-      - name: Build OpenSSL
-        run: |
-          bash .github/scripts/build-openssl-apple-native.sh \
-            native-dependencies/openssl "$RUNNER_TEMP/openssl-jvm-macos-x64" \
-            macosx x86_64 "$TDL_MACOS_DEPLOYMENT_TARGET"
+      - *copy-jvm
 
-      - name: Build zlib
-        run: |
-          bash .github/scripts/build-zlib-apple.sh \
-            native-dependencies/zlib "$RUNNER_TEMP/zlib-jvm-macos-x64" \
-            macosx x86_64 "$TDL_MACOS_DEPLOYMENT_TARGET"
+      - *checksums-jvm
 
-      - name: Set up native build jobs
-        uses: ./.github/actions/set-up-build-jobs
+      - name: Verify
+        shell: pwsh
+        run: ./gradlew.bat :example:verification:app:jvm:run
+
+      - *commit-target
+
+  build-apple:
+    name: Build ${{ matrix.name }}
+    if: ${{ !cancelled() && !failure() && needs.select-targets.outputs.apple != '' }}
+    needs: [ select-targets, run-generator ]
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: write
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.select-targets.outputs.apple) }}
+
+    env:
+      TDL_DESTINATION: tdl-coroutines/generated/${{ matrix.directory }}
+      TDL_BUILD_DIR: td/build-apple/${{ matrix.sdk }}-${{ matrix.arch }}
+
+      TDL_SDK: ${{ matrix.sdk }}
+      TDL_ARCH: ${{ matrix.arch }}
+      TDL_DEPLOYMENT_TARGET: ${{ matrix.deployment }}
+
+    steps:
+      - *checkout-td
+
+      - *apply-generated-api
+
+      - *checkout-openssl
+
+      - *checkout-zlib
+
+      - *clean-self-hosted
+
+      - *install-apple-dependencies
+
+      - *openssl-apple
+
+      - *zlib-apple
+
+      - *set-up-cmake-parallelism
 
       - name: Build TDLib
         run: |
-          bash .github/scripts/build-td-jvm.sh \
-            "$RUNNER_TEMP/openssl-jvm-macos-x64/install" "$RUNNER_TEMP/zlib-jvm-macos-x64/install" x86_64
+          bash .github/scripts/build-td-apple.sh \
+            "$TDL_SDK" "$TDL_ARCH" "$TDL_DEPLOYMENT_TARGET" "$TDL_BUILD_DIR" \
+            "$RUNNER_TEMP/openssl/install" "$RUNNER_TEMP/zlib/install"
 
-      - name: Copy files
-        run: |
-          rm -rf tdl-coroutines/generated/jvm/macos/x64
-          mkdir -p tdl-coroutines/generated/jvm/macos/x64
-          cp td/tdlib/bin/*.dylib tdl-coroutines/generated/jvm/macos/x64
+      - &copy-native
+        name: Copy libraries and headers
+        run: bash .github/scripts/copy-native.sh "$TDL_BUILD_DIR" "$TDL_DESTINATION"
 
-      - name: Strip symbols
-        run: strip -x -S tdl-coroutines/generated/jvm/macos/x64/*.dylib
-
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/jvm/macos/x64/*.dylib
-
-      - name: Verify
-        run: ./gradlew :example:verification:app:jvm:run
-
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for JVM macOS x64
-          add: tdl-coroutines
-
-  build-jvm-windows-arm64:
-    name: Build JVM Windows ARM64
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-jvm-windows-arm64)
-    needs: run-generator
-    runs-on: windows-11-arm
-    permissions:
-      contents: write
-
-    env:
-      SOURCE_DATE_EPOCH: "1"
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
-
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
-
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
-
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
+      - &checksums-native
+        name: SHA-256 checksums
+        run: bash .github/scripts/print-checksums.sh "$TDL_DESTINATION/libs/libtdjson.a"
 
       - name: Set up Java
+        if: ${{ matrix.task != '' }}
         uses: ./.github/actions/set-up-java
 
-      - name: Apply patch
-        run: git apply .github/patches/jvm-package.patch
-
-      - name: Build OpenSSL, zlib and TDLib
-        run: ./.github/scripts/build-td-jvm-windows.ps1 -Architecture arm64
-
-      - name: Copy files
-        run: |
-          $destination = "tdl-coroutines/generated/jvm/windows/arm64"
-          if (Test-Path $destination) {
-            Remove-Item -Recurse -Force $destination
-          }
-          New-Item -ItemType Directory -Path $destination
-          Copy-Item td/tdlib/bin/tdjsonjava.dll -Destination $destination
-
-      - name: SHA256 checksums
-        shell: bash
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/jvm/windows/arm64/*.dll
-
       - name: Verify
-        run: ./gradlew.bat :example:verification:app:jvm:run
+        if: ${{ matrix.task != '' }}
+        run: ./gradlew ":example:verification:app:${{ matrix.task }}"
 
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for JVM Windows ARM64
-          add: tdl-coroutines
-
-  build-jvm-windows-x64:
-    name: Build JVM Windows x64
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-jvm-windows-x64)
-    needs: run-generator
-    runs-on: windows-2025
-    permissions:
-      contents: write
-
-    env:
-      SOURCE_DATE_EPOCH: "1"
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
-
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
-
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
-
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
-
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
-
-      - name: Apply patch
-        run: git apply .github/patches/jvm-package.patch
-
-      - name: Build OpenSSL, zlib and TDLib
-        run: ./.github/scripts/build-td-jvm-windows.ps1 -Architecture x64
-
-      - name: Copy files
-        run: |
-          $destination = "tdl-coroutines/generated/jvm/windows/x64"
-          if (Test-Path $destination) {
-            Remove-Item -Recurse -Force $destination
-          }
-          New-Item -ItemType Directory -Path $destination
-          Copy-Item td/tdlib/bin/tdjsonjava.dll -Destination $destination
-
-      - name: SHA256 checksums
-        shell: bash
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/jvm/windows/x64/*.dll
-
-      - name: Verify
-        run: ./gradlew.bat :example:verification:app:jvm:run
-
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for JVM Windows x64
-          add: tdl-coroutines
-
-  prepare-linux:
-    name: Select Linux architectures
-    if: github.event_name == 'push' || inputs.build-linux-arm64 || inputs.build-linux-x64
-    runs-on: ubuntu-22.04
-    permissions: { }
-
-    outputs:
-      matrix: ${{ steps.matrix.outputs.matrix }}
-
-    steps:
-      - name: Select architectures
-        id: matrix
-        env:
-          BUILD_ALL: ${{ github.event_name == 'push' }}
-          BUILD_ARM64: ${{ inputs.build-linux-arm64 }}
-          BUILD_X64: ${{ inputs.build-linux-x64 }}
-
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-
-          platforms = [
-              {
-                  "arch": "ARM64",
-                  "platform": "arm64",
-                  "target": "linuxArm64",
-                  "task": "linkReleaseExecutableLinuxArm64",
-                  "triple": "aarch64-unknown-linux-gnu",
-                  "openssl-target": "linux-aarch64",
-                  "cmake-args": "-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=aarch64",
-                  "cross-compile": True,
-              },
-              {
-                  "arch": "x64",
-                  "platform": "x64",
-                  "target": "linuxX64",
-                  "task": "linkReleaseExecutableLinuxX64",
-                  "triple": "x86_64-unknown-linux-gnu",
-                  "openssl-target": "linux-x86_64",
-                  "cmake-args": "-DCMAKE_SYSTEM_NAME=Linux -DCMAKE_SYSTEM_PROCESSOR=x86_64",
-                  "cross-compile": False,
-              },
-          ]
-          selected = [
-              platform for platform in platforms
-              if os.environ["BUILD_ALL"] == "true"
-              or os.environ["BUILD_" + platform["platform"].upper()] == "true"
-          ]
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              print("matrix=" + json.dumps(selected), file=output)
-          PY
+      - *commit-target
 
   build-linux:
-    name: Build Linux ${{ matrix.arch }}
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      needs.prepare-linux.result == 'success'
-    needs:
-      - run-generator
-      - prepare-linux
+    name: Build ${{ matrix.name }}
+    if: ${{ !cancelled() && !failure() && needs.select-targets.outputs.linux != '' }}
+    needs: [ select-targets, run-generator ]
     runs-on: ubuntu-22.04
     permissions:
       contents: write
@@ -862,99 +591,46 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.prepare-linux.outputs.matrix) }}
+        include: ${{ fromJSON(needs.select-targets.outputs.linux) }}
 
     env:
-      TDL_LINUX_ARCH: ${{ matrix.platform }}
+      TDL_DESTINATION: tdl-coroutines/generated/linux/${{ matrix.arch }}
+      TDL_BUILD_DIR: td/build-linux-${{ matrix.arch }}
+
+      TDL_LINUX_ARCH: ${{ matrix.arch }}
       TDL_KOTLIN_TARGET: ${{ matrix.target }}
       TDL_VERIFICATION_TASK: ${{ matrix.task }}
-      TDL_OPENSSL_TARGET: ${{ matrix.openssl-target }}
+
+      TDL_OPENSSL_TARGET: ${{ matrix.openssl }}
       TDL_CMAKE_ARGS: ${{ matrix.cmake-args }}
       KONAN_TARGET_TRIPLE: ${{ matrix.triple }}
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
+      - *checkout-td
 
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
+      - *apply-generated-api
 
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
+      - *checkout-openssl
 
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
+      - *checkout-zlib
 
-      - name: Clean submodule
-        run: git -C td clean -ffdx
+      - *clean-td
 
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
+      - *set-up-java
 
-      - name: Set up dependencies
+      - name: Install build dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y cmake ninja-build gperf make perl php-cli
 
       - name: Set up Kotlin/Native toolchain
-        run: |
-          ./gradlew --configure-on-demand :tdl-coroutines:downloadKotlinNativeDistribution
-
-          KOTLIN_VERSION="$(sed -n 's/^kotlin = "\([^"]*\)"/\1/p' catalog.toml)"
-          KONAN_HOME="$HOME/.konan/kotlin-native-prebuilt-linux-x86_64-$KOTLIN_VERSION"
-          KONAN_PROPERTIES="$KONAN_HOME/konan/konan.properties"
-
-          "$KONAN_HOME/bin/run_konan" clang clang "linux_$TDL_LINUX_ARCH" --version
-
-          KONAN_LLVM_NAME="$(sed -n 's/^llvm.linux_x64.user=//p' "$KONAN_PROPERTIES")"
-          KONAN_TOOLCHAIN_NAME="$(sed -n "s/^toolchainDependency.linux_$TDL_LINUX_ARCH = //p" "$KONAN_PROPERTIES")"
-          KONAN_LLVM_HOME="$HOME/.konan/dependencies/$KONAN_LLVM_NAME"
-          KONAN_TOOLCHAIN="$HOME/.konan/dependencies/$KONAN_TOOLCHAIN_NAME"
-
-          test -x "$KONAN_LLVM_HOME/bin/clang"
-          test -x "$KONAN_LLVM_HOME/bin/ld.lld"
-          test -x "$KONAN_LLVM_HOME/bin/llvm-ar"
-          test -x "$KONAN_TOOLCHAIN/$KONAN_TARGET_TRIPLE/bin/ar"
-
-          echo "KONAN_LLVM_HOME=$KONAN_LLVM_HOME" >> "$GITHUB_ENV"
-          echo "KONAN_TOOLCHAIN=$KONAN_TOOLCHAIN" >> "$GITHUB_ENV"
+        run: bash .github/scripts/set-up-konan-linux.sh
 
       - name: Build OpenSSL
-        run: |
-          export CC="$GITHUB_WORKSPACE/.github/scripts/konan-compiler-linux.sh clang"
-          export AR="$KONAN_TOOLCHAIN/$KONAN_TARGET_TRIPLE/bin/ar"
-          export RANLIB="$KONAN_TOOLCHAIN/$KONAN_TARGET_TRIPLE/bin/ranlib"
-
-          cd native-dependencies/openssl
-          ./Configure "$TDL_OPENSSL_TARGET" \
-            no-module \
-            no-shared \
-            no-tests \
-            --prefix="$RUNNER_TEMP/konan-native-deps" \
-            --libdir=lib
-          make -j"$(nproc)" build_libs
-          make install_sw
+        run: bash .github/scripts/build-openssl-linux.sh
 
       - name: Build zlib
-        run: |
-          read -r -a cmake_args <<< "$TDL_CMAKE_ARGS"
-          cmake -S native-dependencies/zlib -B "native-dependencies/zlib/build-linux-$TDL_LINUX_ARCH" \
-            -G Ninja \
-            -DCMAKE_BUILD_TYPE=Release \
-            "${cmake_args[@]}" \
-            -DCMAKE_INSTALL_PREFIX="$RUNNER_TEMP/konan-native-deps" \
-            -DCMAKE_C_COMPILER="$GITHUB_WORKSPACE/.github/scripts/konan-compiler-linux.sh;clang" \
-            -DCMAKE_AR="$KONAN_TOOLCHAIN/$KONAN_TARGET_TRIPLE/bin/ar" \
-            -DCMAKE_RANLIB="$KONAN_TOOLCHAIN/$KONAN_TARGET_TRIPLE/bin/ranlib" \
-            -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
-            -DZLIB_BUILD_SHARED=OFF \
-            -DZLIB_BUILD_TESTING=OFF
-          cmake --build "native-dependencies/zlib/build-linux-$TDL_LINUX_ARCH" --target install --parallel
+        run: bash .github/scripts/build-zlib-linux.sh
 
       - name: Build TDLib
         run: |
@@ -962,19 +638,11 @@ jobs:
             "$TDL_LINUX_ARCH" "$TDL_CMAKE_ARGS" "$RUNNER_TEMP/konan-native-deps"
 
       - name: Prune unused object files
-        run: bash .github/scripts/prune-td-linux.sh "td/build-linux-$TDL_LINUX_ARCH"
+        run: bash .github/scripts/prune-td-linux.sh "$TDL_BUILD_DIR"
 
-      - name: Copy files
-        run: |
-          DEST="tdl-coroutines/generated/linux/$TDL_LINUX_ARCH"
-          rm -rf "$DEST"
-          mkdir -p "$DEST/include/td/telegram" "$DEST/libs"
+      - *copy-native
 
-          cp "td/build-linux-$TDL_LINUX_ARCH/td/telegram/tdjson_export.h" "$DEST/include/td/telegram/"
-          cp "td/build-linux-$TDL_LINUX_ARCH/libtdjson.a" "$DEST/libs/"
-
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh "tdl-coroutines/generated/linux/$TDL_LINUX_ARCH/libs/"*.a
+      - *checksums-native
 
       - name: Build verification executable
         run: ./gradlew ":example:verification:app:linux:${TDL_VERIFICATION_TASK}"
@@ -984,16 +652,18 @@ jobs:
         run: ./example/verification/app/linux/build/bin/"${TDL_KOTLIN_TARGET}"/releaseExecutable/*.kexe
 
       - name: Package binaries
+        if: ${{ matrix.cross-compile }}
         run: |
           tar -czf "$RUNNER_TEMP/linux-$TDL_LINUX_ARCH.tar.gz" \
-            "tdl-coroutines/generated/linux/$TDL_LINUX_ARCH" \
+            "$TDL_DESTINATION" \
             "example/verification/app/linux/build/bin/${TDL_KOTLIN_TARGET}/releaseExecutable/"*.kexe
 
       - name: Upload binaries
+        if: ${{ matrix.cross-compile }}
         uses: actions/upload-artifact@v7
         with:
-          name: tdlib-linux-${{ matrix.platform }}
-          path: ${{ runner.temp }}/linux-${{ matrix.platform }}.tar.gz
+          name: tdlib-linux-${{ matrix.arch }}
+          path: ${{ runner.temp }}/linux-${{ matrix.arch }}.tar.gz
           if-no-files-found: error
           retention-days: 1
 
@@ -1001,22 +671,23 @@ jobs:
         if: ${{ (github.event_name == 'push' || inputs.commit) && !matrix.cross-compile }}
         uses: ./.github/actions/commit-and-push
         with:
-          message: TDLib for Linux ${{ matrix.arch }}
-          add: tdl-coroutines/generated/linux/${{ matrix.platform }}
+          message: TDLib for ${{ matrix.name }}
+          add: ${{ env.TDL_DESTINATION }}
 
   verify-linux-arm64:
     name: Verify Linux ARM64
     if: >-
-      !cancelled() &&
-      needs.build-linux.result != 'skipped' &&
-      (github.event_name == 'push' || inputs.build-linux-arm64)
+      ${{ !cancelled() &&
+          needs.build-linux.result != 'skipped' &&
+          (github.event_name == 'push' || inputs.build-linux-arm64) }}
+
     needs: build-linux
     runs-on: ubuntu-22.04-arm
     permissions:
       contents: write
 
     steps:
-      - name: Checkout
+      - name: Check out repository
         uses: actions/checkout@v7
         with:
           ref: ${{ env.TDL_CHECKOUT_REF }}
@@ -1030,14 +701,14 @@ jobs:
 
       - name: Unpack binaries
         run: |
-          rm -rf tdl-coroutines/generated/linux/arm64/libs
+          rm -rf tdl-coroutines/generated/linux/arm64
           tar -xzf "$RUNNER_TEMP/tdlib-linux-arm64/linux-arm64.tar.gz"
 
       - name: Verify
         run: ./example/verification/app/linux/build/bin/linuxArm64/releaseExecutable/*.kexe
 
       - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
+        if: ${{ github.event_name == 'push' || inputs.commit }}
         uses: ./.github/actions/commit-and-push
         with:
           message: TDLib for Linux ARM64
@@ -1045,39 +716,31 @@ jobs:
 
   build-windows-x64:
     name: Build Windows x64
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-windows-x64)
+    if: ${{ !cancelled() && !failure() && (github.event_name == 'push' || inputs.build-windows-x64) }}
     needs: run-generator
     runs-on: windows-2025
-    env:
-      KONAN_TARGET: x86_64-pc-windows-gnu
     permissions:
       contents: write
 
+    env:
+      TDL_DESTINATION: tdl-coroutines/generated/windows/x64
+      TDL_BUILD_DIR: td/build-windows
+
+      KONAN_TARGET_TRIPLE: x86_64-pc-windows-gnu
+
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
+      - *checkout-td
 
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
+      - *apply-generated-api
 
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
+      - *checkout-openssl
 
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
+      - *checkout-zlib
 
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
+      - *set-up-java
 
       - name: Download Kotlin/Native toolchain
+        shell: pwsh
         run: |
           ./gradlew.bat --configure-on-demand :tdl-coroutines:downloadKotlinNativeDistribution
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
@@ -1102,22 +765,7 @@ jobs:
 
       - name: Set up Kotlin/Native toolchain
         shell: msys2 {0}
-        run: |
-          KONAN_DIRECTORY="$(cygpath -u "$USERPROFILE")/.konan"
-          KONAN_PROPERTIES="$(cygpath -u "$KONAN_HOME")/konan/konan.properties"
-          KONAN_MINGW_NAME="$(sed -n 's/^toolchainDependency.mingw_x64 = //p' "$KONAN_PROPERTIES")"
-          KONAN_LLVM_NAME="$(sed -n 's/^llvm.mingw_x64.user=//p' "$KONAN_PROPERTIES")"
-          KONAN_MINGW="$KONAN_DIRECTORY/dependencies/$KONAN_MINGW_NAME"
-          KONAN_LLVM_HOME="$KONAN_DIRECTORY/dependencies/$KONAN_LLVM_NAME"
-
-          test -x "$KONAN_LLVM_HOME/bin/clang.exe"
-          test -x "$KONAN_LLVM_HOME/bin/ld.lld.exe"
-          test -x "$KONAN_LLVM_HOME/bin/llvm-ar.exe"
-          test -x "$KONAN_MINGW/bin/nm.exe"
-
-          echo "KONAN_MINGW=$KONAN_MINGW" >> "$GITHUB_ENV"
-          echo "KONAN_LLVM_HOME=$KONAN_LLVM_HOME" >> "$GITHUB_ENV"
-          echo "KONAN_CC=$KONAN_LLVM_HOME/bin/clang.exe --target=$KONAN_TARGET --sysroot=$(cygpath -m "$KONAN_MINGW")" >> "$GITHUB_ENV"
+        run: bash .github/scripts/set-up-konan-windows.sh
 
       - name: Build OpenSSL
         shell: msys2 {0}
@@ -1143,869 +791,19 @@ jobs:
 
       - name: Prune unused object files
         shell: msys2 {0}
-        run: bash .github/scripts/prune-td-windows.sh td/build-windows
+        run: bash .github/scripts/prune-td-windows.sh "$TDL_BUILD_DIR"
 
-      - name: Copy files
-        shell: msys2 {0}
-        run: |
-          DEST="tdl-coroutines/generated/windows/x64"
-          rm -rf "$DEST"
-          mkdir -p "$DEST/include/td/telegram" "$DEST/libs"
+      - *copy-native
 
-          cp td/build-windows/td/telegram/tdjson_export.h "$DEST/include/td/telegram/"
-          cp td/build-windows/libtdjson.a "$DEST/libs/"
-
-      - name: SHA256 checksums
-        shell: msys2 {0}
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/windows/x64/libs/*.a
+      - *checksums-native
 
       - name: Verify
+        shell: pwsh
         run: ./gradlew.bat :example:verification:app:windows:runReleaseExecutableMingwX64
 
       - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
+        if: ${{ github.event_name == 'push' || inputs.commit }}
         uses: ./.github/actions/commit-and-push
         with:
           message: TDLib for Windows x64
-          add: tdl-coroutines
-
-  build-ios-arm64:
-    name: Build iOS ARM64
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-ios-arm64)
-    needs: run-generator
-    runs-on: self-hosted
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
-
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
-
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
-
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
-
-      - name: Clean submodule
-        run: |
-          cd td
-          git clean -ffdx
-
-      - name: Set up dependencies
-        run: brew install gperf cmake coreutils
-
-      - name: Build OpenSSL
-        run: |
-          bash .github/scripts/build-openssl-apple-native.sh \
-            native-dependencies/openssl "$RUNNER_TEMP/openssl-ios-arm64" \
-            iphoneos arm64 "$TDL_IOS_DEPLOYMENT_TARGET"
-
-      - name: Build zlib
-        run: |
-          bash .github/scripts/build-zlib-apple.sh \
-            native-dependencies/zlib "$RUNNER_TEMP/zlib-ios-arm64" \
-            iphoneos arm64 "$TDL_IOS_DEPLOYMENT_TARGET"
-
-      - name: Set up native build jobs
-        uses: ./.github/actions/set-up-build-jobs
-
-      - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-apple.sh \
-            iphoneos arm64 "$TDL_IOS_DEPLOYMENT_TARGET" ios/arm64 \
-            "$RUNNER_TEMP/openssl-ios-arm64/install" "$RUNNER_TEMP/zlib-ios-arm64/install"
-
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/ios/arm64/libs/*.a
-
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for iOS ARM64
-          add: tdl-coroutines
-
-  build-ios-arm64-simulator:
-    name: Build iOS ARM64 Simulator
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-ios-arm64-simulator)
-    needs: run-generator
-    runs-on: self-hosted
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
-
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
-
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
-
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
-
-      - name: Clean submodule
-        run: |
-          cd td
-          git clean -ffdx
-
-      - name: Set up dependencies
-        run: brew install gperf cmake coreutils
-
-      - name: Build OpenSSL
-        run: |
-          bash .github/scripts/build-openssl-apple-native.sh \
-            native-dependencies/openssl "$RUNNER_TEMP/openssl-ios-arm64Simulator" \
-            iphonesimulator arm64 "$TDL_IOS_DEPLOYMENT_TARGET"
-
-      - name: Build zlib
-        run: |
-          bash .github/scripts/build-zlib-apple.sh \
-            native-dependencies/zlib "$RUNNER_TEMP/zlib-ios-arm64Simulator" \
-            iphonesimulator arm64 "$TDL_IOS_DEPLOYMENT_TARGET"
-
-      - name: Set up native build jobs
-        uses: ./.github/actions/set-up-build-jobs
-
-      - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-apple.sh \
-            iphonesimulator arm64 "$TDL_IOS_DEPLOYMENT_TARGET" ios/arm64Simulator \
-            "$RUNNER_TEMP/openssl-ios-arm64Simulator/install" "$RUNNER_TEMP/zlib-ios-arm64Simulator/install"
-
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/ios/arm64Simulator/libs/*.a
-
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
-
-      - name: Verify
-        run: ./gradlew :example:verification:app:ios:iosSimulatorArm64Test
-
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for iOS ARM64 Simulator
-          add: tdl-coroutines
-
-  build-ios-x64-simulator:
-    name: Build iOS x64 Simulator
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-ios-x64-simulator)
-    needs: run-generator
-    runs-on: self-hosted
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
-
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
-
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
-
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
-
-      - name: Clean submodule
-        run: |
-          cd td
-          git clean -ffdx
-
-      - name: Set up dependencies
-        run: brew install gperf cmake coreutils
-
-      - name: Build OpenSSL
-        run: |
-          bash .github/scripts/build-openssl-apple-native.sh \
-            native-dependencies/openssl "$RUNNER_TEMP/openssl-ios-x64Simulator" \
-            iphonesimulator x86_64 "$TDL_IOS_DEPLOYMENT_TARGET"
-
-      - name: Build zlib
-        run: |
-          bash .github/scripts/build-zlib-apple.sh \
-            native-dependencies/zlib "$RUNNER_TEMP/zlib-ios-x64Simulator" \
-            iphonesimulator x86_64 "$TDL_IOS_DEPLOYMENT_TARGET"
-
-      - name: Set up native build jobs
-        uses: ./.github/actions/set-up-build-jobs
-
-      - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-apple.sh \
-            iphonesimulator x86_64 "$TDL_IOS_DEPLOYMENT_TARGET" ios/x64Simulator \
-            "$RUNNER_TEMP/openssl-ios-x64Simulator/install" "$RUNNER_TEMP/zlib-ios-x64Simulator/install"
-
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/ios/x64Simulator/libs/*.a
-
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for iOS x64 Simulator
-          add: tdl-coroutines
-
-  build-macos-arm64:
-    name: Build macOS ARM64
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-macos-arm64)
-    needs: run-generator
-    runs-on: self-hosted
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
-
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
-
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
-
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
-
-      - name: Clean submodule
-        run: |
-          cd td
-          git clean -ffdx
-
-      - name: Set up dependencies
-        run: brew install gperf cmake coreutils
-
-      - name: Build OpenSSL
-        run: |
-          bash .github/scripts/build-openssl-apple-native.sh \
-            native-dependencies/openssl "$RUNNER_TEMP/openssl-macos-arm64" \
-            macosx arm64 "$TDL_MACOS_DEPLOYMENT_TARGET"
-
-      - name: Build zlib
-        run: |
-          bash .github/scripts/build-zlib-apple.sh \
-            native-dependencies/zlib "$RUNNER_TEMP/zlib-macos-arm64" \
-            macosx arm64 "$TDL_MACOS_DEPLOYMENT_TARGET"
-
-      - name: Set up native build jobs
-        uses: ./.github/actions/set-up-build-jobs
-
-      - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-apple.sh \
-            macosx arm64 "$TDL_MACOS_DEPLOYMENT_TARGET" macos/arm64 \
-            "$RUNNER_TEMP/openssl-macos-arm64/install" "$RUNNER_TEMP/zlib-macos-arm64/install"
-
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/macos/arm64/libs/*.a
-
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
-
-      - name: Verify
-        run: bash ./gradlew :example:verification:app:macos:runReleaseExecutableMacosArm64
-
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for macOS ARM64
-          add: tdl-coroutines
-
-  build-macos-x64:
-    name: Build macOS x64
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-macos-x64)
-    needs: run-generator
-    runs-on: macos-26-intel
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
-
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
-
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
-
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
-
-      - name: Set up dependencies
-        run: brew install gperf cmake coreutils
-
-      - name: Build OpenSSL
-        run: |
-          bash .github/scripts/build-openssl-apple-native.sh \
-            native-dependencies/openssl "$RUNNER_TEMP/openssl-macos-x64" \
-            macosx x86_64 "$TDL_MACOS_DEPLOYMENT_TARGET"
-
-      - name: Build zlib
-        run: |
-          bash .github/scripts/build-zlib-apple.sh \
-            native-dependencies/zlib "$RUNNER_TEMP/zlib-macos-x64" \
-            macosx x86_64 "$TDL_MACOS_DEPLOYMENT_TARGET"
-
-      - name: Set up native build jobs
-        uses: ./.github/actions/set-up-build-jobs
-
-      - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-apple.sh \
-            macosx x86_64 "$TDL_MACOS_DEPLOYMENT_TARGET" macos/x64 \
-            "$RUNNER_TEMP/openssl-macos-x64/install" "$RUNNER_TEMP/zlib-macos-x64/install"
-
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/macos/x64/libs/*.a
-
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
-
-      - name: Verify
-        run: bash ./gradlew :example:verification:app:macos:runReleaseExecutableMacosX64
-
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for macOS x64
-          add: tdl-coroutines
-
-  build-tvos-arm64:
-    name: Build tvOS ARM64
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-tvos-arm64)
-    needs: run-generator
-    runs-on: self-hosted
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
-
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
-
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
-
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
-
-      - name: Clean submodule
-        run: |
-          cd td
-          git clean -ffdx
-
-      - name: Set up dependencies
-        run: brew install gperf cmake coreutils
-
-      - name: Build OpenSSL
-        run: |
-          bash .github/scripts/build-openssl-apple-native.sh \
-            native-dependencies/openssl "$RUNNER_TEMP/openssl-tvos-arm64" \
-            appletvos arm64 "$TDL_TVOS_DEPLOYMENT_TARGET"
-
-      - name: Build zlib
-        run: |
-          bash .github/scripts/build-zlib-apple.sh \
-            native-dependencies/zlib "$RUNNER_TEMP/zlib-tvos-arm64" \
-            appletvos arm64 "$TDL_TVOS_DEPLOYMENT_TARGET"
-
-      - name: Set up native build jobs
-        uses: ./.github/actions/set-up-build-jobs
-
-      - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-apple.sh \
-            appletvos arm64 "$TDL_TVOS_DEPLOYMENT_TARGET" tvos/arm64 \
-            "$RUNNER_TEMP/openssl-tvos-arm64/install" "$RUNNER_TEMP/zlib-tvos-arm64/install"
-
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/tvos/arm64/libs/*.a
-
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for tvOS ARM64
-          add: tdl-coroutines
-
-  build-tvos-arm64-simulator:
-    name: Build tvOS ARM64 Simulator
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-tvos-arm64-simulator)
-    needs: run-generator
-    runs-on: self-hosted
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
-
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
-
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
-
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
-
-      - name: Clean submodule
-        run: |
-          cd td
-          git clean -ffdx
-
-      - name: Set up dependencies
-        run: brew install gperf cmake coreutils
-
-      - name: Build OpenSSL
-        run: |
-          bash .github/scripts/build-openssl-apple-native.sh \
-            native-dependencies/openssl "$RUNNER_TEMP/openssl-tvos-arm64Simulator" \
-            appletvsimulator arm64 "$TDL_TVOS_DEPLOYMENT_TARGET"
-
-      - name: Build zlib
-        run: |
-          bash .github/scripts/build-zlib-apple.sh \
-            native-dependencies/zlib "$RUNNER_TEMP/zlib-tvos-arm64Simulator" \
-            appletvsimulator arm64 "$TDL_TVOS_DEPLOYMENT_TARGET"
-
-      - name: Set up native build jobs
-        uses: ./.github/actions/set-up-build-jobs
-
-      - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-apple.sh \
-            appletvsimulator arm64 "$TDL_TVOS_DEPLOYMENT_TARGET" tvos/arm64Simulator \
-            "$RUNNER_TEMP/openssl-tvos-arm64Simulator/install" "$RUNNER_TEMP/zlib-tvos-arm64Simulator/install"
-
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/tvos/arm64Simulator/libs/*.a
-
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
-
-      - name: Verify
-        run: ./gradlew :example:verification:app:tvos:tvosSimulatorArm64Test
-
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for tvOS ARM64 Simulator
-          add: tdl-coroutines
-
-  build-tvos-x64-simulator:
-    name: Build tvOS x64 Simulator
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-tvos-x64-simulator)
-    needs: run-generator
-    runs-on: self-hosted
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
-
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
-
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
-
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
-
-      - name: Clean submodule
-        run: |
-          cd td
-          git clean -ffdx
-
-      - name: Set up dependencies
-        run: brew install gperf cmake coreutils
-
-      - name: Build OpenSSL
-        run: |
-          bash .github/scripts/build-openssl-apple-native.sh \
-            native-dependencies/openssl "$RUNNER_TEMP/openssl-tvos-x64Simulator" \
-            appletvsimulator x86_64 "$TDL_TVOS_DEPLOYMENT_TARGET"
-
-      - name: Build zlib
-        run: |
-          bash .github/scripts/build-zlib-apple.sh \
-            native-dependencies/zlib "$RUNNER_TEMP/zlib-tvos-x64Simulator" \
-            appletvsimulator x86_64 "$TDL_TVOS_DEPLOYMENT_TARGET"
-
-      - name: Set up native build jobs
-        uses: ./.github/actions/set-up-build-jobs
-
-      - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-apple.sh \
-            appletvsimulator x86_64 "$TDL_TVOS_DEPLOYMENT_TARGET" tvos/x64Simulator \
-            "$RUNNER_TEMP/openssl-tvos-x64Simulator/install" "$RUNNER_TEMP/zlib-tvos-x64Simulator/install"
-
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/tvos/x64Simulator/libs/*.a
-
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for tvOS x64 Simulator
-          add: tdl-coroutines
-
-  build-watchos-arm64:
-    name: Build watchOS ARM64
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-watchos-arm64)
-    needs: run-generator
-    runs-on: self-hosted
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
-
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
-
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
-
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
-
-      - name: Clean submodule
-        run: |
-          cd td
-          git clean -ffdx
-
-      - name: Set up dependencies
-        run: brew install gperf cmake coreutils
-
-      - name: Build OpenSSL
-        run: |
-          bash .github/scripts/build-openssl-apple-native.sh \
-            native-dependencies/openssl "$RUNNER_TEMP/openssl-watchos-arm64" \
-            watchos arm64 "$TDL_WATCHOS_DEPLOYMENT_TARGET_ARM"
-
-      - name: Build zlib
-        run: |
-          bash .github/scripts/build-zlib-apple.sh \
-            native-dependencies/zlib "$RUNNER_TEMP/zlib-watchos-arm64" \
-            watchos arm64 "$TDL_WATCHOS_DEPLOYMENT_TARGET_ARM"
-
-      - name: Set up native build jobs
-        uses: ./.github/actions/set-up-build-jobs
-
-      - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-apple.sh \
-            watchos arm64 "$TDL_WATCHOS_DEPLOYMENT_TARGET_ARM" watchos/arm64 \
-            "$RUNNER_TEMP/openssl-watchos-arm64/install" "$RUNNER_TEMP/zlib-watchos-arm64/install"
-
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/watchos/arm64/libs/*.a
-
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for watchOS ARM64
-          add: tdl-coroutines
-
-  build-watchos-arm64-32:
-    name: Build watchOS ARM64_32
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-watchos-arm64-32)
-    needs: run-generator
-    runs-on: self-hosted
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
-
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
-
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
-
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
-
-      - name: Clean submodule
-        run: |
-          cd td
-          git clean -ffdx
-
-      - name: Set up dependencies
-        run: brew install gperf cmake coreutils
-
-      - name: Build OpenSSL
-        run: |
-          bash .github/scripts/build-openssl-apple-native.sh \
-            native-dependencies/openssl "$RUNNER_TEMP/openssl-watchos-arm64-32" \
-            watchos arm64_32 "$TDL_WATCHOS_DEPLOYMENT_TARGET"
-
-      - name: Build zlib
-        run: |
-          bash .github/scripts/build-zlib-apple.sh \
-            native-dependencies/zlib "$RUNNER_TEMP/zlib-watchos-arm64-32" \
-            watchos arm64_32 "$TDL_WATCHOS_DEPLOYMENT_TARGET"
-
-      - name: Set up native build jobs
-        uses: ./.github/actions/set-up-build-jobs
-
-      - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-apple.sh \
-            watchos arm64_32 "$TDL_WATCHOS_DEPLOYMENT_TARGET" watchos/arm64_32 \
-            "$RUNNER_TEMP/openssl-watchos-arm64-32/install" "$RUNNER_TEMP/zlib-watchos-arm64-32/install"
-
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/watchos/arm64_32/libs/*.a
-
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for watchOS ARM64_32
-          add: tdl-coroutines
-
-  build-watchos-arm64-simulator:
-    name: Build watchOS ARM64 Simulator
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-watchos-arm64-simulator)
-    needs: run-generator
-    runs-on: self-hosted
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
-
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
-
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
-
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
-
-      - name: Clean submodule
-        run: |
-          cd td
-          git clean -ffdx
-
-      - name: Set up dependencies
-        run: brew install gperf cmake coreutils
-
-      - name: Build OpenSSL
-        run: |
-          bash .github/scripts/build-openssl-apple-native.sh \
-            native-dependencies/openssl "$RUNNER_TEMP/openssl-watchos-arm64Simulator" \
-            watchsimulator arm64 "$TDL_WATCHOS_DEPLOYMENT_TARGET"
-
-      - name: Build zlib
-        run: |
-          bash .github/scripts/build-zlib-apple.sh \
-            native-dependencies/zlib "$RUNNER_TEMP/zlib-watchos-arm64Simulator" \
-            watchsimulator arm64 "$TDL_WATCHOS_DEPLOYMENT_TARGET"
-
-      - name: Set up native build jobs
-        uses: ./.github/actions/set-up-build-jobs
-
-      - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-apple.sh \
-            watchsimulator arm64 "$TDL_WATCHOS_DEPLOYMENT_TARGET" watchos/arm64Simulator \
-            "$RUNNER_TEMP/openssl-watchos-arm64Simulator/install" "$RUNNER_TEMP/zlib-watchos-arm64Simulator/install"
-
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/watchos/arm64Simulator/libs/*.a
-
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
-
-      - name: Verify
-        run: ./gradlew :example:verification:app:watchos:watchosSimulatorArm64Test
-
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for watchOS ARM64 Simulator
-          add: tdl-coroutines
-
-  build-watchos-x64-simulator:
-    name: Build watchOS x64 Simulator
-    if: >-
-      !cancelled() &&
-      (needs.run-generator.result == 'success' || needs.run-generator.result == 'skipped') &&
-      (github.event_name == 'push' || inputs.build-watchos-x64-simulator)
-    needs: run-generator
-    runs-on: self-hosted
-    permissions:
-      contents: write
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          ref: ${{ env.TDL_CHECKOUT_REF }}
-          lfs: true
-          submodules: true
-
-      - name: Apply generated API
-        if: github.event_name == 'workflow_dispatch' && inputs.commit == false && inputs.run-generator
-        uses: ./.github/actions/apply-generated-api
-
-      - name: Checkout OpenSSL
-        uses: ./.github/actions/checkout-openssl
-
-      - name: Checkout zlib
-        uses: ./.github/actions/checkout-zlib
-
-      - name: Clean submodule
-        run: |
-          cd td
-          git clean -ffdx
-
-      - name: Set up dependencies
-        run: brew install gperf cmake coreutils
-
-      - name: Build OpenSSL
-        run: |
-          bash .github/scripts/build-openssl-apple-native.sh \
-            native-dependencies/openssl "$RUNNER_TEMP/openssl-watchos-x64Simulator" \
-            watchsimulator x86_64 "$TDL_WATCHOS_DEPLOYMENT_TARGET"
-
-      - name: Build zlib
-        run: |
-          bash .github/scripts/build-zlib-apple.sh \
-            native-dependencies/zlib "$RUNNER_TEMP/zlib-watchos-x64Simulator" \
-            watchsimulator x86_64 "$TDL_WATCHOS_DEPLOYMENT_TARGET"
-
-      - name: Set up native build jobs
-        uses: ./.github/actions/set-up-build-jobs
-
-      - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-apple.sh \
-            watchsimulator x86_64 "$TDL_WATCHOS_DEPLOYMENT_TARGET" watchos/x64Simulator \
-            "$RUNNER_TEMP/openssl-watchos-x64Simulator/install" "$RUNNER_TEMP/zlib-watchos-x64Simulator/install"
-
-      - name: SHA256 checksums
-        run: bash .github/scripts/print-checksums.sh tdl-coroutines/generated/watchos/x64Simulator/libs/*.a
-
-      - name: Commit and push
-        if: github.event_name == 'push' || inputs.commit
-        uses: ./.github/actions/commit-and-push
-        with:
-          message: TDLib for watchOS x64 Simulator
-          add: tdl-coroutines
+          add: ${{ env.TDL_DESTINATION }}
