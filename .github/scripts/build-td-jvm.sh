@@ -10,7 +10,7 @@ case "$(uname -s)" in
     architecture="${3:?macOS architecture is required}"
     cmake_args+=(
       "-DCMAKE_OSX_ARCHITECTURES=$architecture"
-      "-DCMAKE_OSX_DEPLOYMENT_TARGET=$TDL_MACOS_DEPLOYMENT_TARGET"
+      "-DCMAKE_OSX_DEPLOYMENT_TARGET=$TDL_DEPLOYMENT_TARGET"
     )
     linker_flags="-Wl,-exported_symbol,_JNI_OnLoad,-dead_strip"
     inspect=(otool -L td/tdlib/bin/libtdjsonjava.dylib)
@@ -19,7 +19,10 @@ case "$(uname -s)" in
     linker_flags="-Wl,--exclude-libs,ALL,--gc-sections"
     inspect=(readelf -d td/tdlib/bin/libtdjsonjava.so)
     ;;
-  *) echo "Unsupported JVM host: $(uname -s)" >&2; exit 1 ;;
+  *)
+    echo "::error::Unsupported JVM host: $(uname -s)"
+    exit 1
+    ;;
 esac
 
 cmake -S td -B td/build "${cmake_args[@]}" \
@@ -44,6 +47,6 @@ cmake --build td/example/java/build --target install
 imports="$("${inspect[@]}")"
 echo "$imports"
 if grep -Eq 'lib(crypto|ssl|z)\.' <<< "$imports"; then
-  echo "::error::The JNI library dynamically links OpenSSL or zlib"
+  echo "::error::The JNI library dynamically links to OpenSSL or zlib"
   exit 1
 fi

@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -euo pipefail
+
 ./gradlew :example:verification:app:android:installDebug
 
 adb logcat -c
@@ -9,18 +11,15 @@ timeout_seconds=60
 elapsed_seconds=0
 result=""
 
-read_tdl_log() {
-  adb logcat -d -v raw 'System.out:I' '*:S' 2>/dev/null
-}
-
 while [ "$elapsed_seconds" -lt "$timeout_seconds" ]; do
-  if read_tdl_log | grep -qF "[TDL] Success"; then
-    result="SUCCESS"
+  log=$(adb logcat -d -v raw 'System.out:I' '*:S')
+  if grep -Fxq "[TDL] Failure" <<< "$log"; then
+    result="FAILURE"
     break
   fi
 
-  if read_tdl_log | grep -qF "[TDL] Failure"; then
-    result="FAILURE"
+  if grep -Fxq "[TDL] Success" <<< "$log"; then
+    result="SUCCESS"
     break
   fi
 
@@ -29,15 +28,16 @@ while [ "$elapsed_seconds" -lt "$timeout_seconds" ]; do
 done
 
 echo "--- TDL log output ---"
-read_tdl_log | grep -F "[TDL]" || echo "(no [TDL] entries)"
+grep -F "[TDL]" <<< "$log" || echo "(no [TDL] entries)"
 
 if [ "$result" = "SUCCESS" ]; then
   exit 0
 fi
 
 if [ "$result" = "FAILURE" ]; then
+  echo "::error::Android verification failed"
   exit 1
 fi
 
-echo "Timed out after ${timeout_seconds}s"
+echo "::error::Android verification timed out after ${timeout_seconds}s"
 exit 1

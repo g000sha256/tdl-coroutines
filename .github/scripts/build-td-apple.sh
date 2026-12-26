@@ -5,9 +5,9 @@ set -euo pipefail
 sdk="${1:?Apple SDK is required}"
 architecture="${2:?Architecture is required}"
 deployment_target="${3:?Deployment target is required}"
-target="${4:?Generated target directory is required}"
+build="$PWD/${4:?Build directory is required}"
 openssl_dir="${5:?OpenSSL install directory is required}"
-zlib_dir="${6:?Zlib install directory is required}"
+zlib_dir="${6:?zlib install directory is required}"
 
 case "$sdk" in
   macosx)           platform=macos ;;
@@ -17,11 +17,11 @@ case "$sdk" in
   appletvsimulator) platform=tvos-simulator;    ios_platform=TVSIMULATOR ;;
   watchos)          platform=watchos;           ios_platform=WATCHOS ;;
   watchsimulator)   platform=watchos-simulator; ios_platform=WATCHSIMULATOR ;;
-  *) echo "Unsupported Apple SDK: $sdk" >&2; exit 1 ;;
+  *)
+    echo "::error::Unsupported Apple SDK: $sdk"
+    exit 1
+    ;;
 esac
-
-build="$PWD/td/build-apple/$sdk-$architecture"
-destination="tdl-coroutines/generated/$target"
 
 cmake -S td -B td/build -DTD_GENERATE_SOURCE_FILES=ON
 cmake --build td/build --target prepare_cross_compiling
@@ -37,7 +37,7 @@ else
 fi
 
 export ZERO_AR_DATE=1
-cmake -S td -B "$build/td" \
+cmake -S td -B "$build" \
   "${platform_args[@]}" \
   "-DCMAKE_OSX_ARCHITECTURES=$architecture" \
   "-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=$build/libs" \
@@ -51,7 +51,7 @@ cmake -S td -B "$build/td" \
   "-DOPENSSL_SSL_LIBRARY=$openssl_dir/lib/libssl.a" \
   "-DZLIB_INCLUDE_DIR=$zlib_dir/include" \
   "-DZLIB_LIBRARY=$zlib_dir/lib/libz.a"
-cmake --build "$build/td" --target tdjson_static
+cmake --build "$build" --target tdjson_static
 
 exports=td/tdclientjson_export_list
 roots=()
@@ -70,8 +70,3 @@ sort "$exports" | diff -u - "$build/exports"
 
 xcrun libtool -static -no_warning_for_no_symbols -o "$build/libtdjson.a" \
   "$build/tdjson.o" "$openssl_dir/lib/libcrypto.a" "$openssl_dir/lib/libssl.a" "$zlib_dir/lib/libz.a"
-
-mkdir -p "$destination/include/td/telegram" "$destination/libs"
-cp "$build/td/td/telegram/tdjson_export.h" "$destination/include/td/telegram/"
-rm -f "$destination/libs/"*.a
-cp "$build/libtdjson.a" "$destination/libs/"

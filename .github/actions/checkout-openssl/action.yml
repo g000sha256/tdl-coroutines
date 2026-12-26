@@ -1,10 +1,11 @@
-name: Checkout OpenSSL
-description: Fetch the pinned OpenSSL sources for native builds
+name: Check out OpenSSL
+description: Fetch the pinned OpenSSL sources
 
 runs:
   using: composite
   steps:
-    - uses: actions/checkout@v7
+    - name: Check out OpenSSL
+      uses: actions/checkout@v7
       with:
         repository: openssl/openssl
         ref: openssl-3.5.10

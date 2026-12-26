@@ -3,7 +3,7 @@
 set -euo pipefail
 
 openssl="${1:?OpenSSL directory is required}"
-zlib="${2:?Zlib directory is required}"
+zlib="${2:?zlib directory is required}"
 build="$PWD/td/build-windows"
 llvm="$KONAN_LLVM_HOME/bin"
 export PATH="$llvm:$KONAN_MINGW/bin:$PATH"
@@ -16,8 +16,8 @@ cmake_args=(
   -DBUILD_TESTING=OFF
   "-DCMAKE_C_COMPILER=$llvm/clang.exe"
   "-DCMAKE_CXX_COMPILER=$llvm/clang.exe"
-  "-DCMAKE_C_COMPILER_TARGET=$KONAN_TARGET"
-  "-DCMAKE_CXX_COMPILER_TARGET=$KONAN_TARGET"
+  "-DCMAKE_C_COMPILER_TARGET=$KONAN_TARGET_TRIPLE"
+  "-DCMAKE_CXX_COMPILER_TARGET=$KONAN_TARGET_TRIPLE"
   "-DCMAKE_SYSROOT=$KONAN_MINGW"
   "-DCMAKE_C_FLAGS=-std=gnu17 -fno-stack-protector"
   "-DCMAKE_CXX_FLAGS=--driver-mode=g++ -fno-stack-protector"
@@ -61,9 +61,9 @@ sed 's/^/--undefined=/' exports > roots
 "$llvm/ld.lld" -m i386pep -shared --exclude-all-symbols \
   -Xlink=-force:unresolved -Xlink=-noentry -plugin-opt=emit-llvm --lto-O0 \
   api.def @roots libs/libtd*.a -o tdjson.bc
-"$llvm/clang" --target="$KONAN_TARGET" -S -emit-llvm -Xclang -disable-llvm-passes tdjson.bc -o - \
+"$llvm/clang" --target="$KONAN_TARGET_TRIPLE" -S -emit-llvm -Xclang -disable-llvm-passes tdjson.bc -o - \
   | sed -e '/^define internal /s/ comdat / /' -e '/^@[^ ]* = internal /s/, comdat, align /, align /' \
-  | "$llvm/clang" --target="$KONAN_TARGET" -x ir - -c -Oz -fno-addrsig \
+  | "$llvm/clang" --target="$KONAN_TARGET_TRIPLE" -x ir - -c -Oz -fno-addrsig \
       -fno-function-sections -fno-data-sections -o tdjson.o
 
 "$KONAN_MINGW/bin/nm" -g --defined-only tdjson.o | tr -d '\r' \

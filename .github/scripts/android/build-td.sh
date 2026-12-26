@@ -27,7 +27,7 @@ for abi in "${abis[@]}"; do
 
   imports="$("$ndk_bin/llvm-readelf" -d "$library")"
   if grep -Eq 'NEEDED.*\[lib(crypto|ssl|z)\.so' <<< "$imports"; then
-    echo "::error::The $abi JNI library dynamically links OpenSSL or zlib"
+    echo "::error::The $abi JNI library dynamically links to OpenSSL or zlib"
     exit 1
   fi
 done

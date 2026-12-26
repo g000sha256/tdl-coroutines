@@ -2,19 +2,25 @@ name: Verify
 
 on:
   workflow_dispatch:
+  workflow_call:
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   verify-android:
     name: Verify Android
     runs-on: self-hosted
-
     steps:
-      - name: Checkout
+      - &checkout
+        name: Check out repository
         uses: actions/checkout@v7
         with:
           lfs: true
 
-      - name: Set up Java
+      - &set-up-java
+        name: Set up Java
         uses: ./.github/actions/set-up-java
 
       - name: Verify
@@ -24,126 +30,101 @@ jobs:
           arch: arm64-v8a
           script: bash .github/scripts/verify-android.sh
 
-  verify-ios:
-    name: Verify iOS Simulator ARM64
-    runs-on: self-hosted
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          lfs: true
-
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
-
-      - name: Verify
-        run: ./gradlew :example:verification:app:ios:iosSimulatorArm64Test
-
-  verify-tvos:
-    name: Verify tvOS Simulator ARM64
-    runs-on: self-hosted
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          lfs: true
-
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
-
-      - name: Verify
-        run: ./gradlew :example:verification:app:tvos:tvosSimulatorArm64Test
-
-  verify-watchos:
-    name: Verify watchOS Simulator ARM64
-    runs-on: self-hosted
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          lfs: true
-
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
-
-      - name: Verify
-        run: ./gradlew :example:verification:app:watchos:watchosSimulatorArm64Test
-
   verify-jvm:
-    name: Verify JVM ${{ matrix.platform }}
+    name: Verify JVM ${{ matrix.name }}
     runs-on: ${{ matrix.runner }}
-
     strategy:
       fail-fast: false
       matrix:
         include:
-          - platform: Linux ARM64
+          - name: Linux ARM64
             runner: ubuntu-22.04-arm
-            gradle: ./gradlew
 
-          - platform: Linux x64
+          - name: Linux x64
             runner: ubuntu-22.04
-            gradle: ./gradlew
 
-          - platform: macOS ARM64
+          - name: macOS ARM64
             runner: self-hosted
-            gradle: ./gradlew
 
-          - platform: macOS x64
+          - name: macOS x64
             runner: macos-26-intel
-            gradle: ./gradlew
 
-          - platform: Windows ARM64
+          - name: Windows ARM64
             runner: windows-11-arm
-            gradle: ./gradlew.bat
 
-          - platform: Windows x64
+          - name: Windows x64
             runner: windows-2025
-            gradle: ./gradlew.bat
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          lfs: true
+      - *checkout
 
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
+      - *set-up-java
 
       - name: Verify
-        run: ${{ matrix.gradle }} :example:verification:app:jvm:run
+        if: ${{ runner.os != 'Windows' }}
+        run: ./gradlew :example:verification:app:jvm:run
+
+      - name: Verify
+        if: ${{ runner.os == 'Windows' }}
+        shell: pwsh
+        run: ./gradlew.bat :example:verification:app:jvm:run
+
+  verify-apple:
+    name: Verify ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: iOS ARM64 Simulator
+            runner: self-hosted
+            task: ios:iosSimulatorArm64Test
+
+          - name: macOS ARM64
+            runner: self-hosted
+            task: macos:runReleaseExecutableMacosArm64
+
+          - name: macOS x64
+            runner: macos-26-intel
+            task: macos:runReleaseExecutableMacosX64
+
+          - name: tvOS ARM64 Simulator
+            runner: self-hosted
+            task: tvos:tvosSimulatorArm64Test
+
+          - name: watchOS ARM64 Simulator
+            runner: self-hosted
+            task: watchos:watchosSimulatorArm64Test
+
+    steps:
+      - *checkout
+
+      - *set-up-java
+
+      - name: Verify
+        run: ./gradlew ":example:verification:app:${{ matrix.task }}"
 
   verify-linux:
     name: ${{ matrix.name }}
     runs-on: ubuntu-22.04
-
     strategy:
       fail-fast: false
       matrix:
         include:
-          - arch: ARM64
-            name: Build Linux ARM64 verification executable
+          - name: Build Linux ARM64 verification executable
             target: linuxArm64
             task: linkReleaseExecutableLinuxArm64
             cross-compile: true
 
-          - arch: x64
-            name: Verify Linux x64
+          - name: Verify Linux x64
             target: linuxX64
             task: linkReleaseExecutableLinuxX64
             cross-compile: false
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          lfs: true
+      - *checkout
 
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
+      - *set-up-java
 
       - name: Build verification executable
         run: ./gradlew ":example:verification:app:linux:${{ matrix.task }}"
@@ -153,7 +134,7 @@ jobs:
         run: ./example/verification/app/linux/build/bin/"${{ matrix.target }}"/releaseExecutable/*.kexe
 
       - name: Upload verification executable
-        if: matrix.cross-compile
+        if: ${{ matrix.cross-compile }}
         uses: actions/upload-artifact@v7
         with:
           name: linux-arm64-verification
@@ -166,7 +147,6 @@ jobs:
     if: ${{ !cancelled() && needs.verify-linux.result != 'skipped' }}
     needs: verify-linux
     runs-on: ubuntu-22.04-arm
-
     steps:
       - name: Download verification executable
         uses: actions/download-artifact@v8
@@ -179,46 +159,14 @@ jobs:
           chmod +x verification/*.kexe
           verification/*.kexe
 
-  verify-macos:
-    name: Verify macOS ${{ matrix.arch }}
-    runs-on: ${{ matrix.runner }}
-
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - arch: ARM64
-            runner: self-hosted
-            task: runReleaseExecutableMacosArm64
-
-          - arch: x64
-            runner: macos-26-intel
-            task: runReleaseExecutableMacosX64
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          lfs: true
-
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
-
-      - name: Verify
-        run: bash ./gradlew ":example:verification:app:macos:${{ matrix.task }}"
-
-  verify-windows:
+  verify-windows-x64:
     name: Verify Windows x64
     runs-on: windows-2025
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          lfs: true
+      - *checkout
 
-      - name: Set up Java
-        uses: ./.github/actions/set-up-java
+      - *set-up-java
 
       - name: Verify
+        shell: pwsh
         run: ./gradlew.bat :example:verification:app:windows:runReleaseExecutableMingwX64

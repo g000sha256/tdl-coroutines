@@ -1,10 +1,11 @@
-name: Checkout zlib
-description: Fetch the pinned zlib sources for native builds
+name: Check out zlib
+description: Fetch the pinned zlib sources
 
 runs:
   using: composite
   steps:
-    - uses: actions/checkout@v7
+    - name: Check out zlib
+      uses: actions/checkout@v7
       with:
         repository: madler/zlib
         ref: v1.4

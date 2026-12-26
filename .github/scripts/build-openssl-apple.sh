@@ -13,7 +13,10 @@ case "$sdk" in
   iphoneos|iphonesimulator)     platform=ios ;;
   appletvos|appletvsimulator)   platform=tvos ;;
   watchos|watchsimulator)       platform=watchos ;;
-  *) echo "Unsupported Apple SDK: $sdk" >&2; exit 1 ;;
+  *)
+    echo "::error::Unsupported Apple SDK: $sdk"
+    exit 1
+    ;;
 esac
 
 triple="$architecture-apple-$platform$deployment_target"
@@ -25,7 +28,10 @@ case "$sdk/$architecture" in
     ;;
   watchos/arm64_32) target=watchos-arm64_32 ;;
   */arm64) target=ios64-xcrun ;;
-  *) echo "Unsupported architecture for $sdk: $architecture" >&2; exit 1 ;;
+  *)
+    echo "::error::Unsupported architecture for $sdk: $architecture"
+    exit 1
+    ;;
 esac
 
 source_directory="$(cd "$source_directory" && pwd)"
