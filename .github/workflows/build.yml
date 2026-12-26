@@ -17,8 +17,11 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+
+      - name: Set up Git LFS
+        uses: ./.github/actions/set-up-lfs
         with:
-          lfs: true
+          include: example/demo/android/keystore.jks,tdl-coroutines/generated/**
 
       - name: Set up Java
         uses: ./.github/actions/set-up-java

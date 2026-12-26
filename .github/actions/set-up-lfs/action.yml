@@ -1,0 +1,32 @@
+name: Set up Git LFS
+description: Install Git LFS hooks and fetch the files required by the job
+
+inputs:
+  gradle-wrapper:
+    description: Download the Gradle wrapper JAR
+    default: 'true'
+
+  include:
+    description: Additional Git LFS paths to download, separated by commas
+    required: false
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Git LFS
+      env:
+        INPUT_GRADLE_WRAPPER: ${{ inputs.gradle-wrapper }}
+        INPUT_INCLUDE: ${{ inputs.include }}
+
+      shell: bash
+      run: |
+        git lfs install --local
+
+        include="$INPUT_INCLUDE"
+        if [ "$INPUT_GRADLE_WRAPPER" = true ]; then
+          include="gradle/wrapper/gradle-wrapper.jar${include:+,$include}"
+        fi
+
+        if [ -n "$include" ]; then
+          git lfs pull --include="$include"
+        fi

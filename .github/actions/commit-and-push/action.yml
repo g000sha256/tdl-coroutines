@@ -38,7 +38,7 @@ runs:
 
         max_attempts=3
         for ((attempt = 1; attempt <= max_attempts; attempt++)); do
-          if ! git pull --rebase; then
+          if ! GIT_LFS_SKIP_SMUDGE=1 git pull --rebase; then
             echo "::error::Git pull --rebase failed"
             exit 1
           fi
