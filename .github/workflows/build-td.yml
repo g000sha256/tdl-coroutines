@@ -366,8 +366,11 @@ jobs:
         name: Apply JVM package patch
         run: git apply .github/patches/jvm-package.patch
 
-      - name: Build OpenSSL and zlib
-        run: bash .github/scripts/build-dependencies-jvm-linux.sh "${{ matrix.openssl }}" "$RUNNER_TEMP/jvm-linux-deps"
+      - name: Build OpenSSL
+        run: bash .github/scripts/build-openssl-jvm-linux.sh "${{ matrix.openssl }}" "$RUNNER_TEMP/jvm-linux-deps"
+
+      - name: Build zlib
+        run: bash .github/scripts/build-zlib-jvm-linux.sh "$RUNNER_TEMP/jvm-linux-deps"
 
       - name: Build TDLib
         run: |
@@ -516,9 +519,21 @@ jobs:
 
       - *apply-jvm-patch
 
-      - name: Build OpenSSL, zlib and TDLib
+      - name: Set up build dependencies
         shell: pwsh
-        run: ./.github/scripts/build-td-jvm-windows.ps1 -Architecture ${{ matrix.arch }}
+        run: ./.github/scripts/set-up-jvm-windows.ps1 -Architecture ${{ matrix.arch }}
+
+      - name: Build OpenSSL
+        shell: pwsh
+        run: ./.github/scripts/build-openssl-jvm-windows.ps1
+
+      - name: Build zlib
+        shell: pwsh
+        run: ./.github/scripts/build-zlib-jvm-windows.ps1
+
+      - name: Build TDLib
+        shell: pwsh
+        run: ./.github/scripts/build-td-jvm-windows.ps1
 
       - *copy-jvm
 
