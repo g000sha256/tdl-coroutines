@@ -4,11 +4,11 @@ $PSNativeCommandUseErrorActionPreference = $true
 $platform = $env:TDL_WINDOWS_PLATFORM
 $openssl = $env:TDL_OPENSSL_DIR
 $zlib = $env:TDL_ZLIB_DIR
+$build = "td/build-jvm"
 
 # Supply the static archives directly so FindOpenSSL cannot select MSVC import libraries.
-cmake -S td -B td/build -A $platform `
-    "-DCMAKE_INSTALL_PREFIX:PATH=$PWD/td/example/java/td" -DCMAKE_INSTALL_LIBDIR=lib `
-    -DCMAKE_SHARED_LINKER_FLAGS=/Brepro -DTD_ENABLE_JNI=ON `
+cmake -S .github/scripts/jvm -B $build -A $platform `
+    "-DTD_API_JAVA_PACKAGE=$env:TD_API_JAVA_PACKAGE" `
     "-DGPERF_EXECUTABLE:FILEPATH=$env:TDL_GPERF" `
     -DOPENSSL_FOUND=ON `
     "-DOPENSSL_INCLUDE_DIR:PATH=$openssl/include" `
@@ -16,16 +16,18 @@ cmake -S td -B td/build -A $platform `
     "-DOPENSSL_SSL_LIBRARY:FILEPATH=$openssl/lib/libssl.lib" `
     "-DZLIB_INCLUDE_DIR:PATH=$zlib/include" `
     "-DZLIB_LIBRARY:FILEPATH=$zlib/lib/libzs.lib"
-cmake --build td/build --target install --config Release
+cmake --build $build --target tdjni --config Release
 
-cmake -S td/example/java -B td/example/java/build -A $platform `
-    "-DCMAKE_INSTALL_PREFIX:PATH=$PWD/td/tdlib" `
-    "-DTd_DIR:PATH=$PWD/td/example/java/td/lib/cmake/Td" `
-    -DCMAKE_SHARED_LINKER_FLAGS=/Brepro -DTD_JSON_JAVA=ON
-cmake --build td/example/java/build --target install --config Release
-
-$imports = dumpbin /DEPENDENTS td/tdlib/bin/tdjsonjava.dll
+$library = "$build/tdjsonjava.dll"
+$imports = dumpbin /DEPENDENTS $library
 $imports
-if ($imports -match '^\s*(libcrypto|libssl|libz|zlib|z)(?:[-_.0-9][\w.-]*)?\.dll\s*$') {
-    throw "The JNI library dynamically links to OpenSSL or zlib"
+if ($imports -match '^\s*(libcrypto|libssl|libz|zlib|z|jvm)(?:[-_.0-9][\w.-]*)?\.dll\s*$') {
+    throw "Unexpected JNI library dependency"
+}
+
+$exports = dumpbin /EXPORTS $library
+$symbols = @($exports -match '^\s*\d+\s+[0-9A-F]+\s+[0-9A-F]+\s+')
+if ($symbols.Count -ne 1 -or $symbols[0] -cnotmatch '\sJNI_OnLoad\s*$') {
+    $exports
+    throw "Expected JNI_OnLoad as the only export"
 }

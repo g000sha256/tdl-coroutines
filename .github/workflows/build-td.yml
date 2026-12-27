@@ -352,19 +352,10 @@ jobs:
 
       - *set-up-java
 
-      - name: Set up PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          tools: none
-
       - name: Install build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y make gperf cmake g++
-
-      - &apply-jvm-patch
-        name: Apply JVM package patch
-        run: git apply .github/patches/jvm-package.patch
+          sudo apt-get install -y make gperf cmake ninja-build clang lld llvm g++
 
       - name: Build OpenSSL
         run: bash .github/scripts/build-openssl-jvm-linux.sh "${{ matrix.openssl }}" "$RUNNER_TEMP/jvm-linux-deps"
@@ -382,10 +373,7 @@ jobs:
         run: |
           rm -rf "$TDL_DESTINATION"
           mkdir -p "$TDL_DESTINATION"
-          cp "td/tdlib/bin/$TDL_LIBRARY" "$TDL_DESTINATION/"
-
-      - name: Strip symbols
-        run: strip --strip-unneeded "$TDL_DESTINATION/$TDL_LIBRARY"
+          cp "td/build-jvm/$TDL_LIBRARY" "$TDL_DESTINATION/"
 
       - &checksums-jvm
         name: SHA-256 checksums
@@ -442,14 +430,8 @@ jobs:
 
       - *set-up-java
 
-      - &install-apple-dependencies
-        name: Install build dependencies
-        run: brew install gperf cmake
-
-      - name: Apply JVM patches
-        run: |
-          git apply .github/patches/jvm-no-libjvm.patch
-          git apply .github/patches/jvm-package.patch
+      - name: Install build dependencies
+        run: brew install gperf cmake ninja
 
       - &openssl-apple
         name: Build OpenSSL
@@ -475,9 +457,6 @@ jobs:
             "$RUNNER_TEMP/openssl/install" "$RUNNER_TEMP/zlib/install" "$TDL_ARCH"
 
       - *copy-jvm
-
-      - name: Strip symbols
-        run: strip -x -S "$TDL_DESTINATION/$TDL_LIBRARY"
 
       - *checksums-jvm
 
@@ -516,8 +495,6 @@ jobs:
       - *checkout-zlib
 
       - *set-up-java
-
-      - *apply-jvm-patch
 
       - name: Set up build dependencies
         shell: pwsh
@@ -582,7 +559,8 @@ jobs:
 
       - *clean-self-hosted
 
-      - *install-apple-dependencies
+      - name: Install build dependencies
+        run: brew install gperf cmake
 
       - *openssl-apple
 
