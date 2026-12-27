@@ -4,20 +4,31 @@ set -euo pipefail
 
 openssl_dir="${1:?OpenSSL install directory is required}"
 zlib_dir="${2:?zlib install directory is required}"
-cmake_args=(-DCMAKE_BUILD_TYPE=Release)
+build=td/build-jvm
 case "$(uname -s)" in
   Darwin)
     architecture="${3:?macOS architecture is required}"
-    cmake_args+=(
+    cmake_args=(
       "-DCMAKE_OSX_ARCHITECTURES=$architecture"
       "-DCMAKE_OSX_DEPLOYMENT_TARGET=$TDL_DEPLOYMENT_TARGET"
     )
-    linker_flags="-Wl,-exported_symbol,_JNI_OnLoad,-dead_strip"
-    inspect=(otool -L td/tdlib/bin/libtdjsonjava.dylib)
+    library="$build/libtdjsonjava.dylib"
+    inspect=(otool -L)
+    symbols=(nm -gU)
+    entry_point=_JNI_OnLoad
     ;;
   Linux)
-    linker_flags="-Wl,--exclude-libs,ALL,--gc-sections"
-    inspect=(readelf -d td/tdlib/bin/libtdjsonjava.so)
+    cmake_args=(
+      -DCMAKE_C_COMPILER=clang
+      -DCMAKE_CXX_COMPILER=clang++
+      "-DCMAKE_AR=$(command -v llvm-ar)"
+      "-DCMAKE_RANLIB=$(command -v llvm-ranlib)"
+    )
+    export CMAKE_BUILD_PARALLEL_LEVEL="$(nproc)"
+    library="$build/libtdjsonjava.so"
+    inspect=(readelf -d)
+    symbols=(nm -D --defined-only)
+    entry_point=JNI_OnLoad
     ;;
   *)
     echo "::error::Unsupported JVM host: $(uname -s)"
@@ -25,28 +36,22 @@ case "$(uname -s)" in
     ;;
 esac
 
-cmake -S td -B td/build "${cmake_args[@]}" \
-  "-DCMAKE_INSTALL_PREFIX=$PWD/td/example/java/td" \
-  -DCMAKE_INSTALL_LIBDIR=lib \
-  -DTD_ENABLE_JNI=ON \
-  -DOPENSSL_USE_STATIC_LIBS=ON \
+cmake -S .github/scripts/jvm -B "$build" -G Ninja "${cmake_args[@]}" \
+  -DCMAKE_BUILD_TYPE=Release \
+  "-DTD_API_JAVA_PACKAGE=$TD_API_JAVA_PACKAGE" \
+  -DOPENSSL_FOUND=ON \
   "-DOPENSSL_INCLUDE_DIR=$openssl_dir/include" \
   "-DOPENSSL_CRYPTO_LIBRARY=$openssl_dir/lib/libcrypto.a" \
   "-DOPENSSL_SSL_LIBRARY=$openssl_dir/lib/libssl.a" \
   "-DZLIB_INCLUDE_DIR=$zlib_dir/include" \
   "-DZLIB_LIBRARY=$zlib_dir/lib/libz.a"
-cmake --build td/build --target install
+cmake --build "$build" --target tdjni
 
-cmake -S td/example/java -B td/example/java/build "${cmake_args[@]}" \
-  "-DCMAKE_INSTALL_PREFIX=$PWD/td/tdlib" \
-  "-DTd_DIR=$PWD/td/example/java/td/lib/cmake/Td" \
-  -DTD_JSON_JAVA=ON \
-  "-DCMAKE_SHARED_LINKER_FLAGS=$linker_flags"
-cmake --build td/example/java/build --target install
-
-imports="$("${inspect[@]}")"
+imports="$("${inspect[@]}" "$library")"
 echo "$imports"
-if grep -Eq 'lib(crypto|ssl|z)\.' <<< "$imports"; then
-  echo "::error::The JNI library dynamically links to OpenSSL or zlib"
+if grep -Eq 'lib(crypto|ssl|z|jvm|stdc\+\+|gcc_s)\.' <<< "$imports"; then
+  echo "::error::Unexpected JNI library dependency"
   exit 1
 fi
+
+"${symbols[@]}" "$library" | awk '{print $NF}' | diff -u <(echo "$entry_point") -
