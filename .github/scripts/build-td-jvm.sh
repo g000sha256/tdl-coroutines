@@ -2,17 +2,13 @@
 
 set -euo pipefail
 
-openssl_dir="${1:?OpenSSL install directory is required}"
-zlib_dir="${2:?zlib install directory is required}"
-build=td/build-jvm
+library="$TDL_BUILD_DIR/$TDL_LIBRARY"
 case "$(uname -s)" in
   Darwin)
-    architecture="${3:?macOS architecture is required}"
     cmake_args=(
-      "-DCMAKE_OSX_ARCHITECTURES=$architecture"
+      "-DCMAKE_OSX_ARCHITECTURES=$TDL_ARCH"
       "-DCMAKE_OSX_DEPLOYMENT_TARGET=$TDL_DEPLOYMENT_TARGET"
     )
-    library="$build/libtdjsonjava.dylib"
     inspect=(otool -L)
     symbols=(nm -gU)
     entry_point=_JNI_OnLoad
@@ -25,7 +21,6 @@ case "$(uname -s)" in
       "-DCMAKE_RANLIB=$(command -v llvm-ranlib)"
     )
     export CMAKE_BUILD_PARALLEL_LEVEL="$(nproc)"
-    library="$build/libtdjsonjava.so"
     inspect=(readelf -d)
     symbols=(nm -D --defined-only)
     entry_point=JNI_OnLoad
@@ -36,16 +31,10 @@ case "$(uname -s)" in
     ;;
 esac
 
-cmake -S .github/scripts/jvm -B "$build" -G Ninja "${cmake_args[@]}" \
+cmake -S .github/scripts/jvm -B "$TDL_BUILD_DIR" -G Ninja "${cmake_args[@]}" \
   -DCMAKE_BUILD_TYPE=Release \
-  "-DTD_API_JAVA_PACKAGE=$TD_API_JAVA_PACKAGE" \
-  -DOPENSSL_FOUND=ON \
-  "-DOPENSSL_INCLUDE_DIR=$openssl_dir/include" \
-  "-DOPENSSL_CRYPTO_LIBRARY=$openssl_dir/lib/libcrypto.a" \
-  "-DOPENSSL_SSL_LIBRARY=$openssl_dir/lib/libssl.a" \
-  "-DZLIB_INCLUDE_DIR=$zlib_dir/include" \
-  "-DZLIB_LIBRARY=$zlib_dir/lib/libz.a"
-cmake --build "$build" --target tdjni
+  "-DTD_API_JAVA_PACKAGE=$TD_API_JAVA_PACKAGE"
+cmake --build "$TDL_BUILD_DIR" --target tdjni
 
 imports="$("${inspect[@]}" "$library")"
 echo "$imports"

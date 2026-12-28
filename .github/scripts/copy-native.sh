@@ -2,8 +2,8 @@
 
 set -euo pipefail
 
-build="${1:?Build directory is required}"
-destination="${2:?Destination directory is required}"
+build="${TDL_BUILD_DIR:?Build directory is required}"
+destination="${TDL_DESTINATION:?Destination directory is required}"
 
 rm -rf "$destination"
 mkdir -p "$destination/include/td/telegram" "$destination/libs"

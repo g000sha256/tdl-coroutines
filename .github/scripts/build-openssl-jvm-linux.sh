@@ -2,12 +2,9 @@
 
 set -euo pipefail
 
-target="${1:?OpenSSL target is required}"
-deps="${2:?Dependencies directory is required}"
+source .github/scripts/dependencies/linux.sh
+source .github/scripts/dependencies/openssl.sh
 
-export SOURCE_DATE_EPOCH=1
-cd native-dependencies/openssl
-./Configure "$target" no-apps no-module no-shared no-tests -fPIC \
-  --prefix="$deps/openssl" --libdir=lib --openssldir=/etc/ssl
-make -j"$(nproc)" build_libs
-make install_dev
+set_up_jvm_linux
+
+build_openssl "$root" "$TDL_OPENSSL_TARGET"

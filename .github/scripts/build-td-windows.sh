@@ -2,9 +2,7 @@
 
 set -euo pipefail
 
-openssl="${1:?OpenSSL directory is required}"
-zlib="${2:?zlib directory is required}"
-build="$PWD/td/build-windows"
+build="$PWD/$TDL_BUILD_DIR"
 llvm="$KONAN_LLVM_HOME/bin"
 export PATH="$llvm:$KONAN_MINGW/bin:$PATH"
 
@@ -41,33 +39,5 @@ cmake -S td -B "$build" "${cmake_args[@]}" \
   "-DCMAKE_C_FLAGS_RELEASE=-Oz -DNDEBUG -flto=full" \
   "-DCMAKE_CXX_FLAGS_RELEASE=-Oz -DNDEBUG -flto=full" \
   -DTD_ENABLE_PCH=ON \
-  -DOPENSSL_FOUND=ON \
-  "-DOPENSSL_INCLUDE_DIR=$openssl/include" \
-  "-DOPENSSL_CRYPTO_LIBRARY=$openssl/libcrypto.a" \
-  "-DOPENSSL_SSL_LIBRARY=$openssl/libssl.a" \
-  "-DZLIB_INCLUDE_DIR=$zlib" \
-  "-DZLIB_LIBRARY=$zlib/libz.a"
+  "-DCMAKE_PROJECT_TDLib_INCLUDE=$PWD/.github/scripts/td-dependencies.cmake"
 cmake --build "$build" --target tdjson_static --parallel
-
-export LC_ALL=C
-sed -e 's/^_//' -e 's/[[:space:]]*$//' td/tdclientjson_export_list | sort > "$build/exports"
-cd "$build"
-sed 's/^/--undefined=/' exports > roots
-{
-  echo EXPORTS
-  cat exports
-} > api.def
-
-"$llvm/ld.lld" -m i386pep -shared --exclude-all-symbols \
-  -Xlink=-force:unresolved -Xlink=-noentry -plugin-opt=emit-llvm --lto-O0 \
-  api.def @roots libs/libtd*.a -o tdjson.bc
-"$llvm/clang" --target="$KONAN_TARGET_TRIPLE" -S -emit-llvm -Xclang -disable-llvm-passes tdjson.bc -o - \
-  | sed -e '/^define internal /s/ comdat / /' -e '/^@[^ ]* = internal /s/, comdat, align /, align /' \
-  | "$llvm/clang" --target="$KONAN_TARGET_TRIPLE" -x ir - -c -Oz -fno-addrsig \
-      -fno-function-sections -fno-data-sections -o tdjson.o
-
-"$KONAN_MINGW/bin/nm" -g --defined-only tdjson.o | tr -d '\r' \
-  | awk '$NF !~ /^\.refptr\./ {print $NF}' | sort | diff -u exports -
-
-rm -f libtdjson.a
-"$llvm/llvm-ar" qcL libtdjson.a tdjson.o "$openssl/libcrypto.a" "$openssl/libssl.a" "$zlib/libz.a"
