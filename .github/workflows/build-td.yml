@@ -131,6 +131,9 @@ on:
         default: false
 
 env:
+  SOURCE_DATE_EPOCH: '1'
+  ZERO_AR_DATE: '1'
+
   TDL_CHECKOUT_REF: ${{ github.event_name == 'workflow_dispatch' && inputs.commit == false && github.sha || github.ref_name }}
 
   TDL_ANDROID_API_LEVEL: '23'
@@ -259,6 +262,8 @@ jobs:
 
     env:
       TDL_DESTINATION: tdl-coroutines/generated/android
+      TDL_BUILD_DIR: td/build-android
+      TDL_LIBRARY: &jni-so libtdjsonjava.so
 
     steps:
       - *checkout-td
@@ -303,10 +308,10 @@ jobs:
         run: |
           rm -rf "$TDL_DESTINATION"
           mkdir -p "$TDL_DESTINATION"
-          cp -r td/build-android/libs/* "$TDL_DESTINATION/"
+          cp -r "$TDL_BUILD_DIR"/libs/* "$TDL_DESTINATION/"
 
       - name: SHA-256 checksums
-        run: bash .github/scripts/print-checksums.sh "$TDL_DESTINATION"/*/*.so
+        run: bash .github/scripts/print-checksums.sh "$TDL_DESTINATION"/*/"$TDL_LIBRARY"
 
       - name: Verify
         uses: reactivecircus/android-emulator-runner@v2
@@ -337,7 +342,9 @@ jobs:
 
     env:
       TDL_DESTINATION: tdl-coroutines/generated/jvm/linux/${{ matrix.arch }}
-      TDL_LIBRARY: libtdjsonjava.so
+      TDL_BUILD_DIR: &jvm-build-dir td/build-jvm
+      TDL_LIBRARY: *jni-so
+      TDL_OPENSSL_TARGET: ${{ matrix.openssl }}
 
     steps:
       - *checkout-td
@@ -358,22 +365,21 @@ jobs:
           sudo apt-get install -y make gperf cmake ninja-build clang lld llvm g++
 
       - name: Build OpenSSL
-        run: bash .github/scripts/build-openssl-jvm-linux.sh "${{ matrix.openssl }}" "$RUNNER_TEMP/jvm-linux-deps"
+        run: bash .github/scripts/build-openssl-jvm-linux.sh
 
       - name: Build zlib
-        run: bash .github/scripts/build-zlib-jvm-linux.sh "$RUNNER_TEMP/jvm-linux-deps"
+        run: bash .github/scripts/build-zlib-jvm-linux.sh
 
-      - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-jvm.sh \
-            "$RUNNER_TEMP/jvm-linux-deps/openssl" "$RUNNER_TEMP/jvm-linux-deps/zlib"
+      - &build-td-jvm
+        name: Build TDLib
+        run: bash .github/scripts/build-td-jvm.sh
 
       - &copy-jvm
         name: Copy libraries
         run: |
           rm -rf "$TDL_DESTINATION"
           mkdir -p "$TDL_DESTINATION"
-          cp "td/build-jvm/$TDL_LIBRARY" "$TDL_DESTINATION/"
+          cp "$TDL_BUILD_DIR/$TDL_LIBRARY" "$TDL_DESTINATION/"
 
       - &checksums-jvm
         name: SHA-256 checksums
@@ -406,6 +412,7 @@ jobs:
 
     env:
       TDL_DESTINATION: tdl-coroutines/generated/${{ matrix.directory }}
+      TDL_BUILD_DIR: *jvm-build-dir
       TDL_LIBRARY: libtdjsonjava.dylib
 
       TDL_DEPLOYMENT_TARGET: ${{ matrix.deployment }}
@@ -433,28 +440,17 @@ jobs:
       - name: Install build dependencies
         run: brew install gperf cmake ninja
 
-      - &openssl-apple
-        name: Build OpenSSL
-        run: |
-          bash .github/scripts/build-openssl-apple.sh \
-            native-dependencies/openssl "$RUNNER_TEMP/openssl" \
-            "$TDL_SDK" "$TDL_ARCH" "$TDL_DEPLOYMENT_TARGET"
+      - name: Build OpenSSL
+        run: bash .github/scripts/build-openssl-jvm-macos.sh
 
-      - &zlib-apple
-        name: Build zlib
-        run: |
-          bash .github/scripts/build-zlib-apple.sh \
-            native-dependencies/zlib "$RUNNER_TEMP/zlib" \
-            "$TDL_SDK" "$TDL_ARCH" "$TDL_DEPLOYMENT_TARGET"
+      - name: Build zlib
+        run: bash .github/scripts/build-zlib-jvm-macos.sh
 
       - &set-up-cmake-parallelism
         name: Set up CMake parallelism
         uses: ./.github/actions/set-up-cmake-parallelism
 
-      - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-jvm.sh \
-            "$RUNNER_TEMP/openssl/install" "$RUNNER_TEMP/zlib/install" "$TDL_ARCH"
+      - *build-td-jvm
 
       - *copy-jvm
 
@@ -478,9 +474,8 @@ jobs:
         include: ${{ fromJSON(needs.select-targets.outputs.jvm-windows) }}
 
     env:
-      SOURCE_DATE_EPOCH: '1'
-
       TDL_DESTINATION: tdl-coroutines/generated/jvm/windows/${{ matrix.arch }}
+      TDL_BUILD_DIR: *jvm-build-dir
       TDL_LIBRARY: tdjsonjava.dll
 
     steps:
@@ -501,12 +496,10 @@ jobs:
         run: ./.github/scripts/set-up-jvm-windows.ps1 -Architecture ${{ matrix.arch }}
 
       - name: Build OpenSSL
-        shell: pwsh
-        run: ./.github/scripts/build-openssl-jvm-windows.ps1
+        run: bash .github/scripts/build-openssl-jvm-windows.sh
 
       - name: Build zlib
-        shell: pwsh
-        run: ./.github/scripts/build-zlib-jvm-windows.ps1
+        run: bash .github/scripts/build-zlib-jvm-windows.sh
 
       - name: Build TDLib
         shell: pwsh
@@ -562,21 +555,23 @@ jobs:
       - name: Install build dependencies
         run: brew install gperf cmake
 
-      - *openssl-apple
+      - name: Build OpenSSL
+        run: bash .github/scripts/build-openssl-apple.sh
 
-      - *zlib-apple
+      - name: Build zlib
+        run: bash .github/scripts/build-zlib-apple.sh
 
       - *set-up-cmake-parallelism
 
       - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-apple.sh \
-            "$TDL_SDK" "$TDL_ARCH" "$TDL_DEPLOYMENT_TARGET" "$TDL_BUILD_DIR" \
-            "$RUNNER_TEMP/openssl/install" "$RUNNER_TEMP/zlib/install"
+        run: bash .github/scripts/build-td-apple.sh
+
+      - name: Prelink TDLib
+        run: bash .github/scripts/prelink-td-apple.sh
 
       - &copy-native
         name: Copy libraries and headers
-        run: bash .github/scripts/copy-native.sh "$TDL_BUILD_DIR" "$TDL_DESTINATION"
+        run: bash .github/scripts/copy-native.sh
 
       - &checksums-native
         name: SHA-256 checksums
@@ -647,12 +642,10 @@ jobs:
         run: bash .github/scripts/build-zlib-linux.sh
 
       - name: Build TDLib
-        run: |
-          bash .github/scripts/build-td-linux.sh \
-            "$TDL_LINUX_ARCH" "$TDL_CMAKE_ARGS" "$RUNNER_TEMP/konan-native-deps"
+        run: bash .github/scripts/build-td-linux.sh
 
-      - name: Prune unused object files
-        run: bash .github/scripts/prune-td-linux.sh "$TDL_BUILD_DIR"
+      - name: Prelink TDLib
+        run: bash .github/scripts/prelink-td-linux.sh
 
       - *copy-native
 
@@ -789,29 +782,19 @@ jobs:
 
       - name: Build OpenSSL
         shell: msys2 {0}
-        run: |
-          export PATH="$KONAN_LLVM_HOME/bin:$KONAN_MINGW/bin:$PATH"
-          cd native-dependencies/openssl
-          CC="$KONAN_CC" AR=gcc-ar RANLIB=gcc-ranlib CFLAGS="-O3 -fno-stack-protector" \
-            perl Configure mingw64 no-module no-shared no-tests
-          make -j"$(nproc)" build_libs
+        run: bash .github/scripts/build-openssl-windows.sh
 
       - name: Build zlib
         shell: msys2 {0}
-        run: |
-          export PATH="$KONAN_LLVM_HOME/bin:$KONAN_MINGW/bin:$PATH"
-          make -C native-dependencies/zlib -f win32/Makefile.gcc -j"$(nproc)" libz.a \
-            CC="$KONAN_CC" AR=gcc-ar CFLAGS="-O3 -Wall -fno-stack-protector"
+        run: bash .github/scripts/build-zlib-windows.sh
 
       - name: Build TDLib
         shell: msys2 {0}
-        run: |
-          bash .github/scripts/build-td-windows.sh \
-            "$PWD/native-dependencies/openssl" "$PWD/native-dependencies/zlib"
+        run: bash .github/scripts/build-td-windows.sh
 
-      - name: Prune unused object files
+      - name: Prelink TDLib
         shell: msys2 {0}
-        run: bash .github/scripts/prune-td-windows.sh "$TDL_BUILD_DIR"
+        run: bash .github/scripts/prelink-td-windows.sh
 
       - *copy-native
 

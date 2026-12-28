@@ -1,0 +1,13 @@
+# Clang records the source filename verbatim in LTO bitcode, even with -ffile-prefix-map.
+math(EXPR last "${CMAKE_ARGC} - 1")
+foreach (i RANGE 4 ${last})
+    set(arg "${CMAKE_ARGV${i}}")
+    if (IS_ABSOLUTE "${arg}" AND arg MATCHES "\\.c$")
+        file(RELATIVE_PATH arg "${CMAKE_CURRENT_BINARY_DIR}" "${arg}")
+    endif ()
+    list(APPEND command "${arg}")
+endforeach ()
+execute_process(COMMAND ${command} RESULT_VARIABLE status)
+if (NOT status EQUAL 0)
+    message(FATAL_ERROR "zlib compilation failed: ${status}")
+endif ()

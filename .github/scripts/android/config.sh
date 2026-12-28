@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 
-build_dir="$PWD/td/build-android"
+build_dir="$PWD/$TDL_BUILD_DIR"
 sdk_dir="$build_dir/sdk"
 ndk_dir="$sdk_dir/ndk/$TDL_ANDROID_NDK_VERSION"
 cmake_bin="$sdk_dir/cmake/$TDL_ANDROID_CMAKE_VERSION/bin"
-deps_dir="$build_dir/deps"
 abis=(arm64-v8a armeabi-v7a x86_64 x86)
 
 case "$OSTYPE" in

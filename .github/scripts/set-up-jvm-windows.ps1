@@ -35,5 +35,4 @@ $vs = & $vswhere -latest -products * -property installationPath
 "TDL_GPERF=$gperf" >> $env:GITHUB_ENV
 "TDL_WINDOWS_PLATFORM=$platform" >> $env:GITHUB_ENV
 "TDL_OPENSSL_TARGET=$opensslTarget" >> $env:GITHUB_ENV
-"TDL_OPENSSL_DIR=$env:RUNNER_TEMP\openssl-jvm-windows-$Architecture" >> $env:GITHUB_ENV
-"TDL_ZLIB_DIR=$env:RUNNER_TEMP\zlib-jvm-windows-$Architecture" >> $env:GITHUB_ENV
+"TDL_PERL=$((Get-Command perl.exe).Source)" >> $env:GITHUB_ENV
