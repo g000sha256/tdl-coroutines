@@ -2,6 +2,8 @@
 
 set -euo pipefail
 
+source .github/scripts/dependencies/apple.sh
+
 build="$PWD/$TDL_BUILD_DIR"
 
 case "$TDL_SDK" in
@@ -18,14 +20,14 @@ case "$TDL_SDK" in
     ;;
 esac
 
-cmake -S td -B td/build -DTD_GENERATE_SOURCE_FILES=ON
-cmake --build td/build --target prepare_cross_compiling
+prepare_td_sources
 
 if [[ "$TDL_SDK" == macosx ]]; then
-  platform_args=(-DCMAKE_SYSTEM_NAME=Darwin "-DCMAKE_OSX_DEPLOYMENT_TARGET=$TDL_DEPLOYMENT_TARGET")
+  platform_args=(-DCMAKE_SYSTEM_NAME=Darwin "${apple_cmake_args[@]}")
 else
   platform_args=(
     "-DCMAKE_TOOLCHAIN_FILE=$PWD/td/CMake/iOS.cmake"
+    "-DCMAKE_OSX_ARCHITECTURES=$TDL_ARCH"
     "-DIOS_PLATFORM=$ios_platform"
     "-DIOS_DEPLOYMENT_TARGET=$TDL_DEPLOYMENT_TARGET"
   )
@@ -33,7 +35,6 @@ fi
 
 cmake -S td -B "$build" \
   "${platform_args[@]}" \
-  "-DCMAKE_OSX_ARCHITECTURES=$TDL_ARCH" \
   "-DCMAKE_ARCHIVE_OUTPUT_DIRECTORY=$build/libs" \
   -DCMAKE_BUILD_TYPE=Release \
   "-DCMAKE_C_FLAGS_RELEASE=-Oz -DNDEBUG -flto=thin" \

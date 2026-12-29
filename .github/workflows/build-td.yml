@@ -385,8 +385,7 @@ jobs:
         name: SHA-256 checksums
         run: bash .github/scripts/print-checksums.sh "$TDL_DESTINATION/$TDL_LIBRARY"
 
-      - &verify-jvm
-        name: Verify
+      - name: Verify
         run: ./gradlew :example:verification:app:jvm:run
 
       - &commit-target
@@ -401,7 +400,7 @@ jobs:
     name: Build ${{ matrix.name }}
     if: ${{ !cancelled() && !failure() && needs.select-targets.outputs.jvm-macos != '' }}
     needs: [ select-targets, run-generator ]
-    runs-on: ${{ matrix.runner }}
+    runs-on: self-hosted
     permissions:
       contents: write
 
@@ -416,7 +415,7 @@ jobs:
       TDL_LIBRARY: libtdjsonjava.dylib
 
       TDL_DEPLOYMENT_TARGET: ${{ matrix.deployment }}
-      TDL_SDK: macosx
+      TDL_SDK: ${{ matrix.sdk }}
       TDL_ARCH: ${{ matrix.arch }}
 
     steps:
@@ -430,21 +429,20 @@ jobs:
 
       - *checkout-zlib
 
-      - &clean-self-hosted
-        name: Clean submodule
-        if: ${{ matrix.runner == 'self-hosted' }}
-        run: git -C td clean -ffdx
+      - *clean-td
 
       - *set-up-java
 
       - name: Install build dependencies
         run: brew install gperf cmake ninja
 
-      - name: Build OpenSSL
-        run: bash .github/scripts/build-openssl-jvm-macos.sh
+      - &build-openssl-apple
+        name: Build OpenSSL
+        run: bash .github/scripts/build-openssl-apple.sh
 
-      - name: Build zlib
-        run: bash .github/scripts/build-zlib-jvm-macos.sh
+      - &build-zlib-apple
+        name: Build zlib
+        run: bash .github/scripts/build-zlib-apple.sh
 
       - &set-up-cmake-parallelism
         name: Set up CMake parallelism
@@ -456,7 +454,12 @@ jobs:
 
       - *checksums-jvm
 
-      - *verify-jvm
+      - &verify-apple
+        name: Verify
+        if: ${{ matrix.task != '' }}
+        uses: ./.github/actions/verify-apple
+        with:
+          task: ${{ matrix.task }}
 
       - *commit-target
 
@@ -519,7 +522,7 @@ jobs:
     name: Build ${{ matrix.name }}
     if: ${{ !cancelled() && !failure() && needs.select-targets.outputs.apple != '' }}
     needs: [ select-targets, run-generator ]
-    runs-on: ${{ matrix.runner }}
+    runs-on: self-hosted
     permissions:
       contents: write
 
@@ -550,16 +553,14 @@ jobs:
 
       - *checkout-zlib
 
-      - *clean-self-hosted
+      - *clean-td
 
       - name: Install build dependencies
         run: brew install gperf cmake
 
-      - name: Build OpenSSL
-        run: bash .github/scripts/build-openssl-apple.sh
+      - *build-openssl-apple
 
-      - name: Build zlib
-        run: bash .github/scripts/build-zlib-apple.sh
+      - *build-zlib-apple
 
       - *set-up-cmake-parallelism
 
@@ -581,9 +582,7 @@ jobs:
         if: ${{ matrix.task != '' }}
         uses: ./.github/actions/set-up-java
 
-      - name: Verify
-        if: ${{ matrix.task != '' }}
-        run: ./gradlew ":example:verification:app:${{ matrix.task }}"
+      - *verify-apple
 
       - *commit-target
 

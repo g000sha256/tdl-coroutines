@@ -5,10 +5,13 @@ set -euo pipefail
 library="$TDL_BUILD_DIR/$TDL_LIBRARY"
 case "$(uname -s)" in
   Darwin)
-    cmake_args=(
-      "-DCMAKE_OSX_ARCHITECTURES=$TDL_ARCH"
-      "-DCMAKE_OSX_DEPLOYMENT_TARGET=$TDL_DEPLOYMENT_TARGET"
-    )
+    source .github/scripts/dependencies/apple.sh
+    cmake_args=("${apple_cmake_args[@]}")
+    if [[ "$TDL_ARCH" != "$(uname -m)" ]]; then
+      prepare_td_sources
+      # Explicitly set the system to enable CMAKE_CROSSCOMPILING in TDLib.
+      cmake_args+=(-DCMAKE_SYSTEM_NAME=Darwin)
+    fi
     inspect=(otool -L)
     symbols=(nm -gU)
     entry_point=_JNI_OnLoad
