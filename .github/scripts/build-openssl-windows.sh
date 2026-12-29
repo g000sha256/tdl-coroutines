@@ -7,5 +7,9 @@ source .github/scripts/dependencies/openssl.sh
 
 set_up_mingw
 
-export CC="$KONAN_CC"
-build_openssl "$root" mingw64 no-asm
+cflags+=" -DOPENSSL_SMALL_FOOTPRINT"
+if [[ "$cpu" == aarch64 ]]; then
+  build_openssl "$root" mingw-arm64 "--config=$scripts/openssl-windows.conf" no-asm
+else
+  build_openssl "$root" mingw64 no-asm
+fi

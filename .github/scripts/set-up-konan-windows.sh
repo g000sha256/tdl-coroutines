@@ -13,6 +13,7 @@ test -x "$KONAN_LLVM_HOME/bin/clang.exe"
 test -x "$KONAN_LLVM_HOME/bin/ld.lld.exe"
 test -x "$KONAN_LLVM_HOME/bin/llvm-ar.exe"
 test -x "$KONAN_MINGW/bin/nm.exe"
+test -x "$KONAN_MINGW/bin/objcopy.exe"
 
 echo "KONAN_MINGW=$KONAN_MINGW" >> "$GITHUB_ENV"
 echo "KONAN_LLVM_HOME=$KONAN_LLVM_HOME" >> "$GITHUB_ENV"

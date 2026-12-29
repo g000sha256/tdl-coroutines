@@ -17,8 +17,13 @@ prepare_llvm_exports
   api.def @roots "${inputs[@]}" -o tdjson.bc
 "$llvm/clang" --target="$KONAN_TARGET_TRIPLE" -S -emit-llvm -Xclang -disable-llvm-passes tdjson.bc -o - \
   | sed -e '/^define internal /s/ comdat / /' -e '/^@[^ ]* = internal /s/, comdat, align /, align /' \
-  | "$llvm/clang" --target="$KONAN_TARGET_TRIPLE" -x ir - -c -Oz -fno-addrsig \
-      -fno-function-sections -fno-data-sections -o tdjson.o
+  | "$llvm/clang" --target="$KONAN_TARGET_TRIPLE" -x ir - -c -Oz -Xclang -fmerge-functions \
+      -fno-addrsig -fno-function-sections -fno-data-sections -o tdjson.full.o
+
+# Shorten names of symbols needed by relocations. COFF stores up to eight bytes inline.
+"$KONAN_MINGW/bin/nm" --defined-only tdjson.full.o | tr -d '\r' \
+  | awk '$2 ~ /^[tbrd]$/ && $3 !~ /^\./ && length($3) > 8 { print $3, "L" NR }' > locals
+"$KONAN_MINGW/bin/objcopy" --strip-unneeded --redefine-syms=locals tdjson.full.o tdjson.o
 archive_tdjson "$KONAN_MINGW/bin/nm"
 
 "$llvm/clang" --driver-mode=g++ --target="$KONAN_TARGET_TRIPLE" --sysroot="$KONAN_MINGW" \
