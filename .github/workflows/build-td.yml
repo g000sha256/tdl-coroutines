@@ -480,6 +480,7 @@ jobs:
       TDL_DESTINATION: tdl-coroutines/generated/jvm/windows/${{ matrix.arch }}
       TDL_BUILD_DIR: *jvm-build-dir
       TDL_LIBRARY: tdjsonjava.dll
+      TDL_WINDOWS_ARCH: ${{ matrix.arch }}
 
     steps:
       - *checkout-td
@@ -494,19 +495,41 @@ jobs:
 
       - *set-up-java
 
-      - name: Set up build dependencies
-        shell: pwsh
-        run: ./.github/scripts/set-up-jvm-windows.ps1 -Architecture ${{ matrix.arch }}
+      - &set-up-msys2
+        name: Set up MSYS2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            curl
+            diffutils
+            make
+            perl
+            unzip
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-gperf
+            mingw-w64-x86_64-ninja
 
-      - name: Build OpenSSL
-        run: bash .github/scripts/build-openssl-jvm-windows.sh
+      - name: Set up LLVM-MinGW
+        shell: msys2 {0}
+        run: bash .github/scripts/set-up-jvm-windows.sh
 
-      - name: Build zlib
-        run: bash .github/scripts/build-zlib-jvm-windows.sh
+      - &build-openssl-windows
+        name: Build OpenSSL
+        shell: msys2 {0}
+        run: bash .github/scripts/build-openssl-windows.sh
 
-      - name: Build TDLib
-        shell: pwsh
-        run: ./.github/scripts/build-td-jvm-windows.ps1
+      - &build-zlib-windows
+        name: Build zlib
+        shell: msys2 {0}
+        run: bash .github/scripts/build-zlib-windows.sh
+
+      - &build-td-windows
+        name: Build TDLib
+        shell: msys2 {0}
+        run: bash .github/scripts/build-td-windows.sh
 
       - *copy-jvm
 
@@ -762,34 +785,17 @@ jobs:
           & "$konanHome\bin\run_konan.bat" clang clang mingw_x64 --version
           "KONAN_HOME=$konanHome" >> $env:GITHUB_ENV
 
-      - name: Set up MSYS2
-        uses: msys2/setup-msys2@v2
-        with:
-          msystem: MINGW64
-          update: true
-          install: >-
-            diffutils
-            make
-            perl
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-gperf
-            mingw-w64-x86_64-ninja
+      - *set-up-msys2
 
       - name: Set up Kotlin/Native toolchain
         shell: msys2 {0}
         run: bash .github/scripts/set-up-konan-windows.sh
 
-      - name: Build OpenSSL
-        shell: msys2 {0}
-        run: bash .github/scripts/build-openssl-windows.sh
+      - *build-openssl-windows
 
-      - name: Build zlib
-        shell: msys2 {0}
-        run: bash .github/scripts/build-zlib-windows.sh
+      - *build-zlib-windows
 
-      - name: Build TDLib
-        shell: msys2 {0}
-        run: bash .github/scripts/build-td-windows.sh
+      - *build-td-windows
 
       - name: Prelink TDLib
         shell: msys2 {0}
