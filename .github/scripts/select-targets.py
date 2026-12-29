@@ -18,7 +18,7 @@ def jvm(name, arch, runner, **options):
     return {"name": "JVM " + name, "arch": arch, "runner": runner, **options}
 
 
-def apple(name, directory, sdk, arch, deployment, task="", runner="self-hosted"):
+def apple(name, directory, sdk, arch, deployment, task=""):
     return {
         "name": name,
         "directory": directory,
@@ -26,7 +26,6 @@ def apple(name, directory, sdk, arch, deployment, task="", runner="self-hosted")
         "arch": arch,
         "deployment": deployment,
         "task": task,
-        "runner": runner,
     }
 
 
@@ -47,8 +46,8 @@ select("jvm-linux", {
 })
 
 select("jvm-macos", {
-    "jvm-macos-arm64": jvm("macOS ARM64", "arm64", "self-hosted", directory="jvm/macos/arm64", deployment=macos),
-    "jvm-macos-x64": jvm("macOS x64", "x86_64", "macos-26-intel", directory="jvm/macos/x64", deployment=macos),
+    "jvm-macos-arm64": apple("JVM macOS ARM64", "jvm/macos/arm64", "macosx", "arm64", macos, "jvm:run"),
+    "jvm-macos-x64": apple("JVM macOS x64", "jvm/macos/x64", "macosx", "x86_64", macos, "jvm:installDist"),
 })
 
 select("jvm-windows", {
@@ -63,9 +62,7 @@ select("apple", {
     ),
     "ios-x64-simulator": apple("iOS x64 Simulator", "ios/x64Simulator", "iphonesimulator", "x86_64", ios),
     "macos-arm64": apple("macOS ARM64", "macos/arm64", "macosx", "arm64", macos, "macos:runReleaseExecutableMacosArm64"),
-    "macos-x64": apple(
-        "macOS x64", "macos/x64", "macosx", "x86_64", macos, "macos:runReleaseExecutableMacosX64", "macos-26-intel"
-    ),
+    "macos-x64": apple("macOS x64", "macos/x64", "macosx", "x86_64", macos, "macos:linkReleaseExecutableMacosX64"),
     "tvos-arm64": apple("tvOS ARM64", "tvos/arm64", "appletvos", "arm64", tvos),
     "tvos-arm64-simulator": apple(
         "tvOS ARM64 Simulator", "tvos/arm64Simulator", "appletvsimulator", "arm64", tvos, "tvos:tvosSimulatorArm64Test"

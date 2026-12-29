@@ -1,0 +1,36 @@
+name: Verify Apple target
+description: Build on Apple Silicon and run macOS x64 verification apps with Rosetta 2
+
+inputs:
+  task:
+    description: Gradle task in the verification app
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Run Gradle task ${{ inputs.task }}
+      shell: bash
+      env:
+        TASK: ${{ inputs.task }}
+      run: ./gradlew ":example:verification:app:$TASK"
+
+    - name: Verify Kotlin/Native with Rosetta 2
+      if: ${{ inputs.task == 'macos:linkReleaseExecutableMacosX64' }}
+      shell: bash
+      run: arch -x86_64 ./example/verification/app/macos/build/bin/macosX64/releaseExecutable/*.kexe
+
+    - name: Set up x64 Java
+      if: ${{ inputs.task == 'jvm:installDist' }}
+      uses: actions/setup-java@v6
+      with:
+        distribution: liberica
+        java-version: 11
+        architecture: x64
+
+    - name: Verify JVM with Rosetta 2
+      if: ${{ inputs.task == 'jvm:installDist' }}
+      shell: bash
+      run: |
+        "$JAVA_HOME/bin/java" -XshowSettings:properties -version 2>&1 | grep -E 'os\.arch = (x86_64|amd64)$'
+        ./example/verification/app/jvm/build/install/jvm/bin/jvm
