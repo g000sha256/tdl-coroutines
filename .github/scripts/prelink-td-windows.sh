@@ -27,7 +27,7 @@ prepare_llvm_exports
 archive_tdjson "$KONAN_MINGW/bin/nm"
 
 "$llvm/clang" --driver-mode=g++ --target="$KONAN_TARGET_TRIPLE" --sysroot="$KONAN_MINGW" \
-  -fuse-ld=lld -shared -static-libgcc -static-libstdc++ \
+  -fuse-ld=lld -shared -static \
   -Wl,--exclude-all-symbols,--no-insert-timestamp api.def libtdjson.a \
-  -lcrypt32 -lpsapi -lmswsock -lws2_32 -lbcrypt -Wl,-Bstatic -lssp -lwinpthread -Wl,-Bdynamic \
+  -lcrypt32 -lmswsock -lws2_32 -lwinpthread \
   -o tdjson.dll
