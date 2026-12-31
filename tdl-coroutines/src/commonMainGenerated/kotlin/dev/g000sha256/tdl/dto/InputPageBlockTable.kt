@@ -33,7 +33,7 @@ import kotlin.String
  */
 public class InputPageBlockTable public constructor(
     public val caption: RichText,
-    public val cells: Array<Array<PageBlockTableCell>>,
+    public val cells: Array<Array<PageBlockTableCell>> = emptyArray(),
     public val isBordered: Boolean,
     public val isStriped: Boolean,
     public val isCompact: Boolean,

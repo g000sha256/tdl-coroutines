@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class PollVoters public constructor(
     public val totalCount: Int,
-    public val voters: Array<PollVoter>,
+    public val voters: Array<PollVoter> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

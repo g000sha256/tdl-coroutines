@@ -56,9 +56,9 @@ public class ChatStatisticsSupergroup public constructor(
     public val actionGraph: StatisticalGraph,
     public val dayGraph: StatisticalGraph,
     public val weekGraph: StatisticalGraph,
-    public val topSenders: Array<ChatStatisticsMessageSenderInfo>,
-    public val topAdministrators: Array<ChatStatisticsAdministratorActionsInfo>,
-    public val topInviters: Array<ChatStatisticsInviterInfo>,
+    public val topSenders: Array<ChatStatisticsMessageSenderInfo> = emptyArray(),
+    public val topAdministrators: Array<ChatStatisticsAdministratorActionsInfo> = emptyArray(),
+    public val topInviters: Array<ChatStatisticsInviterInfo> = emptyArray(),
 ) : ChatStatistics() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

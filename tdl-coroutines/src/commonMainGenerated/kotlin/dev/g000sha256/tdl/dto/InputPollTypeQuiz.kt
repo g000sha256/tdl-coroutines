@@ -30,7 +30,7 @@ import kotlin.String
  * @property explanationMedia Media that is shown when the user chooses an incorrect answer or taps on the lamp icon; pass null if none. Must be one of the following types: inputPollMediaAnimation, inputPollMediaAudio, inputPollMediaDocument, inputPollMediaLocation, inputPollMediaPhoto, inputPollMediaVenue, or inputPollMediaVideo without caption.
  */
 public class InputPollTypeQuiz public constructor(
-    public val correctOptionIds: IntArray,
+    public val correctOptionIds: IntArray = intArrayOf(),
     public val explanation: FormattedText,
     public val explanationMedia: InputPollMedia? = null,
 ) : InputPollType() {

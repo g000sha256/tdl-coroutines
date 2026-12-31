@@ -36,7 +36,7 @@ import kotlin.String
  */
 public class TonWalletState public constructor(
     public val address: String,
-    public val publicKey: ByteArray,
+    public val publicKey: ByteArray = byteArrayOf(),
     public val gramAmount: Long,
     public val isBeingCreated: Boolean,
     public val isBackupEnabled: Boolean,

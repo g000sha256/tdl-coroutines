@@ -63,7 +63,7 @@ public class OauthLinkInfo public constructor(
     public val ipAddress: String,
     public val location: String,
     public val matchCodeFirst: Boolean,
-    public val matchCodes: Array<String>,
+    public val matchCodes: Array<String> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -31,8 +31,8 @@ import kotlin.String
  */
 public class GiftOnChainSaleTransactionFixedPrice public constructor(
     public val saleAddress: String,
-    public val messages: Array<TonWalletMessage>,
-    public val gaslessMessages: Array<TonWalletMessage>,
+    public val messages: Array<TonWalletMessage> = emptyArray(),
+    public val gaslessMessages: Array<TonWalletMessage> = emptyArray(),
 ) : GiftOnChainSaleTransaction() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

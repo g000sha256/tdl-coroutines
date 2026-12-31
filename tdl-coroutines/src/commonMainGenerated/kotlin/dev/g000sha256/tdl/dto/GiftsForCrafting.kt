@@ -32,8 +32,9 @@ import kotlin.String
  */
 public class GiftsForCrafting public constructor(
     public val totalCount: Int,
-    public val gifts: Array<ReceivedGift>,
-    public val attributePersistenceProbabilities: Array<AttributeCraftPersistenceProbability>,
+    public val gifts: Array<ReceivedGift> = emptyArray(),
+    public val attributePersistenceProbabilities:
+            Array<AttributeCraftPersistenceProbability> = emptyArray(),
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {

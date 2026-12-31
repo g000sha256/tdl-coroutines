@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class SpeechRecognitionModel public constructor(
     public val document: Document,
-    public val languageCodes: Array<String>,
+    public val languageCodes: Array<String> = emptyArray(),
     public val version: Int,
 ) {
     override fun equals(other: Any?): Boolean {

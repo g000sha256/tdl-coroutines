@@ -28,7 +28,7 @@ import kotlin.String
  * @property gifts The list of acquired gifts.
  */
 public class GiftAuctionAcquiredGifts public constructor(
-    public val gifts: Array<GiftAuctionAcquiredGift>,
+    public val gifts: Array<GiftAuctionAcquiredGift> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

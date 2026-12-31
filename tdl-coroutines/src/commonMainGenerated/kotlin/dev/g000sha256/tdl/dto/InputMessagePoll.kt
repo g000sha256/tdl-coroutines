@@ -43,14 +43,14 @@ import kotlin.String
  */
 public class InputMessagePoll public constructor(
     public val question: FormattedText,
-    public val options: Array<InputPollOption>,
+    public val options: Array<InputPollOption> = emptyArray(),
     public val description: FormattedText? = null,
     public val media: InputPollMedia? = null,
     public val isAnonymous: Boolean,
     public val allowsMultipleAnswers: Boolean,
     public val allowsRevoting: Boolean,
     public val membersOnly: Boolean,
-    public val countryCodes: Array<String>,
+    public val countryCodes: Array<String> = emptyArray(),
     public val shuffleOptions: Boolean,
     public val hideResultsUntilCloses: Boolean,
     public val type: InputPollType,

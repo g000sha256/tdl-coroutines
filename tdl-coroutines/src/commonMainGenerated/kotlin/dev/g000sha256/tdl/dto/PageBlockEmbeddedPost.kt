@@ -37,7 +37,7 @@ public class PageBlockEmbeddedPost public constructor(
     public val author: String,
     public val authorPhoto: Photo? = null,
     public val date: Int,
-    public val blocks: Array<PageBlock>,
+    public val blocks: Array<PageBlock> = emptyArray(),
     public val caption: PageBlockCaption? = null,
 ) : PageBlock() {
     override fun equals(other: Any?): Boolean {

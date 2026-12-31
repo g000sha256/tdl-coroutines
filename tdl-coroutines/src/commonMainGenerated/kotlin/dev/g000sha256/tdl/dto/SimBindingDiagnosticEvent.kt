@@ -52,7 +52,7 @@ public class SimBindingDiagnosticEvent public constructor(
     public val trigger: String,
     public val networkType: String,
     public val date: Int,
-    public val subscriptions: Array<SimBindingDiagnosticSubscription>,
+    public val subscriptions: Array<SimBindingDiagnosticSubscription> = emptyArray(),
     public val activeSubscriptionCount: Int,
     public val backgroundDuration: Int,
     public val checkDuration: Int,

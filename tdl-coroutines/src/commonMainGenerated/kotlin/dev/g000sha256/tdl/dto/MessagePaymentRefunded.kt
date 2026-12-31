@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -37,7 +37,7 @@ public class MessagePaymentRefunded public constructor(
     public val ownerId: MessageSender,
     public val currency: String,
     public val totalAmount: Long,
-    public val invoicePayload: ByteArray,
+    public val invoicePayload: ByteArray = byteArrayOf(),
     public val telegramPaymentChargeId: String,
     public val providerPaymentChargeId: String,
 ) : MessageContent() {

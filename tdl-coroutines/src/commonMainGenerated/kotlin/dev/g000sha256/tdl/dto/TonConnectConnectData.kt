@@ -33,8 +33,8 @@ import kotlin.String
  */
 public class TonConnectConnectData public constructor(
     public val sessionId: Long,
-    public val challengeAnswer: ByteArray,
-    public val body: ByteArray,
+    public val challengeAnswer: ByteArray = byteArrayOf(),
+    public val body: ByteArray = byteArrayOf(),
     public val proof: TonWalletOwnershipProof,
 ) {
     override fun equals(other: Any?): Boolean {

@@ -28,7 +28,7 @@ import kotlin.String
  * @property styles The new list of supported styles.
  */
 public class UpdateTextCompositionStyles public constructor(
-    public val styles: Array<TextCompositionStyle>,
+    public val styles: Array<TextCompositionStyle> = emptyArray(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

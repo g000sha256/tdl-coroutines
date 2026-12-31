@@ -34,7 +34,7 @@ import kotlin.String
  */
 public class MessageReplyInfo public constructor(
     public val replyCount: Int,
-    public val recentReplierIds: Array<MessageSender>,
+    public val recentReplierIds: Array<MessageSender> = emptyArray(),
     public val lastReadInboxMessageId: Long,
     public val lastReadOutboxMessageId: Long,
     public val lastMessageId: Long,

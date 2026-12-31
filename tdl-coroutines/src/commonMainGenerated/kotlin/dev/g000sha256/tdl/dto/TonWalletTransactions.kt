@@ -32,7 +32,7 @@ import kotlin.String
  */
 public class TonWalletTransactions public constructor(
     public val gramAmount: Long,
-    public val transactions: Array<TonWalletTransaction>,
+    public val transactions: Array<TonWalletTransaction> = emptyArray(),
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {

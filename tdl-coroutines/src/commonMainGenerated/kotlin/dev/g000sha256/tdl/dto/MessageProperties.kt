@@ -103,7 +103,7 @@ public class MessageProperties public constructor(
     public val canReportReactions: Boolean,
     public val canReportSupergroupSpam: Boolean,
     public val canSetFactCheck: Boolean,
-    public val customEmojiIds: LongArray,
+    public val customEmojiIds: LongArray = longArrayOf(),
     public val hasProtectedContentByCurrentUser: Boolean,
     public val hasProtectedContentByOtherUser: Boolean,
     public val needShowStatistics: Boolean,

@@ -28,7 +28,7 @@ import kotlin.String
  * @property addresses A list of TON wallet addresses.
  */
 public class UserTonWalletAddresses public constructor(
-    public val addresses: Array<UserTonWalletAddress>,
+    public val addresses: Array<UserTonWalletAddress> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

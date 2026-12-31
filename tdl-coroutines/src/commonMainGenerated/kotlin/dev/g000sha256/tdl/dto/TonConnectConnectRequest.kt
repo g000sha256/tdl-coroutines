@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class TonConnectConnectRequest public constructor(
     public val manifestUrl: String,
-    public val items: Array<TonConnectConnectItem>,
+    public val items: Array<TonConnectConnectItem> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

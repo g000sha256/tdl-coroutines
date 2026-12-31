@@ -39,7 +39,7 @@ public class UpdateNewPreCheckoutQuery public constructor(
     public val senderUserId: Long,
     public val currency: String,
     public val totalAmount: Long,
-    public val invoicePayload: ByteArray,
+    public val invoicePayload: ByteArray = byteArrayOf(),
     public val shippingOptionId: String,
     public val orderInfo: OrderInfo? = null,
 ) : Update() {

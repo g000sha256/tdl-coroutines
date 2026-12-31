@@ -38,7 +38,7 @@ public class ChatPhoto public constructor(
     public val id: Long,
     public val addedDate: Int,
     public val minithumbnail: Minithumbnail? = null,
-    public val sizes: Array<PhotoSize>,
+    public val sizes: Array<PhotoSize> = emptyArray(),
     public val animation: AnimatedChatPhoto? = null,
     public val smallAnimation: AnimatedChatPhoto? = null,
     public val sticker: ChatPhotoSticker? = null,

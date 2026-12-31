@@ -28,7 +28,7 @@ import kotlin.String
  * @property currencies A list of ISO 4217 currency codes.
  */
 public class Currencies public constructor(
-    public val currencies: Array<String>,
+    public val currencies: Array<String> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

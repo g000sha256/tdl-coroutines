@@ -32,7 +32,7 @@ import kotlin.String
  */
 public class TextQuote public constructor(
     public val text: FormattedText,
-    public val richTexts: Array<RichText>,
+    public val richTexts: Array<RichText> = emptyArray(),
     public val position: Int,
     public val isManual: Boolean,
 ) {

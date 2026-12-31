@@ -31,7 +31,7 @@ import kotlin.String
  * @property paragraphSplittingModel The file with the model for splitting of recognized text into paragraphs; may be null if none.
  */
 public class SpeechRecognitionModels public constructor(
-    public val models: Array<SpeechRecognitionModel>,
+    public val models: Array<SpeechRecognitionModel> = emptyArray(),
     public val languageDetectionModel: Document? = null,
     public val voiceActivityDetectionModel: Document? = null,
     public val paragraphSplittingModel: Document? = null,

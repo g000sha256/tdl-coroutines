@@ -43,8 +43,8 @@ public class UpdateNotificationGroup public constructor(
     public val notificationSettingsChatId: Long,
     public val notificationSoundId: Long,
     public val totalCount: Int,
-    public val addedNotifications: Array<Notification>,
-    public val removedNotificationIds: IntArray,
+    public val addedNotifications: Array<Notification> = emptyArray(),
+    public val removedNotificationIds: IntArray = intArrayOf(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

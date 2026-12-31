@@ -30,9 +30,9 @@ import kotlin.String
  * @property storyColors The list of 2 colors in RGB format, describing the colors of the gradient to be used for the unread active story indicator around the profile photo.
  */
 public class ProfileAccentColors public constructor(
-    public val paletteColors: IntArray,
-    public val backgroundColors: IntArray,
-    public val storyColors: IntArray,
+    public val paletteColors: IntArray = intArrayOf(),
+    public val backgroundColors: IntArray = intArrayOf(),
+    public val storyColors: IntArray = intArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

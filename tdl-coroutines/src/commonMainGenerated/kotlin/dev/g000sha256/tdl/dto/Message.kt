@@ -95,7 +95,7 @@ public class Message public constructor(
     public val forwardInfo: MessageForwardInfo? = null,
     public val importInfo: MessageImportInfo? = null,
     public val interactionInfo: MessageInteractionInfo? = null,
-    public val unreadReactions: Array<UnreadReaction>,
+    public val unreadReactions: Array<UnreadReaction> = emptyArray(),
     public val factCheck: FactCheck? = null,
     public val suggestedPostInfo: SuggestedPostInfo? = null,
     public val replyTo: MessageReplyTo? = null,

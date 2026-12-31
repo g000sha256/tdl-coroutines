@@ -28,7 +28,7 @@ import kotlin.String
  * @property items The items of the list.
  */
 public class InputPageBlockList public constructor(
-    public val items: Array<InputPageBlockListItem>,
+    public val items: Array<InputPageBlockListItem> = emptyArray(),
 ) : InputPageBlock() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

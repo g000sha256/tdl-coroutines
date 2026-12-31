@@ -33,7 +33,7 @@ import kotlin.String
 public class UpdateNewGuestQuery public constructor(
     public val id: Long,
     public val message: Message,
-    public val referenceMessages: Array<Message>,
+    public val referenceMessages: Array<Message> = emptyArray(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

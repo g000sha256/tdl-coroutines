@@ -65,7 +65,7 @@ public class ReceivedGift public constructor(
     public val wasRefunded: Boolean,
     public val date: Int,
     public val gift: SentGift,
-    public val collectionIds: IntArray,
+    public val collectionIds: IntArray = intArrayOf(),
     public val sellStarCount: Long,
     public val prepaidUpgradeStarCount: Long,
     public val isUpgradeSeparate: Boolean,

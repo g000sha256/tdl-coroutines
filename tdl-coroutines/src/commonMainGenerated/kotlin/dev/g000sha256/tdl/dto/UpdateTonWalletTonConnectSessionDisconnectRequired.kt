@@ -28,7 +28,7 @@ import kotlin.String
  * @property sessionIds Identifiers of the sessions.
  */
 public class UpdateTonWalletTonConnectSessionDisconnectRequired public constructor(
-    public val sessionIds: LongArray,
+    public val sessionIds: LongArray = longArrayOf(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

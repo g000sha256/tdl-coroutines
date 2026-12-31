@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class FoundFileDownloads public constructor(
     public val totalCounts: DownloadedFileCounts,
-    public val files: Array<FileDownload>,
+    public val files: Array<FileDownload> = emptyArray(),
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {

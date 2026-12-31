@@ -43,7 +43,7 @@ public class MessagePaymentSuccessfulBot public constructor(
     public val subscriptionUntilDate: Int,
     public val isRecurring: Boolean,
     public val isFirstRecurring: Boolean,
-    public val invoicePayload: ByteArray,
+    public val invoicePayload: ByteArray = byteArrayOf(),
     public val shippingOptionId: String,
     public val orderInfo: OrderInfo? = null,
     public val telegramPaymentChargeId: String,

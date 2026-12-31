@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,9 +30,9 @@ import kotlin.String
  * @property secret Secret for data decryption, encrypted with the service's public key.
  */
 public class EncryptedCredentials public constructor(
-    public val data: ByteArray,
-    public val hash: ByteArray,
-    public val secret: ByteArray,
+    public val data: ByteArray = byteArrayOf(),
+    public val hash: ByteArray = byteArrayOf(),
+    public val secret: ByteArray = byteArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

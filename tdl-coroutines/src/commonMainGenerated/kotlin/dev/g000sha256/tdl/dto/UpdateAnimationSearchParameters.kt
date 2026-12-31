@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class UpdateAnimationSearchParameters public constructor(
     public val provider: String,
-    public val emojis: Array<String>,
+    public val emojis: Array<String> = emptyArray(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

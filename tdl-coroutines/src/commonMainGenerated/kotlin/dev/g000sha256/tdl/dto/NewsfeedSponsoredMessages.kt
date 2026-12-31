@@ -30,7 +30,7 @@ import kotlin.String
  * @property messagesBetween The minimum number of messages from the newsfeed to be shown between sponsored messages. Sponsored messages must be shown at least two screens apart.
  */
 public class NewsfeedSponsoredMessages public constructor(
-    public val messages: Array<SponsoredMessage>,
+    public val messages: Array<SponsoredMessage> = emptyArray(),
     public val messagesBeforeFirst: Int,
     public val messagesBetween: Int,
 ) {

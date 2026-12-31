@@ -31,9 +31,9 @@ import kotlin.String
  * @property canGetAddedReactions True, if the list of added reactions is available using getMessageAddedReactions.
  */
 public class MessageReactions public constructor(
-    public val reactions: Array<MessageReaction>,
+    public val reactions: Array<MessageReaction> = emptyArray(),
     public val areTags: Boolean,
-    public val paidReactors: Array<PaidReactor>,
+    public val paidReactors: Array<PaidReactor> = emptyArray(),
     public val canGetAddedReactions: Boolean,
 ) {
     override fun equals(other: Any?): Boolean {

@@ -30,8 +30,8 @@ import kotlin.String
  * @property paymentLink An internal link to be opened to pay for Telegram Premium if store payment isn't possible; may be null if direct payment isn't available.
  */
 public class PremiumFeatures public constructor(
-    public val features: Array<PremiumFeature>,
-    public val limits: Array<PremiumLimit>,
+    public val features: Array<PremiumFeature> = emptyArray(),
+    public val limits: Array<PremiumLimit> = emptyArray(),
     public val paymentLink: InternalLinkType? = null,
 ) {
     override fun equals(other: Any?): Boolean {

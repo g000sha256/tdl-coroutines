@@ -39,7 +39,7 @@ public class MessageGroupCall public constructor(
     public val wasMissed: Boolean,
     public val isVideo: Boolean,
     public val duration: Int,
-    public val otherParticipantIds: Array<MessageSender>,
+    public val otherParticipantIds: Array<MessageSender> = emptyArray(),
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

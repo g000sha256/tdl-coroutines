@@ -28,7 +28,7 @@ import kotlin.String
  * @property names The names.
  */
 public class UpgradedGiftCollectionNames public constructor(
-    public val names: Array<String>,
+    public val names: Array<String> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -79,7 +79,7 @@ public class GroupCall public constructor(
     public val hasHiddenListeners: Boolean,
     public val loadedAllParticipants: Boolean,
     public val messageSenderId: MessageSender? = null,
-    public val recentSpeakers: Array<GroupCallRecentSpeaker>,
+    public val recentSpeakers: Array<GroupCallRecentSpeaker> = emptyArray(),
     public val isMyVideoEnabled: Boolean,
     public val isMyVideoPaused: Boolean,
     public val canEnableVideo: Boolean,

@@ -29,7 +29,7 @@ import kotlin.String
  * @property credit Quote credit; pass null if none.
  */
 public class InputPageBlockBlockQuote public constructor(
-    public val blocks: Array<InputPageBlock>,
+    public val blocks: Array<InputPageBlock> = emptyArray(),
     public val credit: RichText? = null,
 ) : InputPageBlock() {
     override fun equals(other: Any?): Boolean {

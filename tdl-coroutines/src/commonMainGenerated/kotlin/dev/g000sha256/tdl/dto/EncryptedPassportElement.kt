@@ -38,14 +38,14 @@ import kotlin.String
  */
 public class EncryptedPassportElement public constructor(
     public val type: PassportElementType,
-    public val data: ByteArray,
+    public val data: ByteArray = byteArrayOf(),
     public val frontSide: DatedFile? = null,
     public val reverseSide: DatedFile? = null,
     public val selfie: DatedFile? = null,
-    public val translation: Array<DatedFile>,
-    public val files: Array<DatedFile>,
+    public val translation: Array<DatedFile> = emptyArray(),
+    public val files: Array<DatedFile> = emptyArray(),
     public val value: String,
-    public val hash: ByteArray,
+    public val hash: ByteArray = byteArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

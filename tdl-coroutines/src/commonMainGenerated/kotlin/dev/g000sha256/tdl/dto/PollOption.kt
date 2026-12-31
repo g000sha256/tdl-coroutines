@@ -42,7 +42,7 @@ public class PollOption public constructor(
     public val media: PollMedia? = null,
     public val voterCount: Int,
     public val votePercentage: Int,
-    public val recentVoterIds: Array<MessageSender>,
+    public val recentVoterIds: Array<MessageSender> = emptyArray(),
     public val isChosen: Boolean,
     public val isBeingChosen: Boolean,
     public val author: MessageSender? = null,

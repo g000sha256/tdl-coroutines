@@ -32,7 +32,7 @@ import kotlin.String
 public class Minithumbnail public constructor(
     public val width: Int,
     public val height: Int,
-    public val data: ByteArray,
+    public val data: ByteArray = byteArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

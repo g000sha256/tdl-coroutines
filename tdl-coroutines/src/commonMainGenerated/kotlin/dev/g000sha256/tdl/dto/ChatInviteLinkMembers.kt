@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class ChatInviteLinkMembers public constructor(
     public val totalCount: Int,
-    public val members: Array<ChatInviteLinkMember>,
+    public val members: Array<ChatInviteLinkMember> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

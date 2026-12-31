@@ -33,7 +33,7 @@ import kotlin.String
  */
 public class GiftOnChainSaleTransactionFragment public constructor(
     public val nftAddress: String,
-    public val payload: ByteArray,
+    public val payload: ByteArray = byteArrayOf(),
     public val gramAmount: Long,
     public val isGaslessTransferAvailable: Boolean,
 ) : GiftOnChainSaleTransaction() {

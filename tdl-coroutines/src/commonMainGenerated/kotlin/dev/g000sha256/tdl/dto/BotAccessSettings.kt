@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class BotAccessSettings public constructor(
     public val isRestricted: Boolean,
-    public val addedUserIds: LongArray,
+    public val addedUserIds: LongArray = longArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

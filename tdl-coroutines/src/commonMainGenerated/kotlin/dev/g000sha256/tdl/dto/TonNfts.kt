@@ -29,7 +29,7 @@ import kotlin.String
  * @property nextOffset The offset for the next request. If empty, then there are no more results.
  */
 public class TonNfts public constructor(
-    public val nfts: Array<TonNft>,
+    public val nfts: Array<TonNft> = emptyArray(),
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {

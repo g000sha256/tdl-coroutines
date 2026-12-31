@@ -37,10 +37,10 @@ import kotlin.String
  */
 public class CallStateReady public constructor(
     public val protocol: CallProtocol,
-    public val servers: Array<CallServer>,
+    public val servers: Array<CallServer> = emptyArray(),
     public val config: String,
-    public val encryptionKey: ByteArray,
-    public val emojis: Array<String>,
+    public val encryptionKey: ByteArray = byteArrayOf(),
+    public val emojis: Array<String> = emptyArray(),
     public val allowP2p: Boolean,
     public val isGroupCallSupported: Boolean,
     public val customParameters: String,

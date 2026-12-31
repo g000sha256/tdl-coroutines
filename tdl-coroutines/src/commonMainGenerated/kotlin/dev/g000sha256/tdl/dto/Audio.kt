@@ -43,7 +43,7 @@ public class Audio public constructor(
     public val mimeType: String,
     public val albumCoverMinithumbnail: Minithumbnail? = null,
     public val albumCoverThumbnail: Thumbnail? = null,
-    public val externalAlbumCovers: Array<Thumbnail>,
+    public val externalAlbumCovers: Array<Thumbnail> = emptyArray(),
     public val audio: File,
 ) {
     override fun equals(other: Any?): Boolean {

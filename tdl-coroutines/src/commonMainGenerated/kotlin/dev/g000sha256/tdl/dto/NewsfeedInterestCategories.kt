@@ -30,8 +30,8 @@ import kotlin.String
  * @property selectedCategoryIds Identifiers of the interest categories chosen by the current user.
  */
 public class NewsfeedInterestCategories public constructor(
-    public val categories: Array<NewsfeedInterestCategory>,
-    public val selectedCategoryIds: IntArray,
+    public val categories: Array<NewsfeedInterestCategory> = emptyArray(),
+    public val selectedCategoryIds: IntArray = intArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

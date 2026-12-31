@@ -29,8 +29,8 @@ import kotlin.String
  * @property removedActions Removed suggested actions.
  */
 public class UpdateSuggestedActions public constructor(
-    public val addedActions: Array<SuggestedAction>,
-    public val removedActions: Array<SuggestedAction>,
+    public val addedActions: Array<SuggestedAction> = emptyArray(),
+    public val removedActions: Array<SuggestedAction> = emptyArray(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

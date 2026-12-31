@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,9 +32,9 @@ import kotlin.String
  */
 public class PremiumState public constructor(
     public val state: FormattedText,
-    public val paymentOptions: Array<PremiumStatePaymentOption>,
-    public val animations: Array<PremiumFeaturePromotionAnimation>,
-    public val businessAnimations: Array<BusinessFeaturePromotionAnimation>,
+    public val paymentOptions: Array<PremiumStatePaymentOption> = emptyArray(),
+    public val animations: Array<PremiumFeaturePromotionAnimation> = emptyArray(),
+    public val businessAnimations: Array<BusinessFeaturePromotionAnimation> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

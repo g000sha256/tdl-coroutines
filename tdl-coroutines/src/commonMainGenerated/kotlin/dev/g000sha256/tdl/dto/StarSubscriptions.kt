@@ -33,7 +33,7 @@ import kotlin.String
  */
 public class StarSubscriptions public constructor(
     public val starAmount: StarAmount,
-    public val subscriptions: Array<StarSubscription>,
+    public val subscriptions: Array<StarSubscription> = emptyArray(),
     public val requiredStarCount: Long,
     public val nextOffset: String,
 ) {

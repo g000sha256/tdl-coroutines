@@ -33,7 +33,7 @@ import kotlin.String
 public class DraftMessageContentVoiceNote public constructor(
     public val filePath: String,
     public val duration: Int,
-    public val waveform: ByteArray,
+    public val waveform: ByteArray = byteArrayOf(),
     public val selfDestructType: MessageSelfDestructType? = null,
 ) : DraftMessageContent() {
     override fun equals(other: Any?): Boolean {

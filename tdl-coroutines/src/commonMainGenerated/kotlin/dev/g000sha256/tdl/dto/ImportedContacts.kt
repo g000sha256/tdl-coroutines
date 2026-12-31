@@ -30,8 +30,8 @@ import kotlin.String
  * @property importerCount The number of users who imported the corresponding contact; 0 for already registered users or if unavailable.
  */
 public class ImportedContacts public constructor(
-    public val userIds: LongArray,
-    public val importerCount: IntArray,
+    public val userIds: LongArray = longArrayOf(),
+    public val importerCount: IntArray = intArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

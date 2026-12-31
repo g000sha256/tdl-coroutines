@@ -38,7 +38,7 @@ public class MessageThreadInfo public constructor(
     public val messageThreadId: Long,
     public val replyInfo: MessageReplyInfo? = null,
     public val unreadMessageCount: Int,
-    public val messages: Array<Message>,
+    public val messages: Array<Message> = emptyArray(),
     public val draftMessage: DraftMessage? = null,
 ) {
     override fun equals(other: Any?): Boolean {

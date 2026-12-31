@@ -33,7 +33,7 @@ import kotlin.String
 public class TonWalletStakingTransaction public constructor(
     public val destinationAddress: String,
     public val gramAmount: Long,
-    public val body: ByteArray,
+    public val body: ByteArray = byteArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

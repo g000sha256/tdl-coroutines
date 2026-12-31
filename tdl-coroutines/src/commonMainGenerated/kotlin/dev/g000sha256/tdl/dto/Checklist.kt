@@ -34,7 +34,7 @@ import kotlin.String
  */
 public class Checklist public constructor(
     public val title: FormattedText,
-    public val tasks: Array<ChecklistTask>,
+    public val tasks: Array<ChecklistTask> = emptyArray(),
     public val othersCanAddTasks: Boolean,
     public val canAddTasks: Boolean,
     public val othersCanMarkTasksAsDone: Boolean,

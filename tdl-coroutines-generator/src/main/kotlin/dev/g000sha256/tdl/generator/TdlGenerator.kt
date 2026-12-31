@@ -1032,9 +1032,12 @@ private fun createProperties(
 }
 
 private fun buildParameterSpec(property: Property): ParameterSpec {
-    val builder = ParameterSpec.builder(name = property.name, type = property.type)
-    if (property.type.isNullable) {
-        builder.defaultValue(format = "null")
+    val type = property.type
+    val builder = ParameterSpec.builder(name = property.name, type = type)
+    when {
+        type.isNullable -> builder.defaultValue(format = "null")
+        type.isObjectArray -> builder.defaultValue(format = "emptyArray()")
+        type is ClassName && type.isPrimitiveArray -> builder.defaultValue(format = "%LOf()", type.simpleName.decapitalized)
     }
 
     return builder.build()

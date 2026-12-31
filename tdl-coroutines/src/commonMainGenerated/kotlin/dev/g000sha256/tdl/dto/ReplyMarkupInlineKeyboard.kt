@@ -29,7 +29,7 @@ import kotlin.String
  * @property forceReply True, if a reply to the message must be forced when the message is received.
  */
 public class ReplyMarkupInlineKeyboard public constructor(
-    public val rows: Array<Array<InlineKeyboardButton>>,
+    public val rows: Array<Array<InlineKeyboardButton>> = emptyArray(),
     public val forceReply: Boolean,
 ) : ReplyMarkup() {
     override fun equals(other: Any?): Boolean {

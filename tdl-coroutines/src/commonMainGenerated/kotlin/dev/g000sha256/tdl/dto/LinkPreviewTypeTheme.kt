@@ -29,7 +29,7 @@ import kotlin.String
  * @property settings Settings for the cloud theme; may be null if unknown.
  */
 public class LinkPreviewTypeTheme public constructor(
-    public val documents: Array<Document>,
+    public val documents: Array<Document> = emptyArray(),
     public val settings: ThemeSettings? = null,
 ) : LinkPreviewType() {
     override fun equals(other: Any?): Boolean {

@@ -30,7 +30,7 @@ import kotlin.String
  * @property explanationMedia Media that is shown when the user chooses an incorrect answer or taps on the lamp icon; may be null if none or the poll isn't answered yet. If present, currently, can only be of the types pollMediaAnimation, pollMediaAudio, pollMediaDocument, pollMediaLocation, pollMediaPhoto, pollMediaVenue, or pollMediaVideo.
  */
 public class PollTypeQuiz public constructor(
-    public val correctOptionIds: IntArray,
+    public val correctOptionIds: IntArray = intArrayOf(),
     public val explanation: FormattedText,
     public val explanationMedia: PollMedia? = null,
 ) : PollType() {

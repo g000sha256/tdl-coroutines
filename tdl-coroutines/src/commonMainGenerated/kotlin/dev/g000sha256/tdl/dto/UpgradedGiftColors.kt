@@ -39,9 +39,9 @@ public class UpgradedGiftColors public constructor(
     public val modelCustomEmojiId: Long,
     public val symbolCustomEmojiId: Long,
     public val lightThemeAccentColor: Int,
-    public val lightThemeColors: IntArray,
+    public val lightThemeColors: IntArray = intArrayOf(),
     public val darkThemeAccentColor: Int,
-    public val darkThemeColors: IntArray,
+    public val darkThemeColors: IntArray = intArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

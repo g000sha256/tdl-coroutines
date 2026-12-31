@@ -28,7 +28,7 @@ import kotlin.String
  * @property areas List of input story areas. Currently, a story can have up to 10 inputStoryAreaTypeLocation and inputStoryAreaTypePreviousVenue areas, up to getOption(&quot;story&#95;suggested&#95;reaction&#95;area&#95;count&#95;max&quot;) inputStoryAreaTypeSuggestedReaction areas, up to 1 inputStoryAreaTypeMessage area, up to getOption(&quot;story&#95;link&#95;area&#95;count&#95;max&quot;) inputStoryAreaTypeLink areas if the current user is a Telegram Premium user, up to 3 inputStoryAreaTypeWeather areas, and up to 1 inputStoryAreaTypeUpgradedGift area.
  */
 public class InputStoryAreas public constructor(
-    public val areas: Array<InputStoryArea>,
+    public val areas: Array<InputStoryArea> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

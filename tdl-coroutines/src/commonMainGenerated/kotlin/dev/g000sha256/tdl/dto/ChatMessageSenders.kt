@@ -28,7 +28,7 @@ import kotlin.String
  * @property senders List of available message senders.
  */
 public class ChatMessageSenders public constructor(
-    public val senders: Array<ChatMessageSender>,
+    public val senders: Array<ChatMessageSender> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

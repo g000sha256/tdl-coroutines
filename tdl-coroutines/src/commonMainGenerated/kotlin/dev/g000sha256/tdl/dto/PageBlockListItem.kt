@@ -34,7 +34,7 @@ import kotlin.String
  */
 public class PageBlockListItem public constructor(
     public val label: String,
-    public val blocks: Array<PageBlock>,
+    public val blocks: Array<PageBlock> = emptyArray(),
     public val hasCheckbox: Boolean,
     public val isChecked: Boolean,
     public val value: Int,

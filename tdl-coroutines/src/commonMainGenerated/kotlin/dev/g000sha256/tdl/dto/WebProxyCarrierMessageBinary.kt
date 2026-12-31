@@ -28,7 +28,7 @@ import kotlin.String
  * @property data Data of the message.
  */
 public class WebProxyCarrierMessageBinary public constructor(
-    public val data: ByteArray,
+    public val data: ByteArray = byteArrayOf(),
 ) : WebProxyCarrierMessage() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

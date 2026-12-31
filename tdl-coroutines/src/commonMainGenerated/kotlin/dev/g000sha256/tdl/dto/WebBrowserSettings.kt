@@ -32,8 +32,8 @@ import kotlin.String
  */
 public class WebBrowserSettings public constructor(
     public val openExternalBrowser: Boolean,
-    public val externalExceptions: Array<WebDomainException>,
-    public val inAppExceptions: Array<WebDomainException>,
+    public val externalExceptions: Array<WebDomainException> = emptyArray(),
+    public val inAppExceptions: Array<WebDomainException> = emptyArray(),
     public val displayCloseButton: Boolean,
 ) {
     override fun equals(other: Any?): Boolean {

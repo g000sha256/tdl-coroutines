@@ -40,7 +40,7 @@ public class PhoneNumberAuthenticationSettings public constructor(
     public val hasUnknownPhoneNumber: Boolean,
     public val allowSmsRetrieverApi: Boolean,
     public val firebaseAuthenticationSettings: FirebaseAuthenticationSettings? = null,
-    public val authenticationTokens: Array<String>,
+    public val authenticationTokens: Array<String> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -36,7 +36,7 @@ import kotlin.String
 public class TonConnectRequest public constructor(
     public val sessionId: Long,
     public val messageId: Long,
-    public val body: ByteArray,
+    public val body: ByteArray = byteArrayOf(),
     public val expirationDate: Int,
     public val topic: String,
     public val traceId: String,

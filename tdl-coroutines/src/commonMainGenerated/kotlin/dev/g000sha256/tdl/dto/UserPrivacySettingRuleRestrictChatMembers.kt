@@ -28,7 +28,7 @@ import kotlin.String
  * @property chatIds The chat identifiers; the total number of chats in all rules must not exceed 20.
  */
 public class UserPrivacySettingRuleRestrictChatMembers public constructor(
-    public val chatIds: LongArray,
+    public val chatIds: LongArray = longArrayOf(),
 ) : UserPrivacySettingRule() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

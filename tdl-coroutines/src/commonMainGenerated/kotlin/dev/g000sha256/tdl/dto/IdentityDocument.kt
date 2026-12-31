@@ -38,7 +38,7 @@ public class IdentityDocument public constructor(
     public val frontSide: DatedFile,
     public val reverseSide: DatedFile? = null,
     public val selfie: DatedFile? = null,
-    public val translation: Array<DatedFile>,
+    public val translation: Array<DatedFile> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

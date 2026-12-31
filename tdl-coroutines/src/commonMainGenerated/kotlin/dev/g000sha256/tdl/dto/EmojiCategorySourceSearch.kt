@@ -28,7 +28,7 @@ import kotlin.String
  * @property emojis List of emojis to search for.
  */
 public class EmojiCategorySourceSearch public constructor(
-    public val emojis: Array<String>,
+    public val emojis: Array<String> = emptyArray(),
 ) : EmojiCategorySource() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

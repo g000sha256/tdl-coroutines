@@ -28,7 +28,7 @@ import kotlin.String
  * @property botUserIds List of user identifiers of the bots; the corresponding users may not be sent using updateUser updates and may not be accessible.
  */
 public class UpdateTrustedMiniAppBots public constructor(
-    public val botUserIds: LongArray,
+    public val botUserIds: LongArray = longArrayOf(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

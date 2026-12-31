@@ -33,7 +33,7 @@ import kotlin.String
  */
 public class VoiceNote public constructor(
     public val duration: Int,
-    public val waveform: ByteArray,
+    public val waveform: ByteArray = byteArrayOf(),
     public val mimeType: String,
     public val speechRecognitionResult: SpeechRecognitionResult? = null,
     public val voice: File,

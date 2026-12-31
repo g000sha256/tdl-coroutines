@@ -30,8 +30,8 @@ import kotlin.String
  * @property availableAccentColorIds The list of accent color identifiers, which can be set through setAccentColor and setChatAccentColor. The colors must be shown in the specified order.
  */
 public class UpdateAccentColors public constructor(
-    public val colors: Array<AccentColor>,
-    public val availableAccentColorIds: IntArray,
+    public val colors: Array<AccentColor> = emptyArray(),
+    public val availableAccentColorIds: IntArray = intArrayOf(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

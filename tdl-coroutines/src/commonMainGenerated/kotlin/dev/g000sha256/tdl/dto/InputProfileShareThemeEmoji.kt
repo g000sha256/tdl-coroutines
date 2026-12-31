@@ -30,7 +30,7 @@ import kotlin.String
  * @property backgroundBackdropId Identifier of the backdrop to be used as background; ignored if useDefaultBackground is true. Use getProfileShareThemeBackdrops to get the list of available backdrops.
  */
 public class InputProfileShareThemeEmoji public constructor(
-    public val emojis: Array<EmojiType>,
+    public val emojis: Array<EmojiType> = emptyArray(),
     public val useDefaultBackground: Boolean,
     public val backgroundBackdropId: Int,
 ) : InputProfileShareTheme() {

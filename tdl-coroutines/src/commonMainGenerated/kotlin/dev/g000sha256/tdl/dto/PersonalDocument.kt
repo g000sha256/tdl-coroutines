@@ -29,8 +29,8 @@ import kotlin.String
  * @property translation List of files containing a certified English translation of the document.
  */
 public class PersonalDocument public constructor(
-    public val files: Array<DatedFile>,
-    public val translation: Array<DatedFile>,
+    public val files: Array<DatedFile> = emptyArray(),
+    public val translation: Array<DatedFile> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

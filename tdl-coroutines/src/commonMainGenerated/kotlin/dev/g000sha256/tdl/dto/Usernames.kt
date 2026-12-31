@@ -32,10 +32,10 @@ import kotlin.String
  * @property secondaryUsername Secondary non-collectible username. Currently, must be non-empty only for bot accounts. Can't be used in toggleBotUsernameIsActive; use addBotSecondaryUsername or deleteBotSecondaryUsername to edit it. If the username is disabled, then a Telegram Premium subscription is required to re-enable it.
  */
 public class Usernames public constructor(
-    public val activeUsernames: Array<String>,
-    public val disabledUsernames: Array<String>,
+    public val activeUsernames: Array<String> = emptyArray(),
+    public val disabledUsernames: Array<String> = emptyArray(),
     public val editableUsername: String,
-    public val collectibleUsernames: Array<String>,
+    public val collectibleUsernames: Array<String> = emptyArray(),
     public val secondaryUsername: String,
 ) {
     override fun equals(other: Any?): Boolean {

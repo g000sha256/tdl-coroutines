@@ -28,7 +28,7 @@ import kotlin.String
  * @property options The list of options.
  */
 public class StarGiveawayPaymentOptions public constructor(
-    public val options: Array<StarGiveawayPaymentOption>,
+    public val options: Array<StarGiveawayPaymentOption> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

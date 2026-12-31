@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class TonConnectRequests public constructor(
     public val session: TonConnectSession,
-    public val requests: Array<TonConnectRequest>,
+    public val requests: Array<TonConnectRequest> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

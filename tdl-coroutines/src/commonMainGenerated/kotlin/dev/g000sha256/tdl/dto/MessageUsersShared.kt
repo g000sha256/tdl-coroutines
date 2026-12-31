@@ -29,7 +29,7 @@ import kotlin.String
  * @property buttonId Identifier of the keyboard button with the request.
  */
 public class MessageUsersShared public constructor(
-    public val users: Array<SharedUser>,
+    public val users: Array<SharedUser> = emptyArray(),
     public val buttonId: Int,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {

@@ -32,7 +32,7 @@ import kotlin.String
 public class InputVoiceNote public constructor(
     public val voiceNote: InputFile,
     public val duration: Int,
-    public val waveform: ByteArray,
+    public val waveform: ByteArray = byteArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

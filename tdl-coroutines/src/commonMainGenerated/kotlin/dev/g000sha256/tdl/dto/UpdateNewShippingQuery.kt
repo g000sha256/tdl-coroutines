@@ -34,7 +34,7 @@ import kotlin.String
 public class UpdateNewShippingQuery public constructor(
     public val id: Long,
     public val senderUserId: Long,
-    public val invoicePayload: ByteArray,
+    public val invoicePayload: ByteArray = byteArrayOf(),
     public val shippingAddress: Address,
 ) : Update() {
     override fun equals(other: Any?): Boolean {

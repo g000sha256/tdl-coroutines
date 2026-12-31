@@ -32,7 +32,7 @@ import kotlin.String
  */
 public class InputChecklist public constructor(
     public val title: FormattedText,
-    public val tasks: Array<InputChecklistTask>,
+    public val tasks: Array<InputChecklistTask> = emptyArray(),
     public val othersCanAddTasks: Boolean,
     public val othersCanMarkTasksAsDone: Boolean,
 ) {

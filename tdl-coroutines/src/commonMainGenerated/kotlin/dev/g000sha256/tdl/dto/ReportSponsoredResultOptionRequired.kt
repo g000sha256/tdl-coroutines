@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class ReportSponsoredResultOptionRequired public constructor(
     public val title: String,
-    public val options: Array<ReportOption>,
+    public val options: Array<ReportOption> = emptyArray(),
 ) : ReportSponsoredResult() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

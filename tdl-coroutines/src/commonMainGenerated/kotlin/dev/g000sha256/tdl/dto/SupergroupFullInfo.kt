@@ -109,7 +109,7 @@ public class SupergroupFullInfo public constructor(
     public val location: ChatLocation? = null,
     public val inviteLink: ChatInviteLink? = null,
     public val guardBotUserId: Long,
-    public val botCommands: Array<BotCommands>,
+    public val botCommands: Array<BotCommands> = emptyArray(),
     public val botVerification: BotVerification? = null,
     public val mainProfileTab: ProfileTab? = null,
     public val shareTheme: ProfileShareTheme? = null,

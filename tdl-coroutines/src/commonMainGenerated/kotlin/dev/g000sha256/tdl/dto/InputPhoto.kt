@@ -36,7 +36,7 @@ public class InputPhoto public constructor(
     public val photo: InputFile,
     public val thumbnail: InputThumbnail? = null,
     public val video: InputFile? = null,
-    public val addedStickerFileIds: IntArray,
+    public val addedStickerFileIds: IntArray = intArrayOf(),
     public val width: Int,
     public val height: Int,
 ) {

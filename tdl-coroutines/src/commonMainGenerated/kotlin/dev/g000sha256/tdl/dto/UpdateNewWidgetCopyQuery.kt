@@ -37,7 +37,7 @@ public class UpdateNewWidgetCopyQuery public constructor(
     public val id: Long,
     public val senderUserId: Long,
     public val queryType: WidgetQueryType,
-    public val data: ByteArray,
+    public val data: ByteArray = byteArrayOf(),
     public val widgetId: Long,
     public val walletCard: TonWalletCard? = null,
 ) : Update() {

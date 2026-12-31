@@ -34,7 +34,7 @@ import kotlin.String
  * @property inputFieldPlaceholder If non-empty, the placeholder to be shown in the input field when the keyboard is active; 0-64 characters.
  */
 public class ReplyMarkupShowKeyboard public constructor(
-    public val rows: Array<Array<KeyboardButton>>,
+    public val rows: Array<Array<KeyboardButton>> = emptyArray(),
     public val isPersistent: Boolean,
     public val resizeKeyboard: Boolean,
     public val oneTime: Boolean,

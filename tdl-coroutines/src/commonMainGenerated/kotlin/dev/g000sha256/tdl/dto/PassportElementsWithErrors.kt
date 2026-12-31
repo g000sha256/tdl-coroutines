@@ -29,8 +29,8 @@ import kotlin.String
  * @property errors Errors in the elements that are already available.
  */
 public class PassportElementsWithErrors public constructor(
-    public val elements: Array<PassportElement>,
-    public val errors: Array<PassportElementError>,
+    public val elements: Array<PassportElement> = emptyArray(),
+    public val errors: Array<PassportElementError> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

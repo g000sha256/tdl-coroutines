@@ -30,9 +30,9 @@ import kotlin.String
  * @property signature The signature proving the ownership.
  */
 public class TonWalletOwnershipProof public constructor(
-    public val publicKey: ByteArray,
+    public val publicKey: ByteArray = byteArrayOf(),
     public val timestamp: Int,
-    public val signature: ByteArray,
+    public val signature: ByteArray = byteArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

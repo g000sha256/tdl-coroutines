@@ -39,7 +39,7 @@ public class ChatActiveStories public constructor(
     public val order: Long,
     public val canBeArchived: Boolean,
     public val maxReadStoryId: Int,
-    public val stories: Array<StoryInfo>,
+    public val stories: Array<StoryInfo> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

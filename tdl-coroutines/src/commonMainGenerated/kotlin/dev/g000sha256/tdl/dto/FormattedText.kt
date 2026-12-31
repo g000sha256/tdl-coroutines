@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class FormattedText public constructor(
     public val text: String,
-    public val entities: Array<TextEntity>,
+    public val entities: Array<TextEntity> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

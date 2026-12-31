@@ -40,7 +40,7 @@ public class TonConnectSession public constructor(
     public val walletClientId: String,
     public val creationDate: Int,
     public val manifest: TonConnectManifest,
-    public val nonce: ByteArray,
+    public val nonce: ByteArray = byteArrayOf(),
     public val state: TonConnectSessionState,
 ) {
     override fun equals(other: Any?): Boolean {

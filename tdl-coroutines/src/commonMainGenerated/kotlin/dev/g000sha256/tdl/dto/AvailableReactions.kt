@@ -33,9 +33,9 @@ import kotlin.String
  * @property unavailabilityReason The reason why the current user can't add reactions to the message, even though some other users can; may be null if none.
  */
 public class AvailableReactions public constructor(
-    public val topReactions: Array<AvailableReaction>,
-    public val recentReactions: Array<AvailableReaction>,
-    public val popularReactions: Array<AvailableReaction>,
+    public val topReactions: Array<AvailableReaction> = emptyArray(),
+    public val recentReactions: Array<AvailableReaction> = emptyArray(),
+    public val popularReactions: Array<AvailableReaction> = emptyArray(),
     public val allowCustomEmoji: Boolean,
     public val areTags: Boolean,
     public val unavailabilityReason: ReactionUnavailabilityReason? = null,

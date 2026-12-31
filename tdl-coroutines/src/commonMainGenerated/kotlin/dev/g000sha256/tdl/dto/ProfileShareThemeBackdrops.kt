@@ -28,7 +28,7 @@ import kotlin.String
  * @property backdrops The list of backdrops.
  */
 public class ProfileShareThemeBackdrops public constructor(
-    public val backdrops: Array<ProfileShareThemeBackdrop>,
+    public val backdrops: Array<ProfileShareThemeBackdrop> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

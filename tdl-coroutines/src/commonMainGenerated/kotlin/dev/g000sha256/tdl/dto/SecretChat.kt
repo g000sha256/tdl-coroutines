@@ -38,7 +38,7 @@ public class SecretChat public constructor(
     public val userId: Long,
     public val state: SecretChatState,
     public val isOutbound: Boolean,
-    public val keyHash: ByteArray,
+    public val keyHash: ByteArray = byteArrayOf(),
     public val layer: Int,
 ) {
     override fun equals(other: Any?): Boolean {

@@ -47,7 +47,7 @@ public class InputMessageInvoice public constructor(
     public val photoSize: Int,
     public val photoWidth: Int,
     public val photoHeight: Int,
-    public val payload: ByteArray,
+    public val payload: ByteArray = byteArrayOf(),
     public val providerToken: String,
     public val providerData: String,
     public val startParameter: String,

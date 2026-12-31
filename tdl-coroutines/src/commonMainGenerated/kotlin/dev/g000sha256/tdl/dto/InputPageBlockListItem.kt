@@ -32,7 +32,7 @@ import kotlin.String
  * @property type Type of item numbering; pass &quot;a&quot; for lowercase letters, &quot;A&quot; for uppercase letters, &quot;i&quot; for lowercase Roman numerals, &quot;I&quot; for uppercase Roman numerals, &quot;1&quot; for decimal numbers, or an empty string for unordered lists.
  */
 public class InputPageBlockListItem public constructor(
-    public val blocks: Array<InputPageBlock>,
+    public val blocks: Array<InputPageBlock> = emptyArray(),
     public val hasCheckbox: Boolean,
     public val isChecked: Boolean,
     public val value: Int,

@@ -34,7 +34,7 @@ import kotlin.String
 public class InlineQueryResults public constructor(
     public val inlineQueryId: Long,
     public val button: InlineQueryResultsButton? = null,
-    public val results: Array<InlineQueryResult>,
+    public val results: Array<InlineQueryResult> = emptyArray(),
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {

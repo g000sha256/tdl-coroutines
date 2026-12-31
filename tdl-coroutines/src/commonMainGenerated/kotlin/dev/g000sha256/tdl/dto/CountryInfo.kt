@@ -38,7 +38,7 @@ public class CountryInfo public constructor(
     public val englishName: String,
     public val flagEmoji: String,
     public val isHidden: Boolean,
-    public val callingCodes: Array<String>,
+    public val callingCodes: Array<String> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

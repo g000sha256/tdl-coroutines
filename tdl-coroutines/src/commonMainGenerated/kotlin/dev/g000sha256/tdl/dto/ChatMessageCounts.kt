@@ -28,7 +28,7 @@ import kotlin.String
  * @property counts Approximate number of messages for each of the requested filters in the same order; -1 for the numbers of messages, which are unknown locally, if only local data was requested.
  */
 public class ChatMessageCounts public constructor(
-    public val counts: IntArray,
+    public val counts: IntArray = intArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

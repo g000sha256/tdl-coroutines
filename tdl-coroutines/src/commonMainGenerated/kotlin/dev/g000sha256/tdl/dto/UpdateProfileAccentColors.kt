@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,8 +30,8 @@ import kotlin.String
  * @property availableAccentColorIds The list of accent color identifiers, which can be set through setProfileAccentColor and setChatProfileAccentColor. The colors must be shown in the specified order.
  */
 public class UpdateProfileAccentColors public constructor(
-    public val colors: Array<ProfileAccentColor>,
-    public val availableAccentColorIds: IntArray,
+    public val colors: Array<ProfileAccentColor> = emptyArray(),
+    public val availableAccentColorIds: IntArray = intArrayOf(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

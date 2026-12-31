@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,7 +29,7 @@ import kotlin.String
  * @property isOptional True, if the user can skip text adding.
  */
 public class ReportChatResultTextRequired public constructor(
-    public val optionId: ByteArray,
+    public val optionId: ByteArray = byteArrayOf(),
     public val isOptional: Boolean,
 ) : ReportChatResult() {
     override fun equals(other: Any?): Boolean {

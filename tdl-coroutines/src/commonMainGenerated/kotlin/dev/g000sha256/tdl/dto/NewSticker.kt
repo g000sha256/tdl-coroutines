@@ -36,7 +36,7 @@ public class NewSticker public constructor(
     public val format: StickerFormat,
     public val emojis: String,
     public val maskPosition: MaskPosition? = null,
-    public val keywords: Array<String>,
+    public val keywords: Array<String> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
