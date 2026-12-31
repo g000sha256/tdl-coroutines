@@ -38,7 +38,7 @@ public class GiftOnChainPurchaseOfferTransaction public constructor(
     public val offerAddress: String,
     public val expirationDate: Int,
     public val message: TonWalletMessage,
-    public val gaslessMessage: TonWalletMessage?,
+    public val gaslessMessage: TonWalletMessage? = null,
     public val rentBudgetAmount: Long,
     public val executionAllowanceAmount: Long,
     public val forwardAmount: Long,

@@ -38,7 +38,7 @@ public class MessageGiveawayPrizeStars public constructor(
     public val boostedChatId: Long,
     public val giveawayMessageId: Long,
     public val isUnclaimed: Boolean,
-    public val sticker: Sticker?,
+    public val sticker: Sticker? = null,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

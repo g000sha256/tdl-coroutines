@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,7 +33,7 @@ public class PaidMediaPreview public constructor(
     public val width: Int,
     public val height: Int,
     public val duration: Int,
-    public val minithumbnail: Minithumbnail?,
+    public val minithumbnail: Minithumbnail? = null,
 ) : PaidMedia() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

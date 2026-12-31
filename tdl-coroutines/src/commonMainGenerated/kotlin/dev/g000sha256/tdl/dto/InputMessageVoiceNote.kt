@@ -30,8 +30,8 @@ import kotlin.String
  */
 public class InputMessageVoiceNote public constructor(
     public val voiceNote: InputVoiceNote,
-    public val caption: FormattedText?,
-    public val selfDestructType: MessageSelfDestructType?,
+    public val caption: FormattedText? = null,
+    public val selfDestructType: MessageSelfDestructType? = null,
 ) : InputMessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

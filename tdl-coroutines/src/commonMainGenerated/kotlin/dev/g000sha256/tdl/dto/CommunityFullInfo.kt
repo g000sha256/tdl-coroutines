@@ -33,7 +33,7 @@ import kotlin.String
  * @property notificationSettings Notification settings for the community. Default notification settings are chosen based on the type of chat in the community.
  */
 public class CommunityFullInfo public constructor(
-    public val photo: ChatPhoto?,
+    public val photo: ChatPhoto? = null,
     public val chats: Array<CommunityChat>,
     public val administratorCount: Int,
     public val bannedCount: Int,

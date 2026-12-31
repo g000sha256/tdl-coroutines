@@ -32,11 +32,11 @@ import kotlin.String
  * @property suggestedPostInfo Information about the suggested post; may be null if none.
  */
 public class DraftMessage public constructor(
-    public val replyTo: InputMessageReplyTo?,
+    public val replyTo: InputMessageReplyTo? = null,
     public val date: Int,
     public val content: DraftMessageContent,
     public val effectId: Long,
-    public val suggestedPostInfo: InputSuggestedPostInfo?,
+    public val suggestedPostInfo: InputSuggestedPostInfo? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

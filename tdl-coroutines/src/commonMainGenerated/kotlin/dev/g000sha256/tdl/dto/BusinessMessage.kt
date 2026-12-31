@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class BusinessMessage public constructor(
     public val message: Message,
-    public val replyToMessage: Message?,
+    public val replyToMessage: Message? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

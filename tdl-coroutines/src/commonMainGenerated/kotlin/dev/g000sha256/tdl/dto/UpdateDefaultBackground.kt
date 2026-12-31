@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class UpdateDefaultBackground public constructor(
     public val forDarkTheme: Boolean,
-    public val background: Background?,
+    public val background: Background? = null,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

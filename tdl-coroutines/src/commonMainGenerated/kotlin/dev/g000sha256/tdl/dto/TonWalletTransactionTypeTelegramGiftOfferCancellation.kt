@@ -33,7 +33,7 @@ import kotlin.String
  * @property fineAmount The fine for the cancellation of the offer, in the smallest units of TON Grams; -1 if unknown.
  */
 public class TonWalletTransactionTypeTelegramGiftOfferCancellation public constructor(
-    public val nft: TonNft?,
+    public val nft: TonNft? = null,
     public val offerAddress: String,
     public val counterpartyAddress: String,
     public val price: Long,

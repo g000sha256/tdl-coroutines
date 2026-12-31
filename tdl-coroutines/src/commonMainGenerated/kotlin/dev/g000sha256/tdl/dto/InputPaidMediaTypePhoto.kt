@@ -27,7 +27,7 @@ import kotlin.String
  * @property video Video of the live photo; pass null if the photo isn't a live photo.
  */
 public class InputPaidMediaTypePhoto public constructor(
-    public val video: InputFile?,
+    public val video: InputFile? = null,
 ) : InputPaidMediaType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

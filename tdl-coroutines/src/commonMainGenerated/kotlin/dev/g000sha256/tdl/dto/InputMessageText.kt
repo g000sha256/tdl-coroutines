@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class InputMessageText public constructor(
     public val text: FormattedText,
-    public val linkPreviewOptions: LinkPreviewOptions?,
+    public val linkPreviewOptions: LinkPreviewOptions? = null,
     public val clearDraft: Boolean,
 ) : InputMessageContent() {
     override fun equals(other: Any?): Boolean {

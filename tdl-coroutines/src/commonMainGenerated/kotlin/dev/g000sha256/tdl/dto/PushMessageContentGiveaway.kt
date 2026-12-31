@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class PushMessageContentGiveaway public constructor(
     public val winnerCount: Int,
-    public val prize: GiveawayPrize?,
+    public val prize: GiveawayPrize? = null,
     public val isPinned: Boolean,
 ) : PushMessageContent() {
     override fun equals(other: Any?): Boolean {

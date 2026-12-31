@@ -32,7 +32,7 @@ import kotlin.String
 public class StarTransactionTypeBotSubscriptionPurchase public constructor(
     public val userId: Long,
     public val subscriptionPeriod: Int,
-    public val productInfo: ProductInfo?,
+    public val productInfo: ProductInfo? = null,
 ) : StarTransactionType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

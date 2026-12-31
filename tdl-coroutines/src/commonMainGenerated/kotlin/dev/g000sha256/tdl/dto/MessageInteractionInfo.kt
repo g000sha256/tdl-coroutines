@@ -32,8 +32,8 @@ import kotlin.String
 public class MessageInteractionInfo public constructor(
     public val viewCount: Int,
     public val forwardCount: Int,
-    public val replyInfo: MessageReplyInfo?,
-    public val reactions: MessageReactions?,
+    public val replyInfo: MessageReplyInfo? = null,
+    public val reactions: MessageReactions? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

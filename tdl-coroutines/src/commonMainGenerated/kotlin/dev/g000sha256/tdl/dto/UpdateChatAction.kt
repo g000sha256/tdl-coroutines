@@ -32,7 +32,7 @@ import kotlin.String
  */
 public class UpdateChatAction public constructor(
     public val chatId: Long,
-    public val topicId: MessageTopic?,
+    public val topicId: MessageTopic? = null,
     public val senderId: MessageSender,
     public val action: ChatAction,
 ) : Update() {

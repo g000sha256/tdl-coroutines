@@ -32,7 +32,7 @@ import kotlin.String
 public class ChecklistTask public constructor(
     public val id: Int,
     public val text: FormattedText,
-    public val completedBy: MessageSender?,
+    public val completedBy: MessageSender? = null,
     public val completionDate: Int,
 ) {
     override fun equals(other: Any?): Boolean {

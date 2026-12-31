@@ -34,7 +34,7 @@ public class ChatPosition public constructor(
     public val list: ChatList,
     public val order: Long,
     public val isPinned: Boolean,
-    public val source: ChatSource?,
+    public val source: ChatSource? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

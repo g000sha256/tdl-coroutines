@@ -32,9 +32,9 @@ import kotlin.String
  */
 public class InputMessageVideo public constructor(
     public val video: InputVideo,
-    public val caption: FormattedText?,
+    public val caption: FormattedText? = null,
     public val showCaptionAboveMedia: Boolean,
-    public val selfDestructType: MessageSelfDestructType?,
+    public val selfDestructType: MessageSelfDestructType? = null,
     public val hasSpoiler: Boolean,
 ) : InputMessageContent() {
     override fun equals(other: Any?): Boolean {

@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class TonTransactionTypeFragmentDeposit public constructor(
     public val isGift: Boolean,
-    public val sticker: Sticker?,
+    public val sticker: Sticker? = null,
 ) : TonTransactionType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class LinkPreviewTypeTheme public constructor(
     public val documents: Array<Document>,
-    public val settings: ThemeSettings?,
+    public val settings: ThemeSettings? = null,
 ) : LinkPreviewType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

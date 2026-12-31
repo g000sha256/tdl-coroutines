@@ -38,7 +38,7 @@ public class InputInlineQueryResultSticker public constructor(
     public val stickerUrl: String,
     public val stickerWidth: Int,
     public val stickerHeight: Int,
-    public val replyMarkup: ReplyMarkup?,
+    public val replyMarkup: ReplyMarkup? = null,
     public val inputMessageContent: InputMessageContent,
 ) : InputInlineQueryResult() {
     override fun equals(other: Any?): Boolean {

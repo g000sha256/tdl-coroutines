@@ -35,7 +35,7 @@ public class PageBlockMap public constructor(
     public val zoom: Int,
     public val width: Int,
     public val height: Int,
-    public val caption: PageBlockCaption?,
+    public val caption: PageBlockCaption? = null,
 ) : PageBlock() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

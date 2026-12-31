@@ -42,7 +42,7 @@ public class InputInlineQueryResultPhoto public constructor(
     public val photoUrl: String,
     public val photoWidth: Int,
     public val photoHeight: Int,
-    public val replyMarkup: ReplyMarkup?,
+    public val replyMarkup: ReplyMarkup? = null,
     public val inputMessageContent: InputMessageContent,
 ) : InputInlineQueryResult() {
     override fun equals(other: Any?): Boolean {

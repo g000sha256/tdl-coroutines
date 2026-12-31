@@ -32,7 +32,7 @@ import kotlin.String
 public class InputPollTypeQuiz public constructor(
     public val correctOptionIds: IntArray,
     public val explanation: FormattedText,
-    public val explanationMedia: InputPollMedia?,
+    public val explanationMedia: InputPollMedia? = null,
 ) : InputPollType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

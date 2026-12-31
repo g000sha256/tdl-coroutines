@@ -40,7 +40,7 @@ public class PremiumGiftPaymentOption public constructor(
     public val discountPercentage: Int,
     public val monthCount: Int,
     public val storeProductId: String,
-    public val sticker: Sticker?,
+    public val sticker: Sticker? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

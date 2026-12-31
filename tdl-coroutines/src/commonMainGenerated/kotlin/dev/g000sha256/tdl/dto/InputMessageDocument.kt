@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class InputMessageDocument public constructor(
     public val document: InputDocument,
-    public val caption: FormattedText?,
+    public val caption: FormattedText? = null,
 ) : InputMessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

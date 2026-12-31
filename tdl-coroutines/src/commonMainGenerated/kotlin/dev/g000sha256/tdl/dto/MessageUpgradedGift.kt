@@ -44,7 +44,7 @@ import kotlin.String
  */
 public class MessageUpgradedGift public constructor(
     public val gift: UpgradedGift,
-    public val senderId: MessageSender?,
+    public val senderId: MessageSender? = null,
     public val receiverId: MessageSender,
     public val origin: UpgradedGiftOrigin,
     public val receivedGiftId: String,

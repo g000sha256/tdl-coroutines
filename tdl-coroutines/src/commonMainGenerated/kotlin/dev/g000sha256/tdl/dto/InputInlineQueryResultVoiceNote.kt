@@ -36,7 +36,7 @@ public class InputInlineQueryResultVoiceNote public constructor(
     public val title: String,
     public val voiceNoteUrl: String,
     public val voiceNoteDuration: Int,
-    public val replyMarkup: ReplyMarkup?,
+    public val replyMarkup: ReplyMarkup? = null,
     public val inputMessageContent: InputMessageContent,
 ) : InputInlineQueryResult() {
     override fun equals(other: Any?): Boolean {

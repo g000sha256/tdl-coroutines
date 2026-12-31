@@ -31,7 +31,7 @@ import kotlin.String
 public class InternalLinkTypeBotStartInGroup public constructor(
     public val botUsername: String,
     public val startParameter: String,
-    public val administratorRights: ChatAdministratorRights?,
+    public val administratorRights: ChatAdministratorRights? = null,
 ) : InternalLinkType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

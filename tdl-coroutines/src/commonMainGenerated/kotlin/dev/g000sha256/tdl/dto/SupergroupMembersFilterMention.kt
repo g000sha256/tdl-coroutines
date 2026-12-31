@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class SupergroupMembersFilterMention public constructor(
     public val query: String,
-    public val topicId: MessageTopic?,
+    public val topicId: MessageTopic? = null,
 ) : SupergroupMembersFilter() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

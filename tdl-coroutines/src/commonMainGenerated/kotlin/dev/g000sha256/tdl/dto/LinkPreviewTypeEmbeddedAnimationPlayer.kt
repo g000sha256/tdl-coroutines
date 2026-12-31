@@ -33,8 +33,8 @@ import kotlin.String
  */
 public class LinkPreviewTypeEmbeddedAnimationPlayer public constructor(
     public val url: String,
-    public val animation: Animation?,
-    public val thumbnail: Photo?,
+    public val animation: Animation? = null,
+    public val thumbnail: Photo? = null,
     public val duration: Int,
     public val width: Int,
     public val height: Int,

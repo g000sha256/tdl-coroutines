@@ -35,8 +35,8 @@ import kotlin.String
 public class ThemeSettings public constructor(
     public val baseTheme: BuiltInTheme,
     public val accentColor: Int,
-    public val background: Background?,
-    public val outgoingMessageFill: BackgroundFill?,
+    public val background: Background? = null,
+    public val outgoingMessageFill: BackgroundFill? = null,
     public val animateOutgoingMessageFill: Boolean,
     public val hasOutgoingMessageAccentColor: Boolean,
     public val outgoingMessageAccentColor: Int,

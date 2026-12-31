@@ -38,7 +38,7 @@ public class UpdateChatMember public constructor(
     public val chatId: Long,
     public val actorUserId: Long,
     public val date: Int,
-    public val inviteLink: ChatInviteLink?,
+    public val inviteLink: ChatInviteLink? = null,
     public val viaJoinRequest: Boolean,
     public val viaChatFolderInviteLink: Boolean,
     public val oldChatMember: ChatMember,

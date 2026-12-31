@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class UpdateChatReplyMarkup public constructor(
     public val chatId: Long,
-    public val replyMarkupMessage: Message?,
+    public val replyMarkupMessage: Message? = null,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

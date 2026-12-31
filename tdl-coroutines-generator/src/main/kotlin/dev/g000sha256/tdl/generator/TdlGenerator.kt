@@ -566,11 +566,7 @@ private fun writeDtoCommonElements(dtoCommonElements: List<CommonElement>, prope
                             .constructorBuilder()
                             .addModifier(modifier = KModifier.PUBLIC)
                             .addParameters(
-                                parameterSpecs = properties.map { property ->
-                                    return@map ParameterSpec
-                                        .builder(name = property.name, type = property.type)
-                                        .build()
-                                }
+                                parameterSpecs = properties.map { buildParameterSpec(property = it) },
                             )
                             .build()
                     )
@@ -705,16 +701,7 @@ private fun writeClientInterface(
                             .addModifier(modifier = KModifier.ABSTRACT)
                             .addModifier(modifier = KModifier.SUSPEND)
                             .addParameters(
-                                parameterSpecs = properties.map mapProperty@{ property ->
-                                    return@mapProperty ParameterSpec
-                                        .builder(name = property.name, type = property.type)
-                                        .apply {
-                                            if (property.type.isNullable) {
-                                                defaultValue(format = "null")
-                                            }
-                                        }
-                                        .build()
-                                }
+                                parameterSpecs = properties.map { buildParameterSpec(property = it) },
                             )
                             .returns(
                                 returnType = TypeName(
@@ -1042,6 +1029,15 @@ private fun createProperties(
             typeName = property.type,
         )
     }
+}
+
+private fun buildParameterSpec(property: Property): ParameterSpec {
+    val builder = ParameterSpec.builder(name = property.name, type = property.type)
+    if (property.type.isNullable) {
+        builder.defaultValue(format = "null")
+    }
+
+    return builder.build()
 }
 
 private fun createTypeName(type: String, isNullable: Boolean): TypeName {

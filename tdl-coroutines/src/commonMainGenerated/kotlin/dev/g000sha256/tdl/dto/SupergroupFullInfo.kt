@@ -72,7 +72,7 @@ import kotlin.String
  * @property upgradedFromMaxMessageId Identifier of the last message in the basic group from which the supergroup was upgraded; 0 if none.
  */
 public class SupergroupFullInfo public constructor(
-    public val photo: ChatPhoto?,
+    public val photo: ChatPhoto? = null,
     public val communityId: Long,
     public val description: String,
     public val memberCount: Int,
@@ -106,13 +106,13 @@ public class SupergroupFullInfo public constructor(
     public val outgoingPaidMessageStarCount: Long,
     public val stickerSetId: Long,
     public val customEmojiStickerSetId: Long,
-    public val location: ChatLocation?,
-    public val inviteLink: ChatInviteLink?,
+    public val location: ChatLocation? = null,
+    public val inviteLink: ChatInviteLink? = null,
     public val guardBotUserId: Long,
     public val botCommands: Array<BotCommands>,
-    public val botVerification: BotVerification?,
-    public val mainProfileTab: ProfileTab?,
-    public val shareTheme: ProfileShareTheme?,
+    public val botVerification: BotVerification? = null,
+    public val mainProfileTab: ProfileTab? = null,
+    public val shareTheme: ProfileShareTheme? = null,
     public val upgradedFromBasicGroupId: Long,
     public val upgradedFromMaxMessageId: Long,
 ) {

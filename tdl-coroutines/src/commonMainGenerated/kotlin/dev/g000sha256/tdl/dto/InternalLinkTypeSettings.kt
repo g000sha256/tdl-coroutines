@@ -27,7 +27,7 @@ import kotlin.String
  * @property section Section of the application settings to open; may be null if none.
  */
 public class InternalLinkTypeSettings public constructor(
-    public val section: SettingsSection?,
+    public val section: SettingsSection? = null,
 ) : InternalLinkType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

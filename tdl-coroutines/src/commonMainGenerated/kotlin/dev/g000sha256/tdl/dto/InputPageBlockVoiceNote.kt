@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class InputPageBlockVoiceNote public constructor(
     public val voiceNote: InputVoiceNote,
-    public val caption: PageBlockCaption?,
+    public val caption: PageBlockCaption? = null,
 ) : InputPageBlock() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

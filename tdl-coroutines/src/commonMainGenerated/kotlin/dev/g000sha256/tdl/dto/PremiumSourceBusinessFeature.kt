@@ -27,7 +27,7 @@ import kotlin.String
  * @property feature The used feature; pass null if no specific feature was used.
  */
 public class PremiumSourceBusinessFeature public constructor(
-    public val feature: BusinessFeature?,
+    public val feature: BusinessFeature? = null,
 ) : PremiumSource() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

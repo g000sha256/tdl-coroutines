@@ -32,11 +32,11 @@ import kotlin.String
  * @property isRegularEmoji True, if the emoji is a regular emoji.
  */
 public class AnimatedEmoji public constructor(
-    public val sticker: Sticker?,
+    public val sticker: Sticker? = null,
     public val stickerWidth: Int,
     public val stickerHeight: Int,
     public val fitzpatrickType: Int,
-    public val sound: File?,
+    public val sound: File? = null,
     public val isRegularEmoji: Boolean,
 ) {
     override fun equals(other: Any?): Boolean {

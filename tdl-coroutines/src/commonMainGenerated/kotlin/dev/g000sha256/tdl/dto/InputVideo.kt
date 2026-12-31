@@ -37,8 +37,8 @@ import kotlin.String
  */
 public class InputVideo public constructor(
     public val video: InputFile,
-    public val thumbnail: InputThumbnail?,
-    public val cover: InputFile?,
+    public val thumbnail: InputThumbnail? = null,
+    public val cover: InputFile? = null,
     public val startTimestamp: Int,
     public val addedStickerFileIds: IntArray,
     public val duration: Int,

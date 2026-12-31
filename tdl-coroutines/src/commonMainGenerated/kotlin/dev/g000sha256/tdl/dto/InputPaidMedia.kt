@@ -35,7 +35,7 @@ import kotlin.String
 public class InputPaidMedia public constructor(
     public val type: InputPaidMediaType,
     public val media: InputFile,
-    public val thumbnail: InputThumbnail?,
+    public val thumbnail: InputThumbnail? = null,
     public val addedStickerFileIds: IntArray,
     public val width: Int,
     public val height: Int,

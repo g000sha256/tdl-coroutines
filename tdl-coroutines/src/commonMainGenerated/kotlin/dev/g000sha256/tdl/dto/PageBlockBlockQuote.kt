@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class PageBlockBlockQuote public constructor(
     public val blocks: Array<PageBlock>,
-    public val credit: RichText?,
+    public val credit: RichText? = null,
 ) : PageBlock() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

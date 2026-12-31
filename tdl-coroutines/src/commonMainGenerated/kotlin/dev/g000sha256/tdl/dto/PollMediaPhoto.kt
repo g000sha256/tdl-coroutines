@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class PollMediaPhoto public constructor(
     public val photo: Photo,
-    public val video: Video?,
+    public val video: Video? = null,
 ) : PollMedia() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -27,7 +27,7 @@ import kotlin.String
  * @property termsOfService Telegram terms of service; may be null if there are no terms of service to accept.
  */
 public class AuthorizationStateWaitRegistration public constructor(
-    public val termsOfService: TermsOfService?,
+    public val termsOfService: TermsOfService? = null,
 ) : AuthorizationState() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

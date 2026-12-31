@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class InputVideoNote public constructor(
     public val videoNote: InputFile,
-    public val thumbnail: InputThumbnail?,
+    public val thumbnail: InputThumbnail? = null,
     public val duration: Int,
     public val length: Int,
 ) {

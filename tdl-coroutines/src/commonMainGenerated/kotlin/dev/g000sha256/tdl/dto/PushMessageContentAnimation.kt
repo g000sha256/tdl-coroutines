@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,7 +29,7 @@ import kotlin.String
  * @property isPinned True, if the message is a pinned message with the specified content.
  */
 public class PushMessageContentAnimation public constructor(
-    public val animation: Animation?,
+    public val animation: Animation? = null,
     public val caption: String,
     public val isPinned: Boolean,
 ) : PushMessageContent() {

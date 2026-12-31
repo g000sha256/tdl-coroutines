@@ -35,7 +35,7 @@ import kotlin.String
 public class ForwardSource public constructor(
     public val chatId: Long,
     public val messageId: Long,
-    public val senderId: MessageSender?,
+    public val senderId: MessageSender? = null,
     public val senderName: String,
     public val date: Int,
     public val isOutgoing: Boolean,

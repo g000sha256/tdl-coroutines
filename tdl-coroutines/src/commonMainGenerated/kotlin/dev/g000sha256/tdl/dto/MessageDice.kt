@@ -31,8 +31,8 @@ import kotlin.String
  * @property successAnimationFrameNumber Number of the frame after which a success animation like a shower of confetti needs to be shown on updateMessageSendSucceeded.
  */
 public class MessageDice public constructor(
-    public val initialState: DiceStickers?,
-    public val finalState: DiceStickers?,
+    public val initialState: DiceStickers? = null,
+    public val finalState: DiceStickers? = null,
     public val emoji: String,
     public val value: Int,
     public val successAnimationFrameNumber: Int,

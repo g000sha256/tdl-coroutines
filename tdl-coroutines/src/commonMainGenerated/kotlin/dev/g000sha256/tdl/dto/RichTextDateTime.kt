@@ -31,7 +31,7 @@ import kotlin.String
 public class RichTextDateTime public constructor(
     public val text: RichText,
     public val unixTime: Int,
-    public val formattingType: DateTimeFormattingType?,
+    public val formattingType: DateTimeFormattingType? = null,
 ) : RichText() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

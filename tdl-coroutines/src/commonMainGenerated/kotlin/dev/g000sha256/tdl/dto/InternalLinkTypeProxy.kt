@@ -27,7 +27,7 @@ import kotlin.String
  * @property proxy The proxy; may be null if the proxy is unsupported, in which case an alert can be shown to the user.
  */
 public class InternalLinkTypeProxy public constructor(
-    public val proxy: Proxy?,
+    public val proxy: Proxy? = null,
 ) : InternalLinkType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

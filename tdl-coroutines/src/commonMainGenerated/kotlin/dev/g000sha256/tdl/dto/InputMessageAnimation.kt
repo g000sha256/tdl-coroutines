@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class InputMessageAnimation public constructor(
     public val animation: InputAnimation,
-    public val caption: FormattedText?,
+    public val caption: FormattedText? = null,
     public val showCaptionAboveMedia: Boolean,
     public val hasSpoiler: Boolean,
 ) : InputMessageContent() {

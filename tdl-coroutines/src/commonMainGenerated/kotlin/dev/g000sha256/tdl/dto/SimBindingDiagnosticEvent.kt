@@ -66,7 +66,7 @@ public class SimBindingDiagnosticEvent public constructor(
     public val lastServerOutcome: String,
     public val isSimPresent: Boolean,
     public val isSimChanged: Boolean,
-    public val simInfo: SimInfo?,
+    public val simInfo: SimInfo? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -36,13 +36,13 @@ import kotlin.String
  */
 public class QuickReplyMessage public constructor(
     public val id: Long,
-    public val sendingState: MessageSendingState?,
+    public val sendingState: MessageSendingState? = null,
     public val canBeEdited: Boolean,
     public val replyToMessageId: Long,
     public val viaBotUserId: Long,
     public val mediaAlbumId: Long,
     public val content: MessageContent,
-    public val replyMarkup: ReplyMarkup?,
+    public val replyMarkup: ReplyMarkup? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

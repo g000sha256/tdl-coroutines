@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class PageBlockButtonRow public constructor(
     public val buttons: Array<InlineButton>,
-    public val align: PageBlockHorizontalAlignment?,
+    public val align: PageBlockHorizontalAlignment? = null,
 ) : PageBlock() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

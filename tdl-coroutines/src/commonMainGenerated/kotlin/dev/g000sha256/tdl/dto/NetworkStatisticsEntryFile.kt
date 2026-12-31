@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,7 +31,7 @@ import kotlin.String
  * @property receivedBytes Total number of bytes received.
  */
 public class NetworkStatisticsEntryFile public constructor(
-    public val fileType: FileType?,
+    public val fileType: FileType? = null,
     public val networkType: NetworkType,
     public val sentBytes: Long,
     public val receivedBytes: Long,

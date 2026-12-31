@@ -32,7 +32,7 @@ import kotlin.String
 public class StoryInteraction public constructor(
     public val actorId: MessageSender,
     public val interactionDate: Int,
-    public val blockList: BlockList?,
+    public val blockList: BlockList? = null,
     public val type: StoryInteractionType,
 ) {
     override fun equals(other: Any?): Boolean {

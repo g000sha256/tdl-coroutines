@@ -46,13 +46,13 @@ public class TonNft public constructor(
     public val index: String,
     public val name: String,
     public val description: String,
-    public val image: PhotoSize?,
-    public val thumbnail: PhotoSize?,
-    public val content: Document?,
-    public val sticker: Sticker?,
+    public val image: PhotoSize? = null,
+    public val thumbnail: PhotoSize? = null,
+    public val content: Document? = null,
+    public val sticker: Sticker? = null,
     public val attributes: Array<TonNftAttribute>,
-    public val extra: JsonValue?,
-    public val gift: UpgradedGift?,
+    public val extra: JsonValue? = null,
+    public val gift: UpgradedGift? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

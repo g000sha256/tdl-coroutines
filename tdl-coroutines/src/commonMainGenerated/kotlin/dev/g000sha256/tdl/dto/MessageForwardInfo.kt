@@ -32,7 +32,7 @@ import kotlin.String
 public class MessageForwardInfo public constructor(
     public val origin: MessageOrigin,
     public val date: Int,
-    public val source: ForwardSource?,
+    public val source: ForwardSource? = null,
     public val publicServiceAnnouncementType: String,
 ) {
     override fun equals(other: Any?): Boolean {

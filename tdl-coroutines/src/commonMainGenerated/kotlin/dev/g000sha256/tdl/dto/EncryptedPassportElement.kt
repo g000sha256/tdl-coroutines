@@ -39,9 +39,9 @@ import kotlin.String
 public class EncryptedPassportElement public constructor(
     public val type: PassportElementType,
     public val data: ByteArray,
-    public val frontSide: DatedFile?,
-    public val reverseSide: DatedFile?,
-    public val selfie: DatedFile?,
+    public val frontSide: DatedFile? = null,
+    public val reverseSide: DatedFile? = null,
+    public val selfie: DatedFile? = null,
     public val translation: Array<DatedFile>,
     public val files: Array<DatedFile>,
     public val value: String,

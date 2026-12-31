@@ -32,8 +32,8 @@ import kotlin.String
  * @property prizeGramAmount The TON Gram amount that was gained from the roll, in the smallest units of the currency; -1 if the dice don't have a final state yet.
  */
 public class MessageStakeDice public constructor(
-    public val initialState: DiceStickers?,
-    public val finalState: DiceStickers?,
+    public val initialState: DiceStickers? = null,
+    public val finalState: DiceStickers? = null,
     public val value: Int,
     public val stakeGramAmount: Long,
     public val prizeGramAmount: Long,

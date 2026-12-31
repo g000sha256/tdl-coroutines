@@ -32,7 +32,7 @@ import kotlin.String
  */
 public class UpdateChatLastMessage public constructor(
     public val chatId: Long,
-    public val lastMessage: Message?,
+    public val lastMessage: Message? = null,
     public val positions: Array<ChatPosition>,
 ) : Update() {
     override fun equals(other: Any?): Boolean {

@@ -33,8 +33,8 @@ import kotlin.String
  */
 public class LinkPreviewTypeEmbeddedAudioPlayer public constructor(
     public val url: String,
-    public val audio: Audio?,
-    public val thumbnail: Photo?,
+    public val audio: Audio? = null,
+    public val thumbnail: Photo? = null,
     public val duration: Int,
     public val width: Int,
     public val height: Int,

@@ -32,9 +32,9 @@ import kotlin.String
  */
 public class SpeechRecognitionModels public constructor(
     public val models: Array<SpeechRecognitionModel>,
-    public val languageDetectionModel: Document?,
-    public val voiceActivityDetectionModel: Document?,
-    public val paragraphSplittingModel: Document?,
+    public val languageDetectionModel: Document? = null,
+    public val voiceActivityDetectionModel: Document? = null,
+    public val paragraphSplittingModel: Document? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -35,9 +35,9 @@ import kotlin.String
 public class StarTransactionTypeBotSubscriptionSale public constructor(
     public val userId: Long,
     public val subscriptionPeriod: Int,
-    public val productInfo: ProductInfo?,
+    public val productInfo: ProductInfo? = null,
     public val invoicePayload: ByteArray,
-    public val affiliate: AffiliateInfo?,
+    public val affiliate: AffiliateInfo? = null,
 ) : StarTransactionType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

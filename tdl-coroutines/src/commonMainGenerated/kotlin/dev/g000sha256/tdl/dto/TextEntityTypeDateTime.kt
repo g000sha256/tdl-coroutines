@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class TextEntityTypeDateTime public constructor(
     public val unixTime: Int,
-    public val formattingType: DateTimeFormattingType?,
+    public val formattingType: DateTimeFormattingType? = null,
 ) : TextEntityType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

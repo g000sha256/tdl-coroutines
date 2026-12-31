@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -27,7 +27,7 @@ import kotlin.String
  * @property chosenReactionType Type of the reaction that was chosen by the viewer; may be null if none.
  */
 public class StoryInteractionTypeView public constructor(
-    public val chosenReactionType: ReactionType?,
+    public val chosenReactionType: ReactionType? = null,
 ) : StoryInteractionType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

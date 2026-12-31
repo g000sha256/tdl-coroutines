@@ -28,7 +28,7 @@ import kotlin.String
  * @property unconfirmedSessionCount The total number of unconfirmed sessions.
  */
 public class UpdateUnconfirmedSession public constructor(
-    public val session: UnconfirmedSession?,
+    public val session: UnconfirmedSession? = null,
     public val unconfirmedSessionCount: Int,
 ) : Update() {
     override fun equals(other: Any?): Boolean {

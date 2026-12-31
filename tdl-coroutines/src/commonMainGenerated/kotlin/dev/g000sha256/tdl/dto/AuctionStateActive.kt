@@ -54,7 +54,7 @@ public class AuctionStateActive public constructor(
     public val distributedItemCount: Int,
     public val leftItemCount: Int,
     public val acquiredItemCount: Int,
-    public val userBid: UserAuctionBid?,
+    public val userBid: UserAuctionBid? = null,
 ) : AuctionState() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

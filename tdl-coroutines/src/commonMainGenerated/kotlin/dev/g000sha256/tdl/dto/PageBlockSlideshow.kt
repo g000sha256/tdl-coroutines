@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class PageBlockSlideshow public constructor(
     public val blocks: Array<PageBlock>,
-    public val caption: PageBlockCaption?,
+    public val caption: PageBlockCaption? = null,
 ) : PageBlock() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -33,7 +33,7 @@ import kotlin.String
  */
 public class MessageEffect public constructor(
     public val id: Long,
-    public val staticIcon: Sticker?,
+    public val staticIcon: Sticker? = null,
     public val emoji: String,
     public val isPremium: Boolean,
     public val type: MessageEffectType,

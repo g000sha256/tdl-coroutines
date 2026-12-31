@@ -47,7 +47,7 @@ public class ChatInviteLink public constructor(
     public val date: Int,
     public val editDate: Int,
     public val expirationDate: Int,
-    public val subscriptionPricing: StarSubscriptionPricing?,
+    public val subscriptionPricing: StarSubscriptionPricing? = null,
     public val memberLimit: Int,
     public val memberCount: Int,
     public val expiredMemberCount: Int,

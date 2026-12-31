@@ -37,8 +37,8 @@ import kotlin.String
 public class MessageLinkInfo public constructor(
     public val isPublic: Boolean,
     public val chatId: Long,
-    public val topicId: MessageTopic?,
-    public val message: Message?,
+    public val topicId: MessageTopic? = null,
+    public val message: Message? = null,
     public val mediaTimestamp: Int,
     public val checklistTaskId: Int,
     public val pollOptionId: String,

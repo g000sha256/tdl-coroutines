@@ -37,7 +37,7 @@ public class BusinessConnection public constructor(
     public val userId: Long,
     public val userChatId: Long,
     public val date: Int,
-    public val rights: BusinessBotRights?,
+    public val rights: BusinessBotRights? = null,
     public val isEnabled: Boolean,
 ) {
     override fun equals(other: Any?): Boolean {

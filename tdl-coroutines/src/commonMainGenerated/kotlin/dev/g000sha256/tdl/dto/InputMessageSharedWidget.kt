@@ -33,7 +33,7 @@ import kotlin.String
 public class InputMessageSharedWidget public constructor(
     public val widgetId: Long,
     public val chatData: String,
-    public val caption: FormattedText?,
+    public val caption: FormattedText? = null,
     public val showCaptionAboveMedia: Boolean,
 ) : InputMessageContent() {
     override fun equals(other: Any?): Boolean {

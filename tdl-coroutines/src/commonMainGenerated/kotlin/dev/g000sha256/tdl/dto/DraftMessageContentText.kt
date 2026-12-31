@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class DraftMessageContentText public constructor(
     public val text: FormattedText,
-    public val linkPreviewOptions: LinkPreviewOptions?,
+    public val linkPreviewOptions: LinkPreviewOptions? = null,
 ) : DraftMessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

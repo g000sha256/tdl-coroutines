@@ -31,7 +31,7 @@ import kotlin.String
 public class InputInlineQueryResultGame public constructor(
     public val id: String,
     public val gameShortName: String,
-    public val replyMarkup: ReplyMarkup?,
+    public val replyMarkup: ReplyMarkup? = null,
 ) : InputInlineQueryResult() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

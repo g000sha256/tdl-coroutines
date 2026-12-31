@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -46,8 +46,8 @@ public class StickerSet public constructor(
     public val id: Long,
     public val title: String,
     public val name: String,
-    public val thumbnail: Thumbnail?,
-    public val thumbnailOutline: Outline?,
+    public val thumbnail: Thumbnail? = null,
+    public val thumbnailOutline: Outline? = null,
     public val isOwned: Boolean,
     public val isInstalled: Boolean,
     public val isArchived: Boolean,

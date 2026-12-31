@@ -30,8 +30,8 @@ import kotlin.String
  * @property hasSpoiler True, if the photo preview must be covered by a spoiler animation.
  */
 public class PageBlockPhoto public constructor(
-    public val photo: Photo?,
-    public val caption: PageBlockCaption?,
+    public val photo: Photo? = null,
+    public val caption: PageBlockCaption? = null,
     public val url: String,
     public val hasSpoiler: Boolean,
 ) : PageBlock() {

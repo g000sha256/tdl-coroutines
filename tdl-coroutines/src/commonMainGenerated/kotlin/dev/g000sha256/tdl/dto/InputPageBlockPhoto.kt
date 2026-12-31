@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class InputPageBlockPhoto public constructor(
     public val photo: InputPhoto,
-    public val caption: PageBlockCaption?,
+    public val caption: PageBlockCaption? = null,
     public val hasSpoiler: Boolean,
 ) : InputPageBlock() {
     override fun equals(other: Any?): Boolean {

@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class InputPageBlockAnimation public constructor(
     public val animation: InputAnimation,
-    public val caption: PageBlockCaption?,
+    public val caption: PageBlockCaption? = null,
     public val hasSpoiler: Boolean,
 ) : InputPageBlock() {
     override fun equals(other: Any?): Boolean {

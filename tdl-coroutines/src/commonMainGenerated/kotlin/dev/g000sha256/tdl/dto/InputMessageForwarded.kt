@@ -38,7 +38,7 @@ public class InputMessageForwarded public constructor(
     public val inGameShare: Boolean,
     public val replaceVideoStartTimestamp: Boolean,
     public val newVideoStartTimestamp: Int,
-    public val copyOptions: MessageCopyOptions?,
+    public val copyOptions: MessageCopyOptions? = null,
 ) : InputMessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

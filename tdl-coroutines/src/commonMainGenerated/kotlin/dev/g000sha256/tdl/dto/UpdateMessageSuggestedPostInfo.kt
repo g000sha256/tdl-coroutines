@@ -32,7 +32,7 @@ import kotlin.String
 public class UpdateMessageSuggestedPostInfo public constructor(
     public val chatId: Long,
     public val messageId: Long,
-    public val suggestedPostInfo: SuggestedPostInfo?,
+    public val suggestedPostInfo: SuggestedPostInfo? = null,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

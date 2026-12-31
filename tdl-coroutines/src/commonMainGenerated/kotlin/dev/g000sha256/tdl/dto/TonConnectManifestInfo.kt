@@ -31,7 +31,7 @@ import kotlin.String
 public class TonConnectManifestInfo public constructor(
     public val url: String,
     public val name: String,
-    public val icon: Document?,
+    public val icon: Document? = null,
 ) : TonConnectManifest() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

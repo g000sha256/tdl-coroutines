@@ -32,7 +32,7 @@ import kotlin.String
 public class MessageCopyOptions public constructor(
     public val sendCopy: Boolean,
     public val replaceCaption: Boolean,
-    public val newCaption: FormattedText?,
+    public val newCaption: FormattedText? = null,
     public val newShowCaptionAboveMedia: Boolean,
 ) {
     override fun equals(other: Any?): Boolean {

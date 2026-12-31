@@ -41,8 +41,8 @@ public class Audio public constructor(
     public val performer: String,
     public val fileName: String,
     public val mimeType: String,
-    public val albumCoverMinithumbnail: Minithumbnail?,
-    public val albumCoverThumbnail: Thumbnail?,
+    public val albumCoverMinithumbnail: Minithumbnail? = null,
+    public val albumCoverThumbnail: Thumbnail? = null,
     public val externalAlbumCovers: Array<Thumbnail>,
     public val audio: File,
 ) {

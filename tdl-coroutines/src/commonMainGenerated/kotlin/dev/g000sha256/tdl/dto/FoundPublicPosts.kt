@@ -33,7 +33,7 @@ import kotlin.String
 public class FoundPublicPosts public constructor(
     public val messages: Array<Message>,
     public val nextOffset: String,
-    public val searchLimits: PublicPostSearchLimits?,
+    public val searchLimits: PublicPostSearchLimits? = null,
     public val areLimitsExceeded: Boolean,
 ) {
     override fun equals(other: Any?): Boolean {

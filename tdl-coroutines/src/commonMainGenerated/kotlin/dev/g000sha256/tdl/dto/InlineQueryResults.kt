@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -33,7 +33,7 @@ import kotlin.String
  */
 public class InlineQueryResults public constructor(
     public val inlineQueryId: Long,
-    public val button: InlineQueryResultsButton?,
+    public val button: InlineQueryResultsButton? = null,
     public val results: Array<InlineQueryResult>,
     public val nextOffset: String,
 ) {

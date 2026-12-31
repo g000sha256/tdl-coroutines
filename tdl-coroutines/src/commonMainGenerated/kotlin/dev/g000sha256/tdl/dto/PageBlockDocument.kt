@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class PageBlockDocument public constructor(
     public val document: Document,
-    public val caption: PageBlockCaption?,
+    public val caption: PageBlockCaption? = null,
 ) : PageBlock() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -31,7 +31,7 @@ import kotlin.String
 public class InputBusinessStartPage public constructor(
     public val title: String,
     public val message: String,
-    public val sticker: InputFile?,
+    public val sticker: InputFile? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
