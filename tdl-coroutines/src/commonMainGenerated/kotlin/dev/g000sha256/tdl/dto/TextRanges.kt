@@ -28,7 +28,7 @@ import kotlin.String
  * @property ranges List of text parts.
  */
 public class TextRanges public constructor(
-    public val ranges: Array<TextRange>,
+    public val ranges: Array<TextRange> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

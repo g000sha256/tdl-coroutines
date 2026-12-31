@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class NewsfeedRecommendations public constructor(
     public val recommendationId: Long,
-    public val items: Array<NewsfeedItem>,
+    public val items: Array<NewsfeedItem> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

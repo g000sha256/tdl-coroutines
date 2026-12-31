@@ -28,7 +28,7 @@ import kotlin.String
  * @property bots The new list of bots. The bots must not be shown on the scheduled messages screen.
  */
 public class UpdateAttachmentMenuBots public constructor(
-    public val bots: Array<AttachmentMenuBot>,
+    public val bots: Array<AttachmentMenuBot> = emptyArray(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -35,8 +35,8 @@ import kotlin.String
 public class UpdatePollAnswer public constructor(
     public val pollId: Long,
     public val voterId: MessageSender,
-    public val optionIds: Array<String>,
-    public val optionPositions: IntArray,
+    public val optionIds: Array<String> = emptyArray(),
+    public val optionPositions: IntArray = intArrayOf(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

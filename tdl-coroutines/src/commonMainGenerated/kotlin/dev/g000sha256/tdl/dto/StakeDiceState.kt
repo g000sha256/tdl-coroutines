@@ -37,9 +37,9 @@ import kotlin.String
 public class StakeDiceState public constructor(
     public val stateHash: String,
     public val stakeGramAmount: Long,
-    public val suggestedStakeGramAmounts: LongArray,
+    public val suggestedStakeGramAmounts: LongArray = longArrayOf(),
     public val currentStreak: Int,
-    public val prizePerMille: IntArray,
+    public val prizePerMille: IntArray = intArrayOf(),
     public val streakPrizePerMille: Int,
 ) {
     override fun equals(other: Any?): Boolean {

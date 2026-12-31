@@ -48,7 +48,7 @@ public class MessageGiveawayWinners public constructor(
     public val prize: GiveawayPrize,
     public val prizeDescription: String,
     public val winnerCount: Int,
-    public val winnerUserIds: LongArray,
+    public val winnerUserIds: LongArray = longArrayOf(),
     public val unclaimedPrizeCount: Int,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {

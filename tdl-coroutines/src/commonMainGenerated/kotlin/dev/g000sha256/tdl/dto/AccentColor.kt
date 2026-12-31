@@ -34,8 +34,8 @@ import kotlin.String
 public class AccentColor public constructor(
     public val id: Int,
     public val builtInAccentColorId: Int,
-    public val lightThemeColors: IntArray,
-    public val darkThemeColors: IntArray,
+    public val lightThemeColors: IntArray = intArrayOf(),
+    public val darkThemeColors: IntArray = intArrayOf(),
     public val minChannelChatBoostLevel: Int,
 ) {
     override fun equals(other: Any?): Boolean {

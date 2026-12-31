@@ -37,7 +37,7 @@ public class TelegramPaymentPurposePremiumGiftCodes public constructor(
     public val boostedChatId: Long,
     public val currency: String,
     public val amount: Long,
-    public val userIds: LongArray,
+    public val userIds: LongArray = longArrayOf(),
     public val monthCount: Int,
     public val text: FormattedText,
 ) : TelegramPaymentPurpose() {

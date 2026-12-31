@@ -28,7 +28,7 @@ import kotlin.String
  * @property blocks Content of the message.
  */
 public class RichMessageSourceBlocks public constructor(
-    public val blocks: Array<InputPageBlock>,
+    public val blocks: Array<InputPageBlock> = emptyArray(),
 ) : RichMessageSource() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

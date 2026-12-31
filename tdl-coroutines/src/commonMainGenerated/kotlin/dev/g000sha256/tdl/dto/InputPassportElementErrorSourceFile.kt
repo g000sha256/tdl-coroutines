@@ -28,7 +28,7 @@ import kotlin.String
  * @property fileHash Current hash of the file that has the error.
  */
 public class InputPassportElementErrorSourceFile public constructor(
-    public val fileHash: ByteArray,
+    public val fileHash: ByteArray = byteArrayOf(),
 ) : InputPassportElementErrorSource() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

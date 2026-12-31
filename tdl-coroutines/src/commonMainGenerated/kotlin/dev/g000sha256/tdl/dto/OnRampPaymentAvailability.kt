@@ -34,7 +34,7 @@ import kotlin.String
 public class OnRampPaymentAvailability public constructor(
     public val isAllowed: Boolean,
     public val isPurchaseAllowed: Boolean,
-    public val methods: Array<OnRampPaymentMethod>,
+    public val methods: Array<OnRampPaymentMethod> = emptyArray(),
     public val countryCode: String,
     public val state: String,
 ) {

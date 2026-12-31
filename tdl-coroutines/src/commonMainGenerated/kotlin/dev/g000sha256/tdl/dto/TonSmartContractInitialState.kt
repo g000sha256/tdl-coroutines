@@ -29,8 +29,8 @@ import kotlin.String
  * @property data Initial data of the smart contract.
  */
 public class TonSmartContractInitialState public constructor(
-    public val code: ByteArray,
-    public val data: ByteArray,
+    public val code: ByteArray = byteArrayOf(),
+    public val data: ByteArray = byteArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

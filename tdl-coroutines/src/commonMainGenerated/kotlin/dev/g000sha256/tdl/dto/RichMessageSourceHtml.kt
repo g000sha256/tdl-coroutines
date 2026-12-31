@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class RichMessageSourceHtml public constructor(
     public val text: String,
-    public val media: Array<InputRichMessageMedia>,
+    public val media: Array<InputRichMessageMedia> = emptyArray(),
 ) : RichMessageSource() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

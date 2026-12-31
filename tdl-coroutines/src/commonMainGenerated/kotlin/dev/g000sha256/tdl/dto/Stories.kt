@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,8 +32,8 @@ import kotlin.String
  */
 public class Stories public constructor(
     public val totalCount: Int,
-    public val stories: Array<Story>,
-    public val pinnedStoryIds: IntArray,
+    public val stories: Array<Story> = emptyArray(),
+    public val pinnedStoryIds: IntArray = intArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

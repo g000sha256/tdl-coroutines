@@ -38,7 +38,7 @@ public class InputIdentityDocument public constructor(
     public val frontSide: InputFile,
     public val reverseSide: InputFile? = null,
     public val selfie: InputFile? = null,
-    public val translation: Array<InputFile>,
+    public val translation: Array<InputFile> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -39,11 +39,11 @@ public class BasicGroupFullInfo public constructor(
     public val photo: ChatPhoto? = null,
     public val description: String,
     public val creatorUserId: Long,
-    public val members: Array<ChatMember>,
+    public val members: Array<ChatMember> = emptyArray(),
     public val canHideMembers: Boolean,
     public val canToggleAggressiveAntiSpam: Boolean,
     public val inviteLink: ChatInviteLink? = null,
-    public val botCommands: Array<BotCommands>,
+    public val botCommands: Array<BotCommands> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

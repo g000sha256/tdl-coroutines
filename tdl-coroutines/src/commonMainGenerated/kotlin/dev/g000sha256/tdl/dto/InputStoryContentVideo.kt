@@ -34,7 +34,7 @@ import kotlin.String
  */
 public class InputStoryContentVideo public constructor(
     public val video: InputFile,
-    public val addedStickerFileIds: IntArray,
+    public val addedStickerFileIds: IntArray = intArrayOf(),
     public val duration: Double,
     public val coverFrameTimestamp: Double,
     public val isAnimation: Boolean,

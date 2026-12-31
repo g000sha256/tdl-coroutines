@@ -28,7 +28,7 @@ import kotlin.String
  * @property groups Lists of active notification groups.
  */
 public class UpdateActiveNotifications public constructor(
-    public val groups: Array<NotificationGroup>,
+    public val groups: Array<NotificationGroup> = emptyArray(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

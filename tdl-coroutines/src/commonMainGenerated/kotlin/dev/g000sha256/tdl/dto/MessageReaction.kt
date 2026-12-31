@@ -36,7 +36,7 @@ public class MessageReaction public constructor(
     public val totalCount: Int,
     public val isChosen: Boolean,
     public val usedSenderId: MessageSender? = null,
-    public val recentSenderIds: Array<MessageSender>,
+    public val recentSenderIds: Array<MessageSender> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

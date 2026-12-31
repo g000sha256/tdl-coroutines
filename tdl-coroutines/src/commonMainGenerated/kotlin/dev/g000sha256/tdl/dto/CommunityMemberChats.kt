@@ -29,8 +29,8 @@ import kotlin.String
  * @property joinedChatIds Identifiers of the non-owned chats joined by the member.
  */
 public class CommunityMemberChats public constructor(
-    public val ownedChatIds: LongArray,
-    public val joinedChatIds: LongArray,
+    public val ownedChatIds: LongArray = longArrayOf(),
+    public val joinedChatIds: LongArray = longArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -34,7 +34,7 @@ import kotlin.String
  */
 public class CommunityFullInfo public constructor(
     public val photo: ChatPhoto? = null,
-    public val chats: Array<CommunityChat>,
+    public val chats: Array<CommunityChat> = emptyArray(),
     public val administratorCount: Int,
     public val bannedCount: Int,
     public val addChatRequestCount: Int,

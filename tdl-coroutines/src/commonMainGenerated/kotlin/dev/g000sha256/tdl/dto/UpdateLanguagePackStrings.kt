@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -32,7 +32,7 @@ import kotlin.String
 public class UpdateLanguagePackStrings public constructor(
     public val localizationTarget: String,
     public val languagePackId: String,
-    public val strings: Array<LanguagePackString>,
+    public val strings: Array<LanguagePackString> = emptyArray(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

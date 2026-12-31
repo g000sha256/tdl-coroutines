@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class CommunityBannedMembers public constructor(
     public val totalCount: Int,
-    public val members: Array<CommunityBannedMember>,
+    public val members: Array<CommunityBannedMember> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

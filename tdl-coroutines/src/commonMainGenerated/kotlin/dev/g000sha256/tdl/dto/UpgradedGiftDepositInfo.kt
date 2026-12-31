@@ -32,7 +32,7 @@ import kotlin.String
  */
 public class UpgradedGiftDepositInfo public constructor(
     public val nftAddress: String,
-    public val payload: ByteArray,
+    public val payload: ByteArray = byteArrayOf(),
     public val gramAmount: Long,
 ) {
     override fun equals(other: Any?): Boolean {

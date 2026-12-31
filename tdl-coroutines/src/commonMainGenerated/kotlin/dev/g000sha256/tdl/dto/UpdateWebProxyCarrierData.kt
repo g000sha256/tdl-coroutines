@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class UpdateWebProxyCarrierData public constructor(
     public val carrierId: Int,
-    public val data: ByteArray,
+    public val data: ByteArray = byteArrayOf(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

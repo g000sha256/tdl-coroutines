@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class UpdateChatWelcomeMessages public constructor(
     public val chatId: Long,
-    public val messages: Array<WelcomeMessage>,
+    public val messages: Array<WelcomeMessage> = emptyArray(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

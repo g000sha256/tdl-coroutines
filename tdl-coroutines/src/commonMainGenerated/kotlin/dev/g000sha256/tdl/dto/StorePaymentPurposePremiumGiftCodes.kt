@@ -36,7 +36,7 @@ public class StorePaymentPurposePremiumGiftCodes public constructor(
     public val boostedChatId: Long,
     public val currency: String,
     public val amount: Long,
-    public val userIds: LongArray,
+    public val userIds: LongArray = longArrayOf(),
     public val text: FormattedText,
 ) : StorePaymentPurpose() {
     override fun equals(other: Any?): Boolean {

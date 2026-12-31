@@ -35,7 +35,7 @@ import kotlin.String
 public class OnRampProvider public constructor(
     public val id: String,
     public val name: String,
-    public val cryptocurrencies: Array<String>,
+    public val cryptocurrencies: Array<String> = emptyArray(),
     public val supportsBaseCurrencies: Boolean,
     public val supportsLimits: Boolean,
     public val supportsQuote: Boolean,

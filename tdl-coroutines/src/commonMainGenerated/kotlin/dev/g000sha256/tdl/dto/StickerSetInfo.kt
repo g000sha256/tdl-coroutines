@@ -57,7 +57,7 @@ public class StickerSetInfo public constructor(
     public val isAllowedAsChatEmojiStatus: Boolean,
     public val isViewed: Boolean,
     public val size: Int,
-    public val covers: Array<Sticker>,
+    public val covers: Array<Sticker> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

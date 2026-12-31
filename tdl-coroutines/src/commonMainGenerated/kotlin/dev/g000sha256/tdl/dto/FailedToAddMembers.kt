@@ -28,7 +28,7 @@ import kotlin.String
  * @property failedToAddMembers Information about users who weren't added to the chat.
  */
 public class FailedToAddMembers public constructor(
-    public val failedToAddMembers: Array<FailedToAddMember>,
+    public val failedToAddMembers: Array<FailedToAddMember> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -56,8 +56,8 @@ public class StickerSet public constructor(
     public val needsRepainting: Boolean,
     public val isAllowedAsChatEmojiStatus: Boolean,
     public val isViewed: Boolean,
-    public val stickers: Array<Sticker>,
-    public val emojis: Array<Emojis>,
+    public val stickers: Array<Sticker> = emptyArray(),
+    public val emojis: Array<Emojis> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

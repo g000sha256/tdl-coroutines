@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class PageBlockRelatedArticles public constructor(
     public val header: RichText,
-    public val articles: Array<PageBlockRelatedArticle>,
+    public val articles: Array<PageBlockRelatedArticle> = emptyArray(),
 ) : PageBlock() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

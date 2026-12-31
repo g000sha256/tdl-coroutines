@@ -40,7 +40,7 @@ public class InputVideo public constructor(
     public val thumbnail: InputThumbnail? = null,
     public val cover: InputFile? = null,
     public val startTimestamp: Int,
-    public val addedStickerFileIds: IntArray,
+    public val addedStickerFileIds: IntArray = intArrayOf(),
     public val duration: Int,
     public val width: Int,
     public val height: Int,

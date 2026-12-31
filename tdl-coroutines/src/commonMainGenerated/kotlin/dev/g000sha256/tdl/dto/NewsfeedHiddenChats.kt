@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class NewsfeedHiddenChats public constructor(
     public val totalCount: Int,
-    public val chats: Array<NewsfeedHiddenChat>,
+    public val chats: Array<NewsfeedHiddenChat> = emptyArray(),
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {

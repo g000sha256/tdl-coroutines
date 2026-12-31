@@ -40,7 +40,7 @@ import kotlin.String
  */
 public class ChatBoostStatus public constructor(
     public val boostUrl: String,
-    public val appliedSlotIds: IntArray,
+    public val appliedSlotIds: IntArray = intArrayOf(),
     public val level: Int,
     public val giftCodeBoostCount: Int,
     public val boostCount: Int,
@@ -48,7 +48,7 @@ public class ChatBoostStatus public constructor(
     public val nextLevelBoostCount: Int,
     public val premiumMemberCount: Int,
     public val premiumMemberPercentage: Double,
-    public val prepaidGiveaways: Array<PrepaidGiveaway>,
+    public val prepaidGiveaways: Array<PrepaidGiveaway> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -28,7 +28,7 @@ import kotlin.String
  * @property receipt App Store receipt.
  */
 public class StoreTransactionAppStore public constructor(
-    public val receipt: ByteArray,
+    public val receipt: ByteArray = byteArrayOf(),
 ) : StoreTransaction() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

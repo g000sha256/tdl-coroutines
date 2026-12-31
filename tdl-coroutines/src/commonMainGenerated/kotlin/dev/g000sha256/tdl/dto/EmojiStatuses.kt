@@ -28,7 +28,7 @@ import kotlin.String
  * @property emojiStatuses The list of emoji status identifiers.
  */
 public class EmojiStatuses public constructor(
-    public val emojiStatuses: Array<EmojiStatus>,
+    public val emojiStatuses: Array<EmojiStatus> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

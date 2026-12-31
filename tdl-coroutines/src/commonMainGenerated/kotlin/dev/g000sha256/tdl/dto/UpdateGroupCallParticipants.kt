@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class UpdateGroupCallParticipants public constructor(
     public val groupCallId: Int,
-    public val participantUserIds: LongArray,
+    public val participantUserIds: LongArray = longArrayOf(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

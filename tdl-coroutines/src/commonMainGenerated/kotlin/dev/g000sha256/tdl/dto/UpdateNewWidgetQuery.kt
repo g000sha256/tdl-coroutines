@@ -45,7 +45,7 @@ public class UpdateNewWidgetQuery public constructor(
     public val chatInstance: Long,
     public val chatType: String,
     public val queryType: WidgetQueryType,
-    public val data: ByteArray,
+    public val data: ByteArray = byteArrayOf(),
     public val widgetId: Long,
     public val walletCard: TonWalletCard? = null,
 ) : Update() {

@@ -32,7 +32,7 @@ import kotlin.String
 public class UpdateGroupCallVerificationState public constructor(
     public val groupCallId: Int,
     public val generation: Int,
-    public val emojis: Array<String>,
+    public val emojis: Array<String> = emptyArray(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

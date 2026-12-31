@@ -30,7 +30,7 @@ import kotlin.String
  * @property eventId Unique identifier of the first outgoing event.
  */
 public class TonConnectChallenge public constructor(
-    public val challenge: ByteArray,
+    public val challenge: ByteArray = byteArrayOf(),
     public val eventId: Long,
 ) {
     override fun equals(other: Any?): Boolean {

@@ -36,7 +36,7 @@ public class UpdateNewBotProfileWidgetQuery public constructor(
     public val id: Long,
     public val senderUserId: Long,
     public val queryType: WidgetQueryType,
-    public val data: ByteArray,
+    public val data: ByteArray = byteArrayOf(),
     public val walletCard: TonWalletCard? = null,
 ) : Update() {
     override fun equals(other: Any?): Boolean {

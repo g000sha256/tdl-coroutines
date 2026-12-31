@@ -31,7 +31,7 @@ import kotlin.String
  * @property areLimitsExceeded True, if the query has failed because search limits are exceeded. In this case, searchLimits.dailyFreeQueryCount will be equal to 0.
  */
 public class FoundPublicPosts public constructor(
-    public val messages: Array<Message>,
+    public val messages: Array<Message> = emptyArray(),
     public val nextOffset: String,
     public val searchLimits: PublicPostSearchLimits? = null,
     public val areLimitsExceeded: Boolean,

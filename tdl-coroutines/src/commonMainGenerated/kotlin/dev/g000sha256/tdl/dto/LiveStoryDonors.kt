@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class LiveStoryDonors public constructor(
     public val totalStarCount: Long,
-    public val topDonors: Array<PaidReactor>,
+    public val topDonors: Array<PaidReactor> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

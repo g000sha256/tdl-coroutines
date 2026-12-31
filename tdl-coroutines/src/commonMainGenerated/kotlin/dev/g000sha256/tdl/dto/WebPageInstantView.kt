@@ -33,7 +33,7 @@ import kotlin.String
  * @property feedbackLink An internal link to be opened to leave feedback about the instant view.
  */
 public class WebPageInstantView public constructor(
-    public val blocks: Array<PageBlock>,
+    public val blocks: Array<PageBlock> = emptyArray(),
     public val viewCount: Int,
     public val version: Int,
     public val isRtl: Boolean,

@@ -30,7 +30,7 @@ import kotlin.String
  * @property isFull True, if the object contains the full message. Otherwise, getFullRichMessage must be used to get the full message.
  */
 public class RichMessage public constructor(
-    public val blocks: Array<PageBlock>,
+    public val blocks: Array<PageBlock> = emptyArray(),
     public val isRtl: Boolean,
     public val isFull: Boolean,
 ) {

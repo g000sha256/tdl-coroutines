@@ -58,7 +58,7 @@ public class BotInfo public constructor(
     public val animation: Animation? = null,
     public val managerBotUserId: Long,
     public val menuButton: BotMenuButton? = null,
-    public val commands: Array<BotCommand>,
+    public val commands: Array<BotCommand> = emptyArray(),
     public val privacyPolicyUrl: String,
     public val defaultGroupAdministratorRights: ChatAdministratorRights? = null,
     public val defaultChannelAdministratorRights: ChatAdministratorRights? = null,

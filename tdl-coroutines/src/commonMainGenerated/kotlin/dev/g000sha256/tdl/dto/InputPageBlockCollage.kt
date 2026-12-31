@@ -29,7 +29,7 @@ import kotlin.String
  * @property caption Block caption; pass null if none.
  */
 public class InputPageBlockCollage public constructor(
-    public val blocks: Array<InputPageBlock>,
+    public val blocks: Array<InputPageBlock> = emptyArray(),
     public val caption: PageBlockCaption? = null,
 ) : InputPageBlock() {
     override fun equals(other: Any?): Boolean {

@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class PageBlockDetails public constructor(
     public val header: RichText,
-    public val blocks: Array<PageBlock>,
+    public val blocks: Array<PageBlock> = emptyArray(),
     public val isOpen: Boolean,
 ) : PageBlock() {
     override fun equals(other: Any?): Boolean {

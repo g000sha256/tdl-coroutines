@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class ChatJoinRequestsInfo public constructor(
     public val totalCount: Int,
-    public val userIds: LongArray,
+    public val userIds: LongArray = longArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

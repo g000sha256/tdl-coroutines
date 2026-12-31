@@ -28,7 +28,7 @@ import kotlin.String
  * @property states New states of the auctions.
  */
 public class UpdateActiveGiftAuctions public constructor(
-    public val states: Array<GiftAuctionState>,
+    public val states: Array<GiftAuctionState> = emptyArray(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -34,8 +34,8 @@ import kotlin.String
 public class WidgetQueryWallet public constructor(
     public val address: String,
     public val gramAmount: Long,
-    public val publicKey: ByteArray,
-    public val stateInit: ByteArray,
+    public val publicKey: ByteArray = byteArrayOf(),
+    public val stateInit: ByteArray = byteArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

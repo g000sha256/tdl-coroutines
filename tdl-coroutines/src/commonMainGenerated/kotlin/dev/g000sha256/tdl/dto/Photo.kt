@@ -32,7 +32,7 @@ import kotlin.String
 public class Photo public constructor(
     public val hasStickers: Boolean,
     public val minithumbnail: Minithumbnail? = null,
-    public val sizes: Array<PhotoSize>,
+    public val sizes: Array<PhotoSize> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

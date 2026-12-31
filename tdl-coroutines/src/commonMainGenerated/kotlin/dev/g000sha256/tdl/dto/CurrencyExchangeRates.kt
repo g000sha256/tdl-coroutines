@@ -28,7 +28,7 @@ import kotlin.String
  * @property rates A list of currency exchange rates.
  */
 public class CurrencyExchangeRates public constructor(
-    public val rates: Array<CurrencyExchangeRate>,
+    public val rates: Array<CurrencyExchangeRate> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

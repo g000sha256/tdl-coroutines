@@ -29,7 +29,7 @@ import kotlin.String
  * @property align Horizontal alignment of the buttons; may be null if the buttons must be shown full-width.
  */
 public class PageBlockButtonRow public constructor(
-    public val buttons: Array<InlineButton>,
+    public val buttons: Array<InlineButton> = emptyArray(),
     public val align: PageBlockHorizontalAlignment? = null,
 ) : PageBlock() {
     override fun equals(other: Any?): Boolean {

@@ -41,7 +41,7 @@ public class StarGiveawayPaymentOption public constructor(
     public val starCount: Long,
     public val storeProductId: String,
     public val yearlyBoostCount: Int,
-    public val winnerOptions: Array<StarGiveawayWinnerOption>,
+    public val winnerOptions: Array<StarGiveawayWinnerOption> = emptyArray(),
     public val isDefault: Boolean,
     public val isAdditional: Boolean,
 ) {

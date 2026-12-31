@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class InputTextQuote public constructor(
     public val text: FormattedText,
-    public val richTexts: Array<RichText>,
+    public val richTexts: Array<RichText> = emptyArray(),
     public val position: Int,
 ) {
     override fun equals(other: Any?): Boolean {

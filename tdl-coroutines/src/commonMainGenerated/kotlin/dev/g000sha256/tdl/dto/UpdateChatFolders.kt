@@ -30,7 +30,7 @@ import kotlin.String
  * @property areTagsEnabled True, if folder tags are enabled.
  */
 public class UpdateChatFolders public constructor(
-    public val chatFolders: Array<ChatFolderInfo>,
+    public val chatFolders: Array<ChatFolderInfo> = emptyArray(),
     public val mainChatListPosition: Int,
     public val areTagsEnabled: Boolean,
 ) : Update() {

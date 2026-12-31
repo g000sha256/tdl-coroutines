@@ -36,7 +36,7 @@ public class InputPaidMedia public constructor(
     public val type: InputPaidMediaType,
     public val media: InputFile,
     public val thumbnail: InputThumbnail? = null,
-    public val addedStickerFileIds: IntArray,
+    public val addedStickerFileIds: IntArray = intArrayOf(),
     public val width: Int,
     public val height: Int,
 ) {

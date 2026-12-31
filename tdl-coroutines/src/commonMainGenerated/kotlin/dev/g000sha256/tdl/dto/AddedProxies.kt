@@ -28,7 +28,7 @@ import kotlin.String
  * @property proxies List of proxy servers.
  */
 public class AddedProxies public constructor(
-    public val proxies: Array<AddedProxy>,
+    public val proxies: Array<AddedProxy> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

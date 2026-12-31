@@ -34,7 +34,7 @@ import kotlin.String
 public class UpdateMessageUnreadReactions public constructor(
     public val chatId: Long,
     public val messageId: Long,
-    public val unreadReactions: Array<UnreadReaction>,
+    public val unreadReactions: Array<UnreadReaction> = emptyArray(),
     public val unreadReactionCount: Int,
 ) : Update() {
     override fun equals(other: Any?): Boolean {

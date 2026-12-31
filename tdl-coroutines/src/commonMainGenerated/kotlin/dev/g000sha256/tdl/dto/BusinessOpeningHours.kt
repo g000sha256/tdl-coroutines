@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class BusinessOpeningHours public constructor(
     public val timeZoneId: String,
-    public val openingHours: Array<BusinessOpeningHoursInterval>,
+    public val openingHours: Array<BusinessOpeningHoursInterval> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

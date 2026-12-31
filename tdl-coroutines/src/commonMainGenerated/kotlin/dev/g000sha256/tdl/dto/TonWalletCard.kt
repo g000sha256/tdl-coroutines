@@ -34,7 +34,7 @@ import kotlin.String
 public class TonWalletCard public constructor(
     public val address: String,
     public val gramAmount: Long,
-    public val stickers: Array<TonWalletCardSticker>,
+    public val stickers: Array<TonWalletCardSticker> = emptyArray(),
     public val backgroundNftAddress: String,
 ) {
     override fun equals(other: Any?): Boolean {

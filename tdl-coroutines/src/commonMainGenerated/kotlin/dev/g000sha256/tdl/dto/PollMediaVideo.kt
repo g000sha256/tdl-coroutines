@@ -33,8 +33,8 @@ import kotlin.String
  */
 public class PollMediaVideo public constructor(
     public val video: Video,
-    public val alternativeVideos: Array<AlternativeVideo>,
-    public val storyboards: Array<VideoStoryboard>,
+    public val alternativeVideos: Array<AlternativeVideo> = emptyArray(),
+    public val storyboards: Array<VideoStoryboard> = emptyArray(),
     public val cover: Photo? = null,
     public val startTimestamp: Int,
 ) : PollMedia() {

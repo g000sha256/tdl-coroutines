@@ -33,7 +33,7 @@ import kotlin.String
 public class UserTonWalletAddress public constructor(
     public val userId: Long,
     public val walletAddress: String,
-    public val publicKey: ByteArray,
+    public val publicKey: ByteArray = byteArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

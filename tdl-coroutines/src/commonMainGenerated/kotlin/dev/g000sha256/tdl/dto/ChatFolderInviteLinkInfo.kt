@@ -31,8 +31,8 @@ import kotlin.String
  */
 public class ChatFolderInviteLinkInfo public constructor(
     public val chatFolderInfo: ChatFolderInfo,
-    public val missingChatIds: LongArray,
-    public val addedChatIds: LongArray,
+    public val missingChatIds: LongArray = longArrayOf(),
+    public val addedChatIds: LongArray = longArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -28,7 +28,7 @@ import kotlin.String
  * @property closeBirthdayUsers List of contact users with close birthdays.
  */
 public class UpdateContactCloseBirthdays public constructor(
-    public val closeBirthdayUsers: Array<CloseBirthdayUser>,
+    public val closeBirthdayUsers: Array<CloseBirthdayUser> = emptyArray(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -33,7 +33,7 @@ import kotlin.String
 public class StarTransactionTypeChannelPaidMediaSale public constructor(
     public val userId: Long,
     public val messageId: Long,
-    public val media: Array<PaidMedia>,
+    public val media: Array<PaidMedia> = emptyArray(),
 ) : StarTransactionType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -71,7 +71,7 @@ public class ChatStatisticsChannel public constructor(
     public val storyInteractionGraph: StatisticalGraph,
     public val storyReactionGraph: StatisticalGraph,
     public val instantViewInteractionGraph: StatisticalGraph,
-    public val recentInteractions: Array<ChatStatisticsInteractionInfo>,
+    public val recentInteractions: Array<ChatStatisticsInteractionInfo> = emptyArray(),
 ) : ChatStatistics() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -29,7 +29,7 @@ import kotlin.String
  * @property caption Block caption; may be null if none.
  */
 public class PageBlockSlideshow public constructor(
-    public val blocks: Array<PageBlock>,
+    public val blocks: Array<PageBlock> = emptyArray(),
     public val caption: PageBlockCaption? = null,
 ) : PageBlock() {
     override fun equals(other: Any?): Boolean {

@@ -1835,7 +1835,7 @@ public abstract class TdlClient internal constructor() {
      * @param inviteLink Invite link for the chat folder.
      * @param chatIds Identifiers of the chats added to the chat folder. The chats are automatically joined if they aren't joined yet.
      */
-    public abstract suspend fun addChatFolderByInviteLink(inviteLink: String, chatIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun addChatFolderByInviteLink(inviteLink: String, chatIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Adds a new member to a chat; requires canInviteUsers member right. Members can't be added to private or secret chats. Returns information about members who weren't added.
@@ -1856,7 +1856,7 @@ public abstract class TdlClient internal constructor() {
      * @param chatId Chat identifier.
      * @param userIds Identifiers of the users to be added to the chat. The maximum number of added users is 20 for supergroups and 100 for channels.
      */
-    public abstract suspend fun addChatMembers(chatId: Long, userIds: LongArray): TdlResult<FailedToAddMembers>
+    public abstract suspend fun addChatMembers(chatId: Long, userIds: LongArray = longArrayOf()): TdlResult<FailedToAddMembers>
 
     /**
      * Adds a chat to a chat list. A chat can't be simultaneously in the Main and Archive chat lists, so it is automatically removed from the other one if needed.
@@ -1884,7 +1884,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun addChecklistTasks(
         chatId: Long,
         messageId: Long,
-        tasks: Array<InputChecklistTask>,
+        tasks: Array<InputChecklistTask> = emptyArray(),
     ): TdlResult<Ok>
 
     /**
@@ -1952,7 +1952,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun addGiftCollectionGifts(
         ownerId: MessageSender,
         collectionId: Int,
-        receivedGiftIds: Array<String>,
+        receivedGiftIds: Array<String> = emptyArray(),
     ): TdlResult<GiftCollection>
 
     /**
@@ -1986,7 +1986,7 @@ public abstract class TdlClient internal constructor() {
      * @param clientData JSON-encoded client data.
      * @param attestationObject Passkey attestation object.
      */
-    public abstract suspend fun addLoginPasskey(clientData: String, attestationObject: ByteArray): TdlResult<Passkey>
+    public abstract suspend fun addLoginPasskey(clientData: String, attestationObject: ByteArray = byteArrayOf()): TdlResult<Passkey>
 
     /**
      * Adds a reaction or a tag to a message. Use getMessageAvailableReactions to receive the list of available reactions for the message.
@@ -2121,7 +2121,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun addQuickReplyShortcutMessageAlbum(
         shortcutName: String,
         replyToMessageId: Long,
-        inputMessageContents: Array<InputMessageContent>,
+        inputMessageContents: Array<InputMessageContent> = emptyArray(),
     ): TdlResult<QuickReplyMessages>
 
     /**
@@ -2176,7 +2176,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun addStoryAlbumStories(
         chatId: Long,
         storyAlbumId: Int,
-        storyIds: IntArray,
+        storyIds: IntArray = intArrayOf(),
     ): TdlResult<StoryAlbum>
 
     /**
@@ -2269,7 +2269,7 @@ public abstract class TdlClient internal constructor() {
         inlineQueryId: Long,
         isPersonal: Boolean,
         button: InlineQueryResultsButton? = null,
-        results: Array<InputInlineQueryResult>,
+        results: Array<InputInlineQueryResult> = emptyArray(),
         cacheTime: Int,
         nextOffset: String,
     ): TdlResult<Ok>
@@ -2291,7 +2291,7 @@ public abstract class TdlClient internal constructor() {
      */
     public abstract suspend fun answerShippingQuery(
         shippingQueryId: Long,
-        shippingOptions: Array<ShippingOption>,
+        shippingOptions: Array<ShippingOption> = emptyArray(),
         errorMessage: String,
     ): TdlResult<Ok>
 
@@ -2307,7 +2307,7 @@ public abstract class TdlClient internal constructor() {
         sessionId: Long,
         messageId: Long,
         traceId: String,
-        body: ByteArray,
+        body: ByteArray = byteArrayOf(),
     ): TdlResult<Ok>
 
     /**
@@ -2383,7 +2383,7 @@ public abstract class TdlClient internal constructor() {
      * @param groupCallId Group call identifier.
      * @param userIds Identifiers of group call participants to ban; identifiers of unknown users from the update updateGroupCallParticipants can also be passed to the method.
      */
-    public abstract suspend fun banGroupCallParticipants(groupCallId: Int, userIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun banGroupCallParticipants(groupCallId: Int, userIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Blocks the original sender of a message in the Replies chat.
@@ -2406,7 +2406,7 @@ public abstract class TdlClient internal constructor() {
      * @param chatId Identifier of the chat.
      * @param slotIds Identifiers of boost slots of the current user from which to apply boosts to the chat.
      */
-    public abstract suspend fun boostChat(chatId: Long, slotIds: IntArray): TdlResult<ChatBoostSlots>
+    public abstract suspend fun boostChat(chatId: Long, slotIds: IntArray = intArrayOf()): TdlResult<ChatBoostSlots>
 
     /**
      * Pays for the upgrade of a regular gift that is owned by another user or channel chat.
@@ -2499,7 +2499,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param contacts The new list of contacts to import.
      */
-    public abstract suspend fun changeImportedContacts(contacts: Array<ImportedContact>): TdlResult<ImportedContacts>
+    public abstract suspend fun changeImportedContacts(contacts: Array<ImportedContact> = emptyArray()): TdlResult<ImportedContacts>
 
     /**
      * Installs/uninstalls or activates/archives a sticker set.
@@ -2555,9 +2555,9 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun checkAuthenticationPasskey(
         credentialId: String,
         clientData: String,
-        authenticatorData: ByteArray,
-        signature: ByteArray,
-        userHandle: ByteArray,
+        authenticatorData: ByteArray = byteArrayOf(),
+        signature: ByteArray = byteArrayOf(),
+        userHandle: ByteArray = byteArrayOf(),
     ): TdlResult<Ok>
 
     /**
@@ -2952,7 +2952,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param receivedGiftIds Identifiers of the gifts to use for crafting. In the case of a successful craft, the resulting gift will have the number of the first gift. Consequently, unless getOption(&quot;can&#95;craft&#95;with&#95;minted&#95;first&#95;gift&quot;) is true, the first gift must not be minted, which means it must have an empty giftAddress.
      */
-    public abstract suspend fun craftGift(receivedGiftIds: Array<String>): TdlResult<CraftGiftResult>
+    public abstract suspend fun craftGift(receivedGiftIds: Array<String> = emptyArray()): TdlResult<CraftGiftResult>
 
     /**
      * Returns an existing chat corresponding to a known basic group.
@@ -3014,7 +3014,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun createChatFolderInviteLink(
         chatFolderId: Int,
         name: String,
-        chatIds: LongArray,
+        chatIds: LongArray = longArrayOf(),
     ): TdlResult<ChatFolderInviteLink>
 
     /**
@@ -3085,7 +3085,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun createGiftCollection(
         ownerId: MessageSender,
         name: String,
-        receivedGiftIds: Array<String>,
+        receivedGiftIds: Array<String> = emptyArray(),
     ): TdlResult<GiftCollection>
 
     /**
@@ -3111,7 +3111,7 @@ public abstract class TdlClient internal constructor() {
      * @param messageAutoDeleteTime Message auto-delete time value, in seconds; must be from 0 up to 365 &#42; 86400 and be divisible by 86400. If 0, then messages aren't deleted automatically.
      */
     public abstract suspend fun createNewBasicGroupChat(
-        userIds: LongArray,
+        userIds: LongArray = longArrayOf(),
         title: String,
         messageAutoDeleteTime: Int,
     ): TdlResult<CreatedBasicGroupChat>
@@ -3140,7 +3140,7 @@ public abstract class TdlClient internal constructor() {
         name: String,
         stickerType: StickerType,
         needsRepainting: Boolean,
-        stickers: Array<NewSticker>,
+        stickers: Array<NewSticker> = emptyArray(),
         source: String,
     ): TdlResult<StickerSet>
 
@@ -3232,7 +3232,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun createStoryAlbum(
         storyPosterChatId: Long,
         name: String,
-        storyIds: IntArray,
+        storyIds: IntArray = intArrayOf(),
     ): TdlResult<StoryAlbum>
 
     /**
@@ -3343,7 +3343,7 @@ public abstract class TdlClient internal constructor() {
         groupCallId: Int,
         participantId: MessageSender,
         dataChannel: GroupCallDataChannel? = null,
-        data: ByteArray,
+        data: ByteArray = byteArrayOf(),
     ): TdlResult<Data>
 
     /**
@@ -3394,7 +3394,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun deleteBotMediaPreviews(
         botUserId: Long,
         languageCode: String,
-        fileIds: IntArray,
+        fileIds: IntArray = intArrayOf(),
     ): TdlResult<Ok>
 
     /**
@@ -3424,7 +3424,7 @@ public abstract class TdlClient internal constructor() {
      * @param businessConnectionId Unique identifier of the business connection through which the messages were received.
      * @param messageIds Identifiers of the messages.
      */
-    public abstract suspend fun deleteBusinessMessages(businessConnectionId: String, messageIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun deleteBusinessMessages(businessConnectionId: String, messageIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Deletes a story posted by the bot on behalf of a business account; for bots only.
@@ -3455,7 +3455,7 @@ public abstract class TdlClient internal constructor() {
      * @param chatFolderId Chat folder identifier.
      * @param leaveChatIds Identifiers of the chats to leave. The chats must be pinned or always included in the folder.
      */
-    public abstract suspend fun deleteChatFolder(chatFolderId: Int, leaveChatIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun deleteChatFolder(chatFolderId: Int, leaveChatIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Deletes an invite link for a chat folder.
@@ -3615,7 +3615,7 @@ public abstract class TdlClient internal constructor() {
      */
     public abstract suspend fun deleteGroupCallMessages(
         groupCallId: Int,
-        messageIds: IntArray,
+        messageIds: IntArray = intArrayOf(),
         reportSpam: Boolean,
     ): TdlResult<Ok>
 
@@ -3669,7 +3669,7 @@ public abstract class TdlClient internal constructor() {
      */
     public abstract suspend fun deleteMessages(
         chatId: Long,
-        messageIds: LongArray,
+        messageIds: LongArray = longArrayOf(),
         revoke: Boolean,
     ): TdlResult<Ok>
 
@@ -3713,7 +3713,7 @@ public abstract class TdlClient internal constructor() {
      * @param shortcutId Unique identifier of the quick reply shortcut to which the messages belong.
      * @param messageIds Unique identifiers of the messages.
      */
-    public abstract suspend fun deleteQuickReplyShortcutMessages(shortcutId: Int, messageIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun deleteQuickReplyShortcutMessages(shortcutId: Int, messageIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Deletes a revoked chat invite link. Requires administrator privileges and canInviteUsers right in the chat for own links and owner privileges for other links.
@@ -3859,7 +3859,7 @@ public abstract class TdlClient internal constructor() {
      * @param sessionId Unique identifier of the TON Connect session to close.
      * @param body Encrypted body of the disconnect event; may be empty if the session has already been closed. Use getTonConnectSessionNextEventId to get the event identifier for the event.
      */
-    public abstract suspend fun disconnectTonConnectSession(sessionId: Long, body: ByteArray): TdlResult<Ok>
+    public abstract suspend fun disconnectTonConnectSession(sessionId: Long, body: ByteArray = byteArrayOf()): TdlResult<Ok>
 
     /**
      * Disconnects a website from the current user's Telegram account.
@@ -4088,7 +4088,7 @@ public abstract class TdlClient internal constructor() {
         chatFolderId: Int,
         inviteLink: String,
         name: String,
-        chatIds: LongArray,
+        chatIds: LongArray = longArrayOf(),
     ): TdlResult<ChatFolderInviteLink>
 
     /**
@@ -4545,7 +4545,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun encryptGroupCallData(
         groupCallId: Int,
         dataChannel: GroupCallDataChannel,
-        data: ByteArray,
+        data: ByteArray = byteArrayOf(),
         unencryptedPrefixSize: Int,
     ): TdlResult<Data>
 
@@ -4621,7 +4621,7 @@ public abstract class TdlClient internal constructor() {
         chatId: Long,
         topicId: MessageTopic? = null,
         fromChatId: Long,
-        messageIds: LongArray,
+        messageIds: LongArray = longArrayOf(),
         options: MessageSendOptions? = null,
         sendCopy: Boolean,
         removeCaption: Boolean,
@@ -4843,7 +4843,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getBotProfileWidgetQueryAnswer(
         botUserId: Long,
         queryType: WidgetQueryType,
-        data: ByteArray,
+        data: ByteArray = byteArrayOf(),
     ): TdlResult<WidgetQueryAnswer>
 
     /**
@@ -5047,7 +5047,7 @@ public abstract class TdlClient internal constructor() {
         fromEventId: Long,
         limit: Int,
         filters: ChatEventLogFilters? = null,
-        userIds: LongArray,
+        userIds: LongArray = longArrayOf(),
     ): TdlResult<ChatEvents>
 
     /**
@@ -5241,7 +5241,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getChatMessageCounts(
         chatId: Long,
         topicId: MessageTopic? = null,
-        filters: Array<SearchMessagesFilter>,
+        filters: Array<SearchMessagesFilter> = emptyArray(),
         returnLocal: Boolean,
     ): TdlResult<ChatMessageCounts>
 
@@ -5583,7 +5583,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param customEmojiIds Identifiers of custom emoji stickers. At most 200 custom emoji stickers can be received simultaneously.
      */
-    public abstract suspend fun getCustomEmojiStickers(customEmojiIds: LongArray): TdlResult<Stickers>
+    public abstract suspend fun getCustomEmojiStickers(customEmojiIds: LongArray = longArrayOf()): TdlResult<Stickers>
 
     /**
      * Returns database statistics.
@@ -6111,7 +6111,7 @@ public abstract class TdlClient internal constructor() {
      * @param text Text to search for.
      * @param inputLanguageCodes List of possible IETF language tags of the user's input language; may be empty if unknown.
      */
-    public abstract suspend fun getKeywordEmojis(text: String, inputLanguageCodes: Array<String>): TdlResult<Emojis>
+    public abstract suspend fun getKeywordEmojis(text: String, inputLanguageCodes: Array<String> = emptyArray()): TdlResult<Emojis>
 
     /**
      * Returns information about a language pack. The returned language pack identifier may be different from the provided one. Can be called before authorization.
@@ -6141,7 +6141,7 @@ public abstract class TdlClient internal constructor() {
      * @param languagePackId Language pack identifier of the strings to be returned.
      * @param keys Language pack keys of the strings to be returned; leave empty to request all available strings.
      */
-    public abstract suspend fun getLanguagePackStrings(languagePackId: String, keys: Array<String>): TdlResult<LanguagePackStrings>
+    public abstract suspend fun getLanguagePackStrings(languagePackId: String, keys: Array<String> = emptyArray()): TdlResult<LanguagePackStrings>
 
     /**
      * Returns a link preview by the text of a message. Do not call this function too often. Returns a 404 error if the text has no link preview.
@@ -6515,7 +6515,7 @@ public abstract class TdlClient internal constructor() {
      * @param chatId Identifier of the chat the messages belong to.
      * @param messageIds Identifiers of the messages to get.
      */
-    public abstract suspend fun getMessages(chatId: Long, messageIds: LongArray): TdlResult<Messages>
+    public abstract suspend fun getMessages(chatId: Long, messageIds: LongArray = longArrayOf()): TdlResult<Messages>
 
     /**
      * Returns network data usage statistics. Can be called before authorization.
@@ -7737,7 +7737,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param userIds Identifiers of the users whose wallet addresses have to be returned. If a user has no TON wallet, it will be skipped in the result.
      */
-    public abstract suspend fun getUserTonWalletAddresses(userIds: LongArray): TdlResult<UserTonWalletAddresses>
+    public abstract suspend fun getUserTonWalletAddresses(userIds: LongArray = longArrayOf()): TdlResult<UserTonWalletAddresses>
 
     /**
      * Returns the list of participant identifiers on whose behalf a video chat in the chat can be joined.
@@ -7836,7 +7836,7 @@ public abstract class TdlClient internal constructor() {
         chatId: Long,
         messageId: Long,
         queryType: WidgetQueryType,
-        data: ByteArray,
+        data: ByteArray = byteArrayOf(),
     ): TdlResult<WidgetQueryAnswer>
 
     /**
@@ -7871,7 +7871,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param contacts The list of contacts to import or edit.
      */
-    public abstract suspend fun importContacts(contacts: Array<ImportedContact>): TdlResult<ImportedContacts>
+    public abstract suspend fun importContacts(contacts: Array<ImportedContact> = emptyArray()): TdlResult<ImportedContacts>
 
     /**
      * Imports messages exported from another application.
@@ -7883,7 +7883,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun importMessages(
         chatId: Long,
         messageFile: InputFile,
-        attachedFiles: Array<InputFile>,
+        attachedFiles: Array<InputFile> = emptyArray(),
     ): TdlResult<Ok>
 
     /**
@@ -7913,7 +7913,7 @@ public abstract class TdlClient internal constructor() {
      * @param botUserId Identifier of the bot.
      * @param userIds Identifiers of the users to invite; 1-10 different users.
      */
-    public abstract suspend fun inviteUsersToBot(botUserId: Long, userIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun inviteUsersToBot(botUserId: Long, userIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Invites users to an active video chat. Sends a service message of the type messageInviteVideoChatParticipants to the chat bound to the group call.
@@ -7921,7 +7921,7 @@ public abstract class TdlClient internal constructor() {
      * @param groupCallId Group call identifier.
      * @param userIds User identifiers. At most 10 users can be invited simultaneously.
      */
-    public abstract suspend fun inviteVideoChatParticipants(groupCallId: Int, userIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun inviteVideoChatParticipants(groupCallId: Int, userIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Checks whether the current user is required to set a login email address.
@@ -8107,8 +8107,8 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun markChecklistTasksAsDone(
         chatId: Long,
         messageId: Long,
-        markedAsDoneTaskIds: IntArray,
-        markedAsNotDoneTaskIds: IntArray,
+        markedAsDoneTaskIds: IntArray = intArrayOf(),
+        markedAsNotDoneTaskIds: IntArray = intArrayOf(),
     ): TdlResult<Ok>
 
     /**
@@ -8209,9 +8209,9 @@ public abstract class TdlClient internal constructor() {
         ttl: Int,
         count: Int,
         immunityDelay: Int,
-        fileTypes: Array<FileType>,
-        chatIds: LongArray,
-        excludeChatIds: LongArray,
+        fileTypes: Array<FileType> = emptyArray(),
+        chatIds: LongArray = longArrayOf(),
+        excludeChatIds: LongArray = longArrayOf(),
         returnDeletedFileStatistics: Boolean,
         chatLimit: Int,
     ): TdlResult<StorageStatistics>
@@ -8292,7 +8292,7 @@ public abstract class TdlClient internal constructor() {
         caption: FormattedText? = null,
         music: InputAudio? = null,
         privacySettings: StoryPrivacySettings,
-        albumIds: IntArray,
+        albumIds: IntArray = intArrayOf(),
         activePeriod: Int,
         fromStoryFullId: StoryFullId? = null,
         isPostedToChatPage: Boolean,
@@ -8318,7 +8318,7 @@ public abstract class TdlClient internal constructor() {
      * @param chatFolderId Chat folder identifier.
      * @param addedChatIds Identifiers of the new chats that are added to the chat folder. The chats are automatically joined if they aren't joined yet.
      */
-    public abstract suspend fun processChatFolderNewChats(chatFolderId: Int, addedChatIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun processChatFolderNewChats(chatFolderId: Int, addedChatIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Processes a request to disable hasProtectedContent in a chat.
@@ -8515,7 +8515,7 @@ public abstract class TdlClient internal constructor() {
      * @param shortcutName Name of the target shortcut.
      * @param messageIds Identifiers of the quick reply messages to re-add. Message identifiers must be in a strictly increasing order.
      */
-    public abstract suspend fun readdQuickReplyShortcutMessages(shortcutName: String, messageIds: LongArray): TdlResult<QuickReplyMessages>
+    public abstract suspend fun readdQuickReplyShortcutMessages(shortcutName: String, messageIds: LongArray = longArrayOf()): TdlResult<QuickReplyMessages>
 
     /**
      * Recognizes speech in a video note or a voice note message.
@@ -8573,7 +8573,7 @@ public abstract class TdlClient internal constructor() {
      * @param deviceToken Device token.
      * @param otherUserIds List of user identifiers of other users currently using the application.
      */
-    public abstract suspend fun registerDevice(deviceToken: DeviceToken, otherUserIds: LongArray): TdlResult<PushReceiverId>
+    public abstract suspend fun registerDevice(deviceToken: DeviceToken, otherUserIds: LongArray = longArrayOf()): TdlResult<PushReceiverId>
 
     /**
      * Finishes user registration. Works only when the current authorization state is authorizationStateWaitRegistration.
@@ -8633,7 +8633,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param userIds Identifiers of users to be deleted.
      */
-    public abstract suspend fun removeContacts(userIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun removeContacts(userIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Removes a sticker from the list of favorite stickers.
@@ -8660,7 +8660,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun removeGiftCollectionGifts(
         ownerId: MessageSender,
         collectionId: Int,
-        receivedGiftIds: Array<String>,
+        receivedGiftIds: Array<String> = emptyArray(),
     ): TdlResult<GiftCollection>
 
     /**
@@ -8803,7 +8803,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun removeStoryAlbumStories(
         chatId: Long,
         storyAlbumId: Int,
-        storyIds: IntArray,
+        storyIds: IntArray = intArrayOf(),
     ): TdlResult<StoryAlbum>
 
     /**
@@ -8833,7 +8833,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param usernames The new order of active usernames. All currently active usernames must be specified.
      */
-    public abstract suspend fun reorderActiveUsernames(usernames: Array<String>): TdlResult<Ok>
+    public abstract suspend fun reorderActiveUsernames(usernames: Array<String> = emptyArray()): TdlResult<Ok>
 
     /**
      * Changes the order of active usernames of a bot. Can be called only if userTypeBot.canBeEdited == true.
@@ -8841,7 +8841,7 @@ public abstract class TdlClient internal constructor() {
      * @param botUserId Identifier of the target bot.
      * @param usernames The new order of active usernames. All currently active usernames must be specified.
      */
-    public abstract suspend fun reorderBotActiveUsernames(botUserId: Long, usernames: Array<String>): TdlResult<Ok>
+    public abstract suspend fun reorderBotActiveUsernames(botUserId: Long, usernames: Array<String> = emptyArray()): TdlResult<Ok>
 
     /**
      * Changes the order of media previews in the list of media previews of a bot.
@@ -8853,7 +8853,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun reorderBotMediaPreviews(
         botUserId: Long,
         languageCode: String,
-        fileIds: IntArray,
+        fileIds: IntArray = intArrayOf(),
     ): TdlResult<Ok>
 
     /**
@@ -8862,7 +8862,7 @@ public abstract class TdlClient internal constructor() {
      * @param chatFolderIds Identifiers of chat folders in the new correct order.
      * @param mainChatListPosition Position of the main chat list among chat folders; 0-based. Can be non-zero only for Premium users.
      */
-    public abstract suspend fun reorderChatFolders(chatFolderIds: IntArray, mainChatListPosition: Int): TdlResult<Ok>
+    public abstract suspend fun reorderChatFolders(chatFolderIds: IntArray = intArrayOf(), mainChatListPosition: Int): TdlResult<Ok>
 
     /**
      * Changes the order of gifts in a collection. If the collection is owned by a channel chat, then requires canPostMessages administrator right in the channel chat. Returns the changed collection.
@@ -8874,7 +8874,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun reorderGiftCollectionGifts(
         ownerId: MessageSender,
         collectionId: Int,
-        receivedGiftIds: Array<String>,
+        receivedGiftIds: Array<String> = emptyArray(),
     ): TdlResult<GiftCollection>
 
     /**
@@ -8883,7 +8883,7 @@ public abstract class TdlClient internal constructor() {
      * @param ownerId Identifier of the user or the channel chat that owns the collection.
      * @param collectionIds New order of gift collections.
      */
-    public abstract suspend fun reorderGiftCollections(ownerId: MessageSender, collectionIds: IntArray): TdlResult<Ok>
+    public abstract suspend fun reorderGiftCollections(ownerId: MessageSender, collectionIds: IntArray = intArrayOf()): TdlResult<Ok>
 
     /**
      * Changes the order of installed sticker sets.
@@ -8891,14 +8891,14 @@ public abstract class TdlClient internal constructor() {
      * @param stickerType Type of the sticker sets to reorder.
      * @param stickerSetIds Identifiers of installed sticker sets in the new correct order.
      */
-    public abstract suspend fun reorderInstalledStickerSets(stickerType: StickerType, stickerSetIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun reorderInstalledStickerSets(stickerType: StickerType, stickerSetIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Changes the order of quick reply shortcuts.
      *
      * @param shortcutIds The new order of quick reply shortcuts.
      */
-    public abstract suspend fun reorderQuickReplyShortcuts(shortcutIds: IntArray): TdlResult<Ok>
+    public abstract suspend fun reorderQuickReplyShortcuts(shortcutIds: IntArray = intArrayOf()): TdlResult<Ok>
 
     /**
      * Changes the order of stories in an album. If the album is owned by a supergroup or a channel chat, then requires canEditStories administrator right in the chat. Returns the changed album.
@@ -8910,7 +8910,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun reorderStoryAlbumStories(
         chatId: Long,
         storyAlbumId: Int,
-        storyIds: IntArray,
+        storyIds: IntArray = intArrayOf(),
     ): TdlResult<StoryAlbum>
 
     /**
@@ -8919,7 +8919,7 @@ public abstract class TdlClient internal constructor() {
      * @param chatId Identifier of the chat that owns the stories.
      * @param storyAlbumIds New order of story albums.
      */
-    public abstract suspend fun reorderStoryAlbums(chatId: Long, storyAlbumIds: IntArray): TdlResult<Ok>
+    public abstract suspend fun reorderStoryAlbums(chatId: Long, storyAlbumIds: IntArray = intArrayOf()): TdlResult<Ok>
 
     /**
      * Changes the order of active usernames of a supergroup or channel; requires owner privileges in the supergroup or channel.
@@ -8927,7 +8927,7 @@ public abstract class TdlClient internal constructor() {
      * @param supergroupId Identifier of the supergroup or channel.
      * @param usernames The new order of active usernames. All currently active usernames must be specified.
      */
-    public abstract suspend fun reorderSupergroupActiveUsernames(supergroupId: Long, usernames: Array<String>): TdlResult<Ok>
+    public abstract suspend fun reorderSupergroupActiveUsernames(supergroupId: Long, usernames: Array<String> = emptyArray()): TdlResult<Ok>
 
     /**
      * Replaces the current RTMP URL for streaming to a live story; requires owner privileges for channel chats.
@@ -8967,7 +8967,7 @@ public abstract class TdlClient internal constructor() {
      */
     public abstract suspend fun replaceTonWallet(
         password: String,
-        anchorPublicKey: ByteArray,
+        anchorPublicKey: ByteArray = byteArrayOf(),
         proof: TonWalletOwnershipProof,
     ): TdlResult<Ok>
 
@@ -9012,8 +9012,8 @@ public abstract class TdlClient internal constructor() {
      */
     public abstract suspend fun reportChat(
         chatId: Long,
-        optionId: ByteArray,
-        messageIds: LongArray,
+        optionId: ByteArray = byteArrayOf(),
+        messageIds: LongArray = longArrayOf(),
         text: String,
     ): TdlResult<ReportChatResult>
 
@@ -9042,7 +9042,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun reportChatSponsoredMessage(
         chatId: Long,
         messageId: Long,
-        optionId: ByteArray,
+        optionId: ByteArray = byteArrayOf(),
     ): TdlResult<ReportSponsoredResult>
 
     /**
@@ -9064,7 +9064,7 @@ public abstract class TdlClient internal constructor() {
      * @param messageId Identifier of the sponsored message.
      * @param optionId Option identifier chosen by the user; leave empty for the initial request.
      */
-    public abstract suspend fun reportNewsfeedSponsoredMessage(messageId: Long, optionId: ByteArray): TdlResult<ReportSponsoredResult>
+    public abstract suspend fun reportNewsfeedSponsoredMessage(messageId: Long, optionId: ByteArray = byteArrayOf()): TdlResult<ReportSponsoredResult>
 
     /**
      * Reports that the authentication code wasn't delivered via SMS to the specified phone number; for official mobile applications only.
@@ -9078,7 +9078,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param events The events to report in the order they happened; 1-20 events.
      */
-    public abstract suspend fun reportSimBindingDiagnostics(events: Array<SimBindingDiagnosticEvent>): TdlResult<Ok>
+    public abstract suspend fun reportSimBindingDiagnostics(events: Array<SimBindingDiagnosticEvent> = emptyArray()): TdlResult<Ok>
 
     /**
      * Reports a sponsored chat to Telegram moderators.
@@ -9086,7 +9086,7 @@ public abstract class TdlClient internal constructor() {
      * @param sponsoredChatUniqueId Unique identifier of the sponsored chat.
      * @param optionId Option identifier chosen by the user; leave empty for the initial request.
      */
-    public abstract suspend fun reportSponsoredChat(sponsoredChatUniqueId: Long, optionId: ByteArray): TdlResult<ReportSponsoredResult>
+    public abstract suspend fun reportSponsoredChat(sponsoredChatUniqueId: Long, optionId: ByteArray = byteArrayOf()): TdlResult<ReportSponsoredResult>
 
     /**
      * Reports a story to the Telegram moderators.
@@ -9099,7 +9099,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun reportStory(
         storyPosterChatId: Long,
         storyId: Int,
-        optionId: ByteArray,
+        optionId: ByteArray = byteArrayOf(),
         text: String,
     ): TdlResult<ReportStoryResult>
 
@@ -9117,7 +9117,7 @@ public abstract class TdlClient internal constructor() {
      * @param supergroupId Supergroup identifier.
      * @param messageIds Identifiers of messages to report. Use messageProperties.canReportSupergroupSpam to check whether the message can be reported.
      */
-    public abstract suspend fun reportSupergroupSpam(supergroupId: Long, messageIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun reportSupergroupSpam(supergroupId: Long, messageIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Reports a video message advertisement to Telegram moderators.
@@ -9125,7 +9125,7 @@ public abstract class TdlClient internal constructor() {
      * @param advertisementUniqueId Unique identifier of the advertisement.
      * @param optionId Option identifier chosen by the user; leave empty for the initial request.
      */
-    public abstract suspend fun reportVideoMessageAdvertisement(advertisementUniqueId: Long, optionId: ByteArray): TdlResult<ReportSponsoredResult>
+    public abstract suspend fun reportVideoMessageAdvertisement(advertisementUniqueId: Long, optionId: ByteArray = byteArrayOf()): TdlResult<ReportSponsoredResult>
 
     /**
      * Reports that a web proxy carrier failed. TDLib closes the carrier and decides whether and when to request a new one. Can be called before authorization.
@@ -9150,7 +9150,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param otherUserIds List of user identifiers of other users currently using the application.
      */
-    public abstract suspend fun requestQrCodeAuthentication(otherUserIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun requestQrCodeAuthentication(otherUserIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Resends an authentication code to the user. Works only when the current authorization state is authorizationStateWaitCode, authorizationState.codeInfo.nextType is not null, and the server-specified timeout has passed, or when the current authorization state is authorizationStateWaitEmailCode.
@@ -9179,7 +9179,7 @@ public abstract class TdlClient internal constructor() {
      */
     public abstract suspend fun resendMessages(
         chatId: Long,
-        messageIds: LongArray,
+        messageIds: LongArray = longArrayOf(),
         quote: InputTextQuote? = null,
         paidMessageStarCount: Long,
     ): TdlResult<Messages>
@@ -9406,7 +9406,7 @@ public abstract class TdlClient internal constructor() {
      * @param text Text to search for.
      * @param inputLanguageCodes List of possible IETF language tags of the user's input language; may be empty if unknown.
      */
-    public abstract suspend fun searchEmojis(text: String, inputLanguageCodes: Array<String>): TdlResult<EmojiKeywords>
+    public abstract suspend fun searchEmojis(text: String, inputLanguageCodes: Array<String> = emptyArray()): TdlResult<EmojiKeywords>
 
     /**
      * Searches for files in the file download list or recently downloaded files from the list.
@@ -9441,7 +9441,7 @@ public abstract class TdlClient internal constructor() {
      * @param limit The maximum number of gifts to return.
      */
     public abstract suspend fun searchGiftsForResale(
-        giftIds: LongArray,
+        giftIds: LongArray = longArrayOf(),
         query: String,
         order: GiftForResaleOrder,
         reverseOrder: Boolean,
@@ -9449,7 +9449,7 @@ public abstract class TdlClient internal constructor() {
         forStars: Boolean,
         forGrams: Boolean,
         forFragment: Boolean,
-        attributes: Array<UpgradedGiftAttributeId>,
+        attributes: Array<UpgradedGiftAttributeId> = emptyArray(),
         offset: String,
         limit: Int,
     ): TdlResult<GiftsForResale>
@@ -9692,7 +9692,7 @@ public abstract class TdlClient internal constructor() {
         stickerType: StickerType,
         emojis: String,
         query: String,
-        inputLanguageCodes: Array<String>,
+        inputLanguageCodes: Array<String> = emptyArray(),
         offset: Int,
         limit: Int,
     ): TdlResult<Stickers>
@@ -9706,7 +9706,7 @@ public abstract class TdlClient internal constructor() {
      * @param returnNoneForEmptyQuery Pass true to receive no results for an empty query.
      */
     public abstract suspend fun searchStringsByPrefix(
-        strings: Array<String>,
+        strings: Array<String> = emptyArray(),
         query: String,
         limit: Int,
         returnNoneForEmptyQuery: Boolean,
@@ -9811,7 +9811,7 @@ public abstract class TdlClient internal constructor() {
         disableNotification: Boolean,
         protectContent: Boolean,
         effectId: Long,
-        inputMessageContents: Array<InputMessageContent>,
+        inputMessageContents: Array<InputMessageContent> = emptyArray(),
     ): TdlResult<BusinessMessages>
 
     /**
@@ -9842,7 +9842,7 @@ public abstract class TdlClient internal constructor() {
         callId: InputCall,
         rating: Int,
         comment: String,
-        problems: Array<CallProblem>,
+        problems: Array<CallProblem> = emptyArray(),
     ): TdlResult<Ok>
 
     /**
@@ -9851,7 +9851,7 @@ public abstract class TdlClient internal constructor() {
      * @param callId Call identifier.
      * @param data The data.
      */
-    public abstract suspend fun sendCallSignalingData(callId: Int, data: ByteArray): TdlResult<Ok>
+    public abstract suspend fun sendCallSignalingData(callId: Int, data: ByteArray = byteArrayOf()): TdlResult<Ok>
 
     /**
      * Sends a notification about user activity in a chat.
@@ -10026,7 +10026,7 @@ public abstract class TdlClient internal constructor() {
         topicId: MessageTopic? = null,
         replyTo: InputMessageReplyTo? = null,
         options: MessageSendOptions? = null,
-        inputMessageContents: Array<InputMessageContent>,
+        inputMessageContents: Array<InputMessageContent> = emptyArray(),
     ): TdlResult<Messages>
 
     /**
@@ -10077,7 +10077,7 @@ public abstract class TdlClient internal constructor() {
      * @param authorizationFormId Authorization form identifier.
      * @param types Types of Telegram Passport elements chosen by the user to complete the authorization form.
      */
-    public abstract suspend fun sendPassportAuthorizationForm(authorizationFormId: Int, types: Array<PassportElementType>): TdlResult<Ok>
+    public abstract suspend fun sendPassportAuthorizationForm(authorizationFormId: Int, types: Array<PassportElementType> = emptyArray()): TdlResult<Ok>
 
     /**
      * Sends a filled-out payment form to the bot for final verification.
@@ -10205,9 +10205,9 @@ public abstract class TdlClient internal constructor() {
      */
     public abstract suspend fun sendTonConnectSessionConnectResult(
         sessionId: Long,
-        challengeAnswer: ByteArray,
+        challengeAnswer: ByteArray = byteArrayOf(),
         isError: Boolean,
-        body: ByteArray,
+        body: ByteArray = byteArrayOf(),
         traceId: String,
     ): TdlResult<Ok>
 
@@ -10217,7 +10217,7 @@ public abstract class TdlClient internal constructor() {
      * @param regularTransactionData Serialized signed data for a regular transaction.
      * @param gaslessTransactionData Serialized signed data for a gasless transaction; pass an empty string to force a regular transaction.
      */
-    public abstract suspend fun sendTonWalletTransaction(regularTransactionData: ByteArray, gaslessTransactionData: ByteArray): TdlResult<TonWalletTransferResult>
+    public abstract suspend fun sendTonWalletTransaction(regularTransactionData: ByteArray = byteArrayOf(), gaslessTransactionData: ByteArray = byteArrayOf()): TdlResult<TonWalletTransferResult>
 
     /**
      * Sends TON Grams from the user's TON wallet; can be used only if getOption(&quot;can&#95;use&#95;ton&#95;wallet&quot;).
@@ -10238,8 +10238,8 @@ public abstract class TdlClient internal constructor() {
         comment: String,
         isCommentEncrypted: Boolean,
         sendingId: Int,
-        regularTransferData: ByteArray,
-        gaslessTransferData: ByteArray,
+        regularTransferData: ByteArray = byteArrayOf(),
+        gaslessTransferData: ByteArray = byteArrayOf(),
     ): TdlResult<TonWalletTransferResult>
 
     /**
@@ -10420,7 +10420,7 @@ public abstract class TdlClient internal constructor() {
      * @param botUserId Identifier of the target bot.
      * @param settings The new settings of the bot; settings that aren't specified remain unchanged.
      */
-    public abstract suspend fun setBotSettings(botUserId: Long, settings: Array<BotSetting>): TdlResult<Ok>
+    public abstract suspend fun setBotSettings(botUserId: Long, settings: Array<BotSetting> = emptyArray()): TdlResult<Ok>
 
     /**
      * Informs the server about the number of pending bot updates if they haven't been processed for a long time; for bots only.
@@ -10737,7 +10737,7 @@ public abstract class TdlClient internal constructor() {
      * @param chatId Identifier of the chat that posted the stories.
      * @param storyIds New list of pinned stories. All stories must be posted to the chat page first. There can be up to getOption(&quot;pinned&#95;story&#95;count&#95;max&quot;) pinned stories on a chat page.
      */
-    public abstract suspend fun setChatPinnedStories(chatId: Long, storyIds: IntArray): TdlResult<Ok>
+    public abstract suspend fun setChatPinnedStories(chatId: Long, storyIds: IntArray = intArrayOf()): TdlResult<Ok>
 
     /**
      * Changes the accent color and background custom emoji for the profile of a supergroup or channel chat. Requires canChangeInfo administrator right.
@@ -10789,7 +10789,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param userIds User identifiers of close friends; the users must be contacts of the current user.
      */
-    public abstract suspend fun setCloseFriends(userIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun setCloseFriends(userIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Sets the list of commands supported by the bot for the given user scope and language; for bots only.
@@ -10801,7 +10801,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setCommands(
         scope: BotCommandScope? = null,
         languageCode: String,
-        commands: Array<BotCommand>,
+        commands: Array<BotCommand> = emptyArray(),
     ): TdlResult<Ok>
 
     /**
@@ -10863,7 +10863,7 @@ public abstract class TdlClient internal constructor() {
      * @param info Information about the language pack. The language pack identifier must start with 'X', consist only of English letters, digits, and hyphens, and must not exceed 64 characters. Can be called before authorization.
      * @param strings Strings of the new language pack.
      */
-    public abstract suspend fun setCustomLanguagePack(info: LanguagePackInfo, strings: Array<LanguagePackString>): TdlResult<Ok>
+    public abstract suspend fun setCustomLanguagePack(info: LanguagePackInfo, strings: Array<LanguagePackString> = emptyArray()): TdlResult<Ok>
 
     /**
      * Adds, edits, or deletes a string in a custom local language pack. Can be called before authorization.
@@ -10878,7 +10878,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param newEncryptionKey New encryption key.
      */
-    public abstract suspend fun setDatabaseEncryptionKey(newEncryptionKey: ByteArray): TdlResult<Ok>
+    public abstract suspend fun setDatabaseEncryptionKey(newEncryptionKey: ByteArray = byteArrayOf()): TdlResult<Ok>
 
     /**
      * Sets the default background for chats; adds the background to the list of installed backgrounds.
@@ -11156,7 +11156,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setMessageReactions(
         chatId: Long,
         messageId: Long,
-        reactionTypes: Array<ReactionType>,
+        reactionTypes: Array<ReactionType> = emptyArray(),
         isBig: Boolean,
     ): TdlResult<Ok>
 
@@ -11223,7 +11223,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param categoryIds Identifiers of the chosen interest categories; replaces the previously chosen categories.
      */
-    public abstract suspend fun setNewsfeedInterestCategories(categoryIds: IntArray): TdlResult<Ok>
+    public abstract suspend fun setNewsfeedInterestCategories(categoryIds: IntArray = intArrayOf()): TdlResult<Ok>
 
     /**
      * Informs the server whether a recommended message from the newsfeed is interesting to the current user. The information is used to improve recommendations.
@@ -11251,7 +11251,7 @@ public abstract class TdlClient internal constructor() {
      * @param excludeArchivedChats Pass true to exclude messages from archived channels.
      * @param chatFolderIds Identifiers of chat folders, messages from channels of which must be returned; pass an empty list to return messages from all joined channels.
      */
-    public abstract suspend fun setNewsfeedSources(excludeArchivedChats: Boolean, chatFolderIds: IntArray): TdlResult<Ok>
+    public abstract suspend fun setNewsfeedSources(excludeArchivedChats: Boolean, chatFolderIds: IntArray = intArrayOf()): TdlResult<Ok>
 
     /**
      * Sets the value of an option. (Check the list of available options on https://core.telegram.org/tdlib/options.) Only writable options can be set. Can be called before authorization.
@@ -11288,7 +11288,7 @@ public abstract class TdlClient internal constructor() {
      * @param userId User identifier.
      * @param errors The errors.
      */
-    public abstract suspend fun setPassportElementErrors(userId: Long, errors: Array<InputPassportElementError>): TdlResult<Ok>
+    public abstract suspend fun setPassportElementErrors(userId: Long, errors: Array<InputPassportElementError> = emptyArray()): TdlResult<Ok>
 
     /**
      * Changes the 2-step verification password for the current user. If a new recovery email address is specified, then the change will not be applied until the new recovery email address is confirmed.
@@ -11320,7 +11320,7 @@ public abstract class TdlClient internal constructor() {
      * @param chatList Chat list in which to change the order of pinned chats.
      * @param chatIds The new list of pinned chats.
      */
-    public abstract suspend fun setPinnedChats(chatList: ChatList, chatIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun setPinnedChats(chatList: ChatList, chatIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Changes the order of pinned topics in a forum supergroup chat or a chat with a bot with topics; requires canManageTopics administrator right in the supergroup.
@@ -11328,7 +11328,7 @@ public abstract class TdlClient internal constructor() {
      * @param chatId Chat identifier.
      * @param forumTopicIds The new list of identifiers of the pinned forum topics.
      */
-    public abstract suspend fun setPinnedForumTopics(chatId: Long, forumTopicIds: IntArray): TdlResult<Ok>
+    public abstract suspend fun setPinnedForumTopics(chatId: Long, forumTopicIds: IntArray = intArrayOf()): TdlResult<Ok>
 
     /**
      * Changes the list of pinned gifts on the current user's or the channel's profile page; requires canPostMessages administrator right in the channel chat.
@@ -11336,14 +11336,14 @@ public abstract class TdlClient internal constructor() {
      * @param ownerId Identifier of the user or the channel chat that received the gifts.
      * @param receivedGiftIds New list of pinned gifts. All gifts must be upgraded and saved on the profile page first. There can be up to getOption(&quot;pinned&#95;gift&#95;count&#95;max&quot;) pinned gifts.
      */
-    public abstract suspend fun setPinnedGifts(ownerId: MessageSender, receivedGiftIds: Array<String>): TdlResult<Ok>
+    public abstract suspend fun setPinnedGifts(ownerId: MessageSender, receivedGiftIds: Array<String> = emptyArray()): TdlResult<Ok>
 
     /**
      * Changes the order of pinned Saved Messages topics.
      *
      * @param savedMessagesTopicIds Identifiers of the new pinned Saved Messages topics.
      */
-    public abstract suspend fun setPinnedSavedMessagesTopics(savedMessagesTopicIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun setPinnedSavedMessagesTopics(savedMessagesTopicIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Changes the user answer to a poll.
@@ -11355,7 +11355,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setPollAnswer(
         chatId: Long,
         messageId: Long,
-        optionIds: IntArray,
+        optionIds: IntArray = intArrayOf(),
     ): TdlResult<Ok>
 
     /**
@@ -11418,7 +11418,7 @@ public abstract class TdlClient internal constructor() {
      * @param languageCode Language code of the language to which messages must be translated automatically; pass an empty string to disable automatic translation.
      * @param doNotTranslateLanguageCodes Language codes of languages, messages in which must not be translated automatically; replaces the previous list.
      */
-    public abstract suspend fun setRecommendedNewsfeedTranslationSettings(languageCode: String, doNotTranslateLanguageCodes: Array<String>): TdlResult<Ok>
+    public abstract suspend fun setRecommendedNewsfeedTranslationSettings(languageCode: String, doNotTranslateLanguageCodes: Array<String> = emptyArray()): TdlResult<Ok>
 
     /**
      * Changes the 2-step verification recovery email address of the user. If a new recovery email address is specified, then the change will not be applied until the new recovery email address is confirmed. If newRecoveryEmailAddress is the same as the email address that is currently set up, this call succeeds immediately and aborts all other requests waiting for an email confirmation.
@@ -11458,7 +11458,7 @@ public abstract class TdlClient internal constructor() {
      * @param sticker Sticker.
      * @param keywords List of up to 20 keywords with a total length of up to 64 characters, which can be used to find the sticker.
      */
-    public abstract suspend fun setStickerKeywords(sticker: InputFile, keywords: Array<String>): TdlResult<Ok>
+    public abstract suspend fun setStickerKeywords(sticker: InputFile, keywords: Array<String> = emptyArray()): TdlResult<Ok>
 
     /**
      * Changes the mask position of a mask sticker. The sticker must belong to a mask sticker set that is owned by the current user.
@@ -11597,7 +11597,7 @@ public abstract class TdlClient internal constructor() {
         useTestDc: Boolean,
         databaseDirectory: String,
         filesDirectory: String,
-        databaseEncryptionKey: ByteArray,
+        databaseEncryptionKey: ByteArray = byteArrayOf(),
         useFileDatabase: Boolean,
         useChatInfoDatabase: Boolean,
         useMessageDatabase: Boolean,
@@ -11624,7 +11624,7 @@ public abstract class TdlClient internal constructor() {
      * @param stickers The new list of stickers; pass an empty list to remove all stickers. Up to 10 stickers can be added. Each NFT can be used only once.
      * @param backgroundNftAddress Address of the NFT from the new list of stickers, whose colors will be used for the card background; pass an empty string to use the default background. The NFT must correspond to an upgraded gift with canBeTonWalletCardBackground == true.
      */
-    public abstract suspend fun setTonWalletCardStickers(stickers: Array<InputTonWalletCardSticker>, backgroundNftAddress: String): TdlResult<TonWalletCard>
+    public abstract suspend fun setTonWalletCardStickers(stickers: Array<InputTonWalletCardSticker> = emptyArray(), backgroundNftAddress: String): TdlResult<TonWalletCard>
 
     /**
      * Changes the color scheme for the current user based on an owned or a hosted upgraded gift; for Telegram Premium users only.
@@ -11729,7 +11729,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun shareUsersWithBot(
         source: KeyboardButtonSource,
         buttonId: Int,
-        sharedUserIds: LongArray,
+        sharedUserIds: LongArray = longArrayOf(),
         onlyCheck: Boolean,
     ): TdlResult<Ok>
 
@@ -11883,7 +11883,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param x Bytes to return.
      */
-    public abstract suspend fun testCallBytes(x: ByteArray): TdlResult<TestBytes>
+    public abstract suspend fun testCallBytes(x: ByteArray = byteArrayOf()): TdlResult<TestBytes>
 
     /**
      * Does nothing; for testing only. This is an offline method. Can be called before authorization.
@@ -11902,28 +11902,28 @@ public abstract class TdlClient internal constructor() {
      *
      * @param x Vector of numbers to return.
      */
-    public abstract suspend fun testCallVectorInt(x: IntArray): TdlResult<TestVectorInt>
+    public abstract suspend fun testCallVectorInt(x: IntArray = intArrayOf()): TdlResult<TestVectorInt>
 
     /**
      * Returns the received vector of objects containing a number; for testing only. This is an offline method. Can be called before authorization.
      *
      * @param x Vector of objects to return.
      */
-    public abstract suspend fun testCallVectorIntObject(x: Array<TestInt>): TdlResult<TestVectorIntObject>
+    public abstract suspend fun testCallVectorIntObject(x: Array<TestInt> = emptyArray()): TdlResult<TestVectorIntObject>
 
     /**
      * Returns the received vector of strings; for testing only. This is an offline method. Can be called before authorization.
      *
      * @param x Vector of strings to return.
      */
-    public abstract suspend fun testCallVectorString(x: Array<String>): TdlResult<TestVectorString>
+    public abstract suspend fun testCallVectorString(x: Array<String> = emptyArray()): TdlResult<TestVectorString>
 
     /**
      * Returns the received vector of objects containing a string; for testing only. This is an offline method. Can be called before authorization.
      *
      * @param x Vector of objects to return.
      */
-    public abstract suspend fun testCallVectorStringObject(x: Array<TestString>): TdlResult<TestVectorStringObject>
+    public abstract suspend fun testCallVectorStringObject(x: Array<TestString> = emptyArray()): TdlResult<TestVectorStringObject>
 
     /**
      * Forces an updates.getDifference call to the Telegram servers; for testing only.
@@ -12487,7 +12487,7 @@ public abstract class TdlClient internal constructor() {
      * @param messageFullIds Identifiers of the messages to translate; up to 20 messages with up to 32000 characters in total. The messages can belong to different chats.
      * @param toLanguageCode Language code of the language to which the messages are translated. See translateText.toLanguageCode for the list of supported values.
      */
-    public abstract suspend fun translateNewsfeedMessages(messageFullIds: Array<MessageFullId>, toLanguageCode: String): TdlResult<FormattedTexts>
+    public abstract suspend fun translateNewsfeedMessages(messageFullIds: Array<MessageFullId> = emptyArray(), toLanguageCode: String): TdlResult<FormattedTexts>
 
     /**
      * Translates a rich message to the given language.
@@ -12604,7 +12604,7 @@ public abstract class TdlClient internal constructor() {
      */
     public abstract suspend fun viewMessages(
         chatId: Long,
-        messageIds: LongArray,
+        messageIds: LongArray = longArrayOf(),
         source: MessageSource? = null,
         forceRead: Boolean,
     ): TdlResult<Ok>
@@ -12635,7 +12635,7 @@ public abstract class TdlClient internal constructor() {
      *
      * @param stickerSetIds Identifiers of viewed trending sticker sets.
      */
-    public abstract suspend fun viewTrendingStickerSets(stickerSetIds: LongArray): TdlResult<Ok>
+    public abstract suspend fun viewTrendingStickerSets(stickerSetIds: LongArray = longArrayOf()): TdlResult<Ok>
 
     /**
      * Informs TDLib that the user viewed a video message advertisement.
@@ -12659,7 +12659,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun writeGeneratedFilePart(
         generationId: Long,
         offset: Long,
-        data: ByteArray,
+        data: ByteArray = byteArrayOf(),
     ): TdlResult<Ok>
 
     public companion object {

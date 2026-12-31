@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class GroupCallVideoSourceGroup public constructor(
     public val semantics: String,
-    public val sourceIds: IntArray,
+    public val sourceIds: IntArray = intArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

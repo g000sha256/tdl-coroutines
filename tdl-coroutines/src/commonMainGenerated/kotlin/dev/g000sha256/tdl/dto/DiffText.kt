@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class DiffText public constructor(
     public val text: String,
-    public val entities: Array<DiffEntity>,
+    public val entities: Array<DiffEntity> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

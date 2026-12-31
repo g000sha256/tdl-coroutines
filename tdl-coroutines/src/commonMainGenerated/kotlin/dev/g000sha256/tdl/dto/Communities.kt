@@ -28,7 +28,7 @@ import kotlin.String
  * @property communityIds List of community identifiers.
  */
 public class Communities public constructor(
-    public val communityIds: LongArray,
+    public val communityIds: LongArray = longArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

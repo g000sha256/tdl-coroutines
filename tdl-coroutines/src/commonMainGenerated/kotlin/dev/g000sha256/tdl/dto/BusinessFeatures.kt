@@ -28,7 +28,7 @@ import kotlin.String
  * @property features The list of available business features.
  */
 public class BusinessFeatures public constructor(
-    public val features: Array<BusinessFeature>,
+    public val features: Array<BusinessFeature> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

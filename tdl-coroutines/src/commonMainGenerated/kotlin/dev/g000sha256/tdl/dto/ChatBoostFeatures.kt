@@ -37,7 +37,7 @@ import kotlin.String
  * @property minSponsoredMessageDisableBoostLevel The minimum boost level required to disable sponsored messages in the chat; for channel chats only.
  */
 public class ChatBoostFeatures public constructor(
-    public val features: Array<ChatBoostLevelFeatures>,
+    public val features: Array<ChatBoostLevelFeatures> = emptyArray(),
     public val minProfileBackgroundCustomEmojiBoostLevel: Int,
     public val minBackgroundCustomEmojiBoostLevel: Int,
     public val minEmojiStatusBoostLevel: Int,

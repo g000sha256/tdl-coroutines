@@ -28,7 +28,7 @@ import kotlin.String
  * @property websites List of connected websites.
  */
 public class ConnectedWebsites public constructor(
-    public val websites: Array<ConnectedWebsite>,
+    public val websites: Array<ConnectedWebsite> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

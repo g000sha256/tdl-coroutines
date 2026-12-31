@@ -28,7 +28,7 @@ import kotlin.String
  * @property messages The list of messages with active live locations.
  */
 public class UpdateActiveLiveLocationMessages public constructor(
-    public val messages: Array<Message>,
+    public val messages: Array<Message> = emptyArray(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

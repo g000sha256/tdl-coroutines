@@ -37,11 +37,11 @@ import kotlin.String
  */
 public class GiveawayParameters public constructor(
     public val boostedChatId: Long,
-    public val additionalChatIds: LongArray,
+    public val additionalChatIds: LongArray = longArrayOf(),
     public val winnersSelectionDate: Int,
     public val onlyNewMembers: Boolean,
     public val hasPublicWinners: Boolean,
-    public val countryCodes: Array<String>,
+    public val countryCodes: Array<String> = emptyArray(),
     public val prizeDescription: String,
 ) {
     override fun equals(other: Any?): Boolean {

@@ -34,7 +34,7 @@ import kotlin.String
  */
 public class InputMessagePaidMedia public constructor(
     public val starCount: Long,
-    public val paidMedia: Array<InputPaidMedia>,
+    public val paidMedia: Array<InputPaidMedia> = emptyArray(),
     public val caption: FormattedText? = null,
     public val showCaptionAboveMedia: Boolean,
     public val payload: String,

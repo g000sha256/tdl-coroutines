@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class MessageInviteVideoChatParticipants public constructor(
     public val groupCallId: Int,
-    public val userIds: LongArray,
+    public val userIds: LongArray = longArrayOf(),
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,7 +28,7 @@ import kotlin.String
  * @property memberUserIds User identifiers of the new members.
  */
 public class MessageChatAddMembers public constructor(
-    public val memberUserIds: LongArray,
+    public val memberUserIds: LongArray = longArrayOf(),
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

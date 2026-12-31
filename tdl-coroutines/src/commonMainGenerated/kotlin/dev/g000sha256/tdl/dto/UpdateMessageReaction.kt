@@ -38,8 +38,8 @@ public class UpdateMessageReaction public constructor(
     public val messageId: Long,
     public val actorId: MessageSender,
     public val date: Int,
-    public val oldReactionTypes: Array<ReactionType>,
-    public val newReactionTypes: Array<ReactionType>,
+    public val oldReactionTypes: Array<ReactionType> = emptyArray(),
+    public val newReactionTypes: Array<ReactionType> = emptyArray(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

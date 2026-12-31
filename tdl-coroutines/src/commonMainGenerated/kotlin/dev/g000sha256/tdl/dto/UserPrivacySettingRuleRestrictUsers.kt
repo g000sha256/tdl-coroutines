@@ -28,7 +28,7 @@ import kotlin.String
  * @property userIds The user identifiers; the total number of users in all rules must not exceed 1000.
  */
 public class UserPrivacySettingRuleRestrictUsers public constructor(
-    public val userIds: LongArray,
+    public val userIds: LongArray = longArrayOf(),
 ) : UserPrivacySettingRule() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

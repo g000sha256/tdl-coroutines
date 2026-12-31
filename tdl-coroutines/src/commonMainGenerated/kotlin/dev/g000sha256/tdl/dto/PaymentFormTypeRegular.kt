@@ -39,9 +39,9 @@ public class PaymentFormTypeRegular public constructor(
     public val invoice: Invoice,
     public val paymentProviderUserId: Long,
     public val paymentProvider: PaymentProvider,
-    public val additionalPaymentOptions: Array<PaymentOption>,
+    public val additionalPaymentOptions: Array<PaymentOption> = emptyArray(),
     public val savedOrderInfo: OrderInfo? = null,
-    public val savedCredentials: Array<SavedCredentials>,
+    public val savedCredentials: Array<SavedCredentials> = emptyArray(),
     public val canSaveCredentials: Boolean,
     public val needPassword: Boolean,
 ) : PaymentFormType() {

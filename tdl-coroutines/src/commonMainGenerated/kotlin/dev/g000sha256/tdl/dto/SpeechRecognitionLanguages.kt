@@ -28,7 +28,7 @@ import kotlin.String
  * @property languageCodes IETF language tags of the languages in descending order of their probability; for example, &quot;en-US&quot;.
  */
 public class SpeechRecognitionLanguages public constructor(
-    public val languageCodes: Array<String>,
+    public val languageCodes: Array<String> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

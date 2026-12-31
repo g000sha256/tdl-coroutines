@@ -28,7 +28,7 @@ import kotlin.String
  * @property exceptUserIds Identifiers of the users who can't see the story; always unknown and empty for non-owned stories.
  */
 public class StoryPrivacySettingsEveryone public constructor(
-    public val exceptUserIds: LongArray,
+    public val exceptUserIds: LongArray = longArrayOf(),
 ) : StoryPrivacySettings() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

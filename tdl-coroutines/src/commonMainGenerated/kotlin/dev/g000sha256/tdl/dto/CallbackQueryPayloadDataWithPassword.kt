@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class CallbackQueryPayloadDataWithPassword public constructor(
     public val password: String,
-    public val data: ByteArray,
+    public val data: ByteArray = byteArrayOf(),
 ) : CallbackQueryPayload() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

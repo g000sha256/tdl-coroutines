@@ -45,10 +45,10 @@ import kotlin.String
  */
 public class Invoice public constructor(
     public val currency: String,
-    public val priceParts: Array<LabeledPricePart>,
+    public val priceParts: Array<LabeledPricePart> = emptyArray(),
     public val subscriptionPeriod: Int,
     public val maxTipAmount: Long,
-    public val suggestedTipAmounts: LongArray,
+    public val suggestedTipAmounts: LongArray = longArrayOf(),
     public val recurringPaymentTermsOfServiceUrl: String,
     public val termsOfServiceUrl: String,
     public val isTest: Boolean,

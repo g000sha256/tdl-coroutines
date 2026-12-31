@@ -28,7 +28,7 @@ import kotlin.String
  * @property sessions The list of sessions.
  */
 public class TonConnectSessions public constructor(
-    public val sessions: Array<TonConnectSession>,
+    public val sessions: Array<TonConnectSession> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

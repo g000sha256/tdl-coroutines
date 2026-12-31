@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class MessageCalendar public constructor(
     public val totalCount: Int,
-    public val days: Array<MessageCalendarDay>,
+    public val days: Array<MessageCalendarDay> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

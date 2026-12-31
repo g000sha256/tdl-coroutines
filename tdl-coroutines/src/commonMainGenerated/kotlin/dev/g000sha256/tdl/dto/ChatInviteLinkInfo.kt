@@ -49,7 +49,7 @@ public class ChatInviteLinkInfo public constructor(
     public val accentColorId: Int,
     public val description: String,
     public val memberCount: Int,
-    public val memberUserIds: LongArray,
+    public val memberUserIds: LongArray = longArrayOf(),
     public val subscriptionInfo: ChatInviteLinkSubscriptionInfo? = null,
     public val createsJoinRequest: Boolean,
     public val isPublic: Boolean,

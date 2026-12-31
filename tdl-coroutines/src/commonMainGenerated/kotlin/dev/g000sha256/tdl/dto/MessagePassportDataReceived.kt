@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -29,7 +29,7 @@ import kotlin.String
  * @property credentials Encrypted data credentials.
  */
 public class MessagePassportDataReceived public constructor(
-    public val elements: Array<EncryptedPassportElement>,
+    public val elements: Array<EncryptedPassportElement> = emptyArray(),
     public val credentials: EncryptedCredentials,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {

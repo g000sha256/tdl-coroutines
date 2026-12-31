@@ -30,7 +30,7 @@ import kotlin.String
  * @property isPaused True, if the video is paused. This flag needs to be ignored if new video frames are received.
  */
 public class GroupCallParticipantVideoInfo public constructor(
-    public val sourceGroups: Array<GroupCallVideoSourceGroup>,
+    public val sourceGroups: Array<GroupCallVideoSourceGroup> = emptyArray(),
     public val endpointId: String,
     public val isPaused: Boolean,
 ) {

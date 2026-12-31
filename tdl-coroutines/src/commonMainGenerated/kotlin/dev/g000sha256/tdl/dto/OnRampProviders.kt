@@ -28,7 +28,7 @@ import kotlin.String
  * @property providers A list of providers.
  */
 public class OnRampProviders public constructor(
-    public val providers: Array<OnRampProvider>,
+    public val providers: Array<OnRampProvider> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

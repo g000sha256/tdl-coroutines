@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class MessageSenders public constructor(
     public val totalCount: Int,
-    public val senders: Array<MessageSender>,
+    public val senders: Array<MessageSender> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

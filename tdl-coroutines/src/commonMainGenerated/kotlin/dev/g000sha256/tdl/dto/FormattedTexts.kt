@@ -28,7 +28,7 @@ import kotlin.String
  * @property texts List of formatted texts.
  */
 public class FormattedTexts public constructor(
-    public val texts: Array<FormattedText>,
+    public val texts: Array<FormattedText> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

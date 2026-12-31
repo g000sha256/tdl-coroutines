@@ -34,8 +34,8 @@ import kotlin.String
  */
 public class StarTransactionTypeBotPaidMediaSale public constructor(
     public val userId: Long,
-    public val media: Array<PaidMedia>,
-    public val payload: ByteArray,
+    public val media: Array<PaidMedia> = emptyArray(),
+    public val payload: ByteArray = byteArrayOf(),
     public val affiliate: AffiliateInfo? = null,
 ) : StarTransactionType() {
     override fun equals(other: Any?): Boolean {

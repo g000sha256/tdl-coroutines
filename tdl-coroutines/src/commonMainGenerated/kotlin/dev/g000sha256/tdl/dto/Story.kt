@@ -81,10 +81,10 @@ public class Story public constructor(
     public val chosenReactionType: ReactionType? = null,
     public val privacySettings: StoryPrivacySettings,
     public val content: StoryContent,
-    public val areas: Array<StoryArea>,
+    public val areas: Array<StoryArea> = emptyArray(),
     public val caption: FormattedText,
     public val music: Audio? = null,
-    public val albumIds: IntArray,
+    public val albumIds: IntArray = intArrayOf(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

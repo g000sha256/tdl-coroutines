@@ -35,7 +35,7 @@ import kotlin.String
  */
 public class VideoNote public constructor(
     public val duration: Int,
-    public val waveform: ByteArray,
+    public val waveform: ByteArray = byteArrayOf(),
     public val length: Int,
     public val minithumbnail: Minithumbnail? = null,
     public val thumbnail: Thumbnail? = null,

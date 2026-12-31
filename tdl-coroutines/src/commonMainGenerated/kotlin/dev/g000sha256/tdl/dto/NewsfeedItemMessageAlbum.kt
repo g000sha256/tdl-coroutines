@@ -29,7 +29,7 @@ import kotlin.String
  * @property firstRecommendationRank 1-based rank of the first message of the album in the list of recommended messages; the other messages of the album have consecutive ranks.
  */
 public class NewsfeedItemMessageAlbum public constructor(
-    public val messages: Array<Message>,
+    public val messages: Array<Message> = emptyArray(),
     public val firstRecommendationRank: Int,
 ) : NewsfeedItem() {
     override fun equals(other: Any?): Boolean {

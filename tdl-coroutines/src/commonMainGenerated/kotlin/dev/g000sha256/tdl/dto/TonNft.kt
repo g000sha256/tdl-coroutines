@@ -50,7 +50,7 @@ public class TonNft public constructor(
     public val thumbnail: PhotoSize? = null,
     public val content: Document? = null,
     public val sticker: Sticker? = null,
-    public val attributes: Array<TonNftAttribute>,
+    public val attributes: Array<TonNftAttribute> = emptyArray(),
     public val extra: JsonValue? = null,
     public val gift: UpgradedGift? = null,
 ) {

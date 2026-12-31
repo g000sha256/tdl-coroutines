@@ -33,7 +33,7 @@ import kotlin.String
 public class UpdateChatDraftMessage public constructor(
     public val chatId: Long,
     public val draftMessage: DraftMessage? = null,
-    public val positions: Array<ChatPosition>,
+    public val positions: Array<ChatPosition> = emptyArray(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -28,7 +28,7 @@ import kotlin.String
  * @property administrators List of the administrators.
  */
 public class CommunityAdministrators public constructor(
-    public val administrators: Array<CommunityAdministrator>,
+    public val administrators: Array<CommunityAdministrator> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

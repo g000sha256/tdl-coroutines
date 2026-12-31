@@ -28,7 +28,7 @@ import kotlin.String
  * @property suffixes The list of allowed suffixes.
  */
 public class UpdateAllowedBotUsernamePremiumSuffixes public constructor(
-    public val suffixes: Array<String>,
+    public val suffixes: Array<String> = emptyArray(),
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

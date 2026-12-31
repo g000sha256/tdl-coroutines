@@ -34,10 +34,10 @@ import kotlin.String
  */
 public class GiftsForResale public constructor(
     public val totalCount: Int,
-    public val gifts: Array<GiftForResale>,
-    public val models: Array<UpgradedGiftModelCount>,
-    public val symbols: Array<UpgradedGiftSymbolCount>,
-    public val backdrops: Array<UpgradedGiftBackdropCount>,
+    public val gifts: Array<GiftForResale> = emptyArray(),
+    public val models: Array<UpgradedGiftModelCount> = emptyArray(),
+    public val symbols: Array<UpgradedGiftSymbolCount> = emptyArray(),
+    public val backdrops: Array<UpgradedGiftBackdropCount> = emptyArray(),
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {

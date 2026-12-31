@@ -35,11 +35,11 @@ import kotlin.String
  */
 public class NewsfeedSettings public constructor(
     public val excludeArchivedChats: Boolean,
-    public val chatFolderIds: IntArray,
+    public val chatFolderIds: IntArray = intArrayOf(),
     public val isRecommendedNewsfeedSelected: Boolean,
     public val useExpandedView: Boolean,
     public val recommendedNewsfeedTranslationLanguageCode: String,
-    public val recommendedNewsfeedDoNotTranslateLanguageCodes: Array<String>,
+    public val recommendedNewsfeedDoNotTranslateLanguageCodes: Array<String> = emptyArray(),
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

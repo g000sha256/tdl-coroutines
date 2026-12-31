@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class CommunityAddChatRequests public constructor(
     public val totalCount: Int,
-    public val requests: Array<CommunityAddChatRequest>,
+    public val requests: Array<CommunityAddChatRequest> = emptyArray(),
     public val nextOffset: String,
 ) {
     override fun equals(other: Any?): Boolean {
