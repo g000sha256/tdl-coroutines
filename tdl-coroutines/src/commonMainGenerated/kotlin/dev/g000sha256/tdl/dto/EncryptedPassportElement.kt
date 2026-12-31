@@ -45,7 +45,7 @@ public class EncryptedPassportElement public constructor(
     public val translation: Array<DatedFile>,
     public val files: Array<DatedFile>,
     public val value: String,
-    public val hash: String,
+    public val hash: ByteArray,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -85,7 +85,7 @@ public class EncryptedPassportElement public constructor(
         if (other.value != value) {
             return false
         }
-        return other.hash == hash
+        return other.hash.contentEquals(hash)
     }
 
     override fun hashCode(): Int {
@@ -98,7 +98,7 @@ public class EncryptedPassportElement public constructor(
         hashCode = 31 * hashCode + translation.contentDeepHashCode()
         hashCode = 31 * hashCode + files.contentDeepHashCode()
         hashCode = 31 * hashCode + value.hashCode()
-        hashCode = 31 * hashCode + hash.hashCode()
+        hashCode = 31 * hashCode + hash.contentHashCode()
         return hashCode
     }
 
@@ -137,7 +137,9 @@ public class EncryptedPassportElement public constructor(
             append(value)
             append(", ")
             append("hash=")
-            append(hash)
+            hash
+                .contentToString()
+                .also { append(it) }
             append(")")
         }
     }

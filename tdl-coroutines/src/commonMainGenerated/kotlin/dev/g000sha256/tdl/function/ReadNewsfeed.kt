@@ -17,9 +17,7 @@
 package dev.g000sha256.tdl.function
 
 import dev.g000sha256.tdl.dto.NewsfeedPosition
-import kotlin.Int
 
 internal class ReadNewsfeed internal constructor(
-    internal val chatFolderId: Int,
     internal val position: NewsfeedPosition,
 )

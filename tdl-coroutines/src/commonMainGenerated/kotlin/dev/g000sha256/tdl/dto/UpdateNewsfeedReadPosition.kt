@@ -24,11 +24,9 @@ import kotlin.String
 /**
  * The position of the last read message in the newsfeed has changed.
  *
- * @property chatFolderId Identifier of the chat folder to which the newsfeed belongs; 0 for the newsfeed of all joined channels.
  * @property readPosition The new position of the last read message.
  */
 public class UpdateNewsfeedReadPosition public constructor(
-    public val chatFolderId: Int,
     public val readPosition: NewsfeedPosition,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
@@ -42,15 +40,11 @@ public class UpdateNewsfeedReadPosition public constructor(
             return false
         }
         other as UpdateNewsfeedReadPosition
-        if (other.chatFolderId != chatFolderId) {
-            return false
-        }
         return other.readPosition == readPosition
     }
 
     override fun hashCode(): Int {
         var hashCode = this::class.hashCode()
-        hashCode = 31 * hashCode + chatFolderId.hashCode()
         hashCode = 31 * hashCode + readPosition.hashCode()
         return hashCode
     }
@@ -59,9 +53,6 @@ public class UpdateNewsfeedReadPosition public constructor(
         return buildString {
             append("UpdateNewsfeedReadPosition")
             append("(")
-            append("chatFolderId=")
-            append(chatFolderId)
-            append(", ")
             append("readPosition=")
             append(readPosition)
             append(")")

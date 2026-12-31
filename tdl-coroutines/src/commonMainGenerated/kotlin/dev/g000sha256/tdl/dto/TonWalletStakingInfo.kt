@@ -33,6 +33,9 @@ import kotlin.String
  * @property availableAmount The part of stakedAmount that can be withdrawn immediately, in the smallest units of TON Grams.
  * @property pendingAmount The amount that will be automatically received after the end of the current staking round, in the smallest units of TON Grams.
  * @property roundCloseDate Point in time (Unix timestamp) when the current staking round ends.
+ * @property expectedDailyProfitAmount Expected profit from the current staking position in a day at the current rate, in the smallest units of TON Grams; -1 if unknown.
+ * @property expectedMonthlyProfitAmount Expected profit from the current staking position in 30 days at the current rate, in the smallest units of TON Grams; -1 if unknown.
+ * @property totalProfitAmount Total profit received from staking for all time, including the current position and the pending amount, in the smallest units of TON Grams; -1 if unknown.
  */
 public class TonWalletStakingInfo public constructor(
     public val isHalted: Boolean,
@@ -42,6 +45,9 @@ public class TonWalletStakingInfo public constructor(
     public val availableAmount: Long,
     public val pendingAmount: Long,
     public val roundCloseDate: Int,
+    public val expectedDailyProfitAmount: Long,
+    public val expectedMonthlyProfitAmount: Long,
+    public val totalProfitAmount: Long,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -73,7 +79,16 @@ public class TonWalletStakingInfo public constructor(
         if (other.pendingAmount != pendingAmount) {
             return false
         }
-        return other.roundCloseDate == roundCloseDate
+        if (other.roundCloseDate != roundCloseDate) {
+            return false
+        }
+        if (other.expectedDailyProfitAmount != expectedDailyProfitAmount) {
+            return false
+        }
+        if (other.expectedMonthlyProfitAmount != expectedMonthlyProfitAmount) {
+            return false
+        }
+        return other.totalProfitAmount == totalProfitAmount
     }
 
     override fun hashCode(): Int {
@@ -85,6 +100,9 @@ public class TonWalletStakingInfo public constructor(
         hashCode = 31 * hashCode + availableAmount.hashCode()
         hashCode = 31 * hashCode + pendingAmount.hashCode()
         hashCode = 31 * hashCode + roundCloseDate.hashCode()
+        hashCode = 31 * hashCode + expectedDailyProfitAmount.hashCode()
+        hashCode = 31 * hashCode + expectedMonthlyProfitAmount.hashCode()
+        hashCode = 31 * hashCode + totalProfitAmount.hashCode()
         return hashCode
     }
 
@@ -112,6 +130,15 @@ public class TonWalletStakingInfo public constructor(
             append(", ")
             append("roundCloseDate=")
             append(roundCloseDate)
+            append(", ")
+            append("expectedDailyProfitAmount=")
+            append(expectedDailyProfitAmount)
+            append(", ")
+            append("expectedMonthlyProfitAmount=")
+            append(expectedMonthlyProfitAmount)
+            append(", ")
+            append("totalProfitAmount=")
+            append(totalProfitAmount)
             append(")")
         }
     }

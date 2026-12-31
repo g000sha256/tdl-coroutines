@@ -28,11 +28,13 @@ import kotlin.String
  * @property models The list of models for speech recognition.
  * @property languageDetectionModel The file with the model for speech language detection; may be null if none.
  * @property voiceActivityDetectionModel The file with the model for voice activity detection; may be null if none.
+ * @property paragraphSplittingModel The file with the model for splitting of recognized text into paragraphs; may be null if none.
  */
 public class SpeechRecognitionModels public constructor(
     public val models: Array<SpeechRecognitionModel>,
     public val languageDetectionModel: Document?,
     public val voiceActivityDetectionModel: Document?,
+    public val paragraphSplittingModel: Document?,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {
@@ -52,7 +54,10 @@ public class SpeechRecognitionModels public constructor(
         if (other.languageDetectionModel != languageDetectionModel) {
             return false
         }
-        return other.voiceActivityDetectionModel == voiceActivityDetectionModel
+        if (other.voiceActivityDetectionModel != voiceActivityDetectionModel) {
+            return false
+        }
+        return other.paragraphSplittingModel == paragraphSplittingModel
     }
 
     override fun hashCode(): Int {
@@ -60,6 +65,7 @@ public class SpeechRecognitionModels public constructor(
         hashCode = 31 * hashCode + models.contentDeepHashCode()
         hashCode = 31 * hashCode + languageDetectionModel.hashCode()
         hashCode = 31 * hashCode + voiceActivityDetectionModel.hashCode()
+        hashCode = 31 * hashCode + paragraphSplittingModel.hashCode()
         return hashCode
     }
 
@@ -77,6 +83,9 @@ public class SpeechRecognitionModels public constructor(
             append(", ")
             append("voiceActivityDetectionModel=")
             append(voiceActivityDetectionModel)
+            append(", ")
+            append("paragraphSplittingModel=")
+            append(paragraphSplittingModel)
             append(")")
         }
     }

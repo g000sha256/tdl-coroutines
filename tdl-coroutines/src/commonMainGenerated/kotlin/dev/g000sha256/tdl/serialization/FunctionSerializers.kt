@@ -524,6 +524,7 @@ import dev.g000sha256.tdl.function.GetMessages
 import dev.g000sha256.tdl.function.GetNetworkStatistics
 import dev.g000sha256.tdl.function.GetNewChatPrivacySettings
 import dev.g000sha256.tdl.function.GetNewsfeed
+import dev.g000sha256.tdl.function.GetNewsfeedHiddenChats
 import dev.g000sha256.tdl.function.GetNewsfeedInterestCategories
 import dev.g000sha256.tdl.function.GetNewsfeedSponsoredMessages
 import dev.g000sha256.tdl.function.GetOauthLinkInfo
@@ -810,6 +811,7 @@ import dev.g000sha256.tdl.function.ReportChatSponsoredMessage
 import dev.g000sha256.tdl.function.ReportMessageReactions
 import dev.g000sha256.tdl.function.ReportNewsfeedSponsoredMessage
 import dev.g000sha256.tdl.function.ReportPhoneNumberCodeMissing
+import dev.g000sha256.tdl.function.ReportSimBindingDiagnostics
 import dev.g000sha256.tdl.function.ReportSponsoredChat
 import dev.g000sha256.tdl.function.ReportStory
 import dev.g000sha256.tdl.function.ReportSupergroupAntiSpamFalsePositive
@@ -1009,8 +1011,12 @@ import dev.g000sha256.tdl.function.SetMessageSenderBotVerification
 import dev.g000sha256.tdl.function.SetName
 import dev.g000sha256.tdl.function.SetNetworkType
 import dev.g000sha256.tdl.function.SetNewChatPrivacySettings
+import dev.g000sha256.tdl.function.SetNewsfeedChatIsHidden
+import dev.g000sha256.tdl.function.SetNewsfeedExpandedView
 import dev.g000sha256.tdl.function.SetNewsfeedInterestCategories
 import dev.g000sha256.tdl.function.SetNewsfeedMessageInterest
+import dev.g000sha256.tdl.function.SetNewsfeedRecommendedTabSelected
+import dev.g000sha256.tdl.function.SetNewsfeedSources
 import dev.g000sha256.tdl.function.SetOption
 import dev.g000sha256.tdl.function.SetPaidMessageReactionType
 import dev.g000sha256.tdl.function.SetPassportElement
@@ -1029,6 +1035,7 @@ import dev.g000sha256.tdl.function.SetProfileShareTheme
 import dev.g000sha256.tdl.function.SetQuickReplyShortcutName
 import dev.g000sha256.tdl.function.SetReactionNotificationSettings
 import dev.g000sha256.tdl.function.SetReadDatePrivacySettings
+import dev.g000sha256.tdl.function.SetRecommendedNewsfeedTranslationSettings
 import dev.g000sha256.tdl.function.SetRecoveryEmailAddress
 import dev.g000sha256.tdl.function.SetSavedMessagesTagLabel
 import dev.g000sha256.tdl.function.SetScopeNotificationSettings
@@ -1139,6 +1146,7 @@ import dev.g000sha256.tdl.function.TransferChatOwnership
 import dev.g000sha256.tdl.function.TransferGift
 import dev.g000sha256.tdl.function.TranslateMessageRichMessage
 import dev.g000sha256.tdl.function.TranslateMessageText
+import dev.g000sha256.tdl.function.TranslateNewsfeedMessages
 import dev.g000sha256.tdl.function.TranslateRichMessage
 import dev.g000sha256.tdl.function.TranslateText
 import dev.g000sha256.tdl.function.UnpinAllChatMessages
@@ -1672,6 +1680,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is GetNetworkStatistics -> return serialize(requestId = requestId, function = function)
         is GetNewChatPrivacySettings -> return serialize(requestId = requestId, function = function)
         is GetNewsfeed -> return serialize(requestId = requestId, function = function)
+        is GetNewsfeedHiddenChats -> return serialize(requestId = requestId, function = function)
         is GetNewsfeedInterestCategories -> return serialize(requestId = requestId, function = function)
         is GetNewsfeedSponsoredMessages -> return serialize(requestId = requestId, function = function)
         is GetOauthLinkInfo -> return serialize(requestId = requestId, function = function)
@@ -1958,6 +1967,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is ReportMessageReactions -> return serialize(requestId = requestId, function = function)
         is ReportNewsfeedSponsoredMessage -> return serialize(requestId = requestId, function = function)
         is ReportPhoneNumberCodeMissing -> return serialize(requestId = requestId, function = function)
+        is ReportSimBindingDiagnostics -> return serialize(requestId = requestId, function = function)
         is ReportSponsoredChat -> return serialize(requestId = requestId, function = function)
         is ReportStory -> return serialize(requestId = requestId, function = function)
         is ReportSupergroupAntiSpamFalsePositive -> return serialize(requestId = requestId, function = function)
@@ -2157,8 +2167,12 @@ internal fun serialize(function: Any, requestId: Long): String {
         is SetName -> return serialize(requestId = requestId, function = function)
         is SetNetworkType -> return serialize(requestId = requestId, function = function)
         is SetNewChatPrivacySettings -> return serialize(requestId = requestId, function = function)
+        is SetNewsfeedChatIsHidden -> return serialize(requestId = requestId, function = function)
+        is SetNewsfeedExpandedView -> return serialize(requestId = requestId, function = function)
         is SetNewsfeedInterestCategories -> return serialize(requestId = requestId, function = function)
         is SetNewsfeedMessageInterest -> return serialize(requestId = requestId, function = function)
+        is SetNewsfeedRecommendedTabSelected -> return serialize(requestId = requestId, function = function)
+        is SetNewsfeedSources -> return serialize(requestId = requestId, function = function)
         is SetOption -> return serialize(requestId = requestId, function = function)
         is SetPaidMessageReactionType -> return serialize(requestId = requestId, function = function)
         is SetPassportElement -> return serialize(requestId = requestId, function = function)
@@ -2177,6 +2191,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is SetQuickReplyShortcutName -> return serialize(requestId = requestId, function = function)
         is SetReactionNotificationSettings -> return serialize(requestId = requestId, function = function)
         is SetReadDatePrivacySettings -> return serialize(requestId = requestId, function = function)
+        is SetRecommendedNewsfeedTranslationSettings -> return serialize(requestId = requestId, function = function)
         is SetRecoveryEmailAddress -> return serialize(requestId = requestId, function = function)
         is SetSavedMessagesTagLabel -> return serialize(requestId = requestId, function = function)
         is SetScopeNotificationSettings -> return serialize(requestId = requestId, function = function)
@@ -2287,6 +2302,7 @@ internal fun serialize(function: Any, requestId: Long): String {
         is TransferGift -> return serialize(requestId = requestId, function = function)
         is TranslateMessageRichMessage -> return serialize(requestId = requestId, function = function)
         is TranslateMessageText -> return serialize(requestId = requestId, function = function)
+        is TranslateNewsfeedMessages -> return serialize(requestId = requestId, function = function)
         is TranslateRichMessage -> return serialize(requestId = requestId, function = function)
         is TranslateText -> return serialize(requestId = requestId, function = function)
         is UnpinAllChatMessages -> return serialize(requestId = requestId, function = function)
@@ -6875,10 +6891,19 @@ private fun serialize(requestId: Long, function: GetNewsfeed): String {
     return buildJsonObjectString {
         put(key = "@type", string = "getNewsfeed")
         put(key = "@extra", long = requestId)
-        put(key = "chat_folder_id", int = function.chatFolderId)
         put(key = "from_position", value = function.fromPosition) { data -> serialize(dto = data) }
         put(key = "from_read_position", boolean = function.fromReadPosition)
         put(key = "offset", int = function.offset)
+        put(key = "limit", int = function.limit)
+    }
+}
+
+private fun serialize(requestId: Long, function: GetNewsfeedHiddenChats): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "getNewsfeedHiddenChats")
+        put(key = "@extra", long = requestId)
+        put(key = "query", string = function.query)
+        put(key = "offset", string = function.offset)
         put(key = "limit", int = function.limit)
     }
 }
@@ -8838,7 +8863,6 @@ private fun serialize(requestId: Long, function: ReadNewsfeed): String {
     return buildJsonObjectString {
         put(key = "@type", string = "readNewsfeed")
         put(key = "@extra", long = requestId)
-        put(key = "chat_folder_id", int = function.chatFolderId)
         put(key = "position", value = function.position) { data -> serialize(dto = data) }
     }
 }
@@ -9394,6 +9418,14 @@ private fun serialize(requestId: Long, function: ReportPhoneNumberCodeMissing): 
         put(key = "@type", string = "reportPhoneNumberCodeMissing")
         put(key = "@extra", long = requestId)
         put(key = "mobile_network_code", string = function.mobileNetworkCode)
+    }
+}
+
+private fun serialize(requestId: Long, function: ReportSimBindingDiagnostics): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "reportSimBindingDiagnostics")
+        put(key = "@extra", long = requestId)
+        put(key = "events", objects = function.events) { data -> serialize(dto = data) }
     }
 }
 
@@ -11312,6 +11344,23 @@ private fun serialize(requestId: Long, function: SetNewChatPrivacySettings): Str
     }
 }
 
+private fun serialize(requestId: Long, function: SetNewsfeedChatIsHidden): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "setNewsfeedChatIsHidden")
+        put(key = "@extra", long = requestId)
+        put(key = "chat_id", long = function.chatId)
+        put(key = "is_hidden", boolean = function.isHidden)
+    }
+}
+
+private fun serialize(requestId: Long, function: SetNewsfeedExpandedView): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "setNewsfeedExpandedView")
+        put(key = "@extra", long = requestId)
+        put(key = "use_expanded_view", boolean = function.useExpandedView)
+    }
+}
+
 private fun serialize(requestId: Long, function: SetNewsfeedInterestCategories): String {
     return buildJsonObjectString {
         put(key = "@type", string = "setNewsfeedInterestCategories")
@@ -11327,6 +11376,23 @@ private fun serialize(requestId: Long, function: SetNewsfeedMessageInterest): St
         put(key = "chat_id", long = function.chatId)
         put(key = "message_id", long = function.messageId)
         put(key = "is_interesting", boolean = function.isInteresting)
+    }
+}
+
+private fun serialize(requestId: Long, function: SetNewsfeedRecommendedTabSelected): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "setNewsfeedRecommendedTabSelected")
+        put(key = "@extra", long = requestId)
+        put(key = "is_selected", boolean = function.isSelected)
+    }
+}
+
+private fun serialize(requestId: Long, function: SetNewsfeedSources): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "setNewsfeedSources")
+        put(key = "@extra", long = requestId)
+        put(key = "exclude_archived_chats", boolean = function.excludeArchivedChats)
+        put(key = "chat_folder_ids", ints = function.chatFolderIds)
     }
 }
 
@@ -11490,6 +11556,15 @@ private fun serialize(requestId: Long, function: SetReadDatePrivacySettings): St
         put(key = "@type", string = "setReadDatePrivacySettings")
         put(key = "@extra", long = requestId)
         put(key = "settings", value = function.settings) { data -> serialize(dto = data) }
+    }
+}
+
+private fun serialize(requestId: Long, function: SetRecommendedNewsfeedTranslationSettings): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "setRecommendedNewsfeedTranslationSettings")
+        put(key = "@extra", long = requestId)
+        put(key = "language_code", string = function.languageCode)
+        put(key = "do_not_translate_language_codes", strings = function.doNotTranslateLanguageCodes)
     }
 }
 
@@ -12511,6 +12586,15 @@ private fun serialize(requestId: Long, function: TranslateMessageText): String {
         put(key = "message_id", long = function.messageId)
         put(key = "to_language_code", string = function.toLanguageCode)
         put(key = "tone", string = function.tone)
+    }
+}
+
+private fun serialize(requestId: Long, function: TranslateNewsfeedMessages): String {
+    return buildJsonObjectString {
+        put(key = "@type", string = "translateNewsfeedMessages")
+        put(key = "@extra", long = requestId)
+        put(key = "message_full_ids", objects = function.messageFullIds) { data -> serialize(dto = data) }
+        put(key = "to_language_code", string = function.toLanguageCode)
     }
 }
 

@@ -586,6 +586,7 @@ import dev.g000sha256.tdl.dto.FirebaseDeviceVerificationParametersPlayIntegrity
 import dev.g000sha256.tdl.dto.FirebaseDeviceVerificationParametersSafetyNet
 import dev.g000sha256.tdl.dto.FixedText
 import dev.g000sha256.tdl.dto.FormattedText
+import dev.g000sha256.tdl.dto.FormattedTexts
 import dev.g000sha256.tdl.dto.ForumTopic
 import dev.g000sha256.tdl.dto.ForumTopicIcon
 import dev.g000sha256.tdl.dto.ForumTopicInfo
@@ -1085,6 +1086,7 @@ import dev.g000sha256.tdl.dto.MessageForumTopicEdited
 import dev.g000sha256.tdl.dto.MessageForumTopicIsClosedToggled
 import dev.g000sha256.tdl.dto.MessageForumTopicIsHiddenToggled
 import dev.g000sha256.tdl.dto.MessageForwardInfo
+import dev.g000sha256.tdl.dto.MessageFullId
 import dev.g000sha256.tdl.dto.MessageGame
 import dev.g000sha256.tdl.dto.MessageGameScore
 import dev.g000sha256.tdl.dto.MessageGift
@@ -1217,13 +1219,14 @@ import dev.g000sha256.tdl.dto.NetworkTypeWiFi
 import dev.g000sha256.tdl.dto.NewChatPrivacySettings
 import dev.g000sha256.tdl.dto.NewSticker
 import dev.g000sha256.tdl.dto.NewsfeedActionCopyMessageLink
-import dev.g000sha256.tdl.dto.NewsfeedActionHideChat
 import dev.g000sha256.tdl.dto.NewsfeedActionOpenChat
 import dev.g000sha256.tdl.dto.NewsfeedActionOpenInstantView
 import dev.g000sha256.tdl.dto.NewsfeedActionOpenLink
 import dev.g000sha256.tdl.dto.NewsfeedActionOpenMedia
 import dev.g000sha256.tdl.dto.NewsfeedActionOpenMessage
 import dev.g000sha256.tdl.dto.NewsfeedActionShareMessage
+import dev.g000sha256.tdl.dto.NewsfeedHiddenChat
+import dev.g000sha256.tdl.dto.NewsfeedHiddenChats
 import dev.g000sha256.tdl.dto.NewsfeedInterestCategories
 import dev.g000sha256.tdl.dto.NewsfeedInterestCategory
 import dev.g000sha256.tdl.dto.NewsfeedItemInterestCategories
@@ -1232,6 +1235,7 @@ import dev.g000sha256.tdl.dto.NewsfeedItemMessageAlbum
 import dev.g000sha256.tdl.dto.NewsfeedPosition
 import dev.g000sha256.tdl.dto.NewsfeedRecommendation
 import dev.g000sha256.tdl.dto.NewsfeedRecommendations
+import dev.g000sha256.tdl.dto.NewsfeedSettings
 import dev.g000sha256.tdl.dto.NewsfeedSponsoredMessages
 import dev.g000sha256.tdl.dto.Notification
 import dev.g000sha256.tdl.dto.NotificationGroup
@@ -1738,6 +1742,10 @@ import dev.g000sha256.tdl.dto.SettingsSectionSendGift
 import dev.g000sha256.tdl.dto.SharedChat
 import dev.g000sha256.tdl.dto.SharedUser
 import dev.g000sha256.tdl.dto.ShippingOption
+import dev.g000sha256.tdl.dto.SimBindingDiagnosticEvent
+import dev.g000sha256.tdl.dto.SimBindingDiagnosticSubscription
+import dev.g000sha256.tdl.dto.SimBindingState
+import dev.g000sha256.tdl.dto.SimInfo
 import dev.g000sha256.tdl.dto.SpeechRecognitionLanguages
 import dev.g000sha256.tdl.dto.SpeechRecognitionModel
 import dev.g000sha256.tdl.dto.SpeechRecognitionModels
@@ -2220,6 +2228,7 @@ import dev.g000sha256.tdl.dto.UpdateNewShippingQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetCopyQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetQuery
 import dev.g000sha256.tdl.dto.UpdateNewsfeedReadPosition
+import dev.g000sha256.tdl.dto.UpdateNewsfeedSettings
 import dev.g000sha256.tdl.dto.UpdateNotification
 import dev.g000sha256.tdl.dto.UpdateNotificationGroup
 import dev.g000sha256.tdl.dto.UpdateOption
@@ -2244,6 +2253,7 @@ import dev.g000sha256.tdl.dto.UpdateSavedNotificationSounds
 import dev.g000sha256.tdl.dto.UpdateScopeNotificationSettings
 import dev.g000sha256.tdl.dto.UpdateSecretChat
 import dev.g000sha256.tdl.dto.UpdateServiceNotification
+import dev.g000sha256.tdl.dto.UpdateSimBindingState
 import dev.g000sha256.tdl.dto.UpdateSpeechRecognitionInFile
 import dev.g000sha256.tdl.dto.UpdateSpeechRecognitionTrial
 import dev.g000sha256.tdl.dto.UpdateSpeedLimitNotification
@@ -2585,6 +2595,13 @@ internal fun serialize(dto: FormattedText): JsonElement {
         put(key = "@type", string = "formattedText")
         put(key = "text", string = dto.text)
         put(key = "entities", objects = dto.entities) { data -> serialize(dto = data) }
+    }
+}
+
+internal fun serialize(dto: FormattedTexts): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "formattedTexts")
+        put(key = "texts", objects = dto.texts) { data -> serialize(dto = data) }
     }
 }
 
@@ -5482,7 +5499,7 @@ internal fun serialize(dto: StarTransactionTypeBotPaidMediaSale): JsonElement {
         put(key = "@type", string = "starTransactionTypeBotPaidMediaSale")
         put(key = "user_id", long = dto.userId)
         put(key = "media", objects = dto.media) { data -> serialize(dto = data) }
-        put(key = "payload", string = dto.payload)
+        put(key = "payload", bytes = dto.payload)
         put(key = "affiliate", value = dto.affiliate) { data -> serialize(dto = data) }
     }
 }
@@ -6134,6 +6151,9 @@ internal fun serialize(dto: TonWalletStakingInfo): JsonElement {
         put(key = "available_amount", long = dto.availableAmount)
         put(key = "pending_amount", long = dto.pendingAmount)
         put(key = "round_close_date", int = dto.roundCloseDate)
+        put(key = "expected_daily_profit_amount", long = dto.expectedDailyProfitAmount)
+        put(key = "expected_monthly_profit_amount", long = dto.expectedMonthlyProfitAmount)
+        put(key = "total_profit_amount", long = dto.totalProfitAmount)
     }
 }
 
@@ -8088,6 +8108,14 @@ internal fun serialize(dto: Message): JsonElement {
     }
 }
 
+internal fun serialize(dto: MessageFullId): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "messageFullId")
+        put(key = "chat_id", long = dto.chatId)
+        put(key = "message_id", long = dto.messageId)
+    }
+}
+
 internal fun serialize(dto: Messages): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "messages")
@@ -8229,6 +8257,35 @@ internal fun serialize(dto: NewsfeedInterestCategories): JsonElement {
     }
 }
 
+internal fun serialize(dto: NewsfeedSettings): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "newsfeedSettings")
+        put(key = "exclude_archived_chats", boolean = dto.excludeArchivedChats)
+        put(key = "chat_folder_ids", ints = dto.chatFolderIds)
+        put(key = "is_recommended_newsfeed_selected", boolean = dto.isRecommendedNewsfeedSelected)
+        put(key = "use_expanded_view", boolean = dto.useExpandedView)
+        put(key = "recommended_newsfeed_translation_language_code", string = dto.recommendedNewsfeedTranslationLanguageCode)
+        put(key = "recommended_newsfeed_do_not_translate_language_codes", strings = dto.recommendedNewsfeedDoNotTranslateLanguageCodes)
+    }
+}
+
+internal fun serialize(dto: NewsfeedHiddenChat): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "newsfeedHiddenChat")
+        put(key = "chat_id", long = dto.chatId)
+        put(key = "hide_date", int = dto.hideDate)
+    }
+}
+
+internal fun serialize(dto: NewsfeedHiddenChats): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "newsfeedHiddenChats")
+        put(key = "total_count", int = dto.totalCount)
+        put(key = "chats", objects = dto.chats) { data -> serialize(dto = data) }
+        put(key = "next_offset", string = dto.nextOffset)
+    }
+}
+
 internal fun serialize(dto: NewsfeedActionShareMessage): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "newsfeedActionShareMessage")
@@ -8252,12 +8309,6 @@ internal fun serialize(dto: NewsfeedActionOpenMedia): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "newsfeedActionOpenMedia")
         put(key = "file_type", value = dto.fileType) { data -> serialize(dto = data) }
-    }
-}
-
-internal fun serialize(dto: NewsfeedActionHideChat): JsonElement {
-    return buildJsonObject {
-        put(key = "@type", string = "newsfeedActionHideChat")
     }
 }
 
@@ -11318,7 +11369,7 @@ internal fun serialize(dto: EncryptedPassportElement): JsonElement {
         put(key = "translation", objects = dto.translation) { data -> serialize(dto = data) }
         put(key = "files", objects = dto.files) { data -> serialize(dto = data) }
         put(key = "value", string = dto.value)
-        put(key = "hash", string = dto.hash)
+        put(key = "hash", bytes = dto.hash)
     }
 }
 
@@ -15144,6 +15195,7 @@ internal fun serialize(dto: SpeechRecognitionModels): JsonElement {
         put(key = "models", objects = dto.models) { data -> serialize(dto = data) }
         put(key = "language_detection_model", value = dto.languageDetectionModel) { data -> serialize(dto = data) }
         put(key = "voice_activity_detection_model", value = dto.voiceActivityDetectionModel) { data -> serialize(dto = data) }
+        put(key = "paragraph_splitting_model", value = dto.paragraphSplittingModel) { data -> serialize(dto = data) }
     }
 }
 
@@ -18249,6 +18301,64 @@ internal fun serialize(dto: Sessions): JsonElement {
     }
 }
 
+internal fun serialize(dto: SimBindingState): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "simBindingState")
+        put(key = "is_required", boolean = dto.isRequired)
+        put(key = "is_bound", boolean = dto.isBound)
+        put(key = "is_current_session_primary", boolean = dto.isCurrentSessionPrimary)
+        put(key = "is_weak", boolean = dto.isWeak)
+        put(key = "expiration_date", int = dto.expirationDate)
+        put(key = "is_restricted", boolean = dto.isRestricted)
+    }
+}
+
+internal fun serialize(dto: SimInfo): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "simInfo")
+        put(key = "subscription_id", int = dto.subscriptionId)
+        put(key = "is_ambiguous", boolean = dto.isAmbiguous)
+        put(key = "carrier", string = dto.carrier)
+        put(key = "ios_token", string = dto.iosToken)
+    }
+}
+
+internal fun serialize(dto: SimBindingDiagnosticSubscription): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "simBindingDiagnosticSubscription")
+        put(key = "subscription_id", int = dto.subscriptionId)
+        put(key = "slot_index", int = dto.slotIndex)
+        put(key = "sim_state", int = dto.simState)
+        put(key = "home_mobile_network_code", string = dto.homeMobileNetworkCode)
+    }
+}
+
+internal fun serialize(dto: SimBindingDiagnosticEvent): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "simBindingDiagnosticEvent")
+        put(key = "id", string = dto.id)
+        put(key = "correlation_id", string = dto.correlationId)
+        put(key = "trigger", string = dto.trigger)
+        put(key = "network_type", string = dto.networkType)
+        put(key = "date", int = dto.date)
+        put(key = "subscriptions", objects = dto.subscriptions) { data -> serialize(dto = data) }
+        put(key = "active_subscription_count", int = dto.activeSubscriptionCount)
+        put(key = "background_duration", int = dto.backgroundDuration)
+        put(key = "check_duration", int = dto.checkDuration)
+        put(key = "reason", string = dto.reason)
+        put(key = "interface_event", string = dto.interfaceEvent)
+        put(key = "local_bound_subscription_id", int = dto.localBoundSubscriptionId)
+        put(key = "code_entry_type", string = dto.codeEntryType)
+        put(key = "sms_retriever_result", string = dto.smsRetrieverResult)
+        put(key = "sms_retriever_error", string = dto.smsRetrieverError)
+        put(key = "cached_state_age", int = dto.cachedStateAge)
+        put(key = "last_server_outcome", string = dto.lastServerOutcome)
+        put(key = "is_sim_present", boolean = dto.isSimPresent)
+        put(key = "is_sim_changed", boolean = dto.isSimChanged)
+        put(key = "sim_info", value = dto.simInfo) { data -> serialize(dto = data) }
+    }
+}
+
 internal fun serialize(dto: UnconfirmedSession): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "unconfirmedSession")
@@ -20703,8 +20813,14 @@ internal fun serialize(dto: UpdateChatFolders): JsonElement {
 internal fun serialize(dto: UpdateNewsfeedReadPosition): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "updateNewsfeedReadPosition")
-        put(key = "chat_folder_id", int = dto.chatFolderId)
         put(key = "read_position", value = dto.readPosition) { data -> serialize(dto = data) }
+    }
+}
+
+internal fun serialize(dto: UpdateNewsfeedSettings): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "updateNewsfeedSettings")
+        put(key = "settings", value = dto.settings) { data -> serialize(dto = data) }
     }
 }
 
@@ -21447,6 +21563,13 @@ internal fun serialize(dto: UpdateUnconfirmedSession): JsonElement {
     }
 }
 
+internal fun serialize(dto: UpdateSimBindingState): JsonElement {
+    return buildJsonObject {
+        put(key = "@type", string = "updateSimBindingState")
+        put(key = "state", value = dto.state) { data -> serialize(dto = data) }
+    }
+}
+
 internal fun serialize(dto: UpdateAttachmentMenuBots): JsonElement {
     return buildJsonObject {
         put(key = "@type", string = "updateAttachmentMenuBots")
@@ -21821,7 +21944,7 @@ internal fun serialize(dto: UpdateNewShippingQuery): JsonElement {
         put(key = "@type", string = "updateNewShippingQuery")
         put(key = "id", long = dto.id)
         put(key = "sender_user_id", long = dto.senderUserId)
-        put(key = "invoice_payload", string = dto.invoicePayload)
+        put(key = "invoice_payload", bytes = dto.invoicePayload)
         put(key = "shipping_address", value = dto.shippingAddress) { data -> serialize(dto = data) }
     }
 }

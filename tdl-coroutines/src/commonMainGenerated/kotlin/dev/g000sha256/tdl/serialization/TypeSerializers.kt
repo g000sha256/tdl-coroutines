@@ -995,7 +995,6 @@ import dev.g000sha256.tdl.dto.NetworkTypeOther
 import dev.g000sha256.tdl.dto.NetworkTypeWiFi
 import dev.g000sha256.tdl.dto.NewsfeedAction
 import dev.g000sha256.tdl.dto.NewsfeedActionCopyMessageLink
-import dev.g000sha256.tdl.dto.NewsfeedActionHideChat
 import dev.g000sha256.tdl.dto.NewsfeedActionOpenChat
 import dev.g000sha256.tdl.dto.NewsfeedActionOpenInstantView
 import dev.g000sha256.tdl.dto.NewsfeedActionOpenLink
@@ -1881,6 +1880,7 @@ import dev.g000sha256.tdl.dto.UpdateNewShippingQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetCopyQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetQuery
 import dev.g000sha256.tdl.dto.UpdateNewsfeedReadPosition
+import dev.g000sha256.tdl.dto.UpdateNewsfeedSettings
 import dev.g000sha256.tdl.dto.UpdateNotification
 import dev.g000sha256.tdl.dto.UpdateNotificationGroup
 import dev.g000sha256.tdl.dto.UpdateOption
@@ -1905,6 +1905,7 @@ import dev.g000sha256.tdl.dto.UpdateSavedNotificationSounds
 import dev.g000sha256.tdl.dto.UpdateScopeNotificationSettings
 import dev.g000sha256.tdl.dto.UpdateSecretChat
 import dev.g000sha256.tdl.dto.UpdateServiceNotification
+import dev.g000sha256.tdl.dto.UpdateSimBindingState
 import dev.g000sha256.tdl.dto.UpdateSpeechRecognitionInFile
 import dev.g000sha256.tdl.dto.UpdateSpeechRecognitionTrial
 import dev.g000sha256.tdl.dto.UpdateSpeedLimitNotification
@@ -2784,7 +2785,6 @@ internal fun serialize(dto: NewsfeedAction): JsonElement {
         is NewsfeedActionCopyMessageLink -> return serialize(dto = dto)
         is NewsfeedActionOpenLink -> return serialize(dto = dto)
         is NewsfeedActionOpenMedia -> return serialize(dto = dto)
-        is NewsfeedActionHideChat -> return serialize(dto = dto)
         is NewsfeedActionOpenChat -> return serialize(dto = dto)
         is NewsfeedActionOpenMessage -> return serialize(dto = dto)
         is NewsfeedActionOpenInstantView -> return serialize(dto = dto)
@@ -4803,6 +4803,7 @@ internal fun serialize(dto: Update): JsonElement {
         is UpdateChatHasWelcomeMessages -> return serialize(dto = dto)
         is UpdateChatFolders -> return serialize(dto = dto)
         is UpdateNewsfeedReadPosition -> return serialize(dto = dto)
+        is UpdateNewsfeedSettings -> return serialize(dto = dto)
         is UpdateChatOnlineMemberCount -> return serialize(dto = dto)
         is UpdateSavedMessagesTopic -> return serialize(dto = dto)
         is UpdateSavedMessagesTopicCount -> return serialize(dto = dto)
@@ -4894,6 +4895,7 @@ internal fun serialize(dto: Update): JsonElement {
         is UpdateAgeVerificationParameters -> return serialize(dto = dto)
         is UpdateTermsOfService -> return serialize(dto = dto)
         is UpdateUnconfirmedSession -> return serialize(dto = dto)
+        is UpdateSimBindingState -> return serialize(dto = dto)
         is UpdateAttachmentMenuBots -> return serialize(dto = dto)
         is UpdateWebAppMessageSent -> return serialize(dto = dto)
         is UpdateActiveEmojiReactions -> return serialize(dto = dto)
