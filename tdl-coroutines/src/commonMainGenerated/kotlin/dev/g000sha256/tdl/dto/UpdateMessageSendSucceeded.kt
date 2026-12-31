@@ -68,4 +68,14 @@ public class UpdateMessageSendSucceeded public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(message: Message = this.message, oldMessageId: Long = this.oldMessageId): UpdateMessageSendSucceeded {
+        return UpdateMessageSendSucceeded(
+            message = message,
+            oldMessageId = oldMessageId,
+        )
+    }
 }

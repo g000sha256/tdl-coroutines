@@ -71,4 +71,14 @@ public class ChatAvailableReactionsSome public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(reactions: Array<ReactionType> = this.reactions, maxReactionCount: Int = this.maxReactionCount): ChatAvailableReactionsSome {
+        return ChatAvailableReactionsSome(
+            reactions = reactions,
+            maxReactionCount = maxReactionCount,
+        )
+    }
 }

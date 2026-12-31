@@ -85,4 +85,21 @@ public class MessagePoll public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        poll: Poll = this.poll,
+        description: FormattedText = this.description,
+        media: PollMedia? = this.media,
+        canAddOption: Boolean = this.canAddOption,
+    ): MessagePoll {
+        return MessagePoll(
+            poll = poll,
+            description = description,
+            media = media,
+            canAddOption = canAddOption,
+        )
+    }
 }

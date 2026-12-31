@@ -85,4 +85,21 @@ public class StoryAlbum public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        name: String = this.name,
+        photoIcon: Photo? = this.photoIcon,
+        videoIcon: Video? = this.videoIcon,
+    ): StoryAlbum {
+        return StoryAlbum(
+            id = id,
+            name = name,
+            photoIcon = photoIcon,
+            videoIcon = videoIcon,
+        )
+    }
 }

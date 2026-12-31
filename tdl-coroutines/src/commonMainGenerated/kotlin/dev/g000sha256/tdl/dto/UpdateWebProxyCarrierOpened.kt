@@ -58,4 +58,13 @@ public class UpdateWebProxyCarrierOpened public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(carrier: WebProxyCarrier = this.carrier): UpdateWebProxyCarrierOpened {
+        return UpdateWebProxyCarrierOpened(
+            carrier = carrier,
+        )
+    }
 }

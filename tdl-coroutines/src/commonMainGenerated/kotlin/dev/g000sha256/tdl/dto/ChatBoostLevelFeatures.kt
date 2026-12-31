@@ -184,4 +184,43 @@ public class ChatBoostLevelFeatures public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        level: Int = this.level,
+        storyPerDayCount: Int = this.storyPerDayCount,
+        customEmojiReactionCount: Int = this.customEmojiReactionCount,
+        titleColorCount: Int = this.titleColorCount,
+        profileAccentColorCount: Int = this.profileAccentColorCount,
+        canSetProfileBackgroundCustomEmoji: Boolean = this.canSetProfileBackgroundCustomEmoji,
+        accentColorCount: Int = this.accentColorCount,
+        canSetBackgroundCustomEmoji: Boolean = this.canSetBackgroundCustomEmoji,
+        canSetEmojiStatus: Boolean = this.canSetEmojiStatus,
+        chatThemeBackgroundCount: Int = this.chatThemeBackgroundCount,
+        canSetCustomBackground: Boolean = this.canSetCustomBackground,
+        canSetCustomEmojiStickerSet: Boolean = this.canSetCustomEmojiStickerSet,
+        canEnableAutomaticTranslation: Boolean = this.canEnableAutomaticTranslation,
+        canRecognizeSpeech: Boolean = this.canRecognizeSpeech,
+        canDisableSponsoredMessages: Boolean = this.canDisableSponsoredMessages,
+    ): ChatBoostLevelFeatures {
+        return ChatBoostLevelFeatures(
+            level = level,
+            storyPerDayCount = storyPerDayCount,
+            customEmojiReactionCount = customEmojiReactionCount,
+            titleColorCount = titleColorCount,
+            profileAccentColorCount = profileAccentColorCount,
+            canSetProfileBackgroundCustomEmoji = canSetProfileBackgroundCustomEmoji,
+            accentColorCount = accentColorCount,
+            canSetBackgroundCustomEmoji = canSetBackgroundCustomEmoji,
+            canSetEmojiStatus = canSetEmojiStatus,
+            chatThemeBackgroundCount = chatThemeBackgroundCount,
+            canSetCustomBackground = canSetCustomBackground,
+            canSetCustomEmojiStickerSet = canSetCustomEmojiStickerSet,
+            canEnableAutomaticTranslation = canEnableAutomaticTranslation,
+            canRecognizeSpeech = canRecognizeSpeech,
+            canDisableSponsoredMessages = canDisableSponsoredMessages,
+        )
+    }
 }

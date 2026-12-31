@@ -76,4 +76,19 @@ public class BusinessStartPage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        title: String = this.title,
+        message: String = this.message,
+        sticker: Sticker? = this.sticker,
+    ): BusinessStartPage {
+        return BusinessStartPage(
+            title = title,
+            message = message,
+            sticker = sticker,
+        )
+    }
 }

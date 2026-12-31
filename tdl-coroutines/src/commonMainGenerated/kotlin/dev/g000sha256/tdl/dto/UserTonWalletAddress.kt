@@ -80,4 +80,19 @@ public class UserTonWalletAddress public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        userId: Long = this.userId,
+        walletAddress: String = this.walletAddress,
+        publicKey: ByteArray = this.publicKey,
+    ): UserTonWalletAddress {
+        return UserTonWalletAddress(
+            userId = userId,
+            walletAddress = walletAddress,
+            publicKey = publicKey,
+        )
+    }
 }

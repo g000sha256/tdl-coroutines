@@ -61,4 +61,13 @@ public class BackgroundFillFreeformGradient public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(colors: IntArray = this.colors): BackgroundFillFreeformGradient {
+        return BackgroundFillFreeformGradient(
+            colors = colors,
+        )
+    }
 }

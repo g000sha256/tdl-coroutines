@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -76,5 +76,20 @@ public class MessageChatSetBackground public constructor(
             append(onlyForSelf)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        oldBackgroundMessageId: Long = this.oldBackgroundMessageId,
+        background: ChatBackground = this.background,
+        onlyForSelf: Boolean = this.onlyForSelf,
+    ): MessageChatSetBackground {
+        return MessageChatSetBackground(
+            oldBackgroundMessageId = oldBackgroundMessageId,
+            background = background,
+            onlyForSelf = onlyForSelf,
+        )
     }
 }

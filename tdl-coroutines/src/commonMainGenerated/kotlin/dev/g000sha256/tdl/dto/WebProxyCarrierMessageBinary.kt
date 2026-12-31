@@ -61,4 +61,13 @@ public class WebProxyCarrierMessageBinary public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(data: ByteArray = this.data): WebProxyCarrierMessageBinary {
+        return WebProxyCarrierMessageBinary(
+            data = data,
+        )
+    }
 }

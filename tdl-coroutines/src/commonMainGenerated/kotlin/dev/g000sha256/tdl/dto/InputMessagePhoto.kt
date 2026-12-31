@@ -94,4 +94,23 @@ public class InputMessagePhoto public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        photo: InputPhoto = this.photo,
+        caption: FormattedText? = this.caption,
+        showCaptionAboveMedia: Boolean = this.showCaptionAboveMedia,
+        selfDestructType: MessageSelfDestructType? = this.selfDestructType,
+        hasSpoiler: Boolean = this.hasSpoiler,
+    ): InputMessagePhoto {
+        return InputMessagePhoto(
+            photo = photo,
+            caption = caption,
+            showCaptionAboveMedia = showCaptionAboveMedia,
+            selfDestructType = selfDestructType,
+            hasSpoiler = hasSpoiler,
+        )
+    }
 }

@@ -67,4 +67,14 @@ public class PushMessageContentVideoNote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(videoNote: VideoNote? = this.videoNote, isPinned: Boolean = this.isPinned): PushMessageContentVideoNote {
+        return PushMessageContentVideoNote(
+            videoNote = videoNote,
+            isPinned = isPinned,
+        )
+    }
 }

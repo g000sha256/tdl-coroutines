@@ -42,4 +42,11 @@ public class InternalLinkTypeRestorePurchases public constructor() : InternalLin
     override fun toString(): String {
         return "InternalLinkTypeRestorePurchases()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): InternalLinkTypeRestorePurchases {
+        return InternalLinkTypeRestorePurchases()
+    }
 }

@@ -73,4 +73,14 @@ public class TonSmartContractInitialState public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(code: ByteArray = this.code, data: ByteArray = this.data): TonSmartContractInitialState {
+        return TonSmartContractInitialState(
+            code = code,
+            data = data,
+        )
+    }
 }

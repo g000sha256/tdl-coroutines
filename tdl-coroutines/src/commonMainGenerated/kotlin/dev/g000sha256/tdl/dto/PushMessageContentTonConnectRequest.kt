@@ -58,4 +58,13 @@ public class PushMessageContentTonConnectRequest public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(dappName: String = this.dappName): PushMessageContentTonConnectRequest {
+        return PushMessageContentTonConnectRequest(
+            dappName = dappName,
+        )
+    }
 }

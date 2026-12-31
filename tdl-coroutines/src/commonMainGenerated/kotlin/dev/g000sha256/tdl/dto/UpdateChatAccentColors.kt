@@ -104,4 +104,25 @@ public class UpdateChatAccentColors public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        accentColorId: Int = this.accentColorId,
+        backgroundCustomEmojiId: Long = this.backgroundCustomEmojiId,
+        upgradedGiftColors: UpgradedGiftColors? = this.upgradedGiftColors,
+        profileAccentColorId: Int = this.profileAccentColorId,
+        profileBackgroundCustomEmojiId: Long = this.profileBackgroundCustomEmojiId,
+    ): UpdateChatAccentColors {
+        return UpdateChatAccentColors(
+            chatId = chatId,
+            accentColorId = accentColorId,
+            backgroundCustomEmojiId = backgroundCustomEmojiId,
+            upgradedGiftColors = upgradedGiftColors,
+            profileAccentColorId = profileAccentColorId,
+            profileBackgroundCustomEmojiId = profileBackgroundCustomEmojiId,
+        )
+    }
 }

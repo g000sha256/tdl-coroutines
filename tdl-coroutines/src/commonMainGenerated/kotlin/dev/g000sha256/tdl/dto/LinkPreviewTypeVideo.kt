@@ -76,4 +76,19 @@ public class LinkPreviewTypeVideo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        video: Video = this.video,
+        cover: Photo? = this.cover,
+        startTimestamp: Int = this.startTimestamp,
+    ): LinkPreviewTypeVideo {
+        return LinkPreviewTypeVideo(
+            video = video,
+            cover = cover,
+            startTimestamp = startTimestamp,
+        )
+    }
 }

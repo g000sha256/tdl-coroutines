@@ -42,4 +42,11 @@ public class InternalLinkTypeNewPrivateChat public constructor() : InternalLinkT
     override fun toString(): String {
         return "InternalLinkTypeNewPrivateChat()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): InternalLinkTypeNewPrivateChat {
+        return InternalLinkTypeNewPrivateChat()
+    }
 }

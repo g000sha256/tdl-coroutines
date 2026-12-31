@@ -67,4 +67,14 @@ public class RestrictionInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(restrictionReason: String = this.restrictionReason, hasSensitiveContent: Boolean = this.hasSensitiveContent): RestrictionInfo {
+        return RestrictionInfo(
+            restrictionReason = restrictionReason,
+            hasSensitiveContent = hasSensitiveContent,
+        )
+    }
 }

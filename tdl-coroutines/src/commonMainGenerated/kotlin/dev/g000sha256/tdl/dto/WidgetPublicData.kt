@@ -67,4 +67,14 @@ public class WidgetPublicData public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(data: String = this.data, pollPeriod: Int = this.pollPeriod): WidgetPublicData {
+        return WidgetPublicData(
+            data = data,
+            pollPeriod = pollPeriod,
+        )
+    }
 }

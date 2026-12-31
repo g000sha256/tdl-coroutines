@@ -68,4 +68,14 @@ public class UpdateChatPendingJoinRequests public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, pendingJoinRequests: ChatJoinRequestsInfo? = this.pendingJoinRequests): UpdateChatPendingJoinRequests {
+        return UpdateChatPendingJoinRequests(
+            chatId = chatId,
+            pendingJoinRequests = pendingJoinRequests,
+        )
+    }
 }

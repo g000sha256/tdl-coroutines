@@ -61,4 +61,13 @@ public class TMeUrls public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(urls: Array<TMeUrl> = this.urls): TMeUrls {
+        return TMeUrls(
+            urls = urls,
+        )
+    }
 }

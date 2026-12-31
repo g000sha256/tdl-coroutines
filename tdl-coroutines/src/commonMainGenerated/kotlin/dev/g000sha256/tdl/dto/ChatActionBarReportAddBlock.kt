@@ -67,4 +67,14 @@ public class ChatActionBarReportAddBlock public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(canUnarchive: Boolean = this.canUnarchive, accountInfo: AccountInfo? = this.accountInfo): ChatActionBarReportAddBlock {
+        return ChatActionBarReportAddBlock(
+            canUnarchive = canUnarchive,
+            accountInfo = accountInfo,
+        )
+    }
 }

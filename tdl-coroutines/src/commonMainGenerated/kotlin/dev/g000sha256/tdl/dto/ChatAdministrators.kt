@@ -61,4 +61,13 @@ public class ChatAdministrators public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(administrators: Array<ChatAdministrator> = this.administrators): ChatAdministrators {
+        return ChatAdministrators(
+            administrators = administrators,
+        )
+    }
 }

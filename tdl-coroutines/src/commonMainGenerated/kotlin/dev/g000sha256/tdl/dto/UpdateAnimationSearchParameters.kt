@@ -70,4 +70,14 @@ public class UpdateAnimationSearchParameters public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(provider: String = this.provider, emojis: Array<String> = this.emojis): UpdateAnimationSearchParameters {
+        return UpdateAnimationSearchParameters(
+            provider = provider,
+            emojis = emojis,
+        )
+    }
 }

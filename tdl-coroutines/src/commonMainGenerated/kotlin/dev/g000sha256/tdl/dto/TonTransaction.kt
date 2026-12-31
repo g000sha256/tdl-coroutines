@@ -95,4 +95,23 @@ public class TonTransaction public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        gramAmount: Long = this.gramAmount,
+        isRefund: Boolean = this.isRefund,
+        date: Int = this.date,
+        type: TonTransactionType = this.type,
+    ): TonTransaction {
+        return TonTransaction(
+            id = id,
+            gramAmount = gramAmount,
+            isRefund = isRefund,
+            date = date,
+            type = type,
+        )
+    }
 }

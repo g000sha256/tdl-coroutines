@@ -117,4 +117,27 @@ public class TonConnectSession public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        dappClientId: String = this.dappClientId,
+        walletClientId: String = this.walletClientId,
+        creationDate: Int = this.creationDate,
+        manifest: TonConnectManifest = this.manifest,
+        nonce: ByteArray = this.nonce,
+        state: TonConnectSessionState = this.state,
+    ): TonConnectSession {
+        return TonConnectSession(
+            id = id,
+            dappClientId = dappClientId,
+            walletClientId = walletClientId,
+            creationDate = creationDate,
+            manifest = manifest,
+            nonce = nonce,
+            state = state,
+        )
+    }
 }

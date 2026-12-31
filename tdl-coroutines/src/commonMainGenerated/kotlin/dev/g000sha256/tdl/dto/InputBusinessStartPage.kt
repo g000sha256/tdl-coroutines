@@ -76,4 +76,19 @@ public class InputBusinessStartPage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        title: String = this.title,
+        message: String = this.message,
+        sticker: InputFile? = this.sticker,
+    ): InputBusinessStartPage {
+        return InputBusinessStartPage(
+            title = title,
+            message = message,
+            sticker = sticker,
+        )
+    }
 }

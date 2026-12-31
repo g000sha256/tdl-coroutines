@@ -122,4 +122,29 @@ public class GiftOnChainPurchaseOfferTransaction public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        offerAddress: String = this.offerAddress,
+        expirationDate: Int = this.expirationDate,
+        message: TonWalletMessage = this.message,
+        gaslessMessage: TonWalletMessage? = this.gaslessMessage,
+        rentBudgetAmount: Long = this.rentBudgetAmount,
+        executionAllowanceAmount: Long = this.executionAllowanceAmount,
+        forwardAmount: Long = this.forwardAmount,
+        fineAmount: Long = this.fineAmount,
+    ): GiftOnChainPurchaseOfferTransaction {
+        return GiftOnChainPurchaseOfferTransaction(
+            offerAddress = offerAddress,
+            expirationDate = expirationDate,
+            message = message,
+            gaslessMessage = gaslessMessage,
+            rentBudgetAmount = rentBudgetAmount,
+            executionAllowanceAmount = executionAllowanceAmount,
+            forwardAmount = forwardAmount,
+            fineAmount = fineAmount,
+        )
+    }
 }

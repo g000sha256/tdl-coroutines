@@ -61,4 +61,13 @@ public class PassportRequiredElement public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(suitableElements: Array<PassportSuitableElement> = this.suitableElements): PassportRequiredElement {
+        return PassportRequiredElement(
+            suitableElements = suitableElements,
+        )
+    }
 }

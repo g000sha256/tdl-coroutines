@@ -70,4 +70,14 @@ public class UpdateGroupCallParticipants public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(groupCallId: Int = this.groupCallId, participantUserIds: LongArray = this.participantUserIds): UpdateGroupCallParticipants {
+        return UpdateGroupCallParticipants(
+            groupCallId = groupCallId,
+            participantUserIds = participantUserIds,
+        )
+    }
 }

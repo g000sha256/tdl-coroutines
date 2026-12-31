@@ -68,4 +68,14 @@ public class UpdateChatOnlineMemberCount public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, onlineMemberCount: Int = this.onlineMemberCount): UpdateChatOnlineMemberCount {
+        return UpdateChatOnlineMemberCount(
+            chatId = chatId,
+            onlineMemberCount = onlineMemberCount,
+        )
+    }
 }

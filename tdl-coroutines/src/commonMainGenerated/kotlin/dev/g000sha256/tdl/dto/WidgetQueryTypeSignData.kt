@@ -67,4 +67,14 @@ public class WidgetQueryTypeSignData public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(wallet: WidgetQueryWallet = this.wallet, signData: String = this.signData): WidgetQueryTypeSignData {
+        return WidgetQueryTypeSignData(
+            wallet = wallet,
+            signData = signData,
+        )
+    }
 }

@@ -80,4 +80,19 @@ public class RichMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        blocks: Array<PageBlock> = this.blocks,
+        isRtl: Boolean = this.isRtl,
+        isFull: Boolean = this.isFull,
+    ): RichMessage {
+        return RichMessage(
+            blocks = blocks,
+            isRtl = isRtl,
+            isFull = isFull,
+        )
+    }
 }

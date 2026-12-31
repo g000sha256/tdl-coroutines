@@ -68,4 +68,14 @@ public class MessageSuggestedPostDeclined public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(suggestedPostMessageId: Long = this.suggestedPostMessageId, comment: String = this.comment): MessageSuggestedPostDeclined {
+        return MessageSuggestedPostDeclined(
+            suggestedPostMessageId = suggestedPostMessageId,
+            comment = comment,
+        )
+    }
 }

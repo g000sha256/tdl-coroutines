@@ -58,4 +58,13 @@ public class WebProxyCarrierErrorLoadFailed public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(message: String = this.message): WebProxyCarrierErrorLoadFailed {
+        return WebProxyCarrierErrorLoadFailed(
+            message = message,
+        )
+    }
 }

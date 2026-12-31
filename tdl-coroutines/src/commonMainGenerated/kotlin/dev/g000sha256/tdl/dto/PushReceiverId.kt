@@ -59,4 +59,13 @@ public class PushReceiverId public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(id: Long = this.id): PushReceiverId {
+        return PushReceiverId(
+            id = id,
+        )
+    }
 }

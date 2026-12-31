@@ -80,4 +80,19 @@ public class SpeechRecognitionModel public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        document: Document = this.document,
+        languageCodes: Array<String> = this.languageCodes,
+        version: Int = this.version,
+    ): SpeechRecognitionModel {
+        return SpeechRecognitionModel(
+            document = document,
+            languageCodes = languageCodes,
+            version = version,
+        )
+    }
 }

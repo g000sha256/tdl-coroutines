@@ -71,4 +71,14 @@ public class InputPageBlockSlideshow public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(blocks: Array<InputPageBlock> = this.blocks, caption: PageBlockCaption? = this.caption): InputPageBlockSlideshow {
+        return InputPageBlockSlideshow(
+            blocks = blocks,
+            caption = caption,
+        )
+    }
 }

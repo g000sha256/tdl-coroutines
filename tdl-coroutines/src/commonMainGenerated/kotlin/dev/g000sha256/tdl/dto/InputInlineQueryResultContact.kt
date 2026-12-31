@@ -112,4 +112,27 @@ public class InputInlineQueryResultContact public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        contact: Contact = this.contact,
+        thumbnailUrl: String = this.thumbnailUrl,
+        thumbnailWidth: Int = this.thumbnailWidth,
+        thumbnailHeight: Int = this.thumbnailHeight,
+        replyMarkup: ReplyMarkup? = this.replyMarkup,
+        inputMessageContent: InputMessageContent = this.inputMessageContent,
+    ): InputInlineQueryResultContact {
+        return InputInlineQueryResultContact(
+            id = id,
+            contact = contact,
+            thumbnailUrl = thumbnailUrl,
+            thumbnailWidth = thumbnailWidth,
+            thumbnailHeight = thumbnailHeight,
+            replyMarkup = replyMarkup,
+            inputMessageContent = inputMessageContent,
+        )
+    }
 }

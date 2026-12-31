@@ -61,4 +61,13 @@ public class RichTexts public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(texts: Array<RichText> = this.texts): RichTexts {
+        return RichTexts(
+            texts = texts,
+        )
+    }
 }

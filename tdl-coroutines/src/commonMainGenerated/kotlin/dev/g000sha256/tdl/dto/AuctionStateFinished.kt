@@ -113,4 +113,27 @@ public class AuctionStateFinished public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        startDate: Int = this.startDate,
+        endDate: Int = this.endDate,
+        averagePrice: Long = this.averagePrice,
+        acquiredItemCount: Int = this.acquiredItemCount,
+        telegramListedItemCount: Int = this.telegramListedItemCount,
+        fragmentListedItemCount: Int = this.fragmentListedItemCount,
+        fragmentUrl: String = this.fragmentUrl,
+    ): AuctionStateFinished {
+        return AuctionStateFinished(
+            startDate = startDate,
+            endDate = endDate,
+            averagePrice = averagePrice,
+            acquiredItemCount = acquiredItemCount,
+            telegramListedItemCount = telegramListedItemCount,
+            fragmentListedItemCount = fragmentListedItemCount,
+            fragmentUrl = fragmentUrl,
+        )
+    }
 }

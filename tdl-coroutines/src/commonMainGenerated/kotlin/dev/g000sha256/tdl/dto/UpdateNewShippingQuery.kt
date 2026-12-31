@@ -90,4 +90,21 @@ public class UpdateNewShippingQuery public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        senderUserId: Long = this.senderUserId,
+        invoicePayload: ByteArray = this.invoicePayload,
+        shippingAddress: Address = this.shippingAddress,
+    ): UpdateNewShippingQuery {
+        return UpdateNewShippingQuery(
+            id = id,
+            senderUserId = senderUserId,
+            invoicePayload = invoicePayload,
+            shippingAddress = shippingAddress,
+        )
+    }
 }

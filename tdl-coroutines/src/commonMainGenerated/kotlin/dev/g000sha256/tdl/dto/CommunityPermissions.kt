@@ -58,4 +58,13 @@ public class CommunityPermissions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(canEditChatList: Boolean = this.canEditChatList): CommunityPermissions {
+        return CommunityPermissions(
+            canEditChatList = canEditChatList,
+        )
+    }
 }

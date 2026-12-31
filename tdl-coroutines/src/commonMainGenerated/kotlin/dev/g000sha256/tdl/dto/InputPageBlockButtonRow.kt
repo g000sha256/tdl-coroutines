@@ -71,4 +71,14 @@ public class InputPageBlockButtonRow public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(buttons: Array<InlineButton> = this.buttons, align: PageBlockHorizontalAlignment? = this.align): InputPageBlockButtonRow {
+        return InputPageBlockButtonRow(
+            buttons = buttons,
+            align = align,
+        )
+    }
 }

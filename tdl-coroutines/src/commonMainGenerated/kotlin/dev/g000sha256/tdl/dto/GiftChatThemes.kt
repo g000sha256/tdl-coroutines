@@ -71,4 +71,14 @@ public class GiftChatThemes public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(themes: Array<GiftChatTheme> = this.themes, nextOffset: String = this.nextOffset): GiftChatThemes {
+        return GiftChatThemes(
+            themes = themes,
+            nextOffset = nextOffset,
+        )
+    }
 }

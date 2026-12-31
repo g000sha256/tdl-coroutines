@@ -80,4 +80,19 @@ public class NewsfeedSponsoredMessages public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        messages: Array<SponsoredMessage> = this.messages,
+        messagesBeforeFirst: Int = this.messagesBeforeFirst,
+        messagesBetween: Int = this.messagesBetween,
+    ): NewsfeedSponsoredMessages {
+        return NewsfeedSponsoredMessages(
+            messages = messages,
+            messagesBeforeFirst = messagesBeforeFirst,
+            messagesBetween = messagesBetween,
+        )
+    }
 }

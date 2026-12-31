@@ -107,4 +107,25 @@ public class OnRampProvider public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        name: String = this.name,
+        cryptocurrencies: Array<String> = this.cryptocurrencies,
+        supportsBaseCurrencies: Boolean = this.supportsBaseCurrencies,
+        supportsLimits: Boolean = this.supportsLimits,
+        supportsQuote: Boolean = this.supportsQuote,
+    ): OnRampProvider {
+        return OnRampProvider(
+            id = id,
+            name = name,
+            cryptocurrencies = cryptocurrencies,
+            supportsBaseCurrencies = supportsBaseCurrencies,
+            supportsLimits = supportsLimits,
+            supportsQuote = supportsQuote,
+        )
+    }
 }

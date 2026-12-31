@@ -103,4 +103,25 @@ public class MessagePhoto public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        photo: Photo = this.photo,
+        video: Video? = this.video,
+        caption: FormattedText = this.caption,
+        showCaptionAboveMedia: Boolean = this.showCaptionAboveMedia,
+        hasSpoiler: Boolean = this.hasSpoiler,
+        isSecret: Boolean = this.isSecret,
+    ): MessagePhoto {
+        return MessagePhoto(
+            photo = photo,
+            video = video,
+            caption = caption,
+            showCaptionAboveMedia = showCaptionAboveMedia,
+            hasSpoiler = hasSpoiler,
+            isSecret = isSecret,
+        )
+    }
 }

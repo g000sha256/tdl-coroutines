@@ -68,4 +68,14 @@ public class UpdateChatBusinessBotManageBar public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, businessBotManageBar: BusinessBotManageBar? = this.businessBotManageBar): UpdateChatBusinessBotManageBar {
+        return UpdateChatBusinessBotManageBar(
+            chatId = chatId,
+            businessBotManageBar = businessBotManageBar,
+        )
+    }
 }

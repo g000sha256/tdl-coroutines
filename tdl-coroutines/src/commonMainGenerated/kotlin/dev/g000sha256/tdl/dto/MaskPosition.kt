@@ -88,4 +88,21 @@ public class MaskPosition public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        point: MaskPoint = this.point,
+        xShift: Double = this.xShift,
+        yShift: Double = this.yShift,
+        scale: Double = this.scale,
+    ): MaskPosition {
+        return MaskPosition(
+            point = point,
+            xShift = xShift,
+            yShift = yShift,
+            scale = scale,
+        )
+    }
 }

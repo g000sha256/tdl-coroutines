@@ -76,4 +76,19 @@ public class PaidMediaVideo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        video: Video = this.video,
+        cover: Photo? = this.cover,
+        startTimestamp: Int = this.startTimestamp,
+    ): PaidMediaVideo {
+        return PaidMediaVideo(
+            video = video,
+            cover = cover,
+            startTimestamp = startTimestamp,
+        )
+    }
 }

@@ -67,4 +67,14 @@ public class TextEntityTypeDateTime public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(unixTime: Int = this.unixTime, formattingType: DateTimeFormattingType? = this.formattingType): TextEntityTypeDateTime {
+        return TextEntityTypeDateTime(
+            unixTime = unixTime,
+            formattingType = formattingType,
+        )
+    }
 }

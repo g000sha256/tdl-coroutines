@@ -42,4 +42,11 @@ public class SuggestedActionSubscribeToAnnualPremium public constructor() : Sugg
     override fun toString(): String {
         return "SuggestedActionSubscribeToAnnualPremium()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SuggestedActionSubscribeToAnnualPremium {
+        return SuggestedActionSubscribeToAnnualPremium()
+    }
 }

@@ -233,4 +233,53 @@ public class SimBindingDiagnosticEvent public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        correlationId: String = this.correlationId,
+        trigger: String = this.trigger,
+        networkType: String = this.networkType,
+        date: Int = this.date,
+        subscriptions: Array<SimBindingDiagnosticSubscription> = this.subscriptions,
+        activeSubscriptionCount: Int = this.activeSubscriptionCount,
+        backgroundDuration: Int = this.backgroundDuration,
+        checkDuration: Int = this.checkDuration,
+        reason: String = this.reason,
+        interfaceEvent: String = this.interfaceEvent,
+        localBoundSubscriptionId: Int = this.localBoundSubscriptionId,
+        codeEntryType: String = this.codeEntryType,
+        smsRetrieverResult: String = this.smsRetrieverResult,
+        smsRetrieverError: String = this.smsRetrieverError,
+        cachedStateAge: Int = this.cachedStateAge,
+        lastServerOutcome: String = this.lastServerOutcome,
+        isSimPresent: Boolean = this.isSimPresent,
+        isSimChanged: Boolean = this.isSimChanged,
+        simInfo: SimInfo? = this.simInfo,
+    ): SimBindingDiagnosticEvent {
+        return SimBindingDiagnosticEvent(
+            id = id,
+            correlationId = correlationId,
+            trigger = trigger,
+            networkType = networkType,
+            date = date,
+            subscriptions = subscriptions,
+            activeSubscriptionCount = activeSubscriptionCount,
+            backgroundDuration = backgroundDuration,
+            checkDuration = checkDuration,
+            reason = reason,
+            interfaceEvent = interfaceEvent,
+            localBoundSubscriptionId = localBoundSubscriptionId,
+            codeEntryType = codeEntryType,
+            smsRetrieverResult = smsRetrieverResult,
+            smsRetrieverError = smsRetrieverError,
+            cachedStateAge = cachedStateAge,
+            lastServerOutcome = lastServerOutcome,
+            isSimPresent = isSimPresent,
+            isSimChanged = isSimChanged,
+            simInfo = simInfo,
+        )
+    }
 }

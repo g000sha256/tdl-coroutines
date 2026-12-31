@@ -67,4 +67,14 @@ public class FixedText public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: FormattedText = this.text, diffText: DiffText = this.diffText): FixedText {
+        return FixedText(
+            text = text,
+            diffText = diffText,
+        )
+    }
 }

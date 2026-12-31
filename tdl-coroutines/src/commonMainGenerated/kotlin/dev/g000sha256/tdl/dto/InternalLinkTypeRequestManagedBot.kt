@@ -76,4 +76,19 @@ public class InternalLinkTypeRequestManagedBot public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        managerBotUsername: String = this.managerBotUsername,
+        suggestedBotUsername: String = this.suggestedBotUsername,
+        suggestedBotName: String = this.suggestedBotName,
+    ): InternalLinkTypeRequestManagedBot {
+        return InternalLinkTypeRequestManagedBot(
+            managerBotUsername = managerBotUsername,
+            suggestedBotUsername = suggestedBotUsername,
+            suggestedBotName = suggestedBotName,
+        )
+    }
 }

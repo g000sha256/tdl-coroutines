@@ -42,4 +42,11 @@ public class SessionDeviceTypeOpera public constructor() : SessionDeviceType() {
     override fun toString(): String {
         return "SessionDeviceTypeOpera()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SessionDeviceTypeOpera {
+        return SessionDeviceTypeOpera()
+    }
 }

@@ -113,4 +113,27 @@ public class StarSubscription public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        chatId: Long = this.chatId,
+        expirationDate: Int = this.expirationDate,
+        isCanceled: Boolean = this.isCanceled,
+        isExpiring: Boolean = this.isExpiring,
+        pricing: StarSubscriptionPricing = this.pricing,
+        type: StarSubscriptionType = this.type,
+    ): StarSubscription {
+        return StarSubscription(
+            id = id,
+            chatId = chatId,
+            expirationDate = expirationDate,
+            isCanceled = isCanceled,
+            isExpiring = isExpiring,
+            pricing = pricing,
+            type = type,
+        )
+    }
 }

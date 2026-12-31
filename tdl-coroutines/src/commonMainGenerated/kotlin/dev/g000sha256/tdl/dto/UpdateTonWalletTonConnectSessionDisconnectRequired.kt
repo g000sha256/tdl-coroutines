@@ -61,4 +61,13 @@ public class UpdateTonWalletTonConnectSessionDisconnectRequired public construct
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(sessionIds: LongArray = this.sessionIds): UpdateTonWalletTonConnectSessionDisconnectRequired {
+        return UpdateTonWalletTonConnectSessionDisconnectRequired(
+            sessionIds = sessionIds,
+        )
+    }
 }

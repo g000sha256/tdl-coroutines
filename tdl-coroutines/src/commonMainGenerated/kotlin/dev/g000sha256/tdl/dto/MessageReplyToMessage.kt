@@ -122,4 +122,29 @@ public class MessageReplyToMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        messageId: Long = this.messageId,
+        quote: TextQuote? = this.quote,
+        checklistTaskId: Int = this.checklistTaskId,
+        pollOptionId: String = this.pollOptionId,
+        origin: MessageOrigin? = this.origin,
+        originSendDate: Int = this.originSendDate,
+        content: MessageContent? = this.content,
+    ): MessageReplyToMessage {
+        return MessageReplyToMessage(
+            chatId = chatId,
+            messageId = messageId,
+            quote = quote,
+            checklistTaskId = checklistTaskId,
+            pollOptionId = pollOptionId,
+            origin = origin,
+            originSendDate = originSendDate,
+            content = content,
+        )
+    }
 }

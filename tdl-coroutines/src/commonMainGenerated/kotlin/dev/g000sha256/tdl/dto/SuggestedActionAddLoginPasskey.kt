@@ -42,4 +42,11 @@ public class SuggestedActionAddLoginPasskey public constructor() : SuggestedActi
     override fun toString(): String {
         return "SuggestedActionAddLoginPasskey()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SuggestedActionAddLoginPasskey {
+        return SuggestedActionAddLoginPasskey()
+    }
 }

@@ -61,4 +61,13 @@ public class LinkPreviewTypeGiftCollection public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(icons: Array<Sticker> = this.icons): LinkPreviewTypeGiftCollection {
+        return LinkPreviewTypeGiftCollection(
+            icons = icons,
+        )
+    }
 }

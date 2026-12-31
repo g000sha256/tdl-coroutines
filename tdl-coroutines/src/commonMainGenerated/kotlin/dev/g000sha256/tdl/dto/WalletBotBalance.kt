@@ -67,4 +67,14 @@ public class WalletBotBalance public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(hasBalance: Boolean = this.hasBalance, url: String = this.url): WalletBotBalance {
+        return WalletBotBalance(
+            hasBalance = hasBalance,
+            url = url,
+        )
+    }
 }

@@ -104,4 +104,25 @@ public class UpdatePendingMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        forumTopicId: Int = this.forumTopicId,
+        draftId: Long = this.draftId,
+        canStop: Boolean = this.canStop,
+        keepOnStop: Boolean = this.keepOnStop,
+        content: MessageContent = this.content,
+    ): UpdatePendingMessage {
+        return UpdatePendingMessage(
+            chatId = chatId,
+            forumTopicId = forumTopicId,
+            draftId = draftId,
+            canStop = canStop,
+            keepOnStop = keepOnStop,
+            content = content,
+        )
+    }
 }

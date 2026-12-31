@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -85,5 +85,22 @@ public class PaymentReceipt public constructor(
             append(type)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        productInfo: ProductInfo = this.productInfo,
+        date: Int = this.date,
+        sellerBotUserId: Long = this.sellerBotUserId,
+        type: PaymentReceiptType = this.type,
+    ): PaymentReceipt {
+        return PaymentReceipt(
+            productInfo = productInfo,
+            date = date,
+            sellerBotUserId = sellerBotUserId,
+            type = type,
+        )
     }
 }

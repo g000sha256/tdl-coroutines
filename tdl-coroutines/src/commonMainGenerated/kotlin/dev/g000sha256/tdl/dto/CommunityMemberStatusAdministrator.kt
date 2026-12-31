@@ -67,4 +67,14 @@ public class CommunityMemberStatusAdministrator public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(canBeEdited: Boolean = this.canBeEdited, rights: CommunityAdministratorRights = this.rights): CommunityMemberStatusAdministrator {
+        return CommunityMemberStatusAdministrator(
+            canBeEdited = canBeEdited,
+            rights = rights,
+        )
+    }
 }

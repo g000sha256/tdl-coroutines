@@ -67,4 +67,14 @@ public class RichTextTonAddress public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: RichText = this.text, address: String = this.address): RichTextTonAddress {
+        return RichTextTonAddress(
+            text = text,
+            address = address,
+        )
+    }
 }

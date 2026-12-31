@@ -42,4 +42,11 @@ public class PremiumFeatureRichMessages public constructor() : PremiumFeature() 
     override fun toString(): String {
         return "PremiumFeatureRichMessages()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PremiumFeatureRichMessages {
+        return PremiumFeatureRichMessages()
+    }
 }

@@ -76,4 +76,19 @@ public class AuthenticationCodeTypeFirebaseIos public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        receipt: String = this.receipt,
+        pushTimeout: Int = this.pushTimeout,
+        length: Int = this.length,
+    ): AuthenticationCodeTypeFirebaseIos {
+        return AuthenticationCodeTypeFirebaseIos(
+            receipt = receipt,
+            pushTimeout = pushTimeout,
+            length = length,
+        )
+    }
 }

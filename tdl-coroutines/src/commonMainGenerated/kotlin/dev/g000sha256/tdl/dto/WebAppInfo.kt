@@ -68,4 +68,14 @@ public class WebAppInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(launchId: Long = this.launchId, url: WebAppUrl = this.url): WebAppInfo {
+        return WebAppInfo(
+            launchId = launchId,
+            url = url,
+        )
+    }
 }

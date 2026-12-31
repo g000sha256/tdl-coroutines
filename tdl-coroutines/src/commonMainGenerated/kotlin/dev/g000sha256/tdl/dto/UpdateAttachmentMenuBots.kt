@@ -61,4 +61,13 @@ public class UpdateAttachmentMenuBots public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(bots: Array<AttachmentMenuBot> = this.bots): UpdateAttachmentMenuBots {
+        return UpdateAttachmentMenuBots(
+            bots = bots,
+        )
+    }
 }

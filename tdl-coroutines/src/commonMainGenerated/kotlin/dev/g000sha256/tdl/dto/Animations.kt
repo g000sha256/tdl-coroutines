@@ -61,4 +61,13 @@ public class Animations public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(animations: Array<Animation> = this.animations): Animations {
+        return Animations(
+            animations = animations,
+        )
+    }
 }

@@ -188,4 +188,43 @@ public class StickerSetInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        title: String = this.title,
+        name: String = this.name,
+        thumbnail: Thumbnail? = this.thumbnail,
+        thumbnailOutline: Outline? = this.thumbnailOutline,
+        isOwned: Boolean = this.isOwned,
+        isInstalled: Boolean = this.isInstalled,
+        isArchived: Boolean = this.isArchived,
+        isOfficial: Boolean = this.isOfficial,
+        stickerType: StickerType = this.stickerType,
+        needsRepainting: Boolean = this.needsRepainting,
+        isAllowedAsChatEmojiStatus: Boolean = this.isAllowedAsChatEmojiStatus,
+        isViewed: Boolean = this.isViewed,
+        size: Int = this.size,
+        covers: Array<Sticker> = this.covers,
+    ): StickerSetInfo {
+        return StickerSetInfo(
+            id = id,
+            title = title,
+            name = name,
+            thumbnail = thumbnail,
+            thumbnailOutline = thumbnailOutline,
+            isOwned = isOwned,
+            isInstalled = isInstalled,
+            isArchived = isArchived,
+            isOfficial = isOfficial,
+            stickerType = stickerType,
+            needsRepainting = needsRepainting,
+            isAllowedAsChatEmojiStatus = isAllowedAsChatEmojiStatus,
+            isViewed = isViewed,
+            size = size,
+            covers = covers,
+        )
+    }
 }

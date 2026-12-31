@@ -42,4 +42,11 @@ public class UserPrivacySettingRuleAllowPremiumUsers public constructor() : User
     override fun toString(): String {
         return "UserPrivacySettingRuleAllowPremiumUsers()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): UserPrivacySettingRuleAllowPremiumUsers {
+        return UserPrivacySettingRuleAllowPremiumUsers()
+    }
 }

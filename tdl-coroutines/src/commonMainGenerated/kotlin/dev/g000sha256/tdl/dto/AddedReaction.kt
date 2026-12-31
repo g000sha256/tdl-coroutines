@@ -85,4 +85,21 @@ public class AddedReaction public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        type: ReactionType = this.type,
+        senderId: MessageSender = this.senderId,
+        isOutgoing: Boolean = this.isOutgoing,
+        date: Int = this.date,
+    ): AddedReaction {
+        return AddedReaction(
+            type = type,
+            senderId = senderId,
+            isOutgoing = isOutgoing,
+            date = date,
+        )
+    }
 }

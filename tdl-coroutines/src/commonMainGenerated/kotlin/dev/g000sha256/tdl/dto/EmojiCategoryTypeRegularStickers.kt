@@ -42,4 +42,11 @@ public class EmojiCategoryTypeRegularStickers public constructor() : EmojiCatego
     override fun toString(): String {
         return "EmojiCategoryTypeRegularStickers()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): EmojiCategoryTypeRegularStickers {
+        return EmojiCategoryTypeRegularStickers()
+    }
 }

@@ -108,4 +108,25 @@ public class SecretChat public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        userId: Long = this.userId,
+        state: SecretChatState = this.state,
+        isOutbound: Boolean = this.isOutbound,
+        keyHash: ByteArray = this.keyHash,
+        layer: Int = this.layer,
+    ): SecretChat {
+        return SecretChat(
+            id = id,
+            userId = userId,
+            state = state,
+            isOutbound = isOutbound,
+            keyHash = keyHash,
+            layer = layer,
+        )
+    }
 }

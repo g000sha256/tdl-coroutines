@@ -61,4 +61,13 @@ public class RichMessageSourceBlocks public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(blocks: Array<InputPageBlock> = this.blocks): RichMessageSourceBlocks {
+        return RichMessageSourceBlocks(
+            blocks = blocks,
+        )
+    }
 }

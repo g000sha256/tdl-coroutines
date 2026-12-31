@@ -58,4 +58,13 @@ public class InternalLinkTypePremiumGiftPurchase public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(referrer: String = this.referrer): InternalLinkTypePremiumGiftPurchase {
+        return InternalLinkTypePremiumGiftPurchase(
+            referrer = referrer,
+        )
+    }
 }

@@ -42,4 +42,11 @@ public class DateTimeFormattingTypeRelative public constructor() : DateTimeForma
     override fun toString(): String {
         return "DateTimeFormattingTypeRelative()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): DateTimeFormattingTypeRelative {
+        return DateTimeFormattingTypeRelative()
+    }
 }

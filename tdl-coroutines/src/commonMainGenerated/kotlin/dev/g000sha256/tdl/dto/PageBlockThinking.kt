@@ -58,4 +58,13 @@ public class PageBlockThinking public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: RichText = this.text): PageBlockThinking {
+        return PageBlockThinking(
+            text = text,
+        )
+    }
 }

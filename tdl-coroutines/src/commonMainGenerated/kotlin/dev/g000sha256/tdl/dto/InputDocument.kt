@@ -76,4 +76,19 @@ public class InputDocument public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        document: InputFile = this.document,
+        thumbnail: InputThumbnail? = this.thumbnail,
+        disableContentTypeDetection: Boolean = this.disableContentTypeDetection,
+    ): InputDocument {
+        return InputDocument(
+            document = document,
+            thumbnail = thumbnail,
+            disableContentTypeDetection = disableContentTypeDetection,
+        )
+    }
 }

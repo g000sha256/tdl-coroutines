@@ -42,4 +42,11 @@ public class PremiumLimitTypeOwnedBotCount public constructor() : PremiumLimitTy
     override fun toString(): String {
         return "PremiumLimitTypeOwnedBotCount()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PremiumLimitTypeOwnedBotCount {
+        return PremiumLimitTypeOwnedBotCount()
+    }
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -94,5 +94,24 @@ public class BasicGroup public constructor(
             append(upgradedToSupergroupId)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        memberCount: Int = this.memberCount,
+        status: ChatMemberStatus = this.status,
+        isActive: Boolean = this.isActive,
+        upgradedToSupergroupId: Long = this.upgradedToSupergroupId,
+    ): BasicGroup {
+        return BasicGroup(
+            id = id,
+            memberCount = memberCount,
+            status = status,
+            isActive = isActive,
+            upgradedToSupergroupId = upgradedToSupergroupId,
+        )
     }
 }

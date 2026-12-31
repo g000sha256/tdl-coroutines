@@ -71,4 +71,14 @@ public class NewsfeedRecommendations public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(recommendationId: Long = this.recommendationId, items: Array<NewsfeedItem> = this.items): NewsfeedRecommendations {
+        return NewsfeedRecommendations(
+            recommendationId = recommendationId,
+            items = items,
+        )
+    }
 }

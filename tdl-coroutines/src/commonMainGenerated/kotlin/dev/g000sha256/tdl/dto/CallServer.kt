@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -94,5 +94,24 @@ public class CallServer public constructor(
             append(type)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        ipAddress: String = this.ipAddress,
+        ipv6Address: String = this.ipv6Address,
+        port: Int = this.port,
+        type: CallServerType = this.type,
+    ): CallServer {
+        return CallServer(
+            id = id,
+            ipAddress = ipAddress,
+            ipv6Address = ipv6Address,
+            port = port,
+            type = type,
+        )
     }
 }

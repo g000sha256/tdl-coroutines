@@ -122,4 +122,29 @@ public class LocalFile public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        path: String = this.path,
+        canBeDownloaded: Boolean = this.canBeDownloaded,
+        canBeDeleted: Boolean = this.canBeDeleted,
+        isDownloadingActive: Boolean = this.isDownloadingActive,
+        isDownloadingCompleted: Boolean = this.isDownloadingCompleted,
+        downloadOffset: Long = this.downloadOffset,
+        downloadedPrefixSize: Long = this.downloadedPrefixSize,
+        downloadedSize: Long = this.downloadedSize,
+    ): LocalFile {
+        return LocalFile(
+            path = path,
+            canBeDownloaded = canBeDownloaded,
+            canBeDeleted = canBeDeleted,
+            isDownloadingActive = isDownloadingActive,
+            isDownloadingCompleted = isDownloadingCompleted,
+            downloadOffset = downloadOffset,
+            downloadedPrefixSize = downloadedPrefixSize,
+            downloadedSize = downloadedSize,
+        )
+    }
 }

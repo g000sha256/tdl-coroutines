@@ -95,4 +95,23 @@ public class MessageEffect public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        staticIcon: Sticker? = this.staticIcon,
+        emoji: String = this.emoji,
+        isPremium: Boolean = this.isPremium,
+        type: MessageEffectType = this.type,
+    ): MessageEffect {
+        return MessageEffect(
+            id = id,
+            staticIcon = staticIcon,
+            emoji = emoji,
+            isPremium = isPremium,
+            type = type,
+        )
+    }
 }

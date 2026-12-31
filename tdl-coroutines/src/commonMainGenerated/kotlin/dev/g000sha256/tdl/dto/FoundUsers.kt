@@ -71,4 +71,14 @@ public class FoundUsers public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userIds: LongArray = this.userIds, nextOffset: String = this.nextOffset): FoundUsers {
+        return FoundUsers(
+            userIds = userIds,
+            nextOffset = nextOffset,
+        )
+    }
 }

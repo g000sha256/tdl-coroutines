@@ -58,4 +58,13 @@ public class LinkPreviewTypeApp public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(photo: Photo? = this.photo): LinkPreviewTypeApp {
+        return LinkPreviewTypeApp(
+            photo = photo,
+        )
+    }
 }

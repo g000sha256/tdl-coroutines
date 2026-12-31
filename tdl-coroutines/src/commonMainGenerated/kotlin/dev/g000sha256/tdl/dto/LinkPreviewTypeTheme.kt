@@ -71,4 +71,14 @@ public class LinkPreviewTypeTheme public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(documents: Array<Document> = this.documents, settings: ThemeSettings? = this.settings): LinkPreviewTypeTheme {
+        return LinkPreviewTypeTheme(
+            documents = documents,
+            settings = settings,
+        )
+    }
 }

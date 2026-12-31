@@ -76,4 +76,19 @@ public class ChatActionBarJoinRequest public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        title: String = this.title,
+        isChannel: Boolean = this.isChannel,
+        requestDate: Int = this.requestDate,
+    ): ChatActionBarJoinRequest {
+        return ChatActionBarJoinRequest(
+            title = title,
+            isChannel = isChannel,
+            requestDate = requestDate,
+        )
+    }
 }

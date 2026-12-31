@@ -121,4 +121,29 @@ public class PageBlockEmbedded public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        url: String = this.url,
+        html: String = this.html,
+        posterPhoto: Photo? = this.posterPhoto,
+        width: Int = this.width,
+        height: Int = this.height,
+        caption: PageBlockCaption? = this.caption,
+        isFullWidth: Boolean = this.isFullWidth,
+        allowScrolling: Boolean = this.allowScrolling,
+    ): PageBlockEmbedded {
+        return PageBlockEmbedded(
+            url = url,
+            html = html,
+            posterPhoto = posterPhoto,
+            width = width,
+            height = height,
+            caption = caption,
+            isFullWidth = isFullWidth,
+            allowScrolling = allowScrolling,
+        )
+    }
 }

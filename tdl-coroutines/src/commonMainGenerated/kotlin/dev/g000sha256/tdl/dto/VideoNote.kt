@@ -116,4 +116,27 @@ public class VideoNote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        duration: Int = this.duration,
+        waveform: ByteArray = this.waveform,
+        length: Int = this.length,
+        minithumbnail: Minithumbnail? = this.minithumbnail,
+        thumbnail: Thumbnail? = this.thumbnail,
+        speechRecognitionResult: SpeechRecognitionResult? = this.speechRecognitionResult,
+        video: File = this.video,
+    ): VideoNote {
+        return VideoNote(
+            duration = duration,
+            waveform = waveform,
+            length = length,
+            minithumbnail = minithumbnail,
+            thumbnail = thumbnail,
+            speechRecognitionResult = speechRecognitionResult,
+            video = video,
+        )
+    }
 }

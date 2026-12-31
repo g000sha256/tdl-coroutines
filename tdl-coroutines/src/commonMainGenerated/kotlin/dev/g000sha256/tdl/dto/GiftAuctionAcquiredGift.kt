@@ -122,4 +122,29 @@ public class GiftAuctionAcquiredGift public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        receiverId: MessageSender = this.receiverId,
+        date: Int = this.date,
+        starCount: Long = this.starCount,
+        auctionRoundNumber: Int = this.auctionRoundNumber,
+        auctionRoundPosition: Int = this.auctionRoundPosition,
+        uniqueGiftNumber: Int = this.uniqueGiftNumber,
+        text: FormattedText = this.text,
+        isPrivate: Boolean = this.isPrivate,
+    ): GiftAuctionAcquiredGift {
+        return GiftAuctionAcquiredGift(
+            receiverId = receiverId,
+            date = date,
+            starCount = starCount,
+            auctionRoundNumber = auctionRoundNumber,
+            auctionRoundPosition = auctionRoundPosition,
+            uniqueGiftNumber = uniqueGiftNumber,
+            text = text,
+            isPrivate = isPrivate,
+        )
+    }
 }

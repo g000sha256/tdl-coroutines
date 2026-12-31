@@ -61,4 +61,13 @@ public class ClosedVectorPath public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(commands: Array<VectorPathCommand> = this.commands): ClosedVectorPath {
+        return ClosedVectorPath(
+            commands = commands,
+        )
+    }
 }

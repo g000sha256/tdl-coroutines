@@ -58,4 +58,13 @@ public class BotSettingHasTopicSidebar public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(hasTopicSidebar: Boolean = this.hasTopicSidebar): BotSettingHasTopicSidebar {
+        return BotSettingHasTopicSidebar(
+            hasTopicSidebar = hasTopicSidebar,
+        )
+    }
 }

@@ -61,4 +61,13 @@ public class MessageViewers public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(viewers: Array<MessageViewer> = this.viewers): MessageViewers {
+        return MessageViewers(
+            viewers = viewers,
+        )
+    }
 }

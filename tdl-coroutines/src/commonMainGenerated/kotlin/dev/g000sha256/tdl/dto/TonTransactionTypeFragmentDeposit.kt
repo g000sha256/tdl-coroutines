@@ -67,4 +67,14 @@ public class TonTransactionTypeFragmentDeposit public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(isGift: Boolean = this.isGift, sticker: Sticker? = this.sticker): TonTransactionTypeFragmentDeposit {
+        return TonTransactionTypeFragmentDeposit(
+            isGift = isGift,
+            sticker = sticker,
+        )
+    }
 }

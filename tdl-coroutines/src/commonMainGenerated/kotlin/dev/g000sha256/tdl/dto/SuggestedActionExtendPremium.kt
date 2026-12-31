@@ -58,4 +58,13 @@ public class SuggestedActionExtendPremium public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(managePremiumSubscriptionUrl: String = this.managePremiumSubscriptionUrl): SuggestedActionExtendPremium {
+        return SuggestedActionExtendPremium(
+            managePremiumSubscriptionUrl = managePremiumSubscriptionUrl,
+        )
+    }
 }

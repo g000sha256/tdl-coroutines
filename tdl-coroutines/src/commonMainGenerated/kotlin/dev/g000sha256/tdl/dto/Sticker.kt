@@ -131,4 +131,31 @@ public class Sticker public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        setId: Long = this.setId,
+        width: Int = this.width,
+        height: Int = this.height,
+        emoji: String = this.emoji,
+        format: StickerFormat = this.format,
+        fullType: StickerFullType = this.fullType,
+        thumbnail: Thumbnail? = this.thumbnail,
+        sticker: File = this.sticker,
+    ): Sticker {
+        return Sticker(
+            id = id,
+            setId = setId,
+            width = width,
+            height = height,
+            emoji = emoji,
+            format = format,
+            fullType = fullType,
+            thumbnail = thumbnail,
+            sticker = sticker,
+        )
+    }
 }

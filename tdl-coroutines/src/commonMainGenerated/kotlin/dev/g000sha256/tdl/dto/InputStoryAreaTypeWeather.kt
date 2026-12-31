@@ -78,4 +78,19 @@ public class InputStoryAreaTypeWeather public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        temperature: Double = this.temperature,
+        emoji: String = this.emoji,
+        backgroundColor: Int = this.backgroundColor,
+    ): InputStoryAreaTypeWeather {
+        return InputStoryAreaTypeWeather(
+            temperature = temperature,
+            emoji = emoji,
+            backgroundColor = backgroundColor,
+        )
+    }
 }

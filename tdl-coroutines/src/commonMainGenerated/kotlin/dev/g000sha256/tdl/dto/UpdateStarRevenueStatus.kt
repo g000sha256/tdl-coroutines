@@ -67,4 +67,14 @@ public class UpdateStarRevenueStatus public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(ownerId: MessageSender = this.ownerId, status: StarRevenueStatus = this.status): UpdateStarRevenueStatus {
+        return UpdateStarRevenueStatus(
+            ownerId = ownerId,
+            status = status,
+        )
+    }
 }

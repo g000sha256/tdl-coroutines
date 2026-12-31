@@ -74,4 +74,14 @@ public class ImportedContacts public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userIds: LongArray = this.userIds, importerCount: IntArray = this.importerCount): ImportedContacts {
+        return ImportedContacts(
+            userIds = userIds,
+            importerCount = importerCount,
+        )
+    }
 }

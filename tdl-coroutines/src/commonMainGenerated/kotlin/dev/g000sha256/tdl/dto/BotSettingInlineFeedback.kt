@@ -58,4 +58,13 @@ public class BotSettingInlineFeedback public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(shareDenominator: Int = this.shareDenominator): BotSettingInlineFeedback {
+        return BotSettingInlineFeedback(
+            shareDenominator = shareDenominator,
+        )
+    }
 }

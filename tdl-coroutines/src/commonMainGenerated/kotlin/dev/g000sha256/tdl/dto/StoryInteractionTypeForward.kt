@@ -58,4 +58,13 @@ public class StoryInteractionTypeForward public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(message: Message = this.message): StoryInteractionTypeForward {
+        return StoryInteractionTypeForward(
+            message = message,
+        )
+    }
 }

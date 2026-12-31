@@ -68,4 +68,14 @@ public class ChatBoostSourceGiftCode public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userId: Long = this.userId, giftCode: String = this.giftCode): ChatBoostSourceGiftCode {
+        return ChatBoostSourceGiftCode(
+            userId = userId,
+            giftCode = giftCode,
+        )
+    }
 }

@@ -73,4 +73,14 @@ public class PassportElementsWithErrors public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(elements: Array<PassportElement> = this.elements, errors: Array<PassportElementError> = this.errors): PassportElementsWithErrors {
+        return PassportElementsWithErrors(
+            elements = elements,
+            errors = errors,
+        )
+    }
 }

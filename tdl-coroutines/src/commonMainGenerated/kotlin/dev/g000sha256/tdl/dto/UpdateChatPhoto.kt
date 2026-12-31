@@ -68,4 +68,14 @@ public class UpdateChatPhoto public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, photo: ChatPhotoInfo? = this.photo): UpdateChatPhoto {
+        return UpdateChatPhoto(
+            chatId = chatId,
+            photo = photo,
+        )
+    }
 }

@@ -67,4 +67,14 @@ public class UpdateServiceNotification public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(type: String = this.type, content: MessageContent = this.content): UpdateServiceNotification {
+        return UpdateServiceNotification(
+            type = type,
+            content = content,
+        )
+    }
 }

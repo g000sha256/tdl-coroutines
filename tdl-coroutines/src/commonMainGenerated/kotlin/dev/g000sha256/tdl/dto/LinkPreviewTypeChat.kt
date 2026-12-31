@@ -76,4 +76,19 @@ public class LinkPreviewTypeChat public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        type: InviteLinkChatType = this.type,
+        photo: ChatPhoto? = this.photo,
+        createsJoinRequest: Boolean = this.createsJoinRequest,
+    ): LinkPreviewTypeChat {
+        return LinkPreviewTypeChat(
+            type = type,
+            photo = photo,
+            createsJoinRequest = createsJoinRequest,
+        )
+    }
 }

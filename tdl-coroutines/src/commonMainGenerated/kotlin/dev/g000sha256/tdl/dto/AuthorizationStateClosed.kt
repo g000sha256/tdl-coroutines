@@ -42,4 +42,11 @@ public class AuthorizationStateClosed public constructor() : AuthorizationState(
     override fun toString(): String {
         return "AuthorizationStateClosed()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): AuthorizationStateClosed {
+        return AuthorizationStateClosed()
+    }
 }

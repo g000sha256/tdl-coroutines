@@ -67,4 +67,14 @@ public class NotificationTypeNewMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(message: Message = this.message, showPreview: Boolean = this.showPreview): NotificationTypeNewMessage {
+        return NotificationTypeNewMessage(
+            message = message,
+            showPreview = showPreview,
+        )
+    }
 }

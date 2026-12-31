@@ -77,4 +77,19 @@ public class LogStreamFile public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        path: String = this.path,
+        maxFileSize: Long = this.maxFileSize,
+        redirectStderr: Boolean = this.redirectStderr,
+    ): LogStreamFile {
+        return LogStreamFile(
+            path = path,
+            maxFileSize = maxFileSize,
+            redirectStderr = redirectStderr,
+        )
+    }
 }

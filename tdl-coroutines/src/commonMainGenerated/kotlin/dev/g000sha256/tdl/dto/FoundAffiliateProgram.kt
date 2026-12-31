@@ -68,4 +68,14 @@ public class FoundAffiliateProgram public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(botUserId: Long = this.botUserId, info: AffiliateProgramInfo = this.info): FoundAffiliateProgram {
+        return FoundAffiliateProgram(
+            botUserId = botUserId,
+            info = info,
+        )
+    }
 }

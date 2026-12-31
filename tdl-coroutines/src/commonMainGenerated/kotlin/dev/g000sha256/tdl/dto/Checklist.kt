@@ -107,4 +107,25 @@ public class Checklist public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        title: FormattedText = this.title,
+        tasks: Array<ChecklistTask> = this.tasks,
+        othersCanAddTasks: Boolean = this.othersCanAddTasks,
+        canAddTasks: Boolean = this.canAddTasks,
+        othersCanMarkTasksAsDone: Boolean = this.othersCanMarkTasksAsDone,
+        canMarkTasksAsDone: Boolean = this.canMarkTasksAsDone,
+    ): Checklist {
+        return Checklist(
+            title = title,
+            tasks = tasks,
+            othersCanAddTasks = othersCanAddTasks,
+            canAddTasks = canAddTasks,
+            othersCanMarkTasksAsDone = othersCanMarkTasksAsDone,
+            canMarkTasksAsDone = canMarkTasksAsDone,
+        )
+    }
 }

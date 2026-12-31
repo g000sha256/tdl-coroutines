@@ -85,4 +85,21 @@ public class PageBlockChatLink public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        title: String = this.title,
+        photo: ChatPhotoInfo? = this.photo,
+        accentColorId: Int = this.accentColorId,
+        username: String = this.username,
+    ): PageBlockChatLink {
+        return PageBlockChatLink(
+            title = title,
+            photo = photo,
+            accentColorId = accentColorId,
+            username = username,
+        )
+    }
 }

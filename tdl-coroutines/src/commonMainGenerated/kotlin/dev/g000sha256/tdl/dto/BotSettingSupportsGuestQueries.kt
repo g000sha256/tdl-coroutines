@@ -58,4 +58,13 @@ public class BotSettingSupportsGuestQueries public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(supportsGuestQueries: Boolean = this.supportsGuestQueries): BotSettingSupportsGuestQueries {
+        return BotSettingSupportsGuestQueries(
+            supportsGuestQueries = supportsGuestQueries,
+        )
+    }
 }

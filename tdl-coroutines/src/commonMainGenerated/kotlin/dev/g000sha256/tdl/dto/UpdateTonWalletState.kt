@@ -58,4 +58,13 @@ public class UpdateTonWalletState public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(state: TonWalletState = this.state): UpdateTonWalletState {
+        return UpdateTonWalletState(
+            state = state,
+        )
+    }
 }

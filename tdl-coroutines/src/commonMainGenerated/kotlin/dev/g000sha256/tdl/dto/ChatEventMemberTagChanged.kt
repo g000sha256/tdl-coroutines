@@ -77,4 +77,19 @@ public class ChatEventMemberTagChanged public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        userId: Long = this.userId,
+        oldTag: String = this.oldTag,
+        newTag: String = this.newTag,
+    ): ChatEventMemberTagChanged {
+        return ChatEventMemberTagChanged(
+            userId = userId,
+            oldTag = oldTag,
+            newTag = newTag,
+        )
+    }
 }

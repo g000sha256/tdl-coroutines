@@ -81,4 +81,19 @@ public class ChatRevenueTransactions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        gramAmount: Long = this.gramAmount,
+        transactions: Array<ChatRevenueTransaction> = this.transactions,
+        nextOffset: String = this.nextOffset,
+    ): ChatRevenueTransactions {
+        return ChatRevenueTransactions(
+            gramAmount = gramAmount,
+            transactions = transactions,
+            nextOffset = nextOffset,
+        )
+    }
 }

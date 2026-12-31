@@ -143,4 +143,33 @@ public class PollOption public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        text: FormattedText = this.text,
+        media: PollMedia? = this.media,
+        voterCount: Int = this.voterCount,
+        votePercentage: Int = this.votePercentage,
+        recentVoterIds: Array<MessageSender> = this.recentVoterIds,
+        isChosen: Boolean = this.isChosen,
+        isBeingChosen: Boolean = this.isBeingChosen,
+        author: MessageSender? = this.author,
+        additionDate: Int = this.additionDate,
+    ): PollOption {
+        return PollOption(
+            id = id,
+            text = text,
+            media = media,
+            voterCount = voterCount,
+            votePercentage = votePercentage,
+            recentVoterIds = recentVoterIds,
+            isChosen = isChosen,
+            isBeingChosen = isBeingChosen,
+            author = author,
+            additionDate = additionDate,
+        )
+    }
 }

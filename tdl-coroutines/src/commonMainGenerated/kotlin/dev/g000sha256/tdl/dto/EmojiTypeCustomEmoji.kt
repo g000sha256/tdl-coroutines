@@ -59,4 +59,13 @@ public class EmojiTypeCustomEmoji public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(customEmojiId: Long = this.customEmojiId): EmojiTypeCustomEmoji {
+        return EmojiTypeCustomEmoji(
+            customEmojiId = customEmojiId,
+        )
+    }
 }

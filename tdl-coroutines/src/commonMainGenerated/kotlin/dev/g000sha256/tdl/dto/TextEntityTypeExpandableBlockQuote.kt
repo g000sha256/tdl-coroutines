@@ -42,4 +42,11 @@ public class TextEntityTypeExpandableBlockQuote public constructor() : TextEntit
     override fun toString(): String {
         return "TextEntityTypeExpandableBlockQuote()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): TextEntityTypeExpandableBlockQuote {
+        return TextEntityTypeExpandableBlockQuote()
+    }
 }

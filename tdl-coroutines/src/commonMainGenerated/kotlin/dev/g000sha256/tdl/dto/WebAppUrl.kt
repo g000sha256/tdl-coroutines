@@ -67,4 +67,14 @@ public class WebAppUrl public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(url: String = this.url, requireSameOrigin: Boolean = this.requireSameOrigin): WebAppUrl {
+        return WebAppUrl(
+            url = url,
+            requireSameOrigin = requireSameOrigin,
+        )
+    }
 }

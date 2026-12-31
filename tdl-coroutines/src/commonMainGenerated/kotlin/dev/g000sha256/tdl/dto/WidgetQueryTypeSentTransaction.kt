@@ -67,4 +67,14 @@ public class WidgetQueryTypeSentTransaction public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(wallet: WidgetQueryWallet = this.wallet, msgHash: String = this.msgHash): WidgetQueryTypeSentTransaction {
+        return WidgetQueryTypeSentTransaction(
+            wallet = wallet,
+            msgHash = msgHash,
+        )
+    }
 }

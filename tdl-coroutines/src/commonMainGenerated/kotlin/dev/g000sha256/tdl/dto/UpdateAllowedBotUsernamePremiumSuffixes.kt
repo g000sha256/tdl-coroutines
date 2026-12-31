@@ -61,4 +61,13 @@ public class UpdateAllowedBotUsernamePremiumSuffixes public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(suffixes: Array<String> = this.suffixes): UpdateAllowedBotUsernamePremiumSuffixes {
+        return UpdateAllowedBotUsernamePremiumSuffixes(
+            suffixes = suffixes,
+        )
+    }
 }

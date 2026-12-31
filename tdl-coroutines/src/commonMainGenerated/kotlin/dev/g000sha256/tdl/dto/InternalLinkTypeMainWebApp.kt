@@ -76,4 +76,19 @@ public class InternalLinkTypeMainWebApp public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        botUsername: String = this.botUsername,
+        startParameter: String = this.startParameter,
+        mode: WebAppOpenMode = this.mode,
+    ): InternalLinkTypeMainWebApp {
+        return InternalLinkTypeMainWebApp(
+            botUsername = botUsername,
+            startParameter = startParameter,
+            mode = mode,
+        )
+    }
 }

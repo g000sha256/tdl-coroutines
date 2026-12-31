@@ -42,4 +42,11 @@ public class SuggestedActionEnableArchiveAndMuteNewChats public constructor() : 
     override fun toString(): String {
         return "SuggestedActionEnableArchiveAndMuteNewChats()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SuggestedActionEnableArchiveAndMuteNewChats {
+        return SuggestedActionEnableArchiveAndMuteNewChats()
+    }
 }

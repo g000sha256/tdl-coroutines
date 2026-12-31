@@ -68,4 +68,14 @@ public class StarTransactionTypePaidMessageSend public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, messageCount: Int = this.messageCount): StarTransactionTypePaidMessageSend {
+        return StarTransactionTypePaidMessageSend(
+            chatId = chatId,
+            messageCount = messageCount,
+        )
+    }
 }

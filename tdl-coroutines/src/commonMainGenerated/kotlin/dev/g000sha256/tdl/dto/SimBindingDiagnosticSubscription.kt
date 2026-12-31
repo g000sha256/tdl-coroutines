@@ -85,4 +85,21 @@ public class SimBindingDiagnosticSubscription public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        subscriptionId: Int = this.subscriptionId,
+        slotIndex: Int = this.slotIndex,
+        simState: Int = this.simState,
+        homeMobileNetworkCode: String = this.homeMobileNetworkCode,
+    ): SimBindingDiagnosticSubscription {
+        return SimBindingDiagnosticSubscription(
+            subscriptionId = subscriptionId,
+            slotIndex = slotIndex,
+            simState = simState,
+            homeMobileNetworkCode = homeMobileNetworkCode,
+        )
+    }
 }

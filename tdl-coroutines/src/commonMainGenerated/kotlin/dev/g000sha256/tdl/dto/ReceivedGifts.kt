@@ -89,4 +89,21 @@ public class ReceivedGifts public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCount: Int = this.totalCount,
+        gifts: Array<ReceivedGift> = this.gifts,
+        areNotificationsEnabled: Boolean = this.areNotificationsEnabled,
+        nextOffset: String = this.nextOffset,
+    ): ReceivedGifts {
+        return ReceivedGifts(
+            totalCount = totalCount,
+            gifts = gifts,
+            areNotificationsEnabled = areNotificationsEnabled,
+            nextOffset = nextOffset,
+        )
+    }
 }

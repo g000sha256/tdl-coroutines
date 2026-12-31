@@ -89,4 +89,21 @@ public class TextQuote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        text: FormattedText = this.text,
+        richTexts: Array<RichText> = this.richTexts,
+        position: Int = this.position,
+        isManual: Boolean = this.isManual,
+    ): TextQuote {
+        return TextQuote(
+            text = text,
+            richTexts = richTexts,
+            position = position,
+            isManual = isManual,
+        )
+    }
 }

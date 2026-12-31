@@ -76,4 +76,19 @@ public class InlineQueryResultVenue public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        venue: Venue = this.venue,
+        thumbnail: Thumbnail? = this.thumbnail,
+    ): InlineQueryResultVenue {
+        return InlineQueryResultVenue(
+            id = id,
+            venue = venue,
+            thumbnail = thumbnail,
+        )
+    }
 }

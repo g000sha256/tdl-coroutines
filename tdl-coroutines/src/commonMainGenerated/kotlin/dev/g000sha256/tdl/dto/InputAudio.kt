@@ -94,4 +94,23 @@ public class InputAudio public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        audio: InputFile = this.audio,
+        albumCoverThumbnail: InputThumbnail? = this.albumCoverThumbnail,
+        duration: Int = this.duration,
+        title: String = this.title,
+        performer: String = this.performer,
+    ): InputAudio {
+        return InputAudio(
+            audio = audio,
+            albumCoverThumbnail = albumCoverThumbnail,
+            duration = duration,
+            title = title,
+            performer = performer,
+        )
+    }
 }

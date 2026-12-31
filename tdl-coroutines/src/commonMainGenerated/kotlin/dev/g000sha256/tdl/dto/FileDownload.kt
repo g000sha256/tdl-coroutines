@@ -94,4 +94,23 @@ public class FileDownload public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        fileId: Int = this.fileId,
+        message: Message = this.message,
+        addDate: Int = this.addDate,
+        completeDate: Int = this.completeDate,
+        isPaused: Boolean = this.isPaused,
+    ): FileDownload {
+        return FileDownload(
+            fileId = fileId,
+            message = message,
+            addDate = addDate,
+            completeDate = completeDate,
+            isPaused = isPaused,
+        )
+    }
 }

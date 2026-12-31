@@ -85,4 +85,21 @@ public class AuthenticationCodeInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        phoneNumber: String = this.phoneNumber,
+        type: AuthenticationCodeType = this.type,
+        nextType: AuthenticationCodeType? = this.nextType,
+        timeout: Int = this.timeout,
+    ): AuthenticationCodeInfo {
+        return AuthenticationCodeInfo(
+            phoneNumber = phoneNumber,
+            type = type,
+            nextType = nextType,
+            timeout = timeout,
+        )
+    }
 }

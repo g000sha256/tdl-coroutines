@@ -114,4 +114,27 @@ public class MessageSendingStateFailed public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        error: Error = this.error,
+        canRetry: Boolean = this.canRetry,
+        needAnotherSender: Boolean = this.needAnotherSender,
+        needAnotherReplyQuote: Boolean = this.needAnotherReplyQuote,
+        needDropReply: Boolean = this.needDropReply,
+        requiredPaidMessageStarCount: Long = this.requiredPaidMessageStarCount,
+        retryAfter: Double = this.retryAfter,
+    ): MessageSendingStateFailed {
+        return MessageSendingStateFailed(
+            error = error,
+            canRetry = canRetry,
+            needAnotherSender = needAnotherSender,
+            needAnotherReplyQuote = needAnotherReplyQuote,
+            needDropReply = needDropReply,
+            requiredPaidMessageStarCount = requiredPaidMessageStarCount,
+            retryAfter = retryAfter,
+        )
+    }
 }

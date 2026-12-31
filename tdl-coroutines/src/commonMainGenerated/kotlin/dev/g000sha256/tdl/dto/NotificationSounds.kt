@@ -61,4 +61,13 @@ public class NotificationSounds public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(notificationSounds: Array<NotificationSound> = this.notificationSounds): NotificationSounds {
+        return NotificationSounds(
+            notificationSounds = notificationSounds,
+        )
+    }
 }

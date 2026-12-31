@@ -68,4 +68,14 @@ public class NewChatPrivacySettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(allowNewChatsFromUnknownUsers: Boolean = this.allowNewChatsFromUnknownUsers, incomingPaidMessageStarCount: Long = this.incomingPaidMessageStarCount): NewChatPrivacySettings {
+        return NewChatPrivacySettings(
+            allowNewChatsFromUnknownUsers = allowNewChatsFromUnknownUsers,
+            incomingPaidMessageStarCount = incomingPaidMessageStarCount,
+        )
+    }
 }

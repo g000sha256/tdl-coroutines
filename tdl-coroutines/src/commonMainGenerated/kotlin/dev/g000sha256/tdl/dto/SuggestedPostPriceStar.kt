@@ -59,4 +59,13 @@ public class SuggestedPostPriceStar public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(starCount: Long = this.starCount): SuggestedPostPriceStar {
+        return SuggestedPostPriceStar(
+            starCount = starCount,
+        )
+    }
 }

@@ -108,4 +108,25 @@ public class UpdateNewWidgetCopyQuery public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        senderUserId: Long = this.senderUserId,
+        queryType: WidgetQueryType = this.queryType,
+        data: ByteArray = this.data,
+        widgetId: Long = this.widgetId,
+        walletCard: TonWalletCard? = this.walletCard,
+    ): UpdateNewWidgetCopyQuery {
+        return UpdateNewWidgetCopyQuery(
+            id = id,
+            senderUserId = senderUserId,
+            queryType = queryType,
+            data = data,
+            widgetId = widgetId,
+            walletCard = walletCard,
+        )
+    }
 }

@@ -68,4 +68,14 @@ public class UpdateChatTextCompositionParameters public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, textCompositionParameters: TextCompositionParameters? = this.textCompositionParameters): UpdateChatTextCompositionParameters {
+        return UpdateChatTextCompositionParameters(
+            chatId = chatId,
+            textCompositionParameters = textCompositionParameters,
+        )
+    }
 }

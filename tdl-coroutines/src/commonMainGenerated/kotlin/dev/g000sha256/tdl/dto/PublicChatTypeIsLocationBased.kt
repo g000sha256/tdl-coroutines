@@ -42,4 +42,11 @@ public class PublicChatTypeIsLocationBased public constructor() : PublicChatType
     override fun toString(): String {
         return "PublicChatTypeIsLocationBased()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PublicChatTypeIsLocationBased {
+        return PublicChatTypeIsLocationBased()
+    }
 }

@@ -58,4 +58,13 @@ public class InternalLinkTypeBotInvite public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(botUsername: String = this.botUsername): InternalLinkTypeBotInvite {
+        return InternalLinkTypeBotInvite(
+            botUsername = botUsername,
+        )
+    }
 }

@@ -67,4 +67,14 @@ public class UpdateHavePendingNotifications public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(haveDelayedNotifications: Boolean = this.haveDelayedNotifications, haveUnreceivedNotifications: Boolean = this.haveUnreceivedNotifications): UpdateHavePendingNotifications {
+        return UpdateHavePendingNotifications(
+            haveDelayedNotifications = haveDelayedNotifications,
+            haveUnreceivedNotifications = haveUnreceivedNotifications,
+        )
+    }
 }

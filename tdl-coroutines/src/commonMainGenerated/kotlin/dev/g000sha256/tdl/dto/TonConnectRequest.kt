@@ -108,4 +108,25 @@ public class TonConnectRequest public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        sessionId: Long = this.sessionId,
+        messageId: Long = this.messageId,
+        body: ByteArray = this.body,
+        expirationDate: Int = this.expirationDate,
+        topic: String = this.topic,
+        traceId: String = this.traceId,
+    ): TonConnectRequest {
+        return TonConnectRequest(
+            sessionId = sessionId,
+            messageId = messageId,
+            body = body,
+            expirationDate = expirationDate,
+            topic = topic,
+            traceId = traceId,
+        )
+    }
 }

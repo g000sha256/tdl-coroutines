@@ -61,4 +61,13 @@ public class EmojiCategories public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(categories: Array<EmojiCategory> = this.categories): EmojiCategories {
+        return EmojiCategories(
+            categories = categories,
+        )
+    }
 }

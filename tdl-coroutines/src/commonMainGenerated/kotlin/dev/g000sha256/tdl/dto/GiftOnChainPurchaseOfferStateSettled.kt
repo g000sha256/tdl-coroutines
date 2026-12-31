@@ -42,4 +42,11 @@ public class GiftOnChainPurchaseOfferStateSettled public constructor() : GiftOnC
     override fun toString(): String {
         return "GiftOnChainPurchaseOfferStateSettled()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): GiftOnChainPurchaseOfferStateSettled {
+        return GiftOnChainPurchaseOfferStateSettled()
+    }
 }

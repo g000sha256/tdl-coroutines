@@ -94,4 +94,23 @@ public class AcceptedGiftTypes public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        unlimitedGifts: Boolean = this.unlimitedGifts,
+        limitedGifts: Boolean = this.limitedGifts,
+        upgradedGifts: Boolean = this.upgradedGifts,
+        giftsFromChannels: Boolean = this.giftsFromChannels,
+        premiumSubscription: Boolean = this.premiumSubscription,
+    ): AcceptedGiftTypes {
+        return AcceptedGiftTypes(
+            unlimitedGifts = unlimitedGifts,
+            limitedGifts = limitedGifts,
+            upgradedGifts = upgradedGifts,
+            giftsFromChannels = giftsFromChannels,
+            premiumSubscription = premiumSubscription,
+        )
+    }
 }

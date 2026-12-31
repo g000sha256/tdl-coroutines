@@ -106,4 +106,25 @@ public class CountryInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        countryCode: String = this.countryCode,
+        name: String = this.name,
+        englishName: String = this.englishName,
+        flagEmoji: String = this.flagEmoji,
+        isHidden: Boolean = this.isHidden,
+        callingCodes: Array<String> = this.callingCodes,
+    ): CountryInfo {
+        return CountryInfo(
+            countryCode = countryCode,
+            name = name,
+            englishName = englishName,
+            flagEmoji = flagEmoji,
+            isHidden = isHidden,
+            callingCodes = callingCodes,
+        )
+    }
 }

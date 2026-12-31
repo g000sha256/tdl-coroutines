@@ -67,4 +67,14 @@ public class StoryStatistics public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(storyInteractionGraph: StatisticalGraph = this.storyInteractionGraph, storyReactionGraph: StatisticalGraph = this.storyReactionGraph): StoryStatistics {
+        return StoryStatistics(
+            storyInteractionGraph = storyInteractionGraph,
+            storyReactionGraph = storyReactionGraph,
+        )
+    }
 }

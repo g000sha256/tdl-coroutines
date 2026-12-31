@@ -68,4 +68,14 @@ public class ChatJoinResultGuardBotApprovalRequired public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(botUserId: Long = this.botUserId, queryId: Long = this.queryId): ChatJoinResultGuardBotApprovalRequired {
+        return ChatJoinResultGuardBotApprovalRequired(
+            botUserId = botUserId,
+            queryId = queryId,
+        )
+    }
 }

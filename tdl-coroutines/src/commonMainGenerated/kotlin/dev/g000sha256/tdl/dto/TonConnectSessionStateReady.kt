@@ -42,4 +42,11 @@ public class TonConnectSessionStateReady public constructor() : TonConnectSessio
     override fun toString(): String {
         return "TonConnectSessionStateReady()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): TonConnectSessionStateReady {
+        return TonConnectSessionStateReady()
+    }
 }

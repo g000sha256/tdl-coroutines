@@ -86,4 +86,21 @@ public class UpdateMessageContainsUnreadPollVotes public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        messageId: Long = this.messageId,
+        containsUnreadPollVotes: Boolean = this.containsUnreadPollVotes,
+        unreadPollVoteCount: Int = this.unreadPollVoteCount,
+    ): UpdateMessageContainsUnreadPollVotes {
+        return UpdateMessageContainsUnreadPollVotes(
+            chatId = chatId,
+            messageId = messageId,
+            containsUnreadPollVotes = containsUnreadPollVotes,
+            unreadPollVoteCount = unreadPollVoteCount,
+        )
+    }
 }

@@ -85,4 +85,21 @@ public class InputVideoNote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        videoNote: InputFile = this.videoNote,
+        thumbnail: InputThumbnail? = this.thumbnail,
+        duration: Int = this.duration,
+        length: Int = this.length,
+    ): InputVideoNote {
+        return InputVideoNote(
+            videoNote = videoNote,
+            thumbnail = thumbnail,
+            duration = duration,
+            length = length,
+        )
+    }
 }

@@ -67,4 +67,14 @@ public class GiftPurchaseLimits public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(totalCount: Int = this.totalCount, remainingCount: Int = this.remainingCount): GiftPurchaseLimits {
+        return GiftPurchaseLimits(
+            totalCount = totalCount,
+            remainingCount = remainingCount,
+        )
+    }
 }

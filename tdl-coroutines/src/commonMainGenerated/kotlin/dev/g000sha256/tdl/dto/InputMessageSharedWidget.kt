@@ -86,4 +86,21 @@ public class InputMessageSharedWidget public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        widgetId: Long = this.widgetId,
+        chatData: String = this.chatData,
+        caption: FormattedText? = this.caption,
+        showCaptionAboveMedia: Boolean = this.showCaptionAboveMedia,
+    ): InputMessageSharedWidget {
+        return InputMessageSharedWidget(
+            widgetId = widgetId,
+            chatData = chatData,
+            caption = caption,
+            showCaptionAboveMedia = showCaptionAboveMedia,
+        )
+    }
 }

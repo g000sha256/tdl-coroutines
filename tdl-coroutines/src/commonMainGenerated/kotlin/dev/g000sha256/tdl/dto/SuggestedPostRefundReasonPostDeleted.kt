@@ -42,4 +42,11 @@ public class SuggestedPostRefundReasonPostDeleted public constructor() : Suggest
     override fun toString(): String {
         return "SuggestedPostRefundReasonPostDeleted()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SuggestedPostRefundReasonPostDeleted {
+        return SuggestedPostRefundReasonPostDeleted()
+    }
 }

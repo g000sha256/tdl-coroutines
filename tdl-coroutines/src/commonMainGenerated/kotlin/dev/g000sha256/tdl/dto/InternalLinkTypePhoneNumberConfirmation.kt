@@ -67,4 +67,14 @@ public class InternalLinkTypePhoneNumberConfirmation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(hash: String = this.hash, phoneNumber: String = this.phoneNumber): InternalLinkTypePhoneNumberConfirmation {
+        return InternalLinkTypePhoneNumberConfirmation(
+            hash = hash,
+            phoneNumber = phoneNumber,
+        )
+    }
 }

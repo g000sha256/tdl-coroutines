@@ -58,4 +58,13 @@ public class InputPageBlockFooter public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(footer: RichText = this.footer): InputPageBlockFooter {
+        return InputPageBlockFooter(
+            footer = footer,
+        )
+    }
 }

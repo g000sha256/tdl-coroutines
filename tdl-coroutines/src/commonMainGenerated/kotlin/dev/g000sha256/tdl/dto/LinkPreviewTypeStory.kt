@@ -68,4 +68,14 @@ public class LinkPreviewTypeStory public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(storyPosterChatId: Long = this.storyPosterChatId, storyId: Int = this.storyId): LinkPreviewTypeStory {
+        return LinkPreviewTypeStory(
+            storyPosterChatId = storyPosterChatId,
+            storyId = storyId,
+        )
+    }
 }

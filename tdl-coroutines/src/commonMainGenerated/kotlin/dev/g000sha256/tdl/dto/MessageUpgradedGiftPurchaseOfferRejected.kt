@@ -86,4 +86,21 @@ public class MessageUpgradedGiftPurchaseOfferRejected public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        gift: UpgradedGift = this.gift,
+        price: GiftResalePrice = this.price,
+        offerMessageId: Long = this.offerMessageId,
+        wasExpired: Boolean = this.wasExpired,
+    ): MessageUpgradedGiftPurchaseOfferRejected {
+        return MessageUpgradedGiftPurchaseOfferRejected(
+            gift = gift,
+            price = price,
+            offerMessageId = offerMessageId,
+            wasExpired = wasExpired,
+        )
+    }
 }

@@ -62,4 +62,13 @@ public class InputPassportElementErrorSourceTranslationFiles public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(fileHashes: Array<ByteArray> = this.fileHashes): InputPassportElementErrorSourceTranslationFiles {
+        return InputPassportElementErrorSourceTranslationFiles(
+            fileHashes = fileHashes,
+        )
+    }
 }

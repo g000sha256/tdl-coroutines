@@ -58,4 +58,13 @@ public class InternalLinkTypeLanguagePack public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(languagePackId: String = this.languagePackId): InternalLinkTypeLanguagePack {
+        return InternalLinkTypeLanguagePack(
+            languagePackId = languagePackId,
+        )
+    }
 }

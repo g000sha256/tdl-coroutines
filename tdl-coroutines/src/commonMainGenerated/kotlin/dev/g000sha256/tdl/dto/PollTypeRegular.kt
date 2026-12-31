@@ -42,4 +42,11 @@ public class PollTypeRegular public constructor() : PollType() {
     override fun toString(): String {
         return "PollTypeRegular()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PollTypeRegular {
+        return PollTypeRegular()
+    }
 }

@@ -166,4 +166,39 @@ public class KeyboardButtonTypeRequestChat public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        chatIsChannel: Boolean = this.chatIsChannel,
+        restrictChatIsForum: Boolean = this.restrictChatIsForum,
+        chatIsForum: Boolean = this.chatIsForum,
+        restrictChatHasUsername: Boolean = this.restrictChatHasUsername,
+        chatHasUsername: Boolean = this.chatHasUsername,
+        chatIsCreated: Boolean = this.chatIsCreated,
+        userAdministratorRights: ChatAdministratorRights? = this.userAdministratorRights,
+        botAdministratorRights: ChatAdministratorRights? = this.botAdministratorRights,
+        botIsMember: Boolean = this.botIsMember,
+        requestTitle: Boolean = this.requestTitle,
+        requestUsername: Boolean = this.requestUsername,
+        requestPhoto: Boolean = this.requestPhoto,
+    ): KeyboardButtonTypeRequestChat {
+        return KeyboardButtonTypeRequestChat(
+            id = id,
+            chatIsChannel = chatIsChannel,
+            restrictChatIsForum = restrictChatIsForum,
+            chatIsForum = chatIsForum,
+            restrictChatHasUsername = restrictChatHasUsername,
+            chatHasUsername = chatHasUsername,
+            chatIsCreated = chatIsCreated,
+            userAdministratorRights = userAdministratorRights,
+            botAdministratorRights = botAdministratorRights,
+            botIsMember = botIsMember,
+            requestTitle = requestTitle,
+            requestUsername = requestUsername,
+            requestPhoto = requestPhoto,
+        )
+    }
 }

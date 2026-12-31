@@ -61,4 +61,13 @@ public class UserPrivacySettingRuleRestrictChatMembers public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatIds: LongArray = this.chatIds): UserPrivacySettingRuleRestrictChatMembers {
+        return UserPrivacySettingRuleRestrictChatMembers(
+            chatIds = chatIds,
+        )
+    }
 }

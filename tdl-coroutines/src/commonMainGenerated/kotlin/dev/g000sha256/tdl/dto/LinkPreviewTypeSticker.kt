@@ -58,4 +58,13 @@ public class LinkPreviewTypeSticker public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(sticker: Sticker = this.sticker): LinkPreviewTypeSticker {
+        return LinkPreviewTypeSticker(
+            sticker = sticker,
+        )
+    }
 }

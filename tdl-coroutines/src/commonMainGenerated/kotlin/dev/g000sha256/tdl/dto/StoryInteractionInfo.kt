@@ -88,4 +88,21 @@ public class StoryInteractionInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        viewCount: Int = this.viewCount,
+        forwardCount: Int = this.forwardCount,
+        reactionCount: Int = this.reactionCount,
+        recentViewerUserIds: LongArray = this.recentViewerUserIds,
+    ): StoryInteractionInfo {
+        return StoryInteractionInfo(
+            viewCount = viewCount,
+            forwardCount = forwardCount,
+            reactionCount = reactionCount,
+            recentViewerUserIds = recentViewerUserIds,
+        )
+    }
 }

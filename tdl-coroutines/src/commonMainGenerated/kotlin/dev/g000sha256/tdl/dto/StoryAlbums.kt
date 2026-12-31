@@ -61,4 +61,13 @@ public class StoryAlbums public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(albums: Array<StoryAlbum> = this.albums): StoryAlbums {
+        return StoryAlbums(
+            albums = albums,
+        )
+    }
 }

@@ -42,4 +42,11 @@ public class SuggestedActionCheckPhoneNumber public constructor() : SuggestedAct
     override fun toString(): String {
         return "SuggestedActionCheckPhoneNumber()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SuggestedActionCheckPhoneNumber {
+        return SuggestedActionCheckPhoneNumber()
+    }
 }

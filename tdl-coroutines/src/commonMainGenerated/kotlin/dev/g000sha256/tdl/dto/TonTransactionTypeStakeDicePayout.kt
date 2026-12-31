@@ -42,4 +42,11 @@ public class TonTransactionTypeStakeDicePayout public constructor() : TonTransac
     override fun toString(): String {
         return "TonTransactionTypeStakeDicePayout()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): TonTransactionTypeStakeDicePayout {
+        return TonTransactionTypeStakeDicePayout()
+    }
 }

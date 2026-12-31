@@ -61,4 +61,13 @@ public class Passkeys public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(passkeys: Array<Passkey> = this.passkeys): Passkeys {
+        return Passkeys(
+            passkeys = passkeys,
+        )
+    }
 }

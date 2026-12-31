@@ -178,4 +178,39 @@ public class AuctionStateActive public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        startDate: Int = this.startDate,
+        endDate: Int = this.endDate,
+        minBid: Long = this.minBid,
+        bidLevels: Array<AuctionBid> = this.bidLevels,
+        topBidderUserIds: LongArray = this.topBidderUserIds,
+        rounds: Array<AuctionRound> = this.rounds,
+        currentRoundEndDate: Int = this.currentRoundEndDate,
+        currentRoundNumber: Int = this.currentRoundNumber,
+        totalRoundCount: Int = this.totalRoundCount,
+        distributedItemCount: Int = this.distributedItemCount,
+        leftItemCount: Int = this.leftItemCount,
+        acquiredItemCount: Int = this.acquiredItemCount,
+        userBid: UserAuctionBid? = this.userBid,
+    ): AuctionStateActive {
+        return AuctionStateActive(
+            startDate = startDate,
+            endDate = endDate,
+            minBid = minBid,
+            bidLevels = bidLevels,
+            topBidderUserIds = topBidderUserIds,
+            rounds = rounds,
+            currentRoundEndDate = currentRoundEndDate,
+            currentRoundNumber = currentRoundNumber,
+            totalRoundCount = totalRoundCount,
+            distributedItemCount = distributedItemCount,
+            leftItemCount = leftItemCount,
+            acquiredItemCount = acquiredItemCount,
+            userBid = userBid,
+        )
+    }
 }

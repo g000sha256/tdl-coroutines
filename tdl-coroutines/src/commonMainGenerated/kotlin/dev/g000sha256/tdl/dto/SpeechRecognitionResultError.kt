@@ -58,4 +58,13 @@ public class SpeechRecognitionResultError public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(error: Error = this.error): SpeechRecognitionResultError {
+        return SpeechRecognitionResultError(
+            error = error,
+        )
+    }
 }

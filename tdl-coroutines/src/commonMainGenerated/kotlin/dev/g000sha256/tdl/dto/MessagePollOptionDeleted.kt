@@ -77,4 +77,19 @@ public class MessagePollOptionDeleted public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        pollMessageId: Long = this.pollMessageId,
+        optionId: String = this.optionId,
+        text: FormattedText = this.text,
+    ): MessagePollOptionDeleted {
+        return MessagePollOptionDeleted(
+            pollMessageId = pollMessageId,
+            optionId = optionId,
+            text = text,
+        )
+    }
 }

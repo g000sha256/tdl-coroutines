@@ -86,4 +86,21 @@ public class CommunityAddChatRequest public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        isHidden: Boolean = this.isHidden,
+        senderUserId: Long = this.senderUserId,
+        date: Int = this.date,
+    ): CommunityAddChatRequest {
+        return CommunityAddChatRequest(
+            chatId = chatId,
+            isHidden = isHidden,
+            senderUserId = senderUserId,
+            date = date,
+        )
+    }
 }

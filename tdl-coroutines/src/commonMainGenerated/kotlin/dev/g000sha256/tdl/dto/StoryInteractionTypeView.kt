@@ -58,4 +58,13 @@ public class StoryInteractionTypeView public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chosenReactionType: ReactionType? = this.chosenReactionType): StoryInteractionTypeView {
+        return StoryInteractionTypeView(
+            chosenReactionType = chosenReactionType,
+        )
+    }
 }

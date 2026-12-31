@@ -71,4 +71,14 @@ public class Sessions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(sessions: Array<Session> = this.sessions, inactiveSessionTtlDays: Int = this.inactiveSessionTtlDays): Sessions {
+        return Sessions(
+            sessions = sessions,
+            inactiveSessionTtlDays = inactiveSessionTtlDays,
+        )
+    }
 }

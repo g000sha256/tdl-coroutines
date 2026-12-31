@@ -70,4 +70,14 @@ public class UpdateQuickReplyShortcutMessages public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(shortcutId: Int = this.shortcutId, messages: Array<QuickReplyMessage> = this.messages): UpdateQuickReplyShortcutMessages {
+        return UpdateQuickReplyShortcutMessages(
+            shortcutId = shortcutId,
+            messages = messages,
+        )
+    }
 }

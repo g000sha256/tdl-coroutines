@@ -77,4 +77,19 @@ public class UpdateStopMessageDraft public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        forumTopicId: Int = this.forumTopicId,
+        draftId: Long = this.draftId,
+    ): UpdateStopMessageDraft {
+        return UpdateStopMessageDraft(
+            chatId = chatId,
+            forumTopicId = forumTopicId,
+            draftId = draftId,
+        )
+    }
 }

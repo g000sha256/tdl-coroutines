@@ -68,4 +68,14 @@ public class InternalLinkTypeTonWalletTransfer public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(`receiver`: TonWalletTransferReceiver? = this.receiver, gramAmount: Long = this.gramAmount): InternalLinkTypeTonWalletTransfer {
+        return InternalLinkTypeTonWalletTransfer(
+            receiver = receiver,
+            gramAmount = gramAmount,
+        )
+    }
 }

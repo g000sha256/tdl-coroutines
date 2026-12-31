@@ -61,4 +61,13 @@ public class InputStoryAreas public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(areas: Array<InputStoryArea> = this.areas): InputStoryAreas {
+        return InputStoryAreas(
+            areas = areas,
+        )
+    }
 }

@@ -67,4 +67,14 @@ public class GiftAuctionState public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(gift: Gift = this.gift, state: AuctionState = this.state): GiftAuctionState {
+        return GiftAuctionState(
+            gift = gift,
+            state = state,
+        )
+    }
 }

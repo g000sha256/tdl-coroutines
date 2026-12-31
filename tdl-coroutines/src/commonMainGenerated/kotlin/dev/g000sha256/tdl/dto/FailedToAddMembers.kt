@@ -61,4 +61,13 @@ public class FailedToAddMembers public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(failedToAddMembers: Array<FailedToAddMember> = this.failedToAddMembers): FailedToAddMembers {
+        return FailedToAddMembers(
+            failedToAddMembers = failedToAddMembers,
+        )
+    }
 }

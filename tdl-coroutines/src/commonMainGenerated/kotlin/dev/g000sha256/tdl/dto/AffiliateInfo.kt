@@ -77,4 +77,19 @@ public class AffiliateInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        commissionPerMille: Int = this.commissionPerMille,
+        affiliateChatId: Long = this.affiliateChatId,
+        starAmount: StarAmount = this.starAmount,
+    ): AffiliateInfo {
+        return AffiliateInfo(
+            commissionPerMille = commissionPerMille,
+            affiliateChatId = affiliateChatId,
+            starAmount = starAmount,
+        )
+    }
 }

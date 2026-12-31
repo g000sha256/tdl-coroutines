@@ -58,4 +58,13 @@ public class TonConnectConnectItemAddress public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(network: String = this.network): TonConnectConnectItemAddress {
+        return TonConnectConnectItemAddress(
+            network = network,
+        )
+    }
 }

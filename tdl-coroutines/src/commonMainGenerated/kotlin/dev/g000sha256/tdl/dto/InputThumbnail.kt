@@ -76,4 +76,19 @@ public class InputThumbnail public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        thumbnail: InputFile = this.thumbnail,
+        width: Int = this.width,
+        height: Int = this.height,
+    ): InputThumbnail {
+        return InputThumbnail(
+            thumbnail = thumbnail,
+            width = width,
+            height = height,
+        )
+    }
 }

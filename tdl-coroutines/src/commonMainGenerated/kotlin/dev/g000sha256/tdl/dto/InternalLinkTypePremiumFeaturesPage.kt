@@ -58,4 +58,13 @@ public class InternalLinkTypePremiumFeaturesPage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(referrer: String = this.referrer): InternalLinkTypePremiumFeaturesPage {
+        return InternalLinkTypePremiumFeaturesPage(
+            referrer = referrer,
+        )
+    }
 }

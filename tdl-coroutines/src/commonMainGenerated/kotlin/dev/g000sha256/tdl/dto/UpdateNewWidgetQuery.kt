@@ -144,4 +144,33 @@ public class UpdateNewWidgetQuery public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        senderUserId: Long = this.senderUserId,
+        chatId: Long = this.chatId,
+        messageId: Long = this.messageId,
+        chatInstance: Long = this.chatInstance,
+        chatType: String = this.chatType,
+        queryType: WidgetQueryType = this.queryType,
+        data: ByteArray = this.data,
+        widgetId: Long = this.widgetId,
+        walletCard: TonWalletCard? = this.walletCard,
+    ): UpdateNewWidgetQuery {
+        return UpdateNewWidgetQuery(
+            id = id,
+            senderUserId = senderUserId,
+            chatId = chatId,
+            messageId = messageId,
+            chatInstance = chatInstance,
+            chatType = chatType,
+            queryType = queryType,
+            data = data,
+            widgetId = widgetId,
+            walletCard = walletCard,
+        )
+    }
 }

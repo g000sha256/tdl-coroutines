@@ -59,4 +59,13 @@ public class GiftOnChainPurchaseOfferStateDeclined public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(refundAmount: Long = this.refundAmount): GiftOnChainPurchaseOfferStateDeclined {
+        return GiftOnChainPurchaseOfferStateDeclined(
+            refundAmount = refundAmount,
+        )
+    }
 }

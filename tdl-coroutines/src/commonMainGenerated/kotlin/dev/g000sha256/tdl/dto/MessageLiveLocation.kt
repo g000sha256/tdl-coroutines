@@ -67,4 +67,14 @@ public class MessageLiveLocation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(location: LiveLocation = this.location, expiresIn: Int = this.expiresIn): MessageLiveLocation {
+        return MessageLiveLocation(
+            location = location,
+            expiresIn = expiresIn,
+        )
+    }
 }

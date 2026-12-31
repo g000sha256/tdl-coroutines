@@ -89,4 +89,21 @@ public class DraftMessageContentVoiceNote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        filePath: String = this.filePath,
+        duration: Int = this.duration,
+        waveform: ByteArray = this.waveform,
+        selfDestructType: MessageSelfDestructType? = this.selfDestructType,
+    ): DraftMessageContentVoiceNote {
+        return DraftMessageContentVoiceNote(
+            filePath = filePath,
+            duration = duration,
+            waveform = waveform,
+            selfDestructType = selfDestructType,
+        )
+    }
 }

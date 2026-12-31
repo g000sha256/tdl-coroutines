@@ -67,4 +67,14 @@ public class SupergroupMembersFilterMention public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(query: String = this.query, topicId: MessageTopic? = this.topicId): SupergroupMembersFilterMention {
+        return SupergroupMembersFilterMention(
+            query = query,
+            topicId = topicId,
+        )
+    }
 }

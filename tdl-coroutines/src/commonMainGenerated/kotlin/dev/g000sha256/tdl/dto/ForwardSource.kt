@@ -104,4 +104,25 @@ public class ForwardSource public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        messageId: Long = this.messageId,
+        senderId: MessageSender? = this.senderId,
+        senderName: String = this.senderName,
+        date: Int = this.date,
+        isOutgoing: Boolean = this.isOutgoing,
+    ): ForwardSource {
+        return ForwardSource(
+            chatId = chatId,
+            messageId = messageId,
+            senderId = senderId,
+            senderName = senderName,
+            date = date,
+            isOutgoing = isOutgoing,
+        )
+    }
 }

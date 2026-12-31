@@ -212,4 +212,49 @@ public class Gift public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        publisherChatId: Long = this.publisherChatId,
+        sticker: Sticker = this.sticker,
+        starCount: Long = this.starCount,
+        defaultSellStarCount: Long = this.defaultSellStarCount,
+        upgradeStarCount: Long = this.upgradeStarCount,
+        upgradeVariantCount: Int = this.upgradeVariantCount,
+        hasColors: Boolean = this.hasColors,
+        isForBirthday: Boolean = this.isForBirthday,
+        isPremium: Boolean = this.isPremium,
+        isNew: Boolean = this.isNew,
+        auctionInfo: GiftAuction? = this.auctionInfo,
+        nextSendDate: Int = this.nextSendDate,
+        userLimits: GiftPurchaseLimits? = this.userLimits,
+        overallLimits: GiftPurchaseLimits? = this.overallLimits,
+        background: GiftBackground? = this.background,
+        firstSendDate: Int = this.firstSendDate,
+        lastSendDate: Int = this.lastSendDate,
+    ): Gift {
+        return Gift(
+            id = id,
+            publisherChatId = publisherChatId,
+            sticker = sticker,
+            starCount = starCount,
+            defaultSellStarCount = defaultSellStarCount,
+            upgradeStarCount = upgradeStarCount,
+            upgradeVariantCount = upgradeVariantCount,
+            hasColors = hasColors,
+            isForBirthday = isForBirthday,
+            isPremium = isPremium,
+            isNew = isNew,
+            auctionInfo = auctionInfo,
+            nextSendDate = nextSendDate,
+            userLimits = userLimits,
+            overallLimits = overallLimits,
+            background = background,
+            firstSendDate = firstSendDate,
+            lastSendDate = lastSendDate,
+        )
+    }
 }

@@ -67,4 +67,14 @@ public class ChatMemberStatusCreator public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(isAnonymous: Boolean = this.isAnonymous, isMember: Boolean = this.isMember): ChatMemberStatusCreator {
+        return ChatMemberStatusCreator(
+            isAnonymous = isAnonymous,
+            isMember = isMember,
+        )
+    }
 }

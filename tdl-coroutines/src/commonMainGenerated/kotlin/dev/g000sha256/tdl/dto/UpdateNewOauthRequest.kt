@@ -76,4 +76,19 @@ public class UpdateNewOauthRequest public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        domain: String = this.domain,
+        location: String = this.location,
+        url: String = this.url,
+    ): UpdateNewOauthRequest {
+        return UpdateNewOauthRequest(
+            domain = domain,
+            location = location,
+            url = url,
+        )
+    }
 }

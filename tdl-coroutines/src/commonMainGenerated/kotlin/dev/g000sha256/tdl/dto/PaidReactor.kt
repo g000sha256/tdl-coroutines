@@ -95,4 +95,23 @@ public class PaidReactor public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        senderId: MessageSender? = this.senderId,
+        starCount: Long = this.starCount,
+        isTop: Boolean = this.isTop,
+        isMe: Boolean = this.isMe,
+        isAnonymous: Boolean = this.isAnonymous,
+    ): PaidReactor {
+        return PaidReactor(
+            senderId = senderId,
+            starCount = starCount,
+            isTop = isTop,
+            isMe = isMe,
+            isAnonymous = isAnonymous,
+        )
+    }
 }

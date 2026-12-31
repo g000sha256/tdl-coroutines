@@ -103,4 +103,25 @@ public class SimBindingState public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        isRequired: Boolean = this.isRequired,
+        isBound: Boolean = this.isBound,
+        isCurrentSessionPrimary: Boolean = this.isCurrentSessionPrimary,
+        isWeak: Boolean = this.isWeak,
+        expirationDate: Int = this.expirationDate,
+        isRestricted: Boolean = this.isRestricted,
+    ): SimBindingState {
+        return SimBindingState(
+            isRequired = isRequired,
+            isBound = isBound,
+            isCurrentSessionPrimary = isCurrentSessionPrimary,
+            isWeak = isWeak,
+            expirationDate = expirationDate,
+            isRestricted = isRestricted,
+        )
+    }
 }

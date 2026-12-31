@@ -61,4 +61,13 @@ public class ProfileShareThemeBackdrops public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(backdrops: Array<ProfileShareThemeBackdrop> = this.backdrops): ProfileShareThemeBackdrops {
+        return ProfileShareThemeBackdrops(
+            backdrops = backdrops,
+        )
+    }
 }

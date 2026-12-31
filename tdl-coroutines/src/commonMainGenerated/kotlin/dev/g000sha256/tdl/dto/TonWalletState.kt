@@ -117,4 +117,27 @@ public class TonWalletState public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        address: String = this.address,
+        publicKey: ByteArray = this.publicKey,
+        gramAmount: Long = this.gramAmount,
+        isBeingCreated: Boolean = this.isBeingCreated,
+        isBackupEnabled: Boolean = this.isBackupEnabled,
+        canEnableBackup: Boolean = this.canEnableBackup,
+        canExportPhrase: Boolean = this.canExportPhrase,
+    ): TonWalletState {
+        return TonWalletState(
+            address = address,
+            publicKey = publicKey,
+            gramAmount = gramAmount,
+            isBeingCreated = isBeingCreated,
+            isBackupEnabled = isBackupEnabled,
+            canEnableBackup = canEnableBackup,
+            canExportPhrase = canExportPhrase,
+        )
+    }
 }

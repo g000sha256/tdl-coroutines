@@ -61,4 +61,13 @@ public class ChatMessageCounts public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(counts: IntArray = this.counts): ChatMessageCounts {
+        return ChatMessageCounts(
+            counts = counts,
+        )
+    }
 }

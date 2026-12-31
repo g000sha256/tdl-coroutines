@@ -42,4 +42,11 @@ public class MessageReadDateUserPrivacyRestricted public constructor() : Message
     override fun toString(): String {
         return "MessageReadDateUserPrivacyRestricted()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): MessageReadDateUserPrivacyRestricted {
+        return MessageReadDateUserPrivacyRestricted()
+    }
 }

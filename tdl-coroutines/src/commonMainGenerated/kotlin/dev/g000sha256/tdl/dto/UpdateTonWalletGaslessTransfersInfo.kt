@@ -58,4 +58,13 @@ public class UpdateTonWalletGaslessTransfersInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(info: TonWalletGaslessTransfersInfo = this.info): UpdateTonWalletGaslessTransfersInfo {
+        return UpdateTonWalletGaslessTransfersInfo(
+            info = info,
+        )
+    }
 }

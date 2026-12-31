@@ -58,4 +58,13 @@ public class RichTextButton public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(button: InlineButton = this.button): RichTextButton {
+        return RichTextButton(
+            button = button,
+        )
+    }
 }

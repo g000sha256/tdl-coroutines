@@ -61,4 +61,13 @@ public class GameHighScores public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(scores: Array<GameHighScore> = this.scores): GameHighScores {
+        return GameHighScores(
+            scores = scores,
+        )
+    }
 }

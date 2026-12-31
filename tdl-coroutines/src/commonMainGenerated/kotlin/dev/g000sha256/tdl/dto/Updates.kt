@@ -61,4 +61,13 @@ public class Updates public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(updates: Array<Update> = this.updates): Updates {
+        return Updates(
+            updates = updates,
+        )
+    }
 }

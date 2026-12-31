@@ -76,4 +76,19 @@ public class PremiumLimit public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        type: PremiumLimitType = this.type,
+        defaultValue: Int = this.defaultValue,
+        premiumValue: Int = this.premiumValue,
+    ): PremiumLimit {
+        return PremiumLimit(
+            type = type,
+            defaultValue = defaultValue,
+            premiumValue = premiumValue,
+        )
+    }
 }

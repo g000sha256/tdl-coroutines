@@ -68,4 +68,14 @@ public class UpdateChatReplyMarkup public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, replyMarkupMessage: Message? = this.replyMarkupMessage): UpdateChatReplyMarkup {
+        return UpdateChatReplyMarkup(
+            chatId = chatId,
+            replyMarkupMessage = replyMarkupMessage,
+        )
+    }
 }

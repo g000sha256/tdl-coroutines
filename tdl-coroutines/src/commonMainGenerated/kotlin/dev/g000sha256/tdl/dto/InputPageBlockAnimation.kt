@@ -76,4 +76,19 @@ public class InputPageBlockAnimation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        animation: InputAnimation = this.animation,
+        caption: PageBlockCaption? = this.caption,
+        hasSpoiler: Boolean = this.hasSpoiler,
+    ): InputPageBlockAnimation {
+        return InputPageBlockAnimation(
+            animation = animation,
+            caption = caption,
+            hasSpoiler = hasSpoiler,
+        )
+    }
 }

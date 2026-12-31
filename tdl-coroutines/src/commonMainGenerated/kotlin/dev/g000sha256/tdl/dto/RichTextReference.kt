@@ -67,4 +67,14 @@ public class RichTextReference public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(name: String = this.name, text: RichText = this.text): RichTextReference {
+        return RichTextReference(
+            name = name,
+            text = text,
+        )
+    }
 }

@@ -58,4 +58,13 @@ public class UpdateNewsfeedReadPosition public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(readPosition: NewsfeedPosition = this.readPosition): UpdateNewsfeedReadPosition {
+        return UpdateNewsfeedReadPosition(
+            readPosition = readPosition,
+        )
+    }
 }

@@ -107,4 +107,25 @@ public class InputPaidMedia public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        type: InputPaidMediaType = this.type,
+        media: InputFile = this.media,
+        thumbnail: InputThumbnail? = this.thumbnail,
+        addedStickerFileIds: IntArray = this.addedStickerFileIds,
+        width: Int = this.width,
+        height: Int = this.height,
+    ): InputPaidMedia {
+        return InputPaidMedia(
+            type = type,
+            media = media,
+            thumbnail = thumbnail,
+            addedStickerFileIds = addedStickerFileIds,
+            width = width,
+            height = height,
+        )
+    }
 }

@@ -257,4 +257,59 @@ public class AttachmentMenuBot public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        botUserId: Long = this.botUserId,
+        supportsSelfChat: Boolean = this.supportsSelfChat,
+        supportsUserChats: Boolean = this.supportsUserChats,
+        supportsBotChats: Boolean = this.supportsBotChats,
+        supportsGroupChats: Boolean = this.supportsGroupChats,
+        supportsChannelChats: Boolean = this.supportsChannelChats,
+        requestWriteAccess: Boolean = this.requestWriteAccess,
+        isAdded: Boolean = this.isAdded,
+        showInAttachmentMenu: Boolean = this.showInAttachmentMenu,
+        showInSideMenu: Boolean = this.showInSideMenu,
+        showDisclaimerInSideMenu: Boolean = this.showDisclaimerInSideMenu,
+        name: String = this.name,
+        nameColor: AttachmentMenuBotColor? = this.nameColor,
+        defaultIcon: File? = this.defaultIcon,
+        iosStaticIcon: File? = this.iosStaticIcon,
+        iosAnimatedIcon: File? = this.iosAnimatedIcon,
+        iosSideMenuIcon: File? = this.iosSideMenuIcon,
+        androidIcon: File? = this.androidIcon,
+        androidSideMenuIcon: File? = this.androidSideMenuIcon,
+        macosIcon: File? = this.macosIcon,
+        macosSideMenuIcon: File? = this.macosSideMenuIcon,
+        iconColor: AttachmentMenuBotColor? = this.iconColor,
+        webAppPlaceholder: File? = this.webAppPlaceholder,
+    ): AttachmentMenuBot {
+        return AttachmentMenuBot(
+            botUserId = botUserId,
+            supportsSelfChat = supportsSelfChat,
+            supportsUserChats = supportsUserChats,
+            supportsBotChats = supportsBotChats,
+            supportsGroupChats = supportsGroupChats,
+            supportsChannelChats = supportsChannelChats,
+            requestWriteAccess = requestWriteAccess,
+            isAdded = isAdded,
+            showInAttachmentMenu = showInAttachmentMenu,
+            showInSideMenu = showInSideMenu,
+            showDisclaimerInSideMenu = showDisclaimerInSideMenu,
+            name = name,
+            nameColor = nameColor,
+            defaultIcon = defaultIcon,
+            iosStaticIcon = iosStaticIcon,
+            iosAnimatedIcon = iosAnimatedIcon,
+            iosSideMenuIcon = iosSideMenuIcon,
+            androidIcon = androidIcon,
+            androidSideMenuIcon = androidSideMenuIcon,
+            macosIcon = macosIcon,
+            macosSideMenuIcon = macosSideMenuIcon,
+            iconColor = iconColor,
+            webAppPlaceholder = webAppPlaceholder,
+        )
+    }
 }

@@ -68,4 +68,14 @@ public class PushMessageContentGift public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(starCount: Long = this.starCount, isPrepaidUpgrade: Boolean = this.isPrepaidUpgrade): PushMessageContentGift {
+        return PushMessageContentGift(
+            starCount = starCount,
+            isPrepaidUpgrade = isPrepaidUpgrade,
+        )
+    }
 }

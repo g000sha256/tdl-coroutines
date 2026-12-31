@@ -42,4 +42,11 @@ public class SuggestedActionCheckPassword public constructor() : SuggestedAction
     override fun toString(): String {
         return "SuggestedActionCheckPassword()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SuggestedActionCheckPassword {
+        return SuggestedActionCheckPassword()
+    }
 }

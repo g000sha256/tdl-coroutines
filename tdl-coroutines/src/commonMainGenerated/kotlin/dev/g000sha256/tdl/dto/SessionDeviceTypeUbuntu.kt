@@ -42,4 +42,11 @@ public class SessionDeviceTypeUbuntu public constructor() : SessionDeviceType() 
     override fun toString(): String {
         return "SessionDeviceTypeUbuntu()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SessionDeviceTypeUbuntu {
+        return SessionDeviceTypeUbuntu()
+    }
 }

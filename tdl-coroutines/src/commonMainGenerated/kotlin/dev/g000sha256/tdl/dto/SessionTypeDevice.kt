@@ -59,4 +59,13 @@ public class SessionTypeDevice public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(sessionId: Long = this.sessionId): SessionTypeDevice {
+        return SessionTypeDevice(
+            sessionId = sessionId,
+        )
+    }
 }

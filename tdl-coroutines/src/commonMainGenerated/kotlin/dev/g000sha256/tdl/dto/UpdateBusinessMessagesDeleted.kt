@@ -80,4 +80,19 @@ public class UpdateBusinessMessagesDeleted public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        connectionId: String = this.connectionId,
+        chatId: Long = this.chatId,
+        messageIds: LongArray = this.messageIds,
+    ): UpdateBusinessMessagesDeleted {
+        return UpdateBusinessMessagesDeleted(
+            connectionId = connectionId,
+            chatId = chatId,
+            messageIds = messageIds,
+        )
+    }
 }

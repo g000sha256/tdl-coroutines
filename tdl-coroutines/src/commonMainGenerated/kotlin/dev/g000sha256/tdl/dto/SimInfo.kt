@@ -85,4 +85,21 @@ public class SimInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        subscriptionId: Int = this.subscriptionId,
+        isAmbiguous: Boolean = this.isAmbiguous,
+        carrier: String = this.carrier,
+        iosToken: String = this.iosToken,
+    ): SimInfo {
+        return SimInfo(
+            subscriptionId = subscriptionId,
+            isAmbiguous = isAmbiguous,
+            carrier = carrier,
+            iosToken = iosToken,
+        )
+    }
 }

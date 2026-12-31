@@ -67,4 +67,14 @@ public class MainWebApp public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(url: WebAppUrl = this.url, mode: WebAppOpenMode = this.mode): MainWebApp {
+        return MainWebApp(
+            url = url,
+            mode = mode,
+        )
+    }
 }

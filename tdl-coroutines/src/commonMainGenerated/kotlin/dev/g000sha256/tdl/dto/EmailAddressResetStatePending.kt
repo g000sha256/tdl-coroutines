@@ -58,4 +58,13 @@ public class EmailAddressResetStatePending public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(resetIn: Int = this.resetIn): EmailAddressResetStatePending {
+        return EmailAddressResetStatePending(
+            resetIn = resetIn,
+        )
+    }
 }

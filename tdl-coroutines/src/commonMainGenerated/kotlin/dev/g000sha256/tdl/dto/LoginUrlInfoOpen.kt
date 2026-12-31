@@ -67,4 +67,14 @@ public class LoginUrlInfoOpen public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(url: String = this.url, skipConfirmation: Boolean = this.skipConfirmation): LoginUrlInfoOpen {
+        return LoginUrlInfoOpen(
+            url = url,
+            skipConfirmation = skipConfirmation,
+        )
+    }
 }

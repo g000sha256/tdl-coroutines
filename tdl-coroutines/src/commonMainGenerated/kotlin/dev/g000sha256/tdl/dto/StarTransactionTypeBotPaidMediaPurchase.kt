@@ -71,4 +71,14 @@ public class StarTransactionTypeBotPaidMediaPurchase public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userId: Long = this.userId, media: Array<PaidMedia> = this.media): StarTransactionTypeBotPaidMediaPurchase {
+        return StarTransactionTypeBotPaidMediaPurchase(
+            userId = userId,
+            media = media,
+        )
+    }
 }

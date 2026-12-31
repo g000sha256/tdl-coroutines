@@ -77,4 +77,19 @@ public class AnimatedChatPhoto public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        length: Int = this.length,
+        file: File = this.file,
+        mainFrameTimestamp: Double = this.mainFrameTimestamp,
+    ): AnimatedChatPhoto {
+        return AnimatedChatPhoto(
+            length = length,
+            file = file,
+            mainFrameTimestamp = mainFrameTimestamp,
+        )
+    }
 }

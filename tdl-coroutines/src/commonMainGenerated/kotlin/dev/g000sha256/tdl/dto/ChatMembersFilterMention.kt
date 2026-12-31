@@ -58,4 +58,13 @@ public class ChatMembersFilterMention public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(topicId: MessageTopic? = this.topicId): ChatMembersFilterMention {
+        return ChatMembersFilterMention(
+            topicId = topicId,
+        )
+    }
 }

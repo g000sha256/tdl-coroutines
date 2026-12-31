@@ -67,4 +67,14 @@ public class InputPageBlockDocument public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(document: InputDocument = this.document, caption: PageBlockCaption? = this.caption): InputPageBlockDocument {
+        return InputPageBlockDocument(
+            document = document,
+            caption = caption,
+        )
+    }
 }

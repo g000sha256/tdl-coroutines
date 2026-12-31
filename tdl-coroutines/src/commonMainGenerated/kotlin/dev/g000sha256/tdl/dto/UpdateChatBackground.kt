@@ -68,4 +68,14 @@ public class UpdateChatBackground public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, background: ChatBackground? = this.background): UpdateChatBackground {
+        return UpdateChatBackground(
+            chatId = chatId,
+            background = background,
+        )
+    }
 }

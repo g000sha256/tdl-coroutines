@@ -76,4 +76,19 @@ public class RichTextIcon public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        document: Document = this.document,
+        width: Int = this.width,
+        height: Int = this.height,
+    ): RichTextIcon {
+        return RichTextIcon(
+            document = document,
+            width = width,
+            height = height,
+        )
+    }
 }

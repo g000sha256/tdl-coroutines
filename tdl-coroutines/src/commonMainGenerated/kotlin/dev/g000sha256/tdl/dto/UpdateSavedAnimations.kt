@@ -61,4 +61,13 @@ public class UpdateSavedAnimations public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(animationIds: IntArray = this.animationIds): UpdateSavedAnimations {
+        return UpdateSavedAnimations(
+            animationIds = animationIds,
+        )
+    }
 }

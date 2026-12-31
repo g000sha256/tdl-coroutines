@@ -68,4 +68,14 @@ public class UpdateChatTheme public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, theme: ChatTheme? = this.theme): UpdateChatTheme {
+        return UpdateChatTheme(
+            chatId = chatId,
+            theme = theme,
+        )
+    }
 }

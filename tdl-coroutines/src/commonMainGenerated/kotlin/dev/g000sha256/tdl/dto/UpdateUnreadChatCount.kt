@@ -103,4 +103,25 @@ public class UpdateUnreadChatCount public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatList: ChatList = this.chatList,
+        totalCount: Int = this.totalCount,
+        unreadCount: Int = this.unreadCount,
+        unreadUnmutedCount: Int = this.unreadUnmutedCount,
+        markedAsUnreadCount: Int = this.markedAsUnreadCount,
+        markedAsUnreadUnmutedCount: Int = this.markedAsUnreadUnmutedCount,
+    ): UpdateUnreadChatCount {
+        return UpdateUnreadChatCount(
+            chatList = chatList,
+            totalCount = totalCount,
+            unreadCount = unreadCount,
+            unreadUnmutedCount = unreadUnmutedCount,
+            markedAsUnreadCount = markedAsUnreadCount,
+            markedAsUnreadUnmutedCount = markedAsUnreadUnmutedCount,
+        )
+    }
 }

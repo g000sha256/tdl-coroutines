@@ -109,4 +109,23 @@ public class GiftUpgradePreview public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        models: Array<UpgradedGiftModel> = this.models,
+        symbols: Array<UpgradedGiftSymbol> = this.symbols,
+        backdrops: Array<UpgradedGiftBackdrop> = this.backdrops,
+        prices: Array<GiftUpgradePrice> = this.prices,
+        nextPrices: Array<GiftUpgradePrice> = this.nextPrices,
+    ): GiftUpgradePreview {
+        return GiftUpgradePreview(
+            models = models,
+            symbols = symbols,
+            backdrops = backdrops,
+            prices = prices,
+            nextPrices = nextPrices,
+        )
+    }
 }

@@ -42,4 +42,11 @@ public class MessageSourceStory public constructor() : MessageSource() {
     override fun toString(): String {
         return "MessageSourceStory()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): MessageSourceStory {
+        return MessageSourceStory()
+    }
 }

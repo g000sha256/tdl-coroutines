@@ -94,4 +94,23 @@ public class ChatPhotoInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        small: File = this.small,
+        big: File = this.big,
+        minithumbnail: Minithumbnail? = this.minithumbnail,
+        hasAnimation: Boolean = this.hasAnimation,
+        isPersonal: Boolean = this.isPersonal,
+    ): ChatPhotoInfo {
+        return ChatPhotoInfo(
+            small = small,
+            big = big,
+            minithumbnail = minithumbnail,
+            hasAnimation = hasAnimation,
+            isPersonal = isPersonal,
+        )
+    }
 }

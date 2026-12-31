@@ -58,4 +58,13 @@ public class TonWalletTransactionStateSucceeded public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(txHash: String = this.txHash): TonWalletTransactionStateSucceeded {
+        return TonWalletTransactionStateSucceeded(
+            txHash = txHash,
+        )
+    }
 }

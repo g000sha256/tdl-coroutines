@@ -58,4 +58,13 @@ public class TextEntityTypePreCode public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(language: String = this.language): TextEntityTypePreCode {
+        return TextEntityTypePreCode(
+            language = language,
+        )
+    }
 }

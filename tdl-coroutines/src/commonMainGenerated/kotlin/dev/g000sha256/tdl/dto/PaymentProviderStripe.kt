@@ -85,4 +85,21 @@ public class PaymentProviderStripe public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        publishableKey: String = this.publishableKey,
+        needCountry: Boolean = this.needCountry,
+        needPostalCode: Boolean = this.needPostalCode,
+        needCardholderName: Boolean = this.needCardholderName,
+    ): PaymentProviderStripe {
+        return PaymentProviderStripe(
+            publishableKey = publishableKey,
+            needCountry = needCountry,
+            needPostalCode = needPostalCode,
+            needCardholderName = needCardholderName,
+        )
+    }
 }

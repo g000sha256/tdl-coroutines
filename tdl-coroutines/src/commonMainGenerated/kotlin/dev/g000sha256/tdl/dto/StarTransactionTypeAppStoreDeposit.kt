@@ -42,4 +42,11 @@ public class StarTransactionTypeAppStoreDeposit public constructor() : StarTrans
     override fun toString(): String {
         return "StarTransactionTypeAppStoreDeposit()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): StarTransactionTypeAppStoreDeposit {
+        return StarTransactionTypeAppStoreDeposit()
+    }
 }

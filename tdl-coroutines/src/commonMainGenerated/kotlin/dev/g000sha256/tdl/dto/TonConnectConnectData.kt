@@ -93,4 +93,21 @@ public class TonConnectConnectData public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        sessionId: Long = this.sessionId,
+        challengeAnswer: ByteArray = this.challengeAnswer,
+        body: ByteArray = this.body,
+        proof: TonWalletOwnershipProof = this.proof,
+    ): TonConnectConnectData {
+        return TonConnectConnectData(
+            sessionId = sessionId,
+            challengeAnswer = challengeAnswer,
+            body = body,
+            proof = proof,
+        )
+    }
 }

@@ -73,4 +73,14 @@ public class ChatEventActiveUsernamesChanged public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(oldUsernames: Array<String> = this.oldUsernames, newUsernames: Array<String> = this.newUsernames): ChatEventActiveUsernamesChanged {
+        return ChatEventActiveUsernamesChanged(
+            oldUsernames = oldUsernames,
+            newUsernames = newUsernames,
+        )
+    }
 }

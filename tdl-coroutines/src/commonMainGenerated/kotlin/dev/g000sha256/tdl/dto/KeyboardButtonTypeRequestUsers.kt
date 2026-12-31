@@ -130,4 +130,31 @@ public class KeyboardButtonTypeRequestUsers public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        restrictUserIsBot: Boolean = this.restrictUserIsBot,
+        userIsBot: Boolean = this.userIsBot,
+        restrictUserIsPremium: Boolean = this.restrictUserIsPremium,
+        userIsPremium: Boolean = this.userIsPremium,
+        maxQuantity: Int = this.maxQuantity,
+        requestName: Boolean = this.requestName,
+        requestUsername: Boolean = this.requestUsername,
+        requestPhoto: Boolean = this.requestPhoto,
+    ): KeyboardButtonTypeRequestUsers {
+        return KeyboardButtonTypeRequestUsers(
+            id = id,
+            restrictUserIsBot = restrictUserIsBot,
+            userIsBot = userIsBot,
+            restrictUserIsPremium = restrictUserIsPremium,
+            userIsPremium = userIsPremium,
+            maxQuantity = maxQuantity,
+            requestName = requestName,
+            requestUsername = requestUsername,
+            requestPhoto = requestPhoto,
+        )
+    }
 }

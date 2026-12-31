@@ -42,4 +42,11 @@ public class InternalLinkTypeQrCodeAuthentication public constructor() : Interna
     override fun toString(): String {
         return "InternalLinkTypeQrCodeAuthentication()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): InternalLinkTypeQrCodeAuthentication {
+        return InternalLinkTypeQrCodeAuthentication()
+    }
 }

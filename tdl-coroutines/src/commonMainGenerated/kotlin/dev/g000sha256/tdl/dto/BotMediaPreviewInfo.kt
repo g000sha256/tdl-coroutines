@@ -73,4 +73,14 @@ public class BotMediaPreviewInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(previews: Array<BotMediaPreview> = this.previews, languageCodes: Array<String> = this.languageCodes): BotMediaPreviewInfo {
+        return BotMediaPreviewInfo(
+            previews = previews,
+            languageCodes = languageCodes,
+        )
+    }
 }

@@ -58,4 +58,13 @@ public class UpdateNewsfeedSettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(settings: NewsfeedSettings = this.settings): UpdateNewsfeedSettings {
+        return UpdateNewsfeedSettings(
+            settings = settings,
+        )
+    }
 }

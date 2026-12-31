@@ -99,4 +99,23 @@ public class ForumTopics public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCount: Int = this.totalCount,
+        topics: Array<ForumTopic> = this.topics,
+        nextOffsetDate: Int = this.nextOffsetDate,
+        nextOffsetMessageId: Long = this.nextOffsetMessageId,
+        nextOffsetForumTopicId: Int = this.nextOffsetForumTopicId,
+    ): ForumTopics {
+        return ForumTopics(
+            totalCount = totalCount,
+            topics = topics,
+            nextOffsetDate = nextOffsetDate,
+            nextOffsetMessageId = nextOffsetMessageId,
+            nextOffsetForumTopicId = nextOffsetForumTopicId,
+        )
+    }
 }

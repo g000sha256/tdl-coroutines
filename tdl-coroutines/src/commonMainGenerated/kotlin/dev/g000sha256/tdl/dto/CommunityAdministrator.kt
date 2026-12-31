@@ -68,4 +68,14 @@ public class CommunityAdministrator public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userId: Long = this.userId, status: CommunityMemberStatus = this.status): CommunityAdministrator {
+        return CommunityAdministrator(
+            userId = userId,
+            status = status,
+        )
+    }
 }

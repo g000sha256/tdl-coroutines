@@ -67,4 +67,14 @@ public class InternalLinkTypeMessageDraft public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: FormattedText = this.text, containsLink: Boolean = this.containsLink): InternalLinkTypeMessageDraft {
+        return InternalLinkTypeMessageDraft(
+            text = text,
+            containsLink = containsLink,
+        )
+    }
 }

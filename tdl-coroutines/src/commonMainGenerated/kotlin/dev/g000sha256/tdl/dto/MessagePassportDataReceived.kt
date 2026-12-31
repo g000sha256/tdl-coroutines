@@ -71,4 +71,14 @@ public class MessagePassportDataReceived public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(elements: Array<EncryptedPassportElement> = this.elements, credentials: EncryptedCredentials = this.credentials): MessagePassportDataReceived {
+        return MessagePassportDataReceived(
+            elements = elements,
+            credentials = credentials,
+        )
+    }
 }

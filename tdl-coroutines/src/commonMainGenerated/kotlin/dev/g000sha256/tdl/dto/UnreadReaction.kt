@@ -76,4 +76,19 @@ public class UnreadReaction public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        type: ReactionType = this.type,
+        senderId: MessageSender = this.senderId,
+        isBig: Boolean = this.isBig,
+    ): UnreadReaction {
+        return UnreadReaction(
+            type = type,
+            senderId = senderId,
+            isBig = isBig,
+        )
+    }
 }

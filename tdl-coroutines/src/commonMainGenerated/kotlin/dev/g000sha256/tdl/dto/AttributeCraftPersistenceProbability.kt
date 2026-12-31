@@ -61,4 +61,13 @@ public class AttributeCraftPersistenceProbability public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(persistenceChancePerMille: IntArray = this.persistenceChancePerMille): AttributeCraftPersistenceProbability {
+        return AttributeCraftPersistenceProbability(
+            persistenceChancePerMille = persistenceChancePerMille,
+        )
+    }
 }

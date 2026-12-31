@@ -94,4 +94,23 @@ public class SuggestedPostInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        price: SuggestedPostPrice? = this.price,
+        sendDate: Int = this.sendDate,
+        state: SuggestedPostState = this.state,
+        canBeApproved: Boolean = this.canBeApproved,
+        canBeDeclined: Boolean = this.canBeDeclined,
+    ): SuggestedPostInfo {
+        return SuggestedPostInfo(
+            price = price,
+            sendDate = sendDate,
+            state = state,
+            canBeApproved = canBeApproved,
+            canBeDeclined = canBeDeclined,
+        )
+    }
 }

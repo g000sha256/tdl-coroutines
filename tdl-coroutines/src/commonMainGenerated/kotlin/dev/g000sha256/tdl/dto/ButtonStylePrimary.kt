@@ -42,4 +42,11 @@ public class ButtonStylePrimary public constructor() : ButtonStyle() {
     override fun toString(): String {
         return "ButtonStylePrimary()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): ButtonStylePrimary {
+        return ButtonStylePrimary()
+    }
 }

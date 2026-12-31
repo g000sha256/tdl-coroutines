@@ -170,4 +170,39 @@ public class TonNft public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        collectionAddress: String = this.collectionAddress,
+        address: String = this.address,
+        ownerAddress: String = this.ownerAddress,
+        index: String = this.index,
+        name: String = this.name,
+        description: String = this.description,
+        image: PhotoSize? = this.image,
+        thumbnail: PhotoSize? = this.thumbnail,
+        content: Document? = this.content,
+        sticker: Sticker? = this.sticker,
+        attributes: Array<TonNftAttribute> = this.attributes,
+        extra: JsonValue? = this.extra,
+        gift: UpgradedGift? = this.gift,
+    ): TonNft {
+        return TonNft(
+            collectionAddress = collectionAddress,
+            address = address,
+            ownerAddress = ownerAddress,
+            index = index,
+            name = name,
+            description = description,
+            image = image,
+            thumbnail = thumbnail,
+            content = content,
+            sticker = sticker,
+            attributes = attributes,
+            extra = extra,
+            gift = gift,
+        )
+    }
 }

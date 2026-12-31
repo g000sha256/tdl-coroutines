@@ -67,4 +67,14 @@ public class AffiliateProgramParameters public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(commissionPerMille: Int = this.commissionPerMille, monthCount: Int = this.monthCount): AffiliateProgramParameters {
+        return AffiliateProgramParameters(
+            commissionPerMille = commissionPerMille,
+            monthCount = monthCount,
+        )
+    }
 }

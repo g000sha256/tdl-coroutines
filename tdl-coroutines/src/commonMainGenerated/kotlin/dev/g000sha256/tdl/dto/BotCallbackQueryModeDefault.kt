@@ -42,4 +42,11 @@ public class BotCallbackQueryModeDefault public constructor() : BotCallbackQuery
     override fun toString(): String {
         return "BotCallbackQueryModeDefault()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): BotCallbackQueryModeDefault {
+        return BotCallbackQueryModeDefault()
+    }
 }

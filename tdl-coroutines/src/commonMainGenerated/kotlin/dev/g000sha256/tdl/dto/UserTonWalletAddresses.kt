@@ -61,4 +61,13 @@ public class UserTonWalletAddresses public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(addresses: Array<UserTonWalletAddress> = this.addresses): UserTonWalletAddresses {
+        return UserTonWalletAddresses(
+            addresses = addresses,
+        )
+    }
 }

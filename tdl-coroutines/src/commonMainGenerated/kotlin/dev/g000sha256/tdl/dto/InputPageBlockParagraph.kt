@@ -58,4 +58,13 @@ public class InputPageBlockParagraph public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: RichText = this.text): InputPageBlockParagraph {
+        return InputPageBlockParagraph(
+            text = text,
+        )
+    }
 }

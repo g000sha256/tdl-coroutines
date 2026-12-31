@@ -42,4 +42,11 @@ public class BotCallbackQueryModeInline public constructor() : BotCallbackQueryM
     override fun toString(): String {
         return "BotCallbackQueryModeInline()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): BotCallbackQueryModeInline {
+        return BotCallbackQueryModeInline()
+    }
 }

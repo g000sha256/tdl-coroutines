@@ -103,4 +103,25 @@ public class PageBlockTableCell public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        text: RichText? = this.text,
+        isHeader: Boolean = this.isHeader,
+        colspan: Int = this.colspan,
+        rowspan: Int = this.rowspan,
+        align: PageBlockHorizontalAlignment = this.align,
+        valign: PageBlockVerticalAlignment = this.valign,
+    ): PageBlockTableCell {
+        return PageBlockTableCell(
+            text = text,
+            isHeader = isHeader,
+            colspan = colspan,
+            rowspan = rowspan,
+            align = align,
+            valign = valign,
+        )
+    }
 }

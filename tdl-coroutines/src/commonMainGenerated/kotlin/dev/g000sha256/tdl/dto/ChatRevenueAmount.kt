@@ -95,4 +95,23 @@ public class ChatRevenueAmount public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        cryptocurrency: String = this.cryptocurrency,
+        totalAmount: Long = this.totalAmount,
+        balanceAmount: Long = this.balanceAmount,
+        availableAmount: Long = this.availableAmount,
+        withdrawalEnabled: Boolean = this.withdrawalEnabled,
+    ): ChatRevenueAmount {
+        return ChatRevenueAmount(
+            cryptocurrency = cryptocurrency,
+            totalAmount = totalAmount,
+            balanceAmount = balanceAmount,
+            availableAmount = availableAmount,
+            withdrawalEnabled = withdrawalEnabled,
+        )
+    }
 }

@@ -74,4 +74,14 @@ public class UpdateProfileAccentColors public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(colors: Array<ProfileAccentColor> = this.colors, availableAccentColorIds: IntArray = this.availableAccentColorIds): UpdateProfileAccentColors {
+        return UpdateProfileAccentColors(
+            colors = colors,
+            availableAccentColorIds = availableAccentColorIds,
+        )
+    }
 }

@@ -67,4 +67,14 @@ public class RichTextBotCommand public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: RichText = this.text, botCommand: String = this.botCommand): RichTextBotCommand {
+        return RichTextBotCommand(
+            text = text,
+            botCommand = botCommand,
+        )
+    }
 }

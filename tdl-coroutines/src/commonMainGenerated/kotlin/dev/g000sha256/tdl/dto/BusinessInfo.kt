@@ -121,4 +121,29 @@ public class BusinessInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        location: BusinessLocation? = this.location,
+        openingHours: BusinessOpeningHours? = this.openingHours,
+        localOpeningHours: BusinessOpeningHours? = this.localOpeningHours,
+        nextOpenIn: Int = this.nextOpenIn,
+        nextCloseIn: Int = this.nextCloseIn,
+        greetingMessageSettings: BusinessGreetingMessageSettings? = this.greetingMessageSettings,
+        awayMessageSettings: BusinessAwayMessageSettings? = this.awayMessageSettings,
+        startPage: BusinessStartPage? = this.startPage,
+    ): BusinessInfo {
+        return BusinessInfo(
+            location = location,
+            openingHours = openingHours,
+            localOpeningHours = localOpeningHours,
+            nextOpenIn = nextOpenIn,
+            nextCloseIn = nextCloseIn,
+            greetingMessageSettings = greetingMessageSettings,
+            awayMessageSettings = awayMessageSettings,
+            startPage = startPage,
+        )
+    }
 }

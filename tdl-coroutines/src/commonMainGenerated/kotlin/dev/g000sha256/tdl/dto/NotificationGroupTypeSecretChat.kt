@@ -42,4 +42,11 @@ public class NotificationGroupTypeSecretChat public constructor() : Notification
     override fun toString(): String {
         return "NotificationGroupTypeSecretChat()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): NotificationGroupTypeSecretChat {
+        return NotificationGroupTypeSecretChat()
+    }
 }

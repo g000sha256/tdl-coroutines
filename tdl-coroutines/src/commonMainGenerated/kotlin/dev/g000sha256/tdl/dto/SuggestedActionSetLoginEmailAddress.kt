@@ -58,4 +58,13 @@ public class SuggestedActionSetLoginEmailAddress public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(canBeHidden: Boolean = this.canBeHidden): SuggestedActionSetLoginEmailAddress {
+        return SuggestedActionSetLoginEmailAddress(
+            canBeHidden = canBeHidden,
+        )
+    }
 }

@@ -58,4 +58,13 @@ public class SettingsSectionInAppBrowser public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(subsection: String = this.subsection): SettingsSectionInAppBrowser {
+        return SettingsSectionInAppBrowser(
+            subsection = subsection,
+        )
+    }
 }

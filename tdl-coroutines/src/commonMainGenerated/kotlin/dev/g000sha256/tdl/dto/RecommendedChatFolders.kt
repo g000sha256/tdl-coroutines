@@ -61,4 +61,13 @@ public class RecommendedChatFolders public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatFolders: Array<RecommendedChatFolder> = this.chatFolders): RecommendedChatFolders {
+        return RecommendedChatFolders(
+            chatFolders = chatFolders,
+        )
+    }
 }

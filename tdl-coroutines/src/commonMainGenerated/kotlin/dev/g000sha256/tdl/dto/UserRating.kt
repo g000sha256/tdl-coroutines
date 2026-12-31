@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -94,5 +94,24 @@ public class UserRating public constructor(
             append(nextLevelRating)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        level: Int = this.level,
+        isMaximumLevelReached: Boolean = this.isMaximumLevelReached,
+        rating: Long = this.rating,
+        currentLevelRating: Long = this.currentLevelRating,
+        nextLevelRating: Long = this.nextLevelRating,
+    ): UserRating {
+        return UserRating(
+            level = level,
+            isMaximumLevelReached = isMaximumLevelReached,
+            rating = rating,
+            currentLevelRating = currentLevelRating,
+            nextLevelRating = nextLevelRating,
+        )
     }
 }

@@ -58,4 +58,13 @@ public class UpgradedGiftAttributeRarityPerMille public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(perMille: Int = this.perMille): UpgradedGiftAttributeRarityPerMille {
+        return UpgradedGiftAttributeRarityPerMille(
+            perMille = perMille,
+        )
+    }
 }

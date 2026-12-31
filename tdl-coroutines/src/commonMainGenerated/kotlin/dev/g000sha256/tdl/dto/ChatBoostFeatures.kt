@@ -143,4 +143,33 @@ public class ChatBoostFeatures public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        features: Array<ChatBoostLevelFeatures> = this.features,
+        minProfileBackgroundCustomEmojiBoostLevel: Int = this.minProfileBackgroundCustomEmojiBoostLevel,
+        minBackgroundCustomEmojiBoostLevel: Int = this.minBackgroundCustomEmojiBoostLevel,
+        minEmojiStatusBoostLevel: Int = this.minEmojiStatusBoostLevel,
+        minChatThemeBackgroundBoostLevel: Int = this.minChatThemeBackgroundBoostLevel,
+        minCustomBackgroundBoostLevel: Int = this.minCustomBackgroundBoostLevel,
+        minCustomEmojiStickerSetBoostLevel: Int = this.minCustomEmojiStickerSetBoostLevel,
+        minAutomaticTranslationBoostLevel: Int = this.minAutomaticTranslationBoostLevel,
+        minSpeechRecognitionBoostLevel: Int = this.minSpeechRecognitionBoostLevel,
+        minSponsoredMessageDisableBoostLevel: Int = this.minSponsoredMessageDisableBoostLevel,
+    ): ChatBoostFeatures {
+        return ChatBoostFeatures(
+            features = features,
+            minProfileBackgroundCustomEmojiBoostLevel = minProfileBackgroundCustomEmojiBoostLevel,
+            minBackgroundCustomEmojiBoostLevel = minBackgroundCustomEmojiBoostLevel,
+            minEmojiStatusBoostLevel = minEmojiStatusBoostLevel,
+            minChatThemeBackgroundBoostLevel = minChatThemeBackgroundBoostLevel,
+            minCustomBackgroundBoostLevel = minCustomBackgroundBoostLevel,
+            minCustomEmojiStickerSetBoostLevel = minCustomEmojiStickerSetBoostLevel,
+            minAutomaticTranslationBoostLevel = minAutomaticTranslationBoostLevel,
+            minSpeechRecognitionBoostLevel = minSpeechRecognitionBoostLevel,
+            minSponsoredMessageDisableBoostLevel = minSponsoredMessageDisableBoostLevel,
+        )
+    }
 }

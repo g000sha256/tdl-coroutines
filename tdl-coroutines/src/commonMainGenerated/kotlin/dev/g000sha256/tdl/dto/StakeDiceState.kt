@@ -112,4 +112,25 @@ public class StakeDiceState public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        stateHash: String = this.stateHash,
+        stakeGramAmount: Long = this.stakeGramAmount,
+        suggestedStakeGramAmounts: LongArray = this.suggestedStakeGramAmounts,
+        currentStreak: Int = this.currentStreak,
+        prizePerMille: IntArray = this.prizePerMille,
+        streakPrizePerMille: Int = this.streakPrizePerMille,
+    ): StakeDiceState {
+        return StakeDiceState(
+            stateHash = stateHash,
+            stakeGramAmount = stakeGramAmount,
+            suggestedStakeGramAmounts = suggestedStakeGramAmounts,
+            currentStreak = currentStreak,
+            prizePerMille = prizePerMille,
+            streakPrizePerMille = streakPrizePerMille,
+        )
+    }
 }

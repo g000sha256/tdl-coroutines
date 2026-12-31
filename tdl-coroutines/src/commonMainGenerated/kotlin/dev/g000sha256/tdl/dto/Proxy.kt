@@ -76,4 +76,19 @@ public class Proxy public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        server: String = this.server,
+        port: Int = this.port,
+        type: ProxyType = this.type,
+    ): Proxy {
+        return Proxy(
+            server = server,
+            port = port,
+            type = type,
+        )
+    }
 }

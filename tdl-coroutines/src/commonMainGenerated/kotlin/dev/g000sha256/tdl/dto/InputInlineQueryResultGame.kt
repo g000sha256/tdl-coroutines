@@ -76,4 +76,19 @@ public class InputInlineQueryResultGame public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        gameShortName: String = this.gameShortName,
+        replyMarkup: ReplyMarkup? = this.replyMarkup,
+    ): InputInlineQueryResultGame {
+        return InputInlineQueryResultGame(
+            id = id,
+            gameShortName = gameShortName,
+            replyMarkup = replyMarkup,
+        )
+    }
 }

@@ -175,4 +175,41 @@ public class BusinessBotRights public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        canReply: Boolean = this.canReply,
+        canReadMessages: Boolean = this.canReadMessages,
+        canDeleteSentMessages: Boolean = this.canDeleteSentMessages,
+        canDeleteAllMessages: Boolean = this.canDeleteAllMessages,
+        canEditName: Boolean = this.canEditName,
+        canEditBio: Boolean = this.canEditBio,
+        canEditProfilePhoto: Boolean = this.canEditProfilePhoto,
+        canEditUsername: Boolean = this.canEditUsername,
+        canViewGiftsAndStars: Boolean = this.canViewGiftsAndStars,
+        canSellGifts: Boolean = this.canSellGifts,
+        canChangeGiftSettings: Boolean = this.canChangeGiftSettings,
+        canTransferAndUpgradeGifts: Boolean = this.canTransferAndUpgradeGifts,
+        canTransferStars: Boolean = this.canTransferStars,
+        canManageStories: Boolean = this.canManageStories,
+    ): BusinessBotRights {
+        return BusinessBotRights(
+            canReply = canReply,
+            canReadMessages = canReadMessages,
+            canDeleteSentMessages = canDeleteSentMessages,
+            canDeleteAllMessages = canDeleteAllMessages,
+            canEditName = canEditName,
+            canEditBio = canEditBio,
+            canEditProfilePhoto = canEditProfilePhoto,
+            canEditUsername = canEditUsername,
+            canViewGiftsAndStars = canViewGiftsAndStars,
+            canSellGifts = canSellGifts,
+            canChangeGiftSettings = canChangeGiftSettings,
+            canTransferAndUpgradeGifts = canTransferAndUpgradeGifts,
+            canTransferStars = canTransferStars,
+            canManageStories = canManageStories,
+        )
+    }
 }

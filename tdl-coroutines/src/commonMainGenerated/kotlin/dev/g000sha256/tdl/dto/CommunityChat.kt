@@ -77,4 +77,19 @@ public class CommunityChat public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        canViewHistory: Boolean = this.canViewHistory,
+        isHidden: Boolean = this.isHidden,
+    ): CommunityChat {
+        return CommunityChat(
+            chatId = chatId,
+            canViewHistory = canViewHistory,
+            isHidden = isHidden,
+        )
+    }
 }

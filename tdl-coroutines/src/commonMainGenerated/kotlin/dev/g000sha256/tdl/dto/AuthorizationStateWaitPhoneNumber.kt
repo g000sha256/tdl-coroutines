@@ -42,4 +42,11 @@ public class AuthorizationStateWaitPhoneNumber public constructor() : Authorizat
     override fun toString(): String {
         return "AuthorizationStateWaitPhoneNumber()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): AuthorizationStateWaitPhoneNumber {
+        return AuthorizationStateWaitPhoneNumber()
+    }
 }

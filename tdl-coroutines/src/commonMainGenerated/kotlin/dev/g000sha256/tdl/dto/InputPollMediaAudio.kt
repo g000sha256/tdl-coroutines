@@ -58,4 +58,13 @@ public class InputPollMediaAudio public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(audio: InputAudio = this.audio): InputPollMediaAudio {
+        return InputPollMediaAudio(
+            audio = audio,
+        )
+    }
 }

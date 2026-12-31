@@ -70,4 +70,14 @@ public class BusinessOpeningHours public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(timeZoneId: String = this.timeZoneId, openingHours: Array<BusinessOpeningHoursInterval> = this.openingHours): BusinessOpeningHours {
+        return BusinessOpeningHours(
+            timeZoneId = timeZoneId,
+            openingHours = openingHours,
+        )
+    }
 }

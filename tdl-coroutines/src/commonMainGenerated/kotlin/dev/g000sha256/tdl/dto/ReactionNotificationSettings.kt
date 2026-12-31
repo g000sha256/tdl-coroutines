@@ -95,4 +95,23 @@ public class ReactionNotificationSettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        messageReactionSource: ReactionNotificationSource = this.messageReactionSource,
+        storyReactionSource: ReactionNotificationSource = this.storyReactionSource,
+        pollVoteSource: ReactionNotificationSource = this.pollVoteSource,
+        soundId: Long = this.soundId,
+        showPreview: Boolean = this.showPreview,
+    ): ReactionNotificationSettings {
+        return ReactionNotificationSettings(
+            messageReactionSource = messageReactionSource,
+            storyReactionSource = storyReactionSource,
+            pollVoteSource = pollVoteSource,
+            soundId = soundId,
+            showPreview = showPreview,
+        )
+    }
 }

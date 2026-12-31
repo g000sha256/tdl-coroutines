@@ -70,4 +70,14 @@ public class NetworkStatistics public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(sinceDate: Int = this.sinceDate, entries: Array<NetworkStatisticsEntry> = this.entries): NetworkStatistics {
+        return NetworkStatistics(
+            sinceDate = sinceDate,
+            entries = entries,
+        )
+    }
 }

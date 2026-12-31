@@ -95,4 +95,23 @@ public class PrepaidGiveaway public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        winnerCount: Int = this.winnerCount,
+        prize: GiveawayPrize = this.prize,
+        boostCount: Int = this.boostCount,
+        paymentDate: Int = this.paymentDate,
+    ): PrepaidGiveaway {
+        return PrepaidGiveaway(
+            id = id,
+            winnerCount = winnerCount,
+            prize = prize,
+            boostCount = boostCount,
+            paymentDate = paymentDate,
+        )
+    }
 }

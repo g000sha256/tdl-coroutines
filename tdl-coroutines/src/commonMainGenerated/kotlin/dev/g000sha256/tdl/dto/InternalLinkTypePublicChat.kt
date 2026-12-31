@@ -85,4 +85,21 @@ public class InternalLinkTypePublicChat public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatUsername: String = this.chatUsername,
+        draftText: String = this.draftText,
+        openProfile: Boolean = this.openProfile,
+        unpaidMessagesToken: String = this.unpaidMessagesToken,
+    ): InternalLinkTypePublicChat {
+        return InternalLinkTypePublicChat(
+            chatUsername = chatUsername,
+            draftText = draftText,
+            openProfile = openProfile,
+            unpaidMessagesToken = unpaidMessagesToken,
+        )
+    }
 }

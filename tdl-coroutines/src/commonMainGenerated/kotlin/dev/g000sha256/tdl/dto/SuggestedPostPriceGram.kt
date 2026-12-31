@@ -59,4 +59,13 @@ public class SuggestedPostPriceGram public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(gramCentCount: Long = this.gramCentCount): SuggestedPostPriceGram {
+        return SuggestedPostPriceGram(
+            gramCentCount = gramCentCount,
+        )
+    }
 }

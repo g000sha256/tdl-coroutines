@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -112,5 +112,28 @@ public class GroupCallMessage public constructor(
             append(canBeDeleted)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        messageId: Int = this.messageId,
+        senderId: MessageSender = this.senderId,
+        date: Int = this.date,
+        text: FormattedText = this.text,
+        paidMessageStarCount: Long = this.paidMessageStarCount,
+        isFromOwner: Boolean = this.isFromOwner,
+        canBeDeleted: Boolean = this.canBeDeleted,
+    ): GroupCallMessage {
+        return GroupCallMessage(
+            messageId = messageId,
+            senderId = senderId,
+            date = date,
+            text = text,
+            paidMessageStarCount = paidMessageStarCount,
+            isFromOwner = isFromOwner,
+            canBeDeleted = canBeDeleted,
+        )
     }
 }

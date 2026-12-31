@@ -67,4 +67,14 @@ public class PageBlockAuthorDate public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(author: RichText = this.author, publishDate: Int = this.publishDate): PageBlockAuthorDate {
+        return PageBlockAuthorDate(
+            author = author,
+            publishDate = publishDate,
+        )
+    }
 }

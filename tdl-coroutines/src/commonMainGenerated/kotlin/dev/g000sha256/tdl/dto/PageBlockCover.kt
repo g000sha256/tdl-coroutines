@@ -58,4 +58,13 @@ public class PageBlockCover public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(cover: PageBlock = this.cover): PageBlockCover {
+        return PageBlockCover(
+            cover = cover,
+        )
+    }
 }

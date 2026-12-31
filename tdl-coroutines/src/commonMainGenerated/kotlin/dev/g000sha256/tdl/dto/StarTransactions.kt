@@ -80,4 +80,19 @@ public class StarTransactions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        starAmount: StarAmount = this.starAmount,
+        transactions: Array<StarTransaction> = this.transactions,
+        nextOffset: String = this.nextOffset,
+    ): StarTransactions {
+        return StarTransactions(
+            starAmount = starAmount,
+            transactions = transactions,
+            nextOffset = nextOffset,
+        )
+    }
 }

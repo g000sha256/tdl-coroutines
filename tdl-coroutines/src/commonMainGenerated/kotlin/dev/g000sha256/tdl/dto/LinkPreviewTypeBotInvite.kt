@@ -42,4 +42,11 @@ public class LinkPreviewTypeBotInvite public constructor() : LinkPreviewType() {
     override fun toString(): String {
         return "LinkPreviewTypeBotInvite()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): LinkPreviewTypeBotInvite {
+        return LinkPreviewTypeBotInvite()
+    }
 }

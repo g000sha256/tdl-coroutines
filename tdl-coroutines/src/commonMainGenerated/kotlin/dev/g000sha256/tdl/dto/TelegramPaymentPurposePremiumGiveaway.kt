@@ -95,4 +95,23 @@ public class TelegramPaymentPurposePremiumGiveaway public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        parameters: GiveawayParameters = this.parameters,
+        currency: String = this.currency,
+        amount: Long = this.amount,
+        winnerCount: Int = this.winnerCount,
+        monthCount: Int = this.monthCount,
+    ): TelegramPaymentPurposePremiumGiveaway {
+        return TelegramPaymentPurposePremiumGiveaway(
+            parameters = parameters,
+            currency = currency,
+            amount = amount,
+            winnerCount = winnerCount,
+            monthCount = monthCount,
+        )
+    }
 }

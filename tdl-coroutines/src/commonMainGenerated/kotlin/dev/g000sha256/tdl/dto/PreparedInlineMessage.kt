@@ -77,4 +77,19 @@ public class PreparedInlineMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        inlineQueryId: Long = this.inlineQueryId,
+        result: InlineQueryResult = this.result,
+        chatTypes: TargetChatTypes = this.chatTypes,
+    ): PreparedInlineMessage {
+        return PreparedInlineMessage(
+            inlineQueryId = inlineQueryId,
+            result = result,
+            chatTypes = chatTypes,
+        )
+    }
 }

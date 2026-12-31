@@ -42,4 +42,11 @@ public class ReportReasonIllegalDrugs public constructor() : ReportReason() {
     override fun toString(): String {
         return "ReportReasonIllegalDrugs()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): ReportReasonIllegalDrugs {
+        return ReportReasonIllegalDrugs()
+    }
 }

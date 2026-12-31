@@ -76,4 +76,19 @@ public class InputPageBlockVideo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        video: InputVideo = this.video,
+        caption: PageBlockCaption? = this.caption,
+        hasSpoiler: Boolean = this.hasSpoiler,
+    ): InputPageBlockVideo {
+        return InputPageBlockVideo(
+            video = video,
+            caption = caption,
+            hasSpoiler = hasSpoiler,
+        )
+    }
 }

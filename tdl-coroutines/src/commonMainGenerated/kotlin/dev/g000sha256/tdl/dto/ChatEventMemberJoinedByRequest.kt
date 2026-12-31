@@ -68,4 +68,14 @@ public class ChatEventMemberJoinedByRequest public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(approverUserId: Long = this.approverUserId, inviteLink: ChatInviteLink? = this.inviteLink): ChatEventMemberJoinedByRequest {
+        return ChatEventMemberJoinedByRequest(
+            approverUserId = approverUserId,
+            inviteLink = inviteLink,
+        )
+    }
 }

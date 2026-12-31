@@ -58,4 +58,13 @@ public class InternalLinkTypeTextCompositionStyle public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(styleName: String = this.styleName): InternalLinkTypeTextCompositionStyle {
+        return InternalLinkTypeTextCompositionStyle(
+            styleName = styleName,
+        )
+    }
 }

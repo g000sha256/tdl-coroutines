@@ -130,4 +130,31 @@ public class OnRampPaymentQuote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        paymentMethod: String = this.paymentMethod,
+        expirationDate: Int = this.expirationDate,
+        baseCurrencyAmount: String = this.baseCurrencyAmount,
+        cryptocurrencyAmount: String = this.cryptocurrencyAmount,
+        cryptocurrencyPrice: String = this.cryptocurrencyPrice,
+        feeAmount: String = this.feeAmount,
+        extraFeeAmount: String = this.extraFeeAmount,
+        networkFeeAmount: String = this.networkFeeAmount,
+        totalAmount: String = this.totalAmount,
+    ): OnRampPaymentQuote {
+        return OnRampPaymentQuote(
+            paymentMethod = paymentMethod,
+            expirationDate = expirationDate,
+            baseCurrencyAmount = baseCurrencyAmount,
+            cryptocurrencyAmount = cryptocurrencyAmount,
+            cryptocurrencyPrice = cryptocurrencyPrice,
+            feeAmount = feeAmount,
+            extraFeeAmount = extraFeeAmount,
+            networkFeeAmount = networkFeeAmount,
+            totalAmount = totalAmount,
+        )
+    }
 }

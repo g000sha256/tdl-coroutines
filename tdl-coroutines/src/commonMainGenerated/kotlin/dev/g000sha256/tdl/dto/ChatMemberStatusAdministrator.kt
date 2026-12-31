@@ -67,4 +67,14 @@ public class ChatMemberStatusAdministrator public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(canBeEdited: Boolean = this.canBeEdited, rights: ChatAdministratorRights = this.rights): ChatMemberStatusAdministrator {
+        return ChatMemberStatusAdministrator(
+            canBeEdited = canBeEdited,
+            rights = rights,
+        )
+    }
 }

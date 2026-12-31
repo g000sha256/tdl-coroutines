@@ -86,4 +86,21 @@ public class BotVerificationParameters public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        iconCustomEmojiId: Long = this.iconCustomEmojiId,
+        organizationName: String = this.organizationName,
+        defaultCustomDescription: FormattedText? = this.defaultCustomDescription,
+        canSetCustomDescription: Boolean = this.canSetCustomDescription,
+    ): BotVerificationParameters {
+        return BotVerificationParameters(
+            iconCustomEmojiId = iconCustomEmojiId,
+            organizationName = organizationName,
+            defaultCustomDescription = defaultCustomDescription,
+            canSetCustomDescription = canSetCustomDescription,
+        )
+    }
 }

@@ -42,4 +42,11 @@ public class DiffEntityTypeDelete public constructor() : DiffEntityType() {
     override fun toString(): String {
         return "DiffEntityTypeDelete()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): DiffEntityTypeDelete {
+        return DiffEntityTypeDelete()
+    }
 }

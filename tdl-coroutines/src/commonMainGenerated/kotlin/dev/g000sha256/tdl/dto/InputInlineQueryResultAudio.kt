@@ -112,4 +112,27 @@ public class InputInlineQueryResultAudio public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        title: String = this.title,
+        performer: String = this.performer,
+        audioUrl: String = this.audioUrl,
+        audioDuration: Int = this.audioDuration,
+        replyMarkup: ReplyMarkup? = this.replyMarkup,
+        inputMessageContent: InputMessageContent = this.inputMessageContent,
+    ): InputInlineQueryResultAudio {
+        return InputInlineQueryResultAudio(
+            id = id,
+            title = title,
+            performer = performer,
+            audioUrl = audioUrl,
+            audioDuration = audioDuration,
+            replyMarkup = replyMarkup,
+            inputMessageContent = inputMessageContent,
+        )
+    }
 }

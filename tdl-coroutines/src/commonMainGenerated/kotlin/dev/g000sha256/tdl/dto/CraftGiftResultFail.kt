@@ -42,4 +42,11 @@ public class CraftGiftResultFail public constructor() : CraftGiftResult() {
     override fun toString(): String {
         return "CraftGiftResultFail()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): CraftGiftResultFail {
+        return CraftGiftResultFail()
+    }
 }

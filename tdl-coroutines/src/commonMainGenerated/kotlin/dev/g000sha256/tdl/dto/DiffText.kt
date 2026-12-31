@@ -70,4 +70,14 @@ public class DiffText public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: String = this.text, entities: Array<DiffEntity> = this.entities): DiffText {
+        return DiffText(
+            text = text,
+            entities = entities,
+        )
+    }
 }

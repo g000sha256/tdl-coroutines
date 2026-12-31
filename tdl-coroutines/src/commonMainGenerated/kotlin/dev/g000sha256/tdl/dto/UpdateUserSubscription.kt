@@ -95,4 +95,23 @@ public class UpdateUserSubscription public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        userId: Long = this.userId,
+        payload: String = this.payload,
+        isCanceled: Boolean = this.isCanceled,
+        isRestored: Boolean = this.isRestored,
+        isPaymentFailed: Boolean = this.isPaymentFailed,
+    ): UpdateUserSubscription {
+        return UpdateUserSubscription(
+            userId = userId,
+            payload = payload,
+            isCanceled = isCanceled,
+            isRestored = isRestored,
+            isPaymentFailed = isPaymentFailed,
+        )
+    }
 }

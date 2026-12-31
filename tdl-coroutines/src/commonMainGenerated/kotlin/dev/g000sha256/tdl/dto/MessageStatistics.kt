@@ -67,4 +67,14 @@ public class MessageStatistics public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(messageInteractionGraph: StatisticalGraph = this.messageInteractionGraph, messageReactionGraph: StatisticalGraph = this.messageReactionGraph): MessageStatistics {
+        return MessageStatistics(
+            messageInteractionGraph = messageInteractionGraph,
+            messageReactionGraph = messageReactionGraph,
+        )
+    }
 }

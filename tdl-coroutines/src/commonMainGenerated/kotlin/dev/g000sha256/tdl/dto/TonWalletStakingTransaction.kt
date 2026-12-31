@@ -80,4 +80,19 @@ public class TonWalletStakingTransaction public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        destinationAddress: String = this.destinationAddress,
+        gramAmount: Long = this.gramAmount,
+        body: ByteArray = this.body,
+    ): TonWalletStakingTransaction {
+        return TonWalletStakingTransaction(
+            destinationAddress = destinationAddress,
+            gramAmount = gramAmount,
+            body = body,
+        )
+    }
 }

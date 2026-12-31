@@ -42,4 +42,11 @@ public class CanSendMessageToUserResultUserIsDeleted public constructor() : CanS
     override fun toString(): String {
         return "CanSendMessageToUserResultUserIsDeleted()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): CanSendMessageToUserResultUserIsDeleted {
+        return CanSendMessageToUserResultUserIsDeleted()
+    }
 }

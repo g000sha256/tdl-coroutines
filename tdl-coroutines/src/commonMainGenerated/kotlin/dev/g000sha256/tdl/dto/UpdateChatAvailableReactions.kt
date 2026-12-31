@@ -68,4 +68,14 @@ public class UpdateChatAvailableReactions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, availableReactions: ChatAvailableReactions = this.availableReactions): UpdateChatAvailableReactions {
+        return UpdateChatAvailableReactions(
+            chatId = chatId,
+            availableReactions = availableReactions,
+        )
+    }
 }

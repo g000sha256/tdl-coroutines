@@ -99,4 +99,23 @@ public class InputMessagePaidMedia public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        starCount: Long = this.starCount,
+        paidMedia: Array<InputPaidMedia> = this.paidMedia,
+        caption: FormattedText? = this.caption,
+        showCaptionAboveMedia: Boolean = this.showCaptionAboveMedia,
+        payload: String = this.payload,
+    ): InputMessagePaidMedia {
+        return InputMessagePaidMedia(
+            starCount = starCount,
+            paidMedia = paidMedia,
+            caption = caption,
+            showCaptionAboveMedia = showCaptionAboveMedia,
+            payload = payload,
+        )
+    }
 }

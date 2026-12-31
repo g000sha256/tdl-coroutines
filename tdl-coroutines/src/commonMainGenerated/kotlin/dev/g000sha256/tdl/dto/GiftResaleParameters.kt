@@ -104,4 +104,25 @@ public class GiftResaleParameters public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        starCount: Long = this.starCount,
+        gramCentCount: Long = this.gramCentCount,
+        gramAmount: Long = this.gramAmount,
+        gramOnly: Boolean = this.gramOnly,
+        isFixedOnChain: Boolean = this.isFixedOnChain,
+        canBeManaged: Boolean = this.canBeManaged,
+    ): GiftResaleParameters {
+        return GiftResaleParameters(
+            starCount = starCount,
+            gramCentCount = gramCentCount,
+            gramAmount = gramAmount,
+            gramOnly = gramOnly,
+            isFixedOnChain = isFixedOnChain,
+            canBeManaged = canBeManaged,
+        )
+    }
 }

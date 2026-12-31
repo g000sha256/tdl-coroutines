@@ -131,4 +131,31 @@ public class AutoDownloadSettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        isAutoDownloadEnabled: Boolean = this.isAutoDownloadEnabled,
+        maxPhotoFileSize: Int = this.maxPhotoFileSize,
+        maxVideoFileSize: Long = this.maxVideoFileSize,
+        maxOtherFileSize: Long = this.maxOtherFileSize,
+        videoUploadBitrate: Int = this.videoUploadBitrate,
+        preloadLargeVideos: Boolean = this.preloadLargeVideos,
+        preloadNextAudio: Boolean = this.preloadNextAudio,
+        preloadStories: Boolean = this.preloadStories,
+        useLessDataForCalls: Boolean = this.useLessDataForCalls,
+    ): AutoDownloadSettings {
+        return AutoDownloadSettings(
+            isAutoDownloadEnabled = isAutoDownloadEnabled,
+            maxPhotoFileSize = maxPhotoFileSize,
+            maxVideoFileSize = maxVideoFileSize,
+            maxOtherFileSize = maxOtherFileSize,
+            videoUploadBitrate = videoUploadBitrate,
+            preloadLargeVideos = preloadLargeVideos,
+            preloadNextAudio = preloadNextAudio,
+            preloadStories = preloadStories,
+            useLessDataForCalls = useLessDataForCalls,
+        )
+    }
 }

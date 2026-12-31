@@ -94,4 +94,23 @@ public class WebApp public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        shortName: String = this.shortName,
+        title: String = this.title,
+        description: String = this.description,
+        photo: Photo = this.photo,
+        animation: Animation? = this.animation,
+    ): WebApp {
+        return WebApp(
+            shortName = shortName,
+            title = title,
+            description = description,
+            photo = photo,
+            animation = animation,
+        )
+    }
 }

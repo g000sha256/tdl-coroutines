@@ -94,4 +94,23 @@ public class Document public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        fileName: String = this.fileName,
+        mimeType: String = this.mimeType,
+        minithumbnail: Minithumbnail? = this.minithumbnail,
+        thumbnail: Thumbnail? = this.thumbnail,
+        document: File = this.document,
+    ): Document {
+        return Document(
+            fileName = fileName,
+            mimeType = mimeType,
+            minithumbnail = minithumbnail,
+            thumbnail = thumbnail,
+            document = document,
+        )
+    }
 }

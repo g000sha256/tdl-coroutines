@@ -71,4 +71,14 @@ public class BotCommands public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(botUserId: Long = this.botUserId, commands: Array<BotCommand> = this.commands): BotCommands {
+        return BotCommands(
+            botUserId = botUserId,
+            commands = commands,
+        )
+    }
 }

@@ -80,4 +80,19 @@ public class StarTransactionTypeChannelPaidMediaSale public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        userId: Long = this.userId,
+        messageId: Long = this.messageId,
+        media: Array<PaidMedia> = this.media,
+    ): StarTransactionTypeChannelPaidMediaSale {
+        return StarTransactionTypeChannelPaidMediaSale(
+            userId = userId,
+            messageId = messageId,
+            media = media,
+        )
+    }
 }

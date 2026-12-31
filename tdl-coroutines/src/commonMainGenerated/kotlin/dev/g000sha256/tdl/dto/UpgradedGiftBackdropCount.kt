@@ -67,4 +67,14 @@ public class UpgradedGiftBackdropCount public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(backdrop: UpgradedGiftBackdrop = this.backdrop, totalCount: Int = this.totalCount): UpgradedGiftBackdropCount {
+        return UpgradedGiftBackdropCount(
+            backdrop = backdrop,
+            totalCount = totalCount,
+        )
+    }
 }

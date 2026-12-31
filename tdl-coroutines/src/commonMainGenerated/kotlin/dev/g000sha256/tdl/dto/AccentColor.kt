@@ -101,4 +101,23 @@ public class AccentColor public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        builtInAccentColorId: Int = this.builtInAccentColorId,
+        lightThemeColors: IntArray = this.lightThemeColors,
+        darkThemeColors: IntArray = this.darkThemeColors,
+        minChannelChatBoostLevel: Int = this.minChannelChatBoostLevel,
+    ): AccentColor {
+        return AccentColor(
+            id = id,
+            builtInAccentColorId = builtInAccentColorId,
+            lightThemeColors = lightThemeColors,
+            darkThemeColors = darkThemeColors,
+            minChannelChatBoostLevel = minChannelChatBoostLevel,
+        )
+    }
 }

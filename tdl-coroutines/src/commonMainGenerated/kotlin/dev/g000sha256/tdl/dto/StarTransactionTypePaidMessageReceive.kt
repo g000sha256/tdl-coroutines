@@ -85,4 +85,21 @@ public class StarTransactionTypePaidMessageReceive public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        senderId: MessageSender = this.senderId,
+        messageCount: Int = this.messageCount,
+        commissionPerMille: Int = this.commissionPerMille,
+        commissionStarAmount: StarAmount = this.commissionStarAmount,
+    ): StarTransactionTypePaidMessageReceive {
+        return StarTransactionTypePaidMessageReceive(
+            senderId = senderId,
+            messageCount = messageCount,
+            commissionPerMille = commissionPerMille,
+            commissionStarAmount = commissionStarAmount,
+        )
+    }
 }

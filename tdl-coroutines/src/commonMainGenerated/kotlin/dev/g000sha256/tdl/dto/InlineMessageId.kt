@@ -58,4 +58,13 @@ public class InlineMessageId public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(id: String = this.id): InlineMessageId {
+        return InlineMessageId(
+            id = id,
+        )
+    }
 }

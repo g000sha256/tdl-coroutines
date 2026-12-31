@@ -42,4 +42,11 @@ public class ReactionUnavailabilityReasonRestricted public constructor() : React
     override fun toString(): String {
         return "ReactionUnavailabilityReasonRestricted()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): ReactionUnavailabilityReasonRestricted {
+        return ReactionUnavailabilityReasonRestricted()
+    }
 }

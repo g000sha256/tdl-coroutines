@@ -95,4 +95,23 @@ public class ChatBoostSourceGiveaway public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        userId: Long = this.userId,
+        giftCode: String = this.giftCode,
+        starCount: Long = this.starCount,
+        giveawayMessageId: Long = this.giveawayMessageId,
+        isUnclaimed: Boolean = this.isUnclaimed,
+    ): ChatBoostSourceGiveaway {
+        return ChatBoostSourceGiveaway(
+            userId = userId,
+            giftCode = giftCode,
+            starCount = starCount,
+            giveawayMessageId = giveawayMessageId,
+            isUnclaimed = isUnclaimed,
+        )
+    }
 }

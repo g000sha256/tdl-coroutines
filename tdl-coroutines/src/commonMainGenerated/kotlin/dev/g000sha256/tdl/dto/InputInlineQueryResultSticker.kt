@@ -112,4 +112,27 @@ public class InputInlineQueryResultSticker public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        thumbnailUrl: String = this.thumbnailUrl,
+        stickerUrl: String = this.stickerUrl,
+        stickerWidth: Int = this.stickerWidth,
+        stickerHeight: Int = this.stickerHeight,
+        replyMarkup: ReplyMarkup? = this.replyMarkup,
+        inputMessageContent: InputMessageContent = this.inputMessageContent,
+    ): InputInlineQueryResultSticker {
+        return InputInlineQueryResultSticker(
+            id = id,
+            thumbnailUrl = thumbnailUrl,
+            stickerUrl = stickerUrl,
+            stickerWidth = stickerWidth,
+            stickerHeight = stickerHeight,
+            replyMarkup = replyMarkup,
+            inputMessageContent = inputMessageContent,
+        )
+    }
 }

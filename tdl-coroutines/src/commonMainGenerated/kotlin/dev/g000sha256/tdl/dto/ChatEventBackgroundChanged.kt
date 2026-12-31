@@ -67,4 +67,14 @@ public class ChatEventBackgroundChanged public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(oldBackground: ChatBackground? = this.oldBackground, newBackground: ChatBackground? = this.newBackground): ChatEventBackgroundChanged {
+        return ChatEventBackgroundChanged(
+            oldBackground = oldBackground,
+            newBackground = newBackground,
+        )
+    }
 }

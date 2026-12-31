@@ -58,4 +58,13 @@ public class BotWriteAccessAllowReasonConnectedWebsite public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(domainName: String = this.domainName): BotWriteAccessAllowReasonConnectedWebsite {
+        return BotWriteAccessAllowReasonConnectedWebsite(
+            domainName = domainName,
+        )
+    }
 }

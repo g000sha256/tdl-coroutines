@@ -109,4 +109,25 @@ public class AreaPosition public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        xPercentage: Double = this.xPercentage,
+        yPercentage: Double = this.yPercentage,
+        widthPercentage: Double = this.widthPercentage,
+        heightPercentage: Double = this.heightPercentage,
+        rotationAngle: Double = this.rotationAngle,
+        cornerRadiusPercentage: Double = this.cornerRadiusPercentage,
+    ): AreaPosition {
+        return AreaPosition(
+            xPercentage = xPercentage,
+            yPercentage = yPercentage,
+            widthPercentage = widthPercentage,
+            heightPercentage = heightPercentage,
+            rotationAngle = rotationAngle,
+            cornerRadiusPercentage = cornerRadiusPercentage,
+        )
+    }
 }

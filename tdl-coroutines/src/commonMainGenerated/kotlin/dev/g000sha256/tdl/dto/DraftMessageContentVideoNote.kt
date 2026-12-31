@@ -85,4 +85,21 @@ public class DraftMessageContentVideoNote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        filePath: String = this.filePath,
+        duration: Int = this.duration,
+        length: Int = this.length,
+        selfDestructType: MessageSelfDestructType? = this.selfDestructType,
+    ): DraftMessageContentVideoNote {
+        return DraftMessageContentVideoNote(
+            filePath = filePath,
+            duration = duration,
+            length = length,
+            selfDestructType = selfDestructType,
+        )
+    }
 }

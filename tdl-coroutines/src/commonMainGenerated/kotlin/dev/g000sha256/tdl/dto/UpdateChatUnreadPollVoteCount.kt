@@ -68,4 +68,14 @@ public class UpdateChatUnreadPollVoteCount public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, unreadPollVoteCount: Int = this.unreadPollVoteCount): UpdateChatUnreadPollVoteCount {
+        return UpdateChatUnreadPollVoteCount(
+            chatId = chatId,
+            unreadPollVoteCount = unreadPollVoteCount,
+        )
+    }
 }

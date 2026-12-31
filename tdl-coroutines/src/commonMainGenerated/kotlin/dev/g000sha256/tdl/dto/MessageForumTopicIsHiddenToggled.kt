@@ -58,4 +58,13 @@ public class MessageForumTopicIsHiddenToggled public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(isHidden: Boolean = this.isHidden): MessageForumTopicIsHiddenToggled {
+        return MessageForumTopicIsHiddenToggled(
+            isHidden = isHidden,
+        )
+    }
 }

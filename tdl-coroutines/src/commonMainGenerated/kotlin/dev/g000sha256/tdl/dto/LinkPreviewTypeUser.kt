@@ -67,4 +67,14 @@ public class LinkPreviewTypeUser public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(photo: ChatPhoto? = this.photo, isBot: Boolean = this.isBot): LinkPreviewTypeUser {
+        return LinkPreviewTypeUser(
+            photo = photo,
+            isBot = isBot,
+        )
+    }
 }

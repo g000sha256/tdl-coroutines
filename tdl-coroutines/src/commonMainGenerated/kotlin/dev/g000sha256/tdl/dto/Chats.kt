@@ -70,4 +70,14 @@ public class Chats public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(totalCount: Int = this.totalCount, chatIds: LongArray = this.chatIds): Chats {
+        return Chats(
+            totalCount = totalCount,
+            chatIds = chatIds,
+        )
+    }
 }

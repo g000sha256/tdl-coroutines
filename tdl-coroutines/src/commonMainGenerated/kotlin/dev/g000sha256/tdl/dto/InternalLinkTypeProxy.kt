@@ -58,4 +58,13 @@ public class InternalLinkTypeProxy public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(proxy: Proxy? = this.proxy): InternalLinkTypeProxy {
+        return InternalLinkTypeProxy(
+            proxy = proxy,
+        )
+    }
 }

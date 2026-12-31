@@ -68,4 +68,14 @@ public class CloseBirthdayUser public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userId: Long = this.userId, birthdate: Birthdate = this.birthdate): CloseBirthdayUser {
+        return CloseBirthdayUser(
+            userId = userId,
+            birthdate = birthdate,
+        )
+    }
 }

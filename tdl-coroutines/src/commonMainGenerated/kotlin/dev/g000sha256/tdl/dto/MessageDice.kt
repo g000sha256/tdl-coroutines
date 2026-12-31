@@ -94,4 +94,23 @@ public class MessageDice public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        initialState: DiceStickers? = this.initialState,
+        finalState: DiceStickers? = this.finalState,
+        emoji: String = this.emoji,
+        value: Int = this.value,
+        successAnimationFrameNumber: Int = this.successAnimationFrameNumber,
+    ): MessageDice {
+        return MessageDice(
+            initialState = initialState,
+            finalState = finalState,
+            emoji = emoji,
+            value = value,
+            successAnimationFrameNumber = successAnimationFrameNumber,
+        )
+    }
 }

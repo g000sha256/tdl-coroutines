@@ -42,4 +42,11 @@ public class MessageUnpaidMessagesAllowedByLink public constructor() : MessageCo
     override fun toString(): String {
         return "MessageUnpaidMessagesAllowedByLink()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): MessageUnpaidMessagesAllowedByLink {
+        return MessageUnpaidMessagesAllowedByLink()
+    }
 }

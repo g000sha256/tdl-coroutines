@@ -58,4 +58,13 @@ public class InputPageBlockThinking public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: RichText = this.text): InputPageBlockThinking {
+        return InputPageBlockThinking(
+            text = text,
+        )
+    }
 }

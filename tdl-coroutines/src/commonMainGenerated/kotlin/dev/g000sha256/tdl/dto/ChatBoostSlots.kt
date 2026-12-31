@@ -61,4 +61,13 @@ public class ChatBoostSlots public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(slots: Array<ChatBoostSlot> = this.slots): ChatBoostSlots {
+        return ChatBoostSlots(
+            slots = slots,
+        )
+    }
 }

@@ -80,4 +80,19 @@ public class AddedReactions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCount: Int = this.totalCount,
+        reactions: Array<AddedReaction> = this.reactions,
+        nextOffset: String = this.nextOffset,
+    ): AddedReactions {
+        return AddedReactions(
+            totalCount = totalCount,
+            reactions = reactions,
+            nextOffset = nextOffset,
+        )
+    }
 }

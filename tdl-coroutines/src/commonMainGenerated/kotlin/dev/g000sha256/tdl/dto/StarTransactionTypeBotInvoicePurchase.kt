@@ -68,4 +68,14 @@ public class StarTransactionTypeBotInvoicePurchase public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userId: Long = this.userId, productInfo: ProductInfo = this.productInfo): StarTransactionTypeBotInvoicePurchase {
+        return StarTransactionTypeBotInvoicePurchase(
+            userId = userId,
+            productInfo = productInfo,
+        )
+    }
 }

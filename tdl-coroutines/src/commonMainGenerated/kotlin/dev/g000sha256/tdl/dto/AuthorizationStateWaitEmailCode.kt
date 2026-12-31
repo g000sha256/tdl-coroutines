@@ -85,4 +85,21 @@ public class AuthorizationStateWaitEmailCode public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        allowAppleId: Boolean = this.allowAppleId,
+        allowGoogleId: Boolean = this.allowGoogleId,
+        codeInfo: EmailAddressAuthenticationCodeInfo = this.codeInfo,
+        emailAddressResetState: EmailAddressResetState? = this.emailAddressResetState,
+    ): AuthorizationStateWaitEmailCode {
+        return AuthorizationStateWaitEmailCode(
+            allowAppleId = allowAppleId,
+            allowGoogleId = allowGoogleId,
+            codeInfo = codeInfo,
+            emailAddressResetState = emailAddressResetState,
+        )
+    }
 }

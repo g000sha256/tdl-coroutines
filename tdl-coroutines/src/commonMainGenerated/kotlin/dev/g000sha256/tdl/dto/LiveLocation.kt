@@ -85,4 +85,21 @@ public class LiveLocation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        location: Location = this.location,
+        livePeriod: Int = this.livePeriod,
+        heading: Int = this.heading,
+        proximityAlertRadius: Int = this.proximityAlertRadius,
+    ): LiveLocation {
+        return LiveLocation(
+            location = location,
+            livePeriod = livePeriod,
+            heading = heading,
+            proximityAlertRadius = proximityAlertRadius,
+        )
+    }
 }

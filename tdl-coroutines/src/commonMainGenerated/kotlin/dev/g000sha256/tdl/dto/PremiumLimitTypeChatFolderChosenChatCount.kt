@@ -42,4 +42,11 @@ public class PremiumLimitTypeChatFolderChosenChatCount public constructor() : Pr
     override fun toString(): String {
         return "PremiumLimitTypeChatFolderChosenChatCount()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PremiumLimitTypeChatFolderChosenChatCount {
+        return PremiumLimitTypeChatFolderChosenChatCount()
+    }
 }

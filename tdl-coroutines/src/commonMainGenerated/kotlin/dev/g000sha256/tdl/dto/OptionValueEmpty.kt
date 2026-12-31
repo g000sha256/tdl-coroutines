@@ -42,4 +42,11 @@ public class OptionValueEmpty public constructor() : OptionValue() {
     override fun toString(): String {
         return "OptionValueEmpty()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): OptionValueEmpty {
+        return OptionValueEmpty()
+    }
 }

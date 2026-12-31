@@ -59,4 +59,13 @@ public class TonConnectSessionEventId public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(eventId: Long = this.eventId): TonConnectSessionEventId {
+        return TonConnectSessionEventId(
+            eventId = eventId,
+        )
+    }
 }

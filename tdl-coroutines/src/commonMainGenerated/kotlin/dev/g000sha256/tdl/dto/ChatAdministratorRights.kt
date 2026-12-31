@@ -211,4 +211,49 @@ public class ChatAdministratorRights public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        canManageChat: Boolean = this.canManageChat,
+        canChangeInfo: Boolean = this.canChangeInfo,
+        canPostMessages: Boolean = this.canPostMessages,
+        canEditMessages: Boolean = this.canEditMessages,
+        canDeleteMessages: Boolean = this.canDeleteMessages,
+        canInviteUsers: Boolean = this.canInviteUsers,
+        canRestrictMembers: Boolean = this.canRestrictMembers,
+        canPinMessages: Boolean = this.canPinMessages,
+        canManageTopics: Boolean = this.canManageTopics,
+        canPromoteMembers: Boolean = this.canPromoteMembers,
+        canManageVideoChats: Boolean = this.canManageVideoChats,
+        canPostStories: Boolean = this.canPostStories,
+        canEditStories: Boolean = this.canEditStories,
+        canDeleteStories: Boolean = this.canDeleteStories,
+        canManageDirectMessages: Boolean = this.canManageDirectMessages,
+        canManageTags: Boolean = this.canManageTags,
+        canSendWelcomeMessages: Boolean = this.canSendWelcomeMessages,
+        isAnonymous: Boolean = this.isAnonymous,
+    ): ChatAdministratorRights {
+        return ChatAdministratorRights(
+            canManageChat = canManageChat,
+            canChangeInfo = canChangeInfo,
+            canPostMessages = canPostMessages,
+            canEditMessages = canEditMessages,
+            canDeleteMessages = canDeleteMessages,
+            canInviteUsers = canInviteUsers,
+            canRestrictMembers = canRestrictMembers,
+            canPinMessages = canPinMessages,
+            canManageTopics = canManageTopics,
+            canPromoteMembers = canPromoteMembers,
+            canManageVideoChats = canManageVideoChats,
+            canPostStories = canPostStories,
+            canEditStories = canEditStories,
+            canDeleteStories = canDeleteStories,
+            canManageDirectMessages = canManageDirectMessages,
+            canManageTags = canManageTags,
+            canSendWelcomeMessages = canSendWelcomeMessages,
+            isAnonymous = isAnonymous,
+        )
+    }
 }

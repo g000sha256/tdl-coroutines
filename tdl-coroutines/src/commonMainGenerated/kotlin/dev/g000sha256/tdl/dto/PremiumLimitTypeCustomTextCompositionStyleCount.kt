@@ -42,4 +42,11 @@ public class PremiumLimitTypeCustomTextCompositionStyleCount public constructor(
     override fun toString(): String {
         return "PremiumLimitTypeCustomTextCompositionStyleCount()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PremiumLimitTypeCustomTextCompositionStyleCount {
+        return PremiumLimitTypeCustomTextCompositionStyleCount()
+    }
 }

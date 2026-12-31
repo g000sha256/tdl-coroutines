@@ -42,4 +42,11 @@ public class PremiumStoryFeatureLinksAndFormatting public constructor() : Premiu
     override fun toString(): String {
         return "PremiumStoryFeatureLinksAndFormatting()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PremiumStoryFeatureLinksAndFormatting {
+        return PremiumStoryFeatureLinksAndFormatting()
+    }
 }

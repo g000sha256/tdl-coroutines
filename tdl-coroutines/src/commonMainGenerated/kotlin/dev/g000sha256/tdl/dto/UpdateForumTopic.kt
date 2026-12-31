@@ -140,4 +140,33 @@ public class UpdateForumTopic public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        forumTopicId: Int = this.forumTopicId,
+        isPinned: Boolean = this.isPinned,
+        lastReadInboxMessageId: Long = this.lastReadInboxMessageId,
+        lastReadOutboxMessageId: Long = this.lastReadOutboxMessageId,
+        unreadMentionCount: Int = this.unreadMentionCount,
+        unreadReactionCount: Int = this.unreadReactionCount,
+        unreadPollVoteCount: Int = this.unreadPollVoteCount,
+        notificationSettings: ChatNotificationSettings = this.notificationSettings,
+        draftMessage: DraftMessage? = this.draftMessage,
+    ): UpdateForumTopic {
+        return UpdateForumTopic(
+            chatId = chatId,
+            forumTopicId = forumTopicId,
+            isPinned = isPinned,
+            lastReadInboxMessageId = lastReadInboxMessageId,
+            lastReadOutboxMessageId = lastReadOutboxMessageId,
+            unreadMentionCount = unreadMentionCount,
+            unreadReactionCount = unreadReactionCount,
+            unreadPollVoteCount = unreadPollVoteCount,
+            notificationSettings = notificationSettings,
+            draftMessage = draftMessage,
+        )
+    }
 }

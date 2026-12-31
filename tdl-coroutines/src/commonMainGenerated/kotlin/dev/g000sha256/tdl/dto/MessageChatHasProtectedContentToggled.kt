@@ -77,4 +77,19 @@ public class MessageChatHasProtectedContentToggled public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        requestMessageId: Long = this.requestMessageId,
+        oldHasProtectedContent: Boolean = this.oldHasProtectedContent,
+        newHasProtectedContent: Boolean = this.newHasProtectedContent,
+    ): MessageChatHasProtectedContentToggled {
+        return MessageChatHasProtectedContentToggled(
+            requestMessageId = requestMessageId,
+            oldHasProtectedContent = oldHasProtectedContent,
+            newHasProtectedContent = newHasProtectedContent,
+        )
+    }
 }

@@ -58,4 +58,13 @@ public class SettingsSectionPrivacyAndSecurity public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(subsection: String = this.subsection): SettingsSectionPrivacyAndSecurity {
+        return SettingsSectionPrivacyAndSecurity(
+            subsection = subsection,
+        )
+    }
 }

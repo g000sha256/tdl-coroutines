@@ -107,4 +107,25 @@ public class PageBlockEmbeddedPost public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        url: String = this.url,
+        author: String = this.author,
+        authorPhoto: Photo? = this.authorPhoto,
+        date: Int = this.date,
+        blocks: Array<PageBlock> = this.blocks,
+        caption: PageBlockCaption? = this.caption,
+    ): PageBlockEmbeddedPost {
+        return PageBlockEmbeddedPost(
+            url = url,
+            author = author,
+            authorPhoto = authorPhoto,
+            date = date,
+            blocks = blocks,
+            caption = caption,
+        )
+    }
 }

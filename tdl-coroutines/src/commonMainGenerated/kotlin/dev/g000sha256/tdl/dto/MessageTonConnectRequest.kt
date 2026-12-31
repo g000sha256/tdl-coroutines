@@ -95,4 +95,23 @@ public class MessageTonConnectRequest public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        sessionId: Long = this.sessionId,
+        state: TonConnectRequestState = this.state,
+        dappName: String = this.dappName,
+        topic: String = this.topic,
+        traceId: String = this.traceId,
+    ): MessageTonConnectRequest {
+        return MessageTonConnectRequest(
+            sessionId = sessionId,
+            state = state,
+            dappName = dappName,
+            topic = topic,
+            traceId = traceId,
+        )
+    }
 }

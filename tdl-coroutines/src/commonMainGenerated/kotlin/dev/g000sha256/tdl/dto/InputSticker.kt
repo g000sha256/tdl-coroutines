@@ -85,4 +85,21 @@ public class InputSticker public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        sticker: InputFile = this.sticker,
+        thumbnail: InputThumbnail? = this.thumbnail,
+        width: Int = this.width,
+        height: Int = this.height,
+    ): InputSticker {
+        return InputSticker(
+            sticker = sticker,
+            thumbnail = thumbnail,
+            width = width,
+            height = height,
+        )
+    }
 }

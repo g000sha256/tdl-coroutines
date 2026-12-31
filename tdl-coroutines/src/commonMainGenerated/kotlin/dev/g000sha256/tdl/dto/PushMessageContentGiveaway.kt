@@ -76,4 +76,19 @@ public class PushMessageContentGiveaway public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        winnerCount: Int = this.winnerCount,
+        prize: GiveawayPrize? = this.prize,
+        isPinned: Boolean = this.isPinned,
+    ): PushMessageContentGiveaway {
+        return PushMessageContentGiveaway(
+            winnerCount = winnerCount,
+            prize = prize,
+            isPinned = isPinned,
+        )
+    }
 }

@@ -58,4 +58,13 @@ public class PageBlockSubtitle public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(subtitle: RichText = this.subtitle): PageBlockSubtitle {
+        return PageBlockSubtitle(
+            subtitle = subtitle,
+        )
+    }
 }

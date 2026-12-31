@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -84,5 +84,22 @@ public class StoryInfo public constructor(
             append(isLive)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        storyId: Int = this.storyId,
+        date: Int = this.date,
+        isForCloseFriends: Boolean = this.isForCloseFriends,
+        isLive: Boolean = this.isLive,
+    ): StoryInfo {
+        return StoryInfo(
+            storyId = storyId,
+            date = date,
+            isForCloseFriends = isForCloseFriends,
+            isLive = isLive,
+        )
     }
 }

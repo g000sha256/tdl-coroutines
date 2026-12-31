@@ -67,4 +67,14 @@ public class InternalLinkTypeGame public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(botUsername: String = this.botUsername, gameShortName: String = this.gameShortName): InternalLinkTypeGame {
+        return InternalLinkTypeGame(
+            botUsername = botUsername,
+            gameShortName = gameShortName,
+        )
+    }
 }

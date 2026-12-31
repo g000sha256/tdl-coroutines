@@ -59,4 +59,13 @@ public class Seconds public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(seconds: Double = this.seconds): Seconds {
+        return Seconds(
+            seconds = seconds,
+        )
+    }
 }

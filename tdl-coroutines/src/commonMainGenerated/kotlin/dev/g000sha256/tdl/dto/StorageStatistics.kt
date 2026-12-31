@@ -80,4 +80,19 @@ public class StorageStatistics public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        size: Long = this.size,
+        count: Int = this.count,
+        byChat: Array<StorageStatisticsByChat> = this.byChat,
+    ): StorageStatistics {
+        return StorageStatistics(
+            size = size,
+            count = count,
+            byChat = byChat,
+        )
+    }
 }

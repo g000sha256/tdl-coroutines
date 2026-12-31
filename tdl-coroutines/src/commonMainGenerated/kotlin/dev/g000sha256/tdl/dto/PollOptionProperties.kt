@@ -85,4 +85,21 @@ public class PollOptionProperties public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        canBeDeleted: Boolean = this.canBeDeleted,
+        canBeReplied: Boolean = this.canBeReplied,
+        canBeRepliedInAnotherChat: Boolean = this.canBeRepliedInAnotherChat,
+        canGetLink: Boolean = this.canGetLink,
+    ): PollOptionProperties {
+        return PollOptionProperties(
+            canBeDeleted = canBeDeleted,
+            canBeReplied = canBeReplied,
+            canBeRepliedInAnotherChat = canBeRepliedInAnotherChat,
+            canGetLink = canGetLink,
+        )
+    }
 }

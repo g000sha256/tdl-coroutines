@@ -58,4 +58,13 @@ public class RichTextMathematicalExpression public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(expression: String = this.expression): RichTextMathematicalExpression {
+        return RichTextMathematicalExpression(
+            expression = expression,
+        )
+    }
 }

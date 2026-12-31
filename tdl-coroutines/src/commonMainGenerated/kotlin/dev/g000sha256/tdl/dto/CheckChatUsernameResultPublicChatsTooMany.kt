@@ -42,4 +42,11 @@ public class CheckChatUsernameResultPublicChatsTooMany public constructor() : Ch
     override fun toString(): String {
         return "CheckChatUsernameResultPublicChatsTooMany()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): CheckChatUsernameResultPublicChatsTooMany {
+        return CheckChatUsernameResultPublicChatsTooMany()
+    }
 }

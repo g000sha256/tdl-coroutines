@@ -194,4 +194,45 @@ public class ChatNotificationSettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        useDefaultMuteFor: Boolean = this.useDefaultMuteFor,
+        muteFor: Int = this.muteFor,
+        useDefaultSound: Boolean = this.useDefaultSound,
+        soundId: Long = this.soundId,
+        useDefaultShowPreview: Boolean = this.useDefaultShowPreview,
+        showPreview: Boolean = this.showPreview,
+        useDefaultMuteStories: Boolean = this.useDefaultMuteStories,
+        muteStories: Boolean = this.muteStories,
+        useDefaultStorySound: Boolean = this.useDefaultStorySound,
+        storySoundId: Long = this.storySoundId,
+        useDefaultShowStoryPoster: Boolean = this.useDefaultShowStoryPoster,
+        showStoryPoster: Boolean = this.showStoryPoster,
+        useDefaultDisablePinnedMessageNotifications: Boolean = this.useDefaultDisablePinnedMessageNotifications,
+        disablePinnedMessageNotifications: Boolean = this.disablePinnedMessageNotifications,
+        useDefaultDisableMentionNotifications: Boolean = this.useDefaultDisableMentionNotifications,
+        disableMentionNotifications: Boolean = this.disableMentionNotifications,
+    ): ChatNotificationSettings {
+        return ChatNotificationSettings(
+            useDefaultMuteFor = useDefaultMuteFor,
+            muteFor = muteFor,
+            useDefaultSound = useDefaultSound,
+            soundId = soundId,
+            useDefaultShowPreview = useDefaultShowPreview,
+            showPreview = showPreview,
+            useDefaultMuteStories = useDefaultMuteStories,
+            muteStories = muteStories,
+            useDefaultStorySound = useDefaultStorySound,
+            storySoundId = storySoundId,
+            useDefaultShowStoryPoster = useDefaultShowStoryPoster,
+            showStoryPoster = showStoryPoster,
+            useDefaultDisablePinnedMessageNotifications = useDefaultDisablePinnedMessageNotifications,
+            disablePinnedMessageNotifications = disablePinnedMessageNotifications,
+            useDefaultDisableMentionNotifications = useDefaultDisableMentionNotifications,
+            disableMentionNotifications = disableMentionNotifications,
+        )
+    }
 }

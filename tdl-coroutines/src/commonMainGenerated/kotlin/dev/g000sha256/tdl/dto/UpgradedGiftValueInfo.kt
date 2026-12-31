@@ -176,4 +176,41 @@ public class UpgradedGiftValueInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        currency: String = this.currency,
+        value: Long = this.value,
+        isValueAverage: Boolean = this.isValueAverage,
+        initialSaleDate: Int = this.initialSaleDate,
+        initialSaleStarCount: Long = this.initialSaleStarCount,
+        initialSalePrice: Long = this.initialSalePrice,
+        lastSaleDate: Int = this.lastSaleDate,
+        lastSalePrice: Long = this.lastSalePrice,
+        isLastSaleOnFragment: Boolean = this.isLastSaleOnFragment,
+        minPrice: Long = this.minPrice,
+        averageSalePrice: Long = this.averageSalePrice,
+        telegramListedGiftCount: Int = this.telegramListedGiftCount,
+        fragmentListedGiftCount: Int = this.fragmentListedGiftCount,
+        fragmentUrl: String = this.fragmentUrl,
+    ): UpgradedGiftValueInfo {
+        return UpgradedGiftValueInfo(
+            currency = currency,
+            value = value,
+            isValueAverage = isValueAverage,
+            initialSaleDate = initialSaleDate,
+            initialSaleStarCount = initialSaleStarCount,
+            initialSalePrice = initialSalePrice,
+            lastSaleDate = lastSaleDate,
+            lastSalePrice = lastSalePrice,
+            isLastSaleOnFragment = isLastSaleOnFragment,
+            minPrice = minPrice,
+            averageSalePrice = averageSalePrice,
+            telegramListedGiftCount = telegramListedGiftCount,
+            fragmentListedGiftCount = fragmentListedGiftCount,
+            fragmentUrl = fragmentUrl,
+        )
+    }
 }

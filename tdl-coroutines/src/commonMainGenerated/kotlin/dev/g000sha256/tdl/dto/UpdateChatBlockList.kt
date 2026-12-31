@@ -68,4 +68,14 @@ public class UpdateChatBlockList public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, blockList: BlockList? = this.blockList): UpdateChatBlockList {
+        return UpdateChatBlockList(
+            chatId = chatId,
+            blockList = blockList,
+        )
+    }
 }

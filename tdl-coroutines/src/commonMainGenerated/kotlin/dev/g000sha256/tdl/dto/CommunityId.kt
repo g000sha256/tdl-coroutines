@@ -59,4 +59,13 @@ public class CommunityId public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(id: Long = this.id): CommunityId {
+        return CommunityId(
+            id = id,
+        )
+    }
 }

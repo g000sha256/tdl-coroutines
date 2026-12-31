@@ -59,4 +59,13 @@ public class TonWalletTransactionTypeStakingDeposit public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(amount: Long = this.amount): TonWalletTransactionTypeStakingDeposit {
+        return TonWalletTransactionTypeStakingDeposit(
+            amount = amount,
+        )
+    }
 }

@@ -85,4 +85,21 @@ public class UpdateSpeechRecognitionTrial public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        maxMediaDuration: Int = this.maxMediaDuration,
+        weeklyCount: Int = this.weeklyCount,
+        leftCount: Int = this.leftCount,
+        nextResetDate: Int = this.nextResetDate,
+    ): UpdateSpeechRecognitionTrial {
+        return UpdateSpeechRecognitionTrial(
+            maxMediaDuration = maxMediaDuration,
+            weeklyCount = weeklyCount,
+            leftCount = leftCount,
+            nextResetDate = nextResetDate,
+        )
+    }
 }

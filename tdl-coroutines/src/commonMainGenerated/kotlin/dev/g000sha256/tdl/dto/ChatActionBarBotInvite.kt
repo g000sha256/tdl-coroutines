@@ -77,4 +77,19 @@ public class ChatActionBarBotInvite public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        canUnarchive: Boolean = this.canUnarchive,
+        inviterUserId: Long = this.inviterUserId,
+        ownerUserId: Long = this.ownerUserId,
+    ): ChatActionBarBotInvite {
+        return ChatActionBarBotInvite(
+            canUnarchive = canUnarchive,
+            inviterUserId = inviterUserId,
+            ownerUserId = ownerUserId,
+        )
+    }
 }

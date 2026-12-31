@@ -42,4 +42,11 @@ public class InternalLinkTypeSearch public constructor() : InternalLinkType() {
     override fun toString(): String {
         return "InternalLinkTypeSearch()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): InternalLinkTypeSearch {
+        return InternalLinkTypeSearch()
+    }
 }

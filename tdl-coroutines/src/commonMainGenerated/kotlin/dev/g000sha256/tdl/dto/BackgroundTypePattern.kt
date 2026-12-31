@@ -85,4 +85,21 @@ public class BackgroundTypePattern public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        fill: BackgroundFill = this.fill,
+        intensity: Int = this.intensity,
+        isInverted: Boolean = this.isInverted,
+        isMoving: Boolean = this.isMoving,
+    ): BackgroundTypePattern {
+        return BackgroundTypePattern(
+            fill = fill,
+            intensity = intensity,
+            isInverted = isInverted,
+            isMoving = isMoving,
+        )
+    }
 }

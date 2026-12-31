@@ -67,4 +67,14 @@ public class ChatEventPhotoChanged public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(oldPhoto: ChatPhoto? = this.oldPhoto, newPhoto: ChatPhoto? = this.newPhoto): ChatEventPhotoChanged {
+        return ChatEventPhotoChanged(
+            oldPhoto = oldPhoto,
+            newPhoto = newPhoto,
+        )
+    }
 }

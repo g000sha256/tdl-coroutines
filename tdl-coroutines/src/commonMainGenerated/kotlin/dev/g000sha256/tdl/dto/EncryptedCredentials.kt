@@ -85,4 +85,19 @@ public class EncryptedCredentials public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        data: ByteArray = this.data,
+        hash: ByteArray = this.hash,
+        secret: ByteArray = this.secret,
+    ): EncryptedCredentials {
+        return EncryptedCredentials(
+            data = data,
+            hash = hash,
+            secret = secret,
+        )
+    }
 }

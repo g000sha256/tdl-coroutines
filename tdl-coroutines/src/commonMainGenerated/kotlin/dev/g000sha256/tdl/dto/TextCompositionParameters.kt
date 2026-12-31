@@ -85,4 +85,21 @@ public class TextCompositionParameters public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        translateToLanguageCode: String = this.translateToLanguageCode,
+        styleName: String = this.styleName,
+        addEmojis: Boolean = this.addEmojis,
+        fixText: Boolean = this.fixText,
+    ): TextCompositionParameters {
+        return TextCompositionParameters(
+            translateToLanguageCode = translateToLanguageCode,
+            styleName = styleName,
+            addEmojis = addEmojis,
+            fixText = fixText,
+        )
+    }
 }

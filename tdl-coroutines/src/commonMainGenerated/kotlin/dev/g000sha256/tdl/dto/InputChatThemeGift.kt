@@ -58,4 +58,13 @@ public class InputChatThemeGift public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(name: String = this.name): InputChatThemeGift {
+        return InputChatThemeGift(
+            name = name,
+        )
+    }
 }

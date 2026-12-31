@@ -76,4 +76,19 @@ public class FoundWebApp public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        webApp: WebApp = this.webApp,
+        requestWriteAccess: Boolean = this.requestWriteAccess,
+        skipConfirmation: Boolean = this.skipConfirmation,
+    ): FoundWebApp {
+        return FoundWebApp(
+            webApp = webApp,
+            requestWriteAccess = requestWriteAccess,
+            skipConfirmation = skipConfirmation,
+        )
+    }
 }

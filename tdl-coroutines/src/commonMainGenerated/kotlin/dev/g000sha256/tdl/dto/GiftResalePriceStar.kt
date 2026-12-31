@@ -59,4 +59,13 @@ public class GiftResalePriceStar public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(starCount: Long = this.starCount): GiftResalePriceStar {
+        return GiftResalePriceStar(
+            starCount = starCount,
+        )
+    }
 }

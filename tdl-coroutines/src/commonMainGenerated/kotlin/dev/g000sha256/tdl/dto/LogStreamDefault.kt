@@ -42,4 +42,11 @@ public class LogStreamDefault public constructor() : LogStream() {
     override fun toString(): String {
         return "LogStreamDefault()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): LogStreamDefault {
+        return LogStreamDefault()
+    }
 }

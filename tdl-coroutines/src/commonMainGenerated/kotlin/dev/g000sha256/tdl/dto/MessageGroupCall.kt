@@ -107,4 +107,25 @@ public class MessageGroupCall public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        uniqueId: Long = this.uniqueId,
+        isActive: Boolean = this.isActive,
+        wasMissed: Boolean = this.wasMissed,
+        isVideo: Boolean = this.isVideo,
+        duration: Int = this.duration,
+        otherParticipantIds: Array<MessageSender> = this.otherParticipantIds,
+    ): MessageGroupCall {
+        return MessageGroupCall(
+            uniqueId = uniqueId,
+            isActive = isActive,
+            wasMissed = wasMissed,
+            isVideo = isVideo,
+            duration = duration,
+            otherParticipantIds = otherParticipantIds,
+        )
+    }
 }

@@ -59,4 +59,13 @@ public class MessageTopicSavedMessages public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(savedMessagesTopicId: Long = this.savedMessagesTopicId): MessageTopicSavedMessages {
+        return MessageTopicSavedMessages(
+            savedMessagesTopicId = savedMessagesTopicId,
+        )
+    }
 }

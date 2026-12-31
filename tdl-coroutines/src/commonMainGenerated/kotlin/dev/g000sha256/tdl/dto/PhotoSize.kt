@@ -97,4 +97,23 @@ public class PhotoSize public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        type: String = this.type,
+        photo: File = this.photo,
+        width: Int = this.width,
+        height: Int = this.height,
+        progressiveSizes: IntArray = this.progressiveSizes,
+    ): PhotoSize {
+        return PhotoSize(
+            type = type,
+            photo = photo,
+            width = width,
+            height = height,
+            progressiveSizes = progressiveSizes,
+        )
+    }
 }

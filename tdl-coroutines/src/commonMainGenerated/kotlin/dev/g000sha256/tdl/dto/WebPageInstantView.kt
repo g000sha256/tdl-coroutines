@@ -107,4 +107,25 @@ public class WebPageInstantView public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        blocks: Array<PageBlock> = this.blocks,
+        viewCount: Int = this.viewCount,
+        version: Int = this.version,
+        isRtl: Boolean = this.isRtl,
+        isFull: Boolean = this.isFull,
+        feedbackLink: InternalLinkType = this.feedbackLink,
+    ): WebPageInstantView {
+        return WebPageInstantView(
+            blocks = blocks,
+            viewCount = viewCount,
+            version = version,
+            isRtl = isRtl,
+            isFull = isFull,
+            feedbackLink = feedbackLink,
+        )
+    }
 }

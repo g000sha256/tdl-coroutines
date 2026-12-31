@@ -61,4 +61,13 @@ public class UpdateTextCompositionStyles public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(styles: Array<TextCompositionStyle> = this.styles): UpdateTextCompositionStyles {
+        return UpdateTextCompositionStyles(
+            styles = styles,
+        )
+    }
 }

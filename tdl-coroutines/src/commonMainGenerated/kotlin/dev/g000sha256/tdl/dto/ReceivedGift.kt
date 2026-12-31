@@ -270,4 +270,61 @@ public class ReceivedGift public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        receivedGiftId: String = this.receivedGiftId,
+        senderId: MessageSender? = this.senderId,
+        text: FormattedText = this.text,
+        uniqueGiftNumber: Int = this.uniqueGiftNumber,
+        isPrivate: Boolean = this.isPrivate,
+        isSaved: Boolean = this.isSaved,
+        isPinned: Boolean = this.isPinned,
+        canBeUpgraded: Boolean = this.canBeUpgraded,
+        canBeTransferred: Boolean = this.canBeTransferred,
+        canBeDeleted: Boolean = this.canBeDeleted,
+        wasRefunded: Boolean = this.wasRefunded,
+        date: Int = this.date,
+        gift: SentGift = this.gift,
+        collectionIds: IntArray = this.collectionIds,
+        sellStarCount: Long = this.sellStarCount,
+        prepaidUpgradeStarCount: Long = this.prepaidUpgradeStarCount,
+        isUpgradeSeparate: Boolean = this.isUpgradeSeparate,
+        transferStarCount: Long = this.transferStarCount,
+        dropOriginalDetailsStarCount: Long = this.dropOriginalDetailsStarCount,
+        nextTransferDate: Int = this.nextTransferDate,
+        nextResaleDate: Int = this.nextResaleDate,
+        mintDate: Int = this.mintDate,
+        prepaidUpgradeHash: String = this.prepaidUpgradeHash,
+        craftDate: Int = this.craftDate,
+    ): ReceivedGift {
+        return ReceivedGift(
+            receivedGiftId = receivedGiftId,
+            senderId = senderId,
+            text = text,
+            uniqueGiftNumber = uniqueGiftNumber,
+            isPrivate = isPrivate,
+            isSaved = isSaved,
+            isPinned = isPinned,
+            canBeUpgraded = canBeUpgraded,
+            canBeTransferred = canBeTransferred,
+            canBeDeleted = canBeDeleted,
+            wasRefunded = wasRefunded,
+            date = date,
+            gift = gift,
+            collectionIds = collectionIds,
+            sellStarCount = sellStarCount,
+            prepaidUpgradeStarCount = prepaidUpgradeStarCount,
+            isUpgradeSeparate = isUpgradeSeparate,
+            transferStarCount = transferStarCount,
+            dropOriginalDetailsStarCount = dropOriginalDetailsStarCount,
+            nextTransferDate = nextTransferDate,
+            nextResaleDate = nextResaleDate,
+            mintDate = mintDate,
+            prepaidUpgradeHash = prepaidUpgradeHash,
+            craftDate = craftDate,
+        )
+    }
 }

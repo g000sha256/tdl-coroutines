@@ -77,4 +77,19 @@ public class NewsfeedPosition public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        date: Int = this.date,
+        chatId: Long = this.chatId,
+        messageId: Long = this.messageId,
+    ): NewsfeedPosition {
+        return NewsfeedPosition(
+            date = date,
+            chatId = chatId,
+            messageId = messageId,
+        )
+    }
 }

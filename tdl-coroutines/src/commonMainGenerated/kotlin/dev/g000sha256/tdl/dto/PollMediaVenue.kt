@@ -58,4 +58,13 @@ public class PollMediaVenue public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(venue: Venue = this.venue): PollMediaVenue {
+        return PollMediaVenue(
+            venue = venue,
+        )
+    }
 }

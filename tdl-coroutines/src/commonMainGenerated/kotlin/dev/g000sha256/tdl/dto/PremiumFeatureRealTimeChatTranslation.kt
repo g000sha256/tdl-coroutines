@@ -42,4 +42,11 @@ public class PremiumFeatureRealTimeChatTranslation public constructor() : Premiu
     override fun toString(): String {
         return "PremiumFeatureRealTimeChatTranslation()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PremiumFeatureRealTimeChatTranslation {
+        return PremiumFeatureRealTimeChatTranslation()
+    }
 }

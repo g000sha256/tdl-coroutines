@@ -61,4 +61,13 @@ public class FirebaseDeviceVerificationParametersSafetyNet public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(nonce: ByteArray = this.nonce): FirebaseDeviceVerificationParametersSafetyNet {
+        return FirebaseDeviceVerificationParametersSafetyNet(
+            nonce = nonce,
+        )
+    }
 }

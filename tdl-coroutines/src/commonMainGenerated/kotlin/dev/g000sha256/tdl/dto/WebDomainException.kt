@@ -86,4 +86,21 @@ public class WebDomainException public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        url: String = this.url,
+        domain: String = this.domain,
+        title: String = this.title,
+        faviconCustomEmojiId: Long = this.faviconCustomEmojiId,
+    ): WebDomainException {
+        return WebDomainException(
+            url = url,
+            domain = domain,
+            title = title,
+            faviconCustomEmojiId = faviconCustomEmojiId,
+        )
+    }
 }

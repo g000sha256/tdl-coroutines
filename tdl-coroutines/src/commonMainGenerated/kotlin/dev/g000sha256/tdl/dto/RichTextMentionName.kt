@@ -68,4 +68,14 @@ public class RichTextMentionName public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: RichText = this.text, userId: Long = this.userId): RichTextMentionName {
+        return RichTextMentionName(
+            text = text,
+            userId = userId,
+        )
+    }
 }

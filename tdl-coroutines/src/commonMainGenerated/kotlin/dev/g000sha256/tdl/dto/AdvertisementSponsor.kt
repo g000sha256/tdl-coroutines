@@ -76,4 +76,19 @@ public class AdvertisementSponsor public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        url: String = this.url,
+        photo: Photo? = this.photo,
+        info: String = this.info,
+    ): AdvertisementSponsor {
+        return AdvertisementSponsor(
+            url = url,
+            photo = photo,
+            info = info,
+        )
+    }
 }

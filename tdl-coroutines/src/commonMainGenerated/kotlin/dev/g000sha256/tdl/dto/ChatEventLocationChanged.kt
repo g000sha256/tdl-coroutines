@@ -67,4 +67,14 @@ public class ChatEventLocationChanged public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(oldLocation: ChatLocation? = this.oldLocation, newLocation: ChatLocation? = this.newLocation): ChatEventLocationChanged {
+        return ChatEventLocationChanged(
+            oldLocation = oldLocation,
+            newLocation = newLocation,
+        )
+    }
 }

@@ -184,4 +184,43 @@ public class ChatEventLogFilters public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        messageEdits: Boolean = this.messageEdits,
+        messageDeletions: Boolean = this.messageDeletions,
+        messagePins: Boolean = this.messagePins,
+        memberJoins: Boolean = this.memberJoins,
+        memberLeaves: Boolean = this.memberLeaves,
+        memberInvites: Boolean = this.memberInvites,
+        memberPromotions: Boolean = this.memberPromotions,
+        memberRestrictions: Boolean = this.memberRestrictions,
+        memberTagChanges: Boolean = this.memberTagChanges,
+        infoChanges: Boolean = this.infoChanges,
+        settingChanges: Boolean = this.settingChanges,
+        inviteLinkChanges: Boolean = this.inviteLinkChanges,
+        videoChatChanges: Boolean = this.videoChatChanges,
+        forumChanges: Boolean = this.forumChanges,
+        subscriptionExtensions: Boolean = this.subscriptionExtensions,
+    ): ChatEventLogFilters {
+        return ChatEventLogFilters(
+            messageEdits = messageEdits,
+            messageDeletions = messageDeletions,
+            messagePins = messagePins,
+            memberJoins = memberJoins,
+            memberLeaves = memberLeaves,
+            memberInvites = memberInvites,
+            memberPromotions = memberPromotions,
+            memberRestrictions = memberRestrictions,
+            memberTagChanges = memberTagChanges,
+            infoChanges = infoChanges,
+            settingChanges = settingChanges,
+            inviteLinkChanges = inviteLinkChanges,
+            videoChatChanges = videoChatChanges,
+            forumChanges = forumChanges,
+            subscriptionExtensions = subscriptionExtensions,
+        )
+    }
 }

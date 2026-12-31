@@ -76,4 +76,19 @@ public class TonWalletGaslessTransfersInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        leftCount: Int = this.leftCount,
+        resetDate: Int = this.resetDate,
+        relayerAddress: String = this.relayerAddress,
+    ): TonWalletGaslessTransfersInfo {
+        return TonWalletGaslessTransfersInfo(
+            leftCount = leftCount,
+            resetDate = resetDate,
+            relayerAddress = relayerAddress,
+        )
+    }
 }

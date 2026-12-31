@@ -103,4 +103,25 @@ public class LinkPreviewTypeEmbeddedAudioPlayer public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        url: String = this.url,
+        audio: Audio? = this.audio,
+        thumbnail: Photo? = this.thumbnail,
+        duration: Int = this.duration,
+        width: Int = this.width,
+        height: Int = this.height,
+    ): LinkPreviewTypeEmbeddedAudioPlayer {
+        return LinkPreviewTypeEmbeddedAudioPlayer(
+            url = url,
+            audio = audio,
+            thumbnail = thumbnail,
+            duration = duration,
+            width = width,
+            height = height,
+        )
+    }
 }

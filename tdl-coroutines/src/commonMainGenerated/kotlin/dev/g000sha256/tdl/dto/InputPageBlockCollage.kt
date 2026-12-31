@@ -71,4 +71,14 @@ public class InputPageBlockCollage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(blocks: Array<InputPageBlock> = this.blocks, caption: PageBlockCaption? = this.caption): InputPageBlockCollage {
+        return InputPageBlockCollage(
+            blocks = blocks,
+            caption = caption,
+        )
+    }
 }

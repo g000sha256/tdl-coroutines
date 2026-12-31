@@ -42,4 +42,11 @@ public class TonWalletTransactionStateFailed public constructor() : TonWalletTra
     override fun toString(): String {
         return "TonWalletTransactionStateFailed()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): TonWalletTransactionStateFailed {
+        return TonWalletTransactionStateFailed()
+    }
 }

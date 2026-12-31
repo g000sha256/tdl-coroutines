@@ -252,4 +252,57 @@ public class ChatStatisticsChannel public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        period: DateRange = this.period,
+        memberCount: StatisticalValue = this.memberCount,
+        meanMessageViewCount: StatisticalValue = this.meanMessageViewCount,
+        meanMessageShareCount: StatisticalValue = this.meanMessageShareCount,
+        meanMessageReactionCount: StatisticalValue = this.meanMessageReactionCount,
+        meanStoryViewCount: StatisticalValue = this.meanStoryViewCount,
+        meanStoryShareCount: StatisticalValue = this.meanStoryShareCount,
+        meanStoryReactionCount: StatisticalValue = this.meanStoryReactionCount,
+        enabledNotificationsPercentage: Double = this.enabledNotificationsPercentage,
+        memberCountGraph: StatisticalGraph = this.memberCountGraph,
+        joinGraph: StatisticalGraph = this.joinGraph,
+        muteGraph: StatisticalGraph = this.muteGraph,
+        viewCountByHourGraph: StatisticalGraph = this.viewCountByHourGraph,
+        viewCountBySourceGraph: StatisticalGraph = this.viewCountBySourceGraph,
+        joinBySourceGraph: StatisticalGraph = this.joinBySourceGraph,
+        languageGraph: StatisticalGraph = this.languageGraph,
+        messageInteractionGraph: StatisticalGraph = this.messageInteractionGraph,
+        messageReactionGraph: StatisticalGraph = this.messageReactionGraph,
+        storyInteractionGraph: StatisticalGraph = this.storyInteractionGraph,
+        storyReactionGraph: StatisticalGraph = this.storyReactionGraph,
+        instantViewInteractionGraph: StatisticalGraph = this.instantViewInteractionGraph,
+        recentInteractions: Array<ChatStatisticsInteractionInfo> = this.recentInteractions,
+    ): ChatStatisticsChannel {
+        return ChatStatisticsChannel(
+            period = period,
+            memberCount = memberCount,
+            meanMessageViewCount = meanMessageViewCount,
+            meanMessageShareCount = meanMessageShareCount,
+            meanMessageReactionCount = meanMessageReactionCount,
+            meanStoryViewCount = meanStoryViewCount,
+            meanStoryShareCount = meanStoryShareCount,
+            meanStoryReactionCount = meanStoryReactionCount,
+            enabledNotificationsPercentage = enabledNotificationsPercentage,
+            memberCountGraph = memberCountGraph,
+            joinGraph = joinGraph,
+            muteGraph = muteGraph,
+            viewCountByHourGraph = viewCountByHourGraph,
+            viewCountBySourceGraph = viewCountBySourceGraph,
+            joinBySourceGraph = joinBySourceGraph,
+            languageGraph = languageGraph,
+            messageInteractionGraph = messageInteractionGraph,
+            messageReactionGraph = messageReactionGraph,
+            storyInteractionGraph = storyInteractionGraph,
+            storyReactionGraph = storyReactionGraph,
+            instantViewInteractionGraph = instantViewInteractionGraph,
+            recentInteractions = recentInteractions,
+        )
+    }
 }

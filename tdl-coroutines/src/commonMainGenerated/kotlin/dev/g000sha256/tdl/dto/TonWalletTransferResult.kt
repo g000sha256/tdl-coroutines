@@ -80,4 +80,19 @@ public class TonWalletTransferResult public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        isGasless: Boolean = this.isGasless,
+        msgHash: ByteArray = this.msgHash,
+        transaction: TonWalletTransaction? = this.transaction,
+    ): TonWalletTransferResult {
+        return TonWalletTransferResult(
+            isGasless = isGasless,
+            msgHash = msgHash,
+            transaction = transaction,
+        )
+    }
 }

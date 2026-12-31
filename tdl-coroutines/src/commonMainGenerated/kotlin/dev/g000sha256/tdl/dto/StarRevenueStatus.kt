@@ -94,4 +94,23 @@ public class StarRevenueStatus public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalAmount: StarAmount = this.totalAmount,
+        currentAmount: StarAmount = this.currentAmount,
+        availableAmount: StarAmount = this.availableAmount,
+        withdrawalEnabled: Boolean = this.withdrawalEnabled,
+        nextWithdrawalIn: Int = this.nextWithdrawalIn,
+    ): StarRevenueStatus {
+        return StarRevenueStatus(
+            totalAmount = totalAmount,
+            currentAmount = currentAmount,
+            availableAmount = availableAmount,
+            withdrawalEnabled = withdrawalEnabled,
+            nextWithdrawalIn = nextWithdrawalIn,
+        )
+    }
 }

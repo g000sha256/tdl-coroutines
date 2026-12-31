@@ -166,4 +166,39 @@ public class LinkPreview public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        url: String = this.url,
+        displayUrl: String = this.displayUrl,
+        siteName: String = this.siteName,
+        title: String = this.title,
+        description: FormattedText = this.description,
+        author: String = this.author,
+        type: LinkPreviewType = this.type,
+        hasLargeMedia: Boolean = this.hasLargeMedia,
+        showLargeMedia: Boolean = this.showLargeMedia,
+        showMediaAboveDescription: Boolean = this.showMediaAboveDescription,
+        skipConfirmation: Boolean = this.skipConfirmation,
+        showAboveText: Boolean = this.showAboveText,
+        instantViewVersion: Int = this.instantViewVersion,
+    ): LinkPreview {
+        return LinkPreview(
+            url = url,
+            displayUrl = displayUrl,
+            siteName = siteName,
+            title = title,
+            description = description,
+            author = author,
+            type = type,
+            hasLargeMedia = hasLargeMedia,
+            showLargeMedia = showLargeMedia,
+            showMediaAboveDescription = showMediaAboveDescription,
+            skipConfirmation = skipConfirmation,
+            showAboveText = showAboveText,
+            instantViewVersion = instantViewVersion,
+        )
+    }
 }

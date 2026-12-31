@@ -68,4 +68,14 @@ public class InternalLinkTypeStarPurchase public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(starCount: Long = this.starCount, purpose: String = this.purpose): InternalLinkTypeStarPurchase {
+        return InternalLinkTypeStarPurchase(
+            starCount = starCount,
+            purpose = purpose,
+        )
+    }
 }

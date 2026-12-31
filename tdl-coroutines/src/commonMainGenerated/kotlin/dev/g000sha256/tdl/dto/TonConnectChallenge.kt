@@ -72,4 +72,14 @@ public class TonConnectChallenge public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(challenge: ByteArray = this.challenge, eventId: Long = this.eventId): TonConnectChallenge {
+        return TonConnectChallenge(
+            challenge = challenge,
+            eventId = eventId,
+        )
+    }
 }

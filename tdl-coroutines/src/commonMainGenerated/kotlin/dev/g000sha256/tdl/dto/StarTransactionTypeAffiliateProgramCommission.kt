@@ -68,4 +68,14 @@ public class StarTransactionTypeAffiliateProgramCommission public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, commissionPerMille: Int = this.commissionPerMille): StarTransactionTypeAffiliateProgramCommission {
+        return StarTransactionTypeAffiliateProgramCommission(
+            chatId = chatId,
+            commissionPerMille = commissionPerMille,
+        )
+    }
 }

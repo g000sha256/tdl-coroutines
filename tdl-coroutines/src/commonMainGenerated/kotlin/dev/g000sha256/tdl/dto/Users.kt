@@ -70,4 +70,14 @@ public class Users public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(totalCount: Int = this.totalCount, userIds: LongArray = this.userIds): Users {
+        return Users(
+            totalCount = totalCount,
+            userIds = userIds,
+        )
+    }
 }

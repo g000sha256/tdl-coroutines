@@ -42,4 +42,11 @@ public class FileTypeLivePhotoVideo public constructor() : FileType() {
     override fun toString(): String {
         return "FileTypeLivePhotoVideo()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): FileTypeLivePhotoVideo {
+        return FileTypeLivePhotoVideo()
+    }
 }

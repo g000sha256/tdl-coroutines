@@ -77,4 +77,19 @@ public class UpdateMessageEphemeralContent public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        messageId: Long = this.messageId,
+        ephemeralContent: EphemeralMessageContent? = this.ephemeralContent,
+    ): UpdateMessageEphemeralContent {
+        return UpdateMessageEphemeralContent(
+            chatId = chatId,
+            messageId = messageId,
+            ephemeralContent = ephemeralContent,
+        )
+    }
 }

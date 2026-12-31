@@ -67,4 +67,14 @@ public class PageBlockPullQuote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: RichText = this.text, credit: RichText? = this.credit): PageBlockPullQuote {
+        return PageBlockPullQuote(
+            text = text,
+            credit = credit,
+        )
+    }
 }

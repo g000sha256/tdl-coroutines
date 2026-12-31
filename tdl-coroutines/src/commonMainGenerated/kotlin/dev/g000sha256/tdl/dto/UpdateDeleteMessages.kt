@@ -90,4 +90,21 @@ public class UpdateDeleteMessages public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        messageIds: LongArray = this.messageIds,
+        isPermanent: Boolean = this.isPermanent,
+        fromCache: Boolean = this.fromCache,
+    ): UpdateDeleteMessages {
+        return UpdateDeleteMessages(
+            chatId = chatId,
+            messageIds = messageIds,
+            isPermanent = isPermanent,
+            fromCache = fromCache,
+        )
+    }
 }

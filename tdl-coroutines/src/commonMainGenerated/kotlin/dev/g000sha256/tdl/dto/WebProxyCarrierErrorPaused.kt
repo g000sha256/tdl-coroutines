@@ -42,4 +42,11 @@ public class WebProxyCarrierErrorPaused public constructor() : WebProxyCarrierEr
     override fun toString(): String {
         return "WebProxyCarrierErrorPaused()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): WebProxyCarrierErrorPaused {
+        return WebProxyCarrierErrorPaused()
+    }
 }

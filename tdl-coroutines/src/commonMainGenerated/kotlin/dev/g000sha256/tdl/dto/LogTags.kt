@@ -61,4 +61,13 @@ public class LogTags public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(tags: Array<String> = this.tags): LogTags {
+        return LogTags(
+            tags = tags,
+        )
+    }
 }

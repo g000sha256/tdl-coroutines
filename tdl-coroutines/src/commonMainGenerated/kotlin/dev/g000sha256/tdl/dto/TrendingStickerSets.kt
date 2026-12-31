@@ -80,4 +80,19 @@ public class TrendingStickerSets public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCount: Int = this.totalCount,
+        sets: Array<StickerSetInfo> = this.sets,
+        isPremium: Boolean = this.isPremium,
+    ): TrendingStickerSets {
+        return TrendingStickerSets(
+            totalCount = totalCount,
+            sets = sets,
+            isPremium = isPremium,
+        )
+    }
 }

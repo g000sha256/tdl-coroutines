@@ -58,4 +58,13 @@ public class PollMediaAnimation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(animation: Animation = this.animation): PollMediaAnimation {
+        return PollMediaAnimation(
+            animation = animation,
+        )
+    }
 }

@@ -80,4 +80,19 @@ public class InputTextQuote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        text: FormattedText = this.text,
+        richTexts: Array<RichText> = this.richTexts,
+        position: Int = this.position,
+    ): InputTextQuote {
+        return InputTextQuote(
+            text = text,
+            richTexts = richTexts,
+            position = position,
+        )
+    }
 }

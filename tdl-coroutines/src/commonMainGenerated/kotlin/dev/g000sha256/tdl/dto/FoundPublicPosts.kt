@@ -89,4 +89,21 @@ public class FoundPublicPosts public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        messages: Array<Message> = this.messages,
+        nextOffset: String = this.nextOffset,
+        searchLimits: PublicPostSearchLimits? = this.searchLimits,
+        areLimitsExceeded: Boolean = this.areLimitsExceeded,
+    ): FoundPublicPosts {
+        return FoundPublicPosts(
+            messages = messages,
+            nextOffset = nextOffset,
+            searchLimits = searchLimits,
+            areLimitsExceeded = areLimitsExceeded,
+        )
+    }
 }

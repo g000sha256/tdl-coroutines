@@ -77,4 +77,19 @@ public class StarTransactionTypePremiumPurchase public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        userId: Long = this.userId,
+        monthCount: Int = this.monthCount,
+        sticker: Sticker? = this.sticker,
+    ): StarTransactionTypePremiumPurchase {
+        return StarTransactionTypePremiumPurchase(
+            userId = userId,
+            monthCount = monthCount,
+            sticker = sticker,
+        )
+    }
 }

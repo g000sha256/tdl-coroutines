@@ -67,4 +67,14 @@ public class PageBlockAudio public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(audio: Audio = this.audio, caption: PageBlockCaption? = this.caption): PageBlockAudio {
+        return PageBlockAudio(
+            audio = audio,
+            caption = caption,
+        )
+    }
 }

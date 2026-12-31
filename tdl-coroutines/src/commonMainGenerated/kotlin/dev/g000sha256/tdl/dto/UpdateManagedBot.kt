@@ -68,4 +68,14 @@ public class UpdateManagedBot public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userId: Long = this.userId, botUserId: Long = this.botUserId): UpdateManagedBot {
+        return UpdateManagedBot(
+            userId = userId,
+            botUserId = botUserId,
+        )
+    }
 }

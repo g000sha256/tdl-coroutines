@@ -293,4 +293,67 @@ public class User public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        firstName: String = this.firstName,
+        lastName: String = this.lastName,
+        usernames: Usernames? = this.usernames,
+        phoneNumber: String = this.phoneNumber,
+        status: UserStatus = this.status,
+        profilePhoto: ProfilePhoto? = this.profilePhoto,
+        accentColorId: Int = this.accentColorId,
+        backgroundCustomEmojiId: Long = this.backgroundCustomEmojiId,
+        upgradedGiftColors: UpgradedGiftColors? = this.upgradedGiftColors,
+        profileAccentColorId: Int = this.profileAccentColorId,
+        profileBackgroundCustomEmojiId: Long = this.profileBackgroundCustomEmojiId,
+        emojiStatus: EmojiStatus? = this.emojiStatus,
+        isContact: Boolean = this.isContact,
+        isMutualContact: Boolean = this.isMutualContact,
+        isCloseFriend: Boolean = this.isCloseFriend,
+        verificationStatus: VerificationStatus? = this.verificationStatus,
+        isPremium: Boolean = this.isPremium,
+        isSupport: Boolean = this.isSupport,
+        restrictionInfo: RestrictionInfo? = this.restrictionInfo,
+        activeStoryState: ActiveStoryState? = this.activeStoryState,
+        restrictsNewChats: Boolean = this.restrictsNewChats,
+        paidMessageStarCount: Long = this.paidMessageStarCount,
+        haveAccess: Boolean = this.haveAccess,
+        type: UserType = this.type,
+        languageCode: String = this.languageCode,
+        addedToAttachmentMenu: Boolean = this.addedToAttachmentMenu,
+    ): User {
+        return User(
+            id = id,
+            firstName = firstName,
+            lastName = lastName,
+            usernames = usernames,
+            phoneNumber = phoneNumber,
+            status = status,
+            profilePhoto = profilePhoto,
+            accentColorId = accentColorId,
+            backgroundCustomEmojiId = backgroundCustomEmojiId,
+            upgradedGiftColors = upgradedGiftColors,
+            profileAccentColorId = profileAccentColorId,
+            profileBackgroundCustomEmojiId = profileBackgroundCustomEmojiId,
+            emojiStatus = emojiStatus,
+            isContact = isContact,
+            isMutualContact = isMutualContact,
+            isCloseFriend = isCloseFriend,
+            verificationStatus = verificationStatus,
+            isPremium = isPremium,
+            isSupport = isSupport,
+            restrictionInfo = restrictionInfo,
+            activeStoryState = activeStoryState,
+            restrictsNewChats = restrictsNewChats,
+            paidMessageStarCount = paidMessageStarCount,
+            haveAccess = haveAccess,
+            type = type,
+            languageCode = languageCode,
+            addedToAttachmentMenu = addedToAttachmentMenu,
+        )
+    }
 }

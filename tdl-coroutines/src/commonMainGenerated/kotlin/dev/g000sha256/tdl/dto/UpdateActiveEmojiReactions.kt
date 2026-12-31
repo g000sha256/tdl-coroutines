@@ -61,4 +61,13 @@ public class UpdateActiveEmojiReactions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(emojis: Array<String> = this.emojis): UpdateActiveEmojiReactions {
+        return UpdateActiveEmojiReactions(
+            emojis = emojis,
+        )
+    }
 }

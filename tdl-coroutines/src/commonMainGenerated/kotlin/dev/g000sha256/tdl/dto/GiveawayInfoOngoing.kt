@@ -76,4 +76,19 @@ public class GiveawayInfoOngoing public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        creationDate: Int = this.creationDate,
+        status: GiveawayParticipantStatus = this.status,
+        isEnded: Boolean = this.isEnded,
+    ): GiveawayInfoOngoing {
+        return GiveawayInfoOngoing(
+            creationDate = creationDate,
+            status = status,
+            isEnded = isEnded,
+        )
+    }
 }

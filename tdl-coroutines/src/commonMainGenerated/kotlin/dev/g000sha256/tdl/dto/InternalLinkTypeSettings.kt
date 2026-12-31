@@ -58,4 +58,13 @@ public class InternalLinkTypeSettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(section: SettingsSection? = this.section): InternalLinkTypeSettings {
+        return InternalLinkTypeSettings(
+            section = section,
+        )
+    }
 }

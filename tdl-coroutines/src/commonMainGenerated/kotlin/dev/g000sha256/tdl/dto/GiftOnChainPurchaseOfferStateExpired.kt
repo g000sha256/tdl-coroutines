@@ -59,4 +59,13 @@ public class GiftOnChainPurchaseOfferStateExpired public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(refundAmount: Long = this.refundAmount): GiftOnChainPurchaseOfferStateExpired {
+        return GiftOnChainPurchaseOfferStateExpired(
+            refundAmount = refundAmount,
+        )
+    }
 }

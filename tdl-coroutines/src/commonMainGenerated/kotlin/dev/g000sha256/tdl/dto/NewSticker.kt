@@ -97,4 +97,23 @@ public class NewSticker public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        sticker: InputFile = this.sticker,
+        format: StickerFormat = this.format,
+        emojis: String = this.emojis,
+        maskPosition: MaskPosition? = this.maskPosition,
+        keywords: Array<String> = this.keywords,
+    ): NewSticker {
+        return NewSticker(
+            sticker = sticker,
+            format = format,
+            emojis = emojis,
+            maskPosition = maskPosition,
+            keywords = keywords,
+        )
+    }
 }

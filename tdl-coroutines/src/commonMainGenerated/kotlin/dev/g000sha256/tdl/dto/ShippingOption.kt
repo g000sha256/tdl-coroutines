@@ -79,4 +79,19 @@ public class ShippingOption public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        title: String = this.title,
+        priceParts: Array<LabeledPricePart> = this.priceParts,
+    ): ShippingOption {
+        return ShippingOption(
+            id = id,
+            title = title,
+            priceParts = priceParts,
+        )
+    }
 }

@@ -94,4 +94,23 @@ public class ProfileAccentColor public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        lightThemeColors: ProfileAccentColors = this.lightThemeColors,
+        darkThemeColors: ProfileAccentColors = this.darkThemeColors,
+        minSupergroupChatBoostLevel: Int = this.minSupergroupChatBoostLevel,
+        minChannelChatBoostLevel: Int = this.minChannelChatBoostLevel,
+    ): ProfileAccentColor {
+        return ProfileAccentColor(
+            id = id,
+            lightThemeColors = lightThemeColors,
+            darkThemeColors = darkThemeColors,
+            minSupergroupChatBoostLevel = minSupergroupChatBoostLevel,
+            minChannelChatBoostLevel = minChannelChatBoostLevel,
+        )
+    }
 }

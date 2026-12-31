@@ -71,4 +71,14 @@ public class MessageUsersShared public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(users: Array<SharedUser> = this.users, buttonId: Int = this.buttonId): MessageUsersShared {
+        return MessageUsersShared(
+            users = users,
+            buttonId = buttonId,
+        )
+    }
 }

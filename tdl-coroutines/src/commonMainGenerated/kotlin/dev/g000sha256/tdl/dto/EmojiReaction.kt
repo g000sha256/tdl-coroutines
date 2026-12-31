@@ -139,4 +139,33 @@ public class EmojiReaction public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        emoji: String = this.emoji,
+        title: String = this.title,
+        isActive: Boolean = this.isActive,
+        staticIcon: Sticker = this.staticIcon,
+        appearAnimation: Sticker = this.appearAnimation,
+        selectAnimation: Sticker = this.selectAnimation,
+        activateAnimation: Sticker = this.activateAnimation,
+        effectAnimation: Sticker = this.effectAnimation,
+        aroundAnimation: Sticker? = this.aroundAnimation,
+        centerAnimation: Sticker? = this.centerAnimation,
+    ): EmojiReaction {
+        return EmojiReaction(
+            emoji = emoji,
+            title = title,
+            isActive = isActive,
+            staticIcon = staticIcon,
+            appearAnimation = appearAnimation,
+            selectAnimation = selectAnimation,
+            activateAnimation = activateAnimation,
+            effectAnimation = effectAnimation,
+            aroundAnimation = aroundAnimation,
+            centerAnimation = centerAnimation,
+        )
+    }
 }

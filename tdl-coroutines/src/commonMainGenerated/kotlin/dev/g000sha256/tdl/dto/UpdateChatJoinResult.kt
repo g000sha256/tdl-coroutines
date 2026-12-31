@@ -77,4 +77,19 @@ public class UpdateChatJoinResult public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        queryId: Long = this.queryId,
+        chatId: Long = this.chatId,
+        result: ChatJoinRequestResult = this.result,
+    ): UpdateChatJoinResult {
+        return UpdateChatJoinResult(
+            queryId = queryId,
+            chatId = chatId,
+            result = result,
+        )
+    }
 }

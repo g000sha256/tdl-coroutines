@@ -61,4 +61,13 @@ public class LocalizationTargetInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(languagePacks: Array<LanguagePackInfo> = this.languagePacks): LocalizationTargetInfo {
+        return LocalizationTargetInfo(
+            languagePacks = languagePacks,
+        )
+    }
 }

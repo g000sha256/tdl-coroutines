@@ -58,4 +58,13 @@ public class InputPaidMediaTypePhoto public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(video: InputFile? = this.video): InputPaidMediaTypePhoto {
+        return InputPaidMediaTypePhoto(
+            video = video,
+        )
+    }
 }

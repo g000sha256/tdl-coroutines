@@ -67,4 +67,14 @@ public class ChatEventForumTopicPinned public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(oldTopicInfo: ForumTopicInfo? = this.oldTopicInfo, newTopicInfo: ForumTopicInfo? = this.newTopicInfo): ChatEventForumTopicPinned {
+        return ChatEventForumTopicPinned(
+            oldTopicInfo = oldTopicInfo,
+            newTopicInfo = newTopicInfo,
+        )
+    }
 }

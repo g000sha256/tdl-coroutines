@@ -94,4 +94,23 @@ public class AddedProxy public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        lastUsedDate: Int = this.lastUsedDate,
+        isEnabled: Boolean = this.isEnabled,
+        comment: String = this.comment,
+        proxy: Proxy = this.proxy,
+    ): AddedProxy {
+        return AddedProxy(
+            id = id,
+            lastUsedDate = lastUsedDate,
+            isEnabled = isEnabled,
+            comment = comment,
+            proxy = proxy,
+        )
+    }
 }

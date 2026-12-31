@@ -82,4 +82,19 @@ public class TonWalletOwnershipProof public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        publicKey: ByteArray = this.publicKey,
+        timestamp: Int = this.timestamp,
+        signature: ByteArray = this.signature,
+    ): TonWalletOwnershipProof {
+        return TonWalletOwnershipProof(
+            publicKey = publicKey,
+            timestamp = timestamp,
+            signature = signature,
+        )
+    }
 }

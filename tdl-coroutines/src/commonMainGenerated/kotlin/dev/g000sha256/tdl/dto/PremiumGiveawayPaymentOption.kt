@@ -104,4 +104,25 @@ public class PremiumGiveawayPaymentOption public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        currency: String = this.currency,
+        amount: Long = this.amount,
+        winnerCount: Int = this.winnerCount,
+        monthCount: Int = this.monthCount,
+        storeProductId: String = this.storeProductId,
+        storeProductQuantity: Int = this.storeProductQuantity,
+    ): PremiumGiveawayPaymentOption {
+        return PremiumGiveawayPaymentOption(
+            currency = currency,
+            amount = amount,
+            winnerCount = winnerCount,
+            monthCount = monthCount,
+            storeProductId = storeProductId,
+            storeProductQuantity = storeProductQuantity,
+        )
+    }
 }

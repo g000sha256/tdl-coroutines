@@ -80,4 +80,19 @@ public class NewsfeedHiddenChats public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCount: Int = this.totalCount,
+        chats: Array<NewsfeedHiddenChat> = this.chats,
+        nextOffset: String = this.nextOffset,
+    ): NewsfeedHiddenChats {
+        return NewsfeedHiddenChats(
+            totalCount = totalCount,
+            chats = chats,
+            nextOffset = nextOffset,
+        )
+    }
 }

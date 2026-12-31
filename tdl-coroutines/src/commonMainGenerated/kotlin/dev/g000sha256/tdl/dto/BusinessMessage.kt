@@ -67,4 +67,14 @@ public class BusinessMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(message: Message = this.message, replyToMessage: Message? = this.replyToMessage): BusinessMessage {
+        return BusinessMessage(
+            message = message,
+            replyToMessage = replyToMessage,
+        )
+    }
 }

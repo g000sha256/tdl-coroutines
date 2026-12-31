@@ -42,4 +42,11 @@ public class BotWriteAccessAllowReasonAcceptedRequest public constructor() : Bot
     override fun toString(): String {
         return "BotWriteAccessAllowReasonAcceptedRequest()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): BotWriteAccessAllowReasonAcceptedRequest {
+        return BotWriteAccessAllowReasonAcceptedRequest()
+    }
 }

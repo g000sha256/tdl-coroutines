@@ -76,4 +76,19 @@ public class InternalLinkTypeBotStartInGroup public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        botUsername: String = this.botUsername,
+        startParameter: String = this.startParameter,
+        administratorRights: ChatAdministratorRights? = this.administratorRights,
+    ): InternalLinkTypeBotStartInGroup {
+        return InternalLinkTypeBotStartInGroup(
+            botUsername = botUsername,
+            startParameter = startParameter,
+            administratorRights = administratorRights,
+        )
+    }
 }

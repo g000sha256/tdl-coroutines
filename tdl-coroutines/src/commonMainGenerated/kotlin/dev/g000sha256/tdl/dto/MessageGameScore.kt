@@ -77,4 +77,19 @@ public class MessageGameScore public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        gameMessageId: Long = this.gameMessageId,
+        gameId: Long = this.gameId,
+        score: Int = this.score,
+    ): MessageGameScore {
+        return MessageGameScore(
+            gameMessageId = gameMessageId,
+            gameId = gameId,
+            score = score,
+        )
+    }
 }

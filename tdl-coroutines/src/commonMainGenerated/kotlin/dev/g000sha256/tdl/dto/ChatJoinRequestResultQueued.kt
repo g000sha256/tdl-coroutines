@@ -42,4 +42,11 @@ public class ChatJoinRequestResultQueued public constructor() : ChatJoinRequestR
     override fun toString(): String {
         return "ChatJoinRequestResultQueued()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): ChatJoinRequestResultQueued {
+        return ChatJoinRequestResultQueued()
+    }
 }

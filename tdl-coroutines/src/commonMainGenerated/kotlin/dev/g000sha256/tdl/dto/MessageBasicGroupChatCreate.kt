@@ -70,4 +70,14 @@ public class MessageBasicGroupChatCreate public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(title: String = this.title, memberUserIds: LongArray = this.memberUserIds): MessageBasicGroupChatCreate {
+        return MessageBasicGroupChatCreate(
+            title = title,
+            memberUserIds = memberUserIds,
+        )
+    }
 }

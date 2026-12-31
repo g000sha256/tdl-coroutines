@@ -67,4 +67,14 @@ public class TonCenterStreamingApiUrl public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(url: String = this.url, expiresIn: Int = this.expiresIn): TonCenterStreamingApiUrl {
+        return TonCenterStreamingApiUrl(
+            url = url,
+            expiresIn = expiresIn,
+        )
+    }
 }

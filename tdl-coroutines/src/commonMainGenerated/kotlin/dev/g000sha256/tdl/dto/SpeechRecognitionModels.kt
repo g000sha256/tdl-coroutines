@@ -89,4 +89,21 @@ public class SpeechRecognitionModels public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        models: Array<SpeechRecognitionModel> = this.models,
+        languageDetectionModel: Document? = this.languageDetectionModel,
+        voiceActivityDetectionModel: Document? = this.voiceActivityDetectionModel,
+        paragraphSplittingModel: Document? = this.paragraphSplittingModel,
+    ): SpeechRecognitionModels {
+        return SpeechRecognitionModels(
+            models = models,
+            languageDetectionModel = languageDetectionModel,
+            voiceActivityDetectionModel = voiceActivityDetectionModel,
+            paragraphSplittingModel = paragraphSplittingModel,
+        )
+    }
 }

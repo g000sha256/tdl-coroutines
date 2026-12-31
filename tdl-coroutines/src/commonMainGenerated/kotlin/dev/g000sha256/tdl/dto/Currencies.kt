@@ -61,4 +61,13 @@ public class Currencies public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(currencies: Array<String> = this.currencies): Currencies {
+        return Currencies(
+            currencies = currencies,
+        )
+    }
 }

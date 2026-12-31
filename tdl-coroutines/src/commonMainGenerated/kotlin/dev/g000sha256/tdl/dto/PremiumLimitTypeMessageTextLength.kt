@@ -42,4 +42,11 @@ public class PremiumLimitTypeMessageTextLength public constructor() : PremiumLim
     override fun toString(): String {
         return "PremiumLimitTypeMessageTextLength()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PremiumLimitTypeMessageTextLength {
+        return PremiumLimitTypeMessageTextLength()
+    }
 }

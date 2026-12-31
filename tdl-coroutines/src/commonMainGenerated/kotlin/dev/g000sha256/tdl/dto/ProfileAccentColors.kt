@@ -85,4 +85,19 @@ public class ProfileAccentColors public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        paletteColors: IntArray = this.paletteColors,
+        backgroundColors: IntArray = this.backgroundColors,
+        storyColors: IntArray = this.storyColors,
+    ): ProfileAccentColors {
+        return ProfileAccentColors(
+            paletteColors = paletteColors,
+            backgroundColors = backgroundColors,
+            storyColors = storyColors,
+        )
+    }
 }

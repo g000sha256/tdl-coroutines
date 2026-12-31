@@ -68,4 +68,14 @@ public class UpdateChatVideoChat public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, videoChat: VideoChat = this.videoChat): UpdateChatVideoChat {
+        return UpdateChatVideoChat(
+            chatId = chatId,
+            videoChat = videoChat,
+        )
+    }
 }

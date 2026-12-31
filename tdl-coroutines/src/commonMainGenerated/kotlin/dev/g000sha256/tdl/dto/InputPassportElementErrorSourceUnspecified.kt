@@ -61,4 +61,13 @@ public class InputPassportElementErrorSourceUnspecified public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(elementHash: ByteArray = this.elementHash): InputPassportElementErrorSourceUnspecified {
+        return InputPassportElementErrorSourceUnspecified(
+            elementHash = elementHash,
+        )
+    }
 }

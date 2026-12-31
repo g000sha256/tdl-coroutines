@@ -107,4 +107,25 @@ public class InputAnimation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        animation: InputFile = this.animation,
+        thumbnail: InputThumbnail? = this.thumbnail,
+        addedStickerFileIds: IntArray = this.addedStickerFileIds,
+        duration: Int = this.duration,
+        width: Int = this.width,
+        height: Int = this.height,
+    ): InputAnimation {
+        return InputAnimation(
+            animation = animation,
+            thumbnail = thumbnail,
+            addedStickerFileIds = addedStickerFileIds,
+            duration = duration,
+            width = width,
+            height = height,
+        )
+    }
 }

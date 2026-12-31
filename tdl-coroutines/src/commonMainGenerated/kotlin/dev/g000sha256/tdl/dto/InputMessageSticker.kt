@@ -67,4 +67,14 @@ public class InputMessageSticker public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(sticker: InputSticker = this.sticker, emoji: String = this.emoji): InputMessageSticker {
+        return InputMessageSticker(
+            sticker = sticker,
+            emoji = emoji,
+        )
+    }
 }

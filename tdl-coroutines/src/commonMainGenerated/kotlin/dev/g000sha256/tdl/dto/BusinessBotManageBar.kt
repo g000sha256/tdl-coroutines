@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -85,5 +85,22 @@ public class BusinessBotManageBar public constructor(
             append(canBotReply)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        botUserId: Long = this.botUserId,
+        manageUrl: String = this.manageUrl,
+        isBotPaused: Boolean = this.isBotPaused,
+        canBotReply: Boolean = this.canBotReply,
+    ): BusinessBotManageBar {
+        return BusinessBotManageBar(
+            botUserId = botUserId,
+            manageUrl = manageUrl,
+            isBotPaused = isBotPaused,
+            canBotReply = canBotReply,
+        )
     }
 }

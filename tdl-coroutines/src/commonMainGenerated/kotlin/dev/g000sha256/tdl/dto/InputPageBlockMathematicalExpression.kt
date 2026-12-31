@@ -58,4 +58,13 @@ public class InputPageBlockMathematicalExpression public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(expression: String = this.expression): InputPageBlockMathematicalExpression {
+        return InputPageBlockMathematicalExpression(
+            expression = expression,
+        )
+    }
 }

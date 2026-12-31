@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -84,5 +84,22 @@ public class CallStateDiscarded public constructor(
             append(needLog)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        reason: CallDiscardReason = this.reason,
+        needRating: Boolean = this.needRating,
+        needDebugInformation: Boolean = this.needDebugInformation,
+        needLog: Boolean = this.needLog,
+    ): CallStateDiscarded {
+        return CallStateDiscarded(
+            reason = reason,
+            needRating = needRating,
+            needDebugInformation = needDebugInformation,
+            needLog = needLog,
+        )
     }
 }

@@ -70,4 +70,14 @@ public class ValidatedOrderInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(orderInfoId: String = this.orderInfoId, shippingOptions: Array<ShippingOption> = this.shippingOptions): ValidatedOrderInfo {
+        return ValidatedOrderInfo(
+            orderInfoId = orderInfoId,
+            shippingOptions = shippingOptions,
+        )
+    }
 }

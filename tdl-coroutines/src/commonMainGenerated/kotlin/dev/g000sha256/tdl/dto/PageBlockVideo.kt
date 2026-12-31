@@ -94,4 +94,23 @@ public class PageBlockVideo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        video: Video? = this.video,
+        caption: PageBlockCaption? = this.caption,
+        needAutoplay: Boolean = this.needAutoplay,
+        isLooped: Boolean = this.isLooped,
+        hasSpoiler: Boolean = this.hasSpoiler,
+    ): PageBlockVideo {
+        return PageBlockVideo(
+            video = video,
+            caption = caption,
+            needAutoplay = needAutoplay,
+            isLooped = isLooped,
+            hasSpoiler = hasSpoiler,
+        )
+    }
 }

@@ -61,4 +61,13 @@ public class SponsoredChats public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chats: Array<SponsoredChat> = this.chats): SponsoredChats {
+        return SponsoredChats(
+            chats = chats,
+        )
+    }
 }

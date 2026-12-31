@@ -61,4 +61,13 @@ public class UserPrivacySettingRules public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(rules: Array<UserPrivacySettingRule> = this.rules): UserPrivacySettingRules {
+        return UserPrivacySettingRules(
+            rules = rules,
+        )
+    }
 }

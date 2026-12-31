@@ -42,4 +42,11 @@ public class MessageSourceForumTopicHistory public constructor() : MessageSource
     override fun toString(): String {
         return "MessageSourceForumTopicHistory()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): MessageSourceForumTopicHistory {
+        return MessageSourceForumTopicHistory()
+    }
 }

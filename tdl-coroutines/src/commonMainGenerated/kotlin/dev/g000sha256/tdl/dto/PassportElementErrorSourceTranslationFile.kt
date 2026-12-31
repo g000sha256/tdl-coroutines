@@ -58,4 +58,13 @@ public class PassportElementErrorSourceTranslationFile public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(fileIndex: Int = this.fileIndex): PassportElementErrorSourceTranslationFile {
+        return PassportElementErrorSourceTranslationFile(
+            fileIndex = fileIndex,
+        )
+    }
 }

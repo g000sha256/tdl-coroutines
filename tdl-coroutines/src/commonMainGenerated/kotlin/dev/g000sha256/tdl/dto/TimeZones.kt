@@ -61,4 +61,13 @@ public class TimeZones public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(timeZones: Array<TimeZone> = this.timeZones): TimeZones {
+        return TimeZones(
+            timeZones = timeZones,
+        )
+    }
 }

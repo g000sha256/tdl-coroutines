@@ -70,4 +70,14 @@ public class UpdateRecentStickers public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(isAttached: Boolean = this.isAttached, stickerIds: IntArray = this.stickerIds): UpdateRecentStickers {
+        return UpdateRecentStickers(
+            isAttached = isAttached,
+            stickerIds = stickerIds,
+        )
+    }
 }

@@ -68,4 +68,14 @@ public class InputChatPhotoAnimation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(animation: InputFile = this.animation, mainFrameTimestamp: Double = this.mainFrameTimestamp): InputChatPhotoAnimation {
+        return InputChatPhotoAnimation(
+            animation = animation,
+            mainFrameTimestamp = mainFrameTimestamp,
+        )
+    }
 }

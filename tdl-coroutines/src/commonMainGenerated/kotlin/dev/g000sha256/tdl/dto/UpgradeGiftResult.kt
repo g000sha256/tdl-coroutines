@@ -131,4 +131,31 @@ public class UpgradeGiftResult public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        gift: UpgradedGift? = this.gift,
+        receivedGiftId: String = this.receivedGiftId,
+        isSaved: Boolean = this.isSaved,
+        canBeTransferred: Boolean = this.canBeTransferred,
+        transferStarCount: Long = this.transferStarCount,
+        dropOriginalDetailsStarCount: Long = this.dropOriginalDetailsStarCount,
+        nextTransferDate: Int = this.nextTransferDate,
+        nextResaleDate: Int = this.nextResaleDate,
+        mintDate: Int = this.mintDate,
+    ): UpgradeGiftResult {
+        return UpgradeGiftResult(
+            gift = gift,
+            receivedGiftId = receivedGiftId,
+            isSaved = isSaved,
+            canBeTransferred = canBeTransferred,
+            transferStarCount = transferStarCount,
+            dropOriginalDetailsStarCount = dropOriginalDetailsStarCount,
+            nextTransferDate = nextTransferDate,
+            nextResaleDate = nextResaleDate,
+            mintDate = mintDate,
+        )
+    }
 }

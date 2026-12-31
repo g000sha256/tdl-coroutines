@@ -58,4 +58,13 @@ public class BotSettingCanJoinGroups public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(canJoinGroups: Boolean = this.canJoinGroups): BotSettingCanJoinGroups {
+        return BotSettingCanJoinGroups(
+            canJoinGroups = canJoinGroups,
+        )
+    }
 }

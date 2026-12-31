@@ -191,4 +191,43 @@ public class InputMessagePoll public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        question: FormattedText = this.question,
+        options: Array<InputPollOption> = this.options,
+        description: FormattedText? = this.description,
+        media: InputPollMedia? = this.media,
+        isAnonymous: Boolean = this.isAnonymous,
+        allowsMultipleAnswers: Boolean = this.allowsMultipleAnswers,
+        allowsRevoting: Boolean = this.allowsRevoting,
+        membersOnly: Boolean = this.membersOnly,
+        countryCodes: Array<String> = this.countryCodes,
+        shuffleOptions: Boolean = this.shuffleOptions,
+        hideResultsUntilCloses: Boolean = this.hideResultsUntilCloses,
+        type: InputPollType = this.type,
+        openPeriod: Int = this.openPeriod,
+        closeDate: Int = this.closeDate,
+        isClosed: Boolean = this.isClosed,
+    ): InputMessagePoll {
+        return InputMessagePoll(
+            question = question,
+            options = options,
+            description = description,
+            media = media,
+            isAnonymous = isAnonymous,
+            allowsMultipleAnswers = allowsMultipleAnswers,
+            allowsRevoting = allowsRevoting,
+            membersOnly = membersOnly,
+            countryCodes = countryCodes,
+            shuffleOptions = shuffleOptions,
+            hideResultsUntilCloses = hideResultsUntilCloses,
+            type = type,
+            openPeriod = openPeriod,
+            closeDate = closeDate,
+            isClosed = isClosed,
+        )
+    }
 }

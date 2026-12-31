@@ -77,4 +77,19 @@ public class CommunityBannedMember public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        memberId: MessageSender = this.memberId,
+        bannedByUserId: Long = this.bannedByUserId,
+        banDate: Int = this.banDate,
+    ): CommunityBannedMember {
+        return CommunityBannedMember(
+            memberId = memberId,
+            bannedByUserId = bannedByUserId,
+            banDate = banDate,
+        )
+    }
 }

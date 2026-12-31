@@ -86,4 +86,21 @@ public class ChatEventProfileAccentColorChanged public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        oldProfileAccentColorId: Int = this.oldProfileAccentColorId,
+        oldProfileBackgroundCustomEmojiId: Long = this.oldProfileBackgroundCustomEmojiId,
+        newProfileAccentColorId: Int = this.newProfileAccentColorId,
+        newProfileBackgroundCustomEmojiId: Long = this.newProfileBackgroundCustomEmojiId,
+    ): ChatEventProfileAccentColorChanged {
+        return ChatEventProfileAccentColorChanged(
+            oldProfileAccentColorId = oldProfileAccentColorId,
+            oldProfileBackgroundCustomEmojiId = oldProfileBackgroundCustomEmojiId,
+            newProfileAccentColorId = newProfileAccentColorId,
+            newProfileBackgroundCustomEmojiId = newProfileBackgroundCustomEmojiId,
+        )
+    }
 }

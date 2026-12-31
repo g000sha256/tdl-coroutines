@@ -99,4 +99,23 @@ public class MessageReplyInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        replyCount: Int = this.replyCount,
+        recentReplierIds: Array<MessageSender> = this.recentReplierIds,
+        lastReadInboxMessageId: Long = this.lastReadInboxMessageId,
+        lastReadOutboxMessageId: Long = this.lastReadOutboxMessageId,
+        lastMessageId: Long = this.lastMessageId,
+    ): MessageReplyInfo {
+        return MessageReplyInfo(
+            replyCount = replyCount,
+            recentReplierIds = recentReplierIds,
+            lastReadInboxMessageId = lastReadInboxMessageId,
+            lastReadOutboxMessageId = lastReadOutboxMessageId,
+            lastMessageId = lastMessageId,
+        )
+    }
 }

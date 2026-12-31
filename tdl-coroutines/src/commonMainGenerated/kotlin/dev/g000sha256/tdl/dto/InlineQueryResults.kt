@@ -90,4 +90,21 @@ public class InlineQueryResults public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        inlineQueryId: Long = this.inlineQueryId,
+        button: InlineQueryResultsButton? = this.button,
+        results: Array<InlineQueryResult> = this.results,
+        nextOffset: String = this.nextOffset,
+    ): InlineQueryResults {
+        return InlineQueryResults(
+            inlineQueryId = inlineQueryId,
+            button = button,
+            results = results,
+            nextOffset = nextOffset,
+        )
+    }
 }

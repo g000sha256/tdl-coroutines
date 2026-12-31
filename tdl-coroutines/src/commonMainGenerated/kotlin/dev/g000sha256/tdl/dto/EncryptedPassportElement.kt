@@ -143,4 +143,31 @@ public class EncryptedPassportElement public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        type: PassportElementType = this.type,
+        data: ByteArray = this.data,
+        frontSide: DatedFile? = this.frontSide,
+        reverseSide: DatedFile? = this.reverseSide,
+        selfie: DatedFile? = this.selfie,
+        translation: Array<DatedFile> = this.translation,
+        files: Array<DatedFile> = this.files,
+        value: String = this.value,
+        hash: ByteArray = this.hash,
+    ): EncryptedPassportElement {
+        return EncryptedPassportElement(
+            type = type,
+            data = data,
+            frontSide = frontSide,
+            reverseSide = reverseSide,
+            selfie = selfie,
+            translation = translation,
+            files = files,
+            value = value,
+            hash = hash,
+        )
+    }
 }

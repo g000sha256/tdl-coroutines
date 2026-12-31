@@ -80,4 +80,19 @@ public class PublicForwards public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCount: Int = this.totalCount,
+        forwards: Array<PublicForward> = this.forwards,
+        nextOffset: String = this.nextOffset,
+    ): PublicForwards {
+        return PublicForwards(
+            totalCount = totalCount,
+            forwards = forwards,
+            nextOffset = nextOffset,
+        )
+    }
 }

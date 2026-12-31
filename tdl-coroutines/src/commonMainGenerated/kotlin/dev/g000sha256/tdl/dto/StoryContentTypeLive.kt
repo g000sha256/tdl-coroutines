@@ -42,4 +42,11 @@ public class StoryContentTypeLive public constructor() : StoryContentType() {
     override fun toString(): String {
         return "StoryContentTypeLive()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): StoryContentTypeLive {
+        return StoryContentTypeLive()
+    }
 }

@@ -122,4 +122,29 @@ public class QuickReplyMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        sendingState: MessageSendingState? = this.sendingState,
+        canBeEdited: Boolean = this.canBeEdited,
+        replyToMessageId: Long = this.replyToMessageId,
+        viaBotUserId: Long = this.viaBotUserId,
+        mediaAlbumId: Long = this.mediaAlbumId,
+        content: MessageContent = this.content,
+        replyMarkup: ReplyMarkup? = this.replyMarkup,
+    ): QuickReplyMessage {
+        return QuickReplyMessage(
+            id = id,
+            sendingState = sendingState,
+            canBeEdited = canBeEdited,
+            replyToMessageId = replyToMessageId,
+            viaBotUserId = viaBotUserId,
+            mediaAlbumId = mediaAlbumId,
+            content = content,
+            replyMarkup = replyMarkup,
+        )
+    }
 }

@@ -58,4 +58,13 @@ public class StarTransactionTypeFragmentWithdrawal public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(withdrawalState: RevenueWithdrawalState? = this.withdrawalState): StarTransactionTypeFragmentWithdrawal {
+        return StarTransactionTypeFragmentWithdrawal(
+            withdrawalState = withdrawalState,
+        )
+    }
 }

@@ -61,4 +61,13 @@ public class BusinessChatLinks public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(links: Array<BusinessChatLink> = this.links): BusinessChatLinks {
+        return BusinessChatLinks(
+            links = links,
+        )
+    }
 }

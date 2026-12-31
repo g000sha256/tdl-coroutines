@@ -85,4 +85,21 @@ public class MessageInteractionInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        viewCount: Int = this.viewCount,
+        forwardCount: Int = this.forwardCount,
+        replyInfo: MessageReplyInfo? = this.replyInfo,
+        reactions: MessageReactions? = this.reactions,
+    ): MessageInteractionInfo {
+        return MessageInteractionInfo(
+            viewCount = viewCount,
+            forwardCount = forwardCount,
+            replyInfo = replyInfo,
+            reactions = reactions,
+        )
+    }
 }

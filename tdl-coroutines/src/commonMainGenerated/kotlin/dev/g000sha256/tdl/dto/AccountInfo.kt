@@ -94,4 +94,23 @@ public class AccountInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        registrationMonth: Int = this.registrationMonth,
+        registrationYear: Int = this.registrationYear,
+        phoneNumberCountryCode: String = this.phoneNumberCountryCode,
+        lastNameChangeDate: Int = this.lastNameChangeDate,
+        lastPhotoChangeDate: Int = this.lastPhotoChangeDate,
+    ): AccountInfo {
+        return AccountInfo(
+            registrationMonth = registrationMonth,
+            registrationYear = registrationYear,
+            phoneNumberCountryCode = phoneNumberCountryCode,
+            lastNameChangeDate = lastNameChangeDate,
+            lastPhotoChangeDate = lastPhotoChangeDate,
+        )
+    }
 }

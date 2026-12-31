@@ -58,4 +58,13 @@ public class NewsfeedActionOpenMedia public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(fileType: FileType = this.fileType): NewsfeedActionOpenMedia {
+        return NewsfeedActionOpenMedia(
+            fileType = fileType,
+        )
+    }
 }

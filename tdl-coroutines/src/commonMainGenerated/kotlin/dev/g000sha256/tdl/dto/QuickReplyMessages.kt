@@ -61,4 +61,13 @@ public class QuickReplyMessages public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(messages: Array<QuickReplyMessage?> = this.messages): QuickReplyMessages {
+        return QuickReplyMessages(
+            messages = messages,
+        )
+    }
 }

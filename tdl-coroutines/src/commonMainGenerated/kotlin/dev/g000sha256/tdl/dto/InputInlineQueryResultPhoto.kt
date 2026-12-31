@@ -130,4 +130,31 @@ public class InputInlineQueryResultPhoto public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        title: String = this.title,
+        description: String = this.description,
+        thumbnailUrl: String = this.thumbnailUrl,
+        photoUrl: String = this.photoUrl,
+        photoWidth: Int = this.photoWidth,
+        photoHeight: Int = this.photoHeight,
+        replyMarkup: ReplyMarkup? = this.replyMarkup,
+        inputMessageContent: InputMessageContent = this.inputMessageContent,
+    ): InputInlineQueryResultPhoto {
+        return InputInlineQueryResultPhoto(
+            id = id,
+            title = title,
+            description = description,
+            thumbnailUrl = thumbnailUrl,
+            photoUrl = photoUrl,
+            photoWidth = photoWidth,
+            photoHeight = photoHeight,
+            replyMarkup = replyMarkup,
+            inputMessageContent = inputMessageContent,
+        )
+    }
 }

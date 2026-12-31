@@ -110,4 +110,25 @@ public class UpdateMessageReaction public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        messageId: Long = this.messageId,
+        actorId: MessageSender = this.actorId,
+        date: Int = this.date,
+        oldReactionTypes: Array<ReactionType> = this.oldReactionTypes,
+        newReactionTypes: Array<ReactionType> = this.newReactionTypes,
+    ): UpdateMessageReaction {
+        return UpdateMessageReaction(
+            chatId = chatId,
+            messageId = messageId,
+            actorId = actorId,
+            date = date,
+            oldReactionTypes = oldReactionTypes,
+            newReactionTypes = newReactionTypes,
+        )
+    }
 }

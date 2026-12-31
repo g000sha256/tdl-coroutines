@@ -70,4 +70,14 @@ public class PageBlockRelatedArticles public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(header: RichText = this.header, articles: Array<PageBlockRelatedArticle> = this.articles): PageBlockRelatedArticles {
+        return PageBlockRelatedArticles(
+            header = header,
+            articles = articles,
+        )
+    }
 }

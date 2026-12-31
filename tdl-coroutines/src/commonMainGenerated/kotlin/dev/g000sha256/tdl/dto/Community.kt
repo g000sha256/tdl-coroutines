@@ -122,4 +122,29 @@ public class Community public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        haveAccess: Boolean = this.haveAccess,
+        name: String = this.name,
+        photo: ChatPhotoInfo? = this.photo,
+        date: Int = this.date,
+        status: CommunityMemberStatus = this.status,
+        permissions: CommunityPermissions = this.permissions,
+        areChatsCollapsed: Boolean = this.areChatsCollapsed,
+    ): Community {
+        return Community(
+            id = id,
+            haveAccess = haveAccess,
+            name = name,
+            photo = photo,
+            date = date,
+            status = status,
+            permissions = permissions,
+            areChatsCollapsed = areChatsCollapsed,
+        )
+    }
 }

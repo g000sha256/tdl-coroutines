@@ -85,4 +85,21 @@ public class UnconfirmedSession public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        type: SessionType = this.type,
+        date: Int = this.date,
+        deviceModel: String = this.deviceModel,
+        location: String = this.location,
+    ): UnconfirmedSession {
+        return UnconfirmedSession(
+            type = type,
+            date = date,
+            deviceModel = deviceModel,
+            location = location,
+        )
+    }
 }

@@ -58,4 +58,13 @@ public class PageBlockKicker public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(kicker: RichText = this.kicker): PageBlockKicker {
+        return PageBlockKicker(
+            kicker = kicker,
+        )
+    }
 }

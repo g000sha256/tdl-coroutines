@@ -61,4 +61,13 @@ public class JsonValueArray public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(values: Array<JsonValue> = this.values): JsonValueArray {
+        return JsonValueArray(
+            values = values,
+        )
+    }
 }

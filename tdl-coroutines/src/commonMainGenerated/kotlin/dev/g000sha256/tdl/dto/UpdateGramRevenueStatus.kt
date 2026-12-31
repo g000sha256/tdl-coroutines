@@ -58,4 +58,13 @@ public class UpdateGramRevenueStatus public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(status: GramRevenueStatus = this.status): UpdateGramRevenueStatus {
+        return UpdateGramRevenueStatus(
+            status = status,
+        )
+    }
 }

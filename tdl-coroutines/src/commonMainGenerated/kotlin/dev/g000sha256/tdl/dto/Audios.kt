@@ -70,4 +70,14 @@ public class Audios public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(totalCount: Int = this.totalCount, audios: Array<Audio> = this.audios): Audios {
+        return Audios(
+            totalCount = totalCount,
+            audios = audios,
+        )
+    }
 }

@@ -71,4 +71,14 @@ public class ReportStoryResultTextRequired public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(optionId: ByteArray = this.optionId, isOptional: Boolean = this.isOptional): ReportStoryResultTextRequired {
+        return ReportStoryResultTextRequired(
+            optionId = optionId,
+            isOptional = isOptional,
+        )
+    }
 }

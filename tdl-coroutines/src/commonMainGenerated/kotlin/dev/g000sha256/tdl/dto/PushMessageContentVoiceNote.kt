@@ -67,4 +67,14 @@ public class PushMessageContentVoiceNote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(voiceNote: VoiceNote? = this.voiceNote, isPinned: Boolean = this.isPinned): PushMessageContentVoiceNote {
+        return PushMessageContentVoiceNote(
+            voiceNote = voiceNote,
+            isPinned = isPinned,
+        )
+    }
 }

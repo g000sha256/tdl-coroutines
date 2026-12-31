@@ -76,4 +76,19 @@ public class DateTimeFormattingTypeAbsolute public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        timePrecision: DateTimePartPrecision = this.timePrecision,
+        datePrecision: DateTimePartPrecision = this.datePrecision,
+        showDayOfWeek: Boolean = this.showDayOfWeek,
+    ): DateTimeFormattingTypeAbsolute {
+        return DateTimeFormattingTypeAbsolute(
+            timePrecision = timePrecision,
+            datePrecision = datePrecision,
+            showDayOfWeek = showDayOfWeek,
+        )
+    }
 }

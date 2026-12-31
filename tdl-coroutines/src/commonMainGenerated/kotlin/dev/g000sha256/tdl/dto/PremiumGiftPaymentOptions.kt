@@ -61,4 +61,13 @@ public class PremiumGiftPaymentOptions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(options: Array<PremiumGiftPaymentOption> = this.options): PremiumGiftPaymentOptions {
+        return PremiumGiftPaymentOptions(
+            options = options,
+        )
+    }
 }

@@ -71,4 +71,14 @@ public class TonNfts public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(nfts: Array<TonNft> = this.nfts, nextOffset: String = this.nextOffset): TonNfts {
+        return TonNfts(
+            nfts = nfts,
+            nextOffset = nextOffset,
+        )
+    }
 }

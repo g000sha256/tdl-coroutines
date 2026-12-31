@@ -42,4 +42,11 @@ public class RevenueWithdrawalStateFailed public constructor() : RevenueWithdraw
     override fun toString(): String {
         return "RevenueWithdrawalStateFailed()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): RevenueWithdrawalStateFailed {
+        return RevenueWithdrawalStateFailed()
+    }
 }

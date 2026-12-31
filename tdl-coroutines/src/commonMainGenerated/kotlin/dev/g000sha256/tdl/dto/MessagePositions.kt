@@ -70,4 +70,14 @@ public class MessagePositions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(totalCount: Int = this.totalCount, positions: Array<MessagePosition> = this.positions): MessagePositions {
+        return MessagePositions(
+            totalCount = totalCount,
+            positions = positions,
+        )
+    }
 }

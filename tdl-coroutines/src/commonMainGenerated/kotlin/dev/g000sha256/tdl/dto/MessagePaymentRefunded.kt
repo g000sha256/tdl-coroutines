@@ -108,4 +108,25 @@ public class MessagePaymentRefunded public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        ownerId: MessageSender = this.ownerId,
+        currency: String = this.currency,
+        totalAmount: Long = this.totalAmount,
+        invoicePayload: ByteArray = this.invoicePayload,
+        telegramPaymentChargeId: String = this.telegramPaymentChargeId,
+        providerPaymentChargeId: String = this.providerPaymentChargeId,
+    ): MessagePaymentRefunded {
+        return MessagePaymentRefunded(
+            ownerId = ownerId,
+            currency = currency,
+            totalAmount = totalAmount,
+            invoicePayload = invoicePayload,
+            telegramPaymentChargeId = telegramPaymentChargeId,
+            providerPaymentChargeId = providerPaymentChargeId,
+        )
+    }
 }

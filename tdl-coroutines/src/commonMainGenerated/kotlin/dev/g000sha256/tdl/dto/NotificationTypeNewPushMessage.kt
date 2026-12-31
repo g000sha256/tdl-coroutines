@@ -95,4 +95,23 @@ public class NotificationTypeNewPushMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        messageId: Long = this.messageId,
+        senderId: MessageSender = this.senderId,
+        senderName: String = this.senderName,
+        isOutgoing: Boolean = this.isOutgoing,
+        content: PushMessageContent = this.content,
+    ): NotificationTypeNewPushMessage {
+        return NotificationTypeNewPushMessage(
+            messageId = messageId,
+            senderId = senderId,
+            senderName = senderName,
+            isOutgoing = isOutgoing,
+            content = content,
+        )
+    }
 }

@@ -76,4 +76,19 @@ public class UpgradedGiftSymbol public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        name: String = this.name,
+        sticker: Sticker = this.sticker,
+        rarity: UpgradedGiftAttributeRarity = this.rarity,
+    ): UpgradedGiftSymbol {
+        return UpgradedGiftSymbol(
+            name = name,
+            sticker = sticker,
+            rarity = rarity,
+        )
+    }
 }

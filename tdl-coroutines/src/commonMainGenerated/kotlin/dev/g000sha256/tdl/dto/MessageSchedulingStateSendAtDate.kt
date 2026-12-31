@@ -67,4 +67,14 @@ public class MessageSchedulingStateSendAtDate public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(sendDate: Int = this.sendDate, repeatPeriod: Int = this.repeatPeriod): MessageSchedulingStateSendAtDate {
+        return MessageSchedulingStateSendAtDate(
+            sendDate = sendDate,
+            repeatPeriod = repeatPeriod,
+        )
+    }
 }

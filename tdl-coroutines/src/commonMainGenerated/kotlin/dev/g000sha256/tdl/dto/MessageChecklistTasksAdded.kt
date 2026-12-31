@@ -71,4 +71,14 @@ public class MessageChecklistTasksAdded public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(checklistMessageId: Long = this.checklistMessageId, tasks: Array<ChecklistTask> = this.tasks): MessageChecklistTasksAdded {
+        return MessageChecklistTasksAdded(
+            checklistMessageId = checklistMessageId,
+            tasks = tasks,
+        )
+    }
 }

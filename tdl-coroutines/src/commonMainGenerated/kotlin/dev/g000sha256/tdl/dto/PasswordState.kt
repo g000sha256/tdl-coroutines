@@ -112,4 +112,27 @@ public class PasswordState public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        hasPassword: Boolean = this.hasPassword,
+        passwordHint: String = this.passwordHint,
+        hasRecoveryEmailAddress: Boolean = this.hasRecoveryEmailAddress,
+        hasPassportData: Boolean = this.hasPassportData,
+        recoveryEmailAddressCodeInfo: EmailAddressAuthenticationCodeInfo? = this.recoveryEmailAddressCodeInfo,
+        loginEmailAddressPattern: String = this.loginEmailAddressPattern,
+        pendingResetDate: Int = this.pendingResetDate,
+    ): PasswordState {
+        return PasswordState(
+            hasPassword = hasPassword,
+            passwordHint = passwordHint,
+            hasRecoveryEmailAddress = hasRecoveryEmailAddress,
+            hasPassportData = hasPassportData,
+            recoveryEmailAddressCodeInfo = recoveryEmailAddressCodeInfo,
+            loginEmailAddressPattern = loginEmailAddressPattern,
+            pendingResetDate = pendingResetDate,
+        )
+    }
 }

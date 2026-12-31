@@ -67,4 +67,14 @@ public class LanguagePackString public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(key: String = this.key, value: LanguagePackStringValue? = this.value): LanguagePackString {
+        return LanguagePackString(
+            key = key,
+            value = value,
+        )
+    }
 }

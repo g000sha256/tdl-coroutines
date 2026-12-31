@@ -122,4 +122,29 @@ public class UpdateChatMember public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        actorUserId: Long = this.actorUserId,
+        date: Int = this.date,
+        inviteLink: ChatInviteLink? = this.inviteLink,
+        viaJoinRequest: Boolean = this.viaJoinRequest,
+        viaChatFolderInviteLink: Boolean = this.viaChatFolderInviteLink,
+        oldChatMember: ChatMember = this.oldChatMember,
+        newChatMember: ChatMember = this.newChatMember,
+    ): UpdateChatMember {
+        return UpdateChatMember(
+            chatId = chatId,
+            actorUserId = actorUserId,
+            date = date,
+            inviteLink = inviteLink,
+            viaJoinRequest = viaJoinRequest,
+            viaChatFolderInviteLink = viaChatFolderInviteLink,
+            oldChatMember = oldChatMember,
+            newChatMember = newChatMember,
+        )
+    }
 }

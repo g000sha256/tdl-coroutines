@@ -42,4 +42,11 @@ public class PublicChatTypeHasUsername public constructor() : PublicChatType() {
     override fun toString(): String {
         return "PublicChatTypeHasUsername()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PublicChatTypeHasUsername {
+        return PublicChatTypeHasUsername()
+    }
 }

@@ -79,4 +79,19 @@ public class UpdateGroupCallVerificationState public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        groupCallId: Int = this.groupCallId,
+        generation: Int = this.generation,
+        emojis: Array<String> = this.emojis,
+    ): UpdateGroupCallVerificationState {
+        return UpdateGroupCallVerificationState(
+            groupCallId = groupCallId,
+            generation = generation,
+            emojis = emojis,
+        )
+    }
 }

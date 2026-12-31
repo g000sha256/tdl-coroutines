@@ -67,4 +67,14 @@ public class TonNftAttribute public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(traitType: String = this.traitType, value: String = this.value): TonNftAttribute {
+        return TonNftAttribute(
+            traitType = traitType,
+            value = value,
+        )
+    }
 }

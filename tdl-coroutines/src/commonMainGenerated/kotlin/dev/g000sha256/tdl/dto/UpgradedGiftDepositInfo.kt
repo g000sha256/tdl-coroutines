@@ -81,4 +81,19 @@ public class UpgradedGiftDepositInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        nftAddress: String = this.nftAddress,
+        payload: ByteArray = this.payload,
+        gramAmount: Long = this.gramAmount,
+    ): UpgradedGiftDepositInfo {
+        return UpgradedGiftDepositInfo(
+            nftAddress = nftAddress,
+            payload = payload,
+            gramAmount = gramAmount,
+        )
+    }
 }

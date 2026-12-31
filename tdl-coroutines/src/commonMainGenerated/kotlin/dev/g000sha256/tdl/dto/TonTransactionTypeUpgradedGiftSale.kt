@@ -95,4 +95,23 @@ public class TonTransactionTypeUpgradedGiftSale public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        userId: Long = this.userId,
+        gift: UpgradedGift = this.gift,
+        commissionPerMille: Int = this.commissionPerMille,
+        commissionGramAmount: Long = this.commissionGramAmount,
+        viaOffer: Boolean = this.viaOffer,
+    ): TonTransactionTypeUpgradedGiftSale {
+        return TonTransactionTypeUpgradedGiftSale(
+            userId = userId,
+            gift = gift,
+            commissionPerMille = commissionPerMille,
+            commissionGramAmount = commissionGramAmount,
+            viaOffer = viaOffer,
+        )
+    }
 }

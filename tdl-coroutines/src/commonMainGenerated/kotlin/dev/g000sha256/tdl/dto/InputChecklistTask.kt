@@ -67,4 +67,14 @@ public class InputChecklistTask public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(id: Int = this.id, text: FormattedText = this.text): InputChecklistTask {
+        return InputChecklistTask(
+            id = id,
+            text = text,
+        )
+    }
 }

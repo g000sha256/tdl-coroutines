@@ -58,4 +58,13 @@ public class AuthenticationCodeTypeSms public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(length: Int = this.length): AuthenticationCodeTypeSms {
+        return AuthenticationCodeTypeSms(
+            length = length,
+        )
+    }
 }

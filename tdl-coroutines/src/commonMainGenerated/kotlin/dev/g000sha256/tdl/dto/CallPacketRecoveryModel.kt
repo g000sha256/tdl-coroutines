@@ -67,4 +67,14 @@ public class CallPacketRecoveryModel public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(version: Int = this.version, model: Document = this.model): CallPacketRecoveryModel {
+        return CallPacketRecoveryModel(
+            version = version,
+            model = model,
+        )
+    }
 }

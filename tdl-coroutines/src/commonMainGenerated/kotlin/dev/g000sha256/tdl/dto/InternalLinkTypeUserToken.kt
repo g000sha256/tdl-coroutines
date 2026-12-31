@@ -67,4 +67,14 @@ public class InternalLinkTypeUserToken public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(token: String = this.token, unpaidMessagesToken: String = this.unpaidMessagesToken): InternalLinkTypeUserToken {
+        return InternalLinkTypeUserToken(
+            token = token,
+            unpaidMessagesToken = unpaidMessagesToken,
+        )
+    }
 }

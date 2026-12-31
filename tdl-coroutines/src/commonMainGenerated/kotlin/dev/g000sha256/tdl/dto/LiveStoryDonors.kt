@@ -71,4 +71,14 @@ public class LiveStoryDonors public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(totalStarCount: Long = this.totalStarCount, topDonors: Array<PaidReactor> = this.topDonors): LiveStoryDonors {
+        return LiveStoryDonors(
+            totalStarCount = totalStarCount,
+            topDonors = topDonors,
+        )
+    }
 }

@@ -67,4 +67,14 @@ public class UpdateLiveStoryTopDonors public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(groupCallId: Int = this.groupCallId, donors: LiveStoryDonors = this.donors): UpdateLiveStoryTopDonors {
+        return UpdateLiveStoryTopDonors(
+            groupCallId = groupCallId,
+            donors = donors,
+        )
+    }
 }

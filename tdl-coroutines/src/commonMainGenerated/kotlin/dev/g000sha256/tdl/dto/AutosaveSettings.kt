@@ -88,4 +88,21 @@ public class AutosaveSettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        privateChatSettings: ScopeAutosaveSettings = this.privateChatSettings,
+        groupSettings: ScopeAutosaveSettings = this.groupSettings,
+        channelSettings: ScopeAutosaveSettings = this.channelSettings,
+        exceptions: Array<AutosaveSettingsException> = this.exceptions,
+    ): AutosaveSettings {
+        return AutosaveSettings(
+            privateChatSettings = privateChatSettings,
+            groupSettings = groupSettings,
+            channelSettings = channelSettings,
+            exceptions = exceptions,
+        )
+    }
 }

@@ -68,4 +68,14 @@ public class MessageSuggestedPostApprovalFailed public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(suggestedPostMessageId: Long = this.suggestedPostMessageId, price: SuggestedPostPrice = this.price): MessageSuggestedPostApprovalFailed {
+        return MessageSuggestedPostApprovalFailed(
+            suggestedPostMessageId = suggestedPostMessageId,
+            price = price,
+        )
+    }
 }

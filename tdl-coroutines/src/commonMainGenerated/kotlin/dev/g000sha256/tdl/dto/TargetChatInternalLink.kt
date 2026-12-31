@@ -58,4 +58,13 @@ public class TargetChatInternalLink public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(link: InternalLinkType = this.link): TargetChatInternalLink {
+        return TargetChatInternalLink(
+            link = link,
+        )
+    }
 }

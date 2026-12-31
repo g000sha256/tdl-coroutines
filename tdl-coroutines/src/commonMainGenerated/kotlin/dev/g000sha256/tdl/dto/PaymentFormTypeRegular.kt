@@ -129,4 +129,29 @@ public class PaymentFormTypeRegular public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        invoice: Invoice = this.invoice,
+        paymentProviderUserId: Long = this.paymentProviderUserId,
+        paymentProvider: PaymentProvider = this.paymentProvider,
+        additionalPaymentOptions: Array<PaymentOption> = this.additionalPaymentOptions,
+        savedOrderInfo: OrderInfo? = this.savedOrderInfo,
+        savedCredentials: Array<SavedCredentials> = this.savedCredentials,
+        canSaveCredentials: Boolean = this.canSaveCredentials,
+        needPassword: Boolean = this.needPassword,
+    ): PaymentFormTypeRegular {
+        return PaymentFormTypeRegular(
+            invoice = invoice,
+            paymentProviderUserId = paymentProviderUserId,
+            paymentProvider = paymentProvider,
+            additionalPaymentOptions = additionalPaymentOptions,
+            savedOrderInfo = savedOrderInfo,
+            savedCredentials = savedCredentials,
+            canSaveCredentials = canSaveCredentials,
+            needPassword = needPassword,
+        )
+    }
 }

@@ -42,4 +42,11 @@ public class MessageUnsupported public constructor() : MessageContent() {
     override fun toString(): String {
         return "MessageUnsupported()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): MessageUnsupported {
+        return MessageUnsupported()
+    }
 }

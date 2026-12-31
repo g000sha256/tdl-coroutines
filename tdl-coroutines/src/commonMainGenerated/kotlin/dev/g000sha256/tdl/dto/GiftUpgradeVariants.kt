@@ -85,4 +85,19 @@ public class GiftUpgradeVariants public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        models: Array<UpgradedGiftModel> = this.models,
+        symbols: Array<UpgradedGiftSymbol> = this.symbols,
+        backdrops: Array<UpgradedGiftBackdrop> = this.backdrops,
+    ): GiftUpgradeVariants {
+        return GiftUpgradeVariants(
+            models = models,
+            symbols = symbols,
+            backdrops = backdrops,
+        )
+    }
 }

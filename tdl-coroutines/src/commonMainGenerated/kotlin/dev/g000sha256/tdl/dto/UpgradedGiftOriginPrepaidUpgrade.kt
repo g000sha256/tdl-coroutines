@@ -42,4 +42,11 @@ public class UpgradedGiftOriginPrepaidUpgrade public constructor() : UpgradedGif
     override fun toString(): String {
         return "UpgradedGiftOriginPrepaidUpgrade()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): UpgradedGiftOriginPrepaidUpgrade {
+        return UpgradedGiftOriginPrepaidUpgrade()
+    }
 }

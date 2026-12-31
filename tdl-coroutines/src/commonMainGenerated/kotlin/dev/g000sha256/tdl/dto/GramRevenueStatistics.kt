@@ -77,4 +77,19 @@ public class GramRevenueStatistics public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        revenueByDayGraph: StatisticalGraph = this.revenueByDayGraph,
+        status: GramRevenueStatus = this.status,
+        usdRate: Double = this.usdRate,
+    ): GramRevenueStatistics {
+        return GramRevenueStatistics(
+            revenueByDayGraph = revenueByDayGraph,
+            status = status,
+            usdRate = usdRate,
+        )
+    }
 }

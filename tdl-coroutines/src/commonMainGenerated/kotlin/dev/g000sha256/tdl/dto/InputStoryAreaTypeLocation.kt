@@ -67,4 +67,14 @@ public class InputStoryAreaTypeLocation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(location: Location = this.location, address: LocationAddress? = this.address): InputStoryAreaTypeLocation {
+        return InputStoryAreaTypeLocation(
+            location = location,
+            address = address,
+        )
+    }
 }

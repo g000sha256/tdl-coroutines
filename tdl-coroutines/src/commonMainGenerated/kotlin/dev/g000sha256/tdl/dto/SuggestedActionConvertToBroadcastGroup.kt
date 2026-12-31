@@ -59,4 +59,13 @@ public class SuggestedActionConvertToBroadcastGroup public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(supergroupId: Long = this.supergroupId): SuggestedActionConvertToBroadcastGroup {
+        return SuggestedActionConvertToBroadcastGroup(
+            supergroupId = supergroupId,
+        )
+    }
 }

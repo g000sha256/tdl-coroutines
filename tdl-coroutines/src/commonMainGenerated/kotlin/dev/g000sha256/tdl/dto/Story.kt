@@ -309,4 +309,69 @@ public class Story public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        posterChatId: Long = this.posterChatId,
+        posterId: MessageSender? = this.posterId,
+        date: Int = this.date,
+        isBeingPosted: Boolean = this.isBeingPosted,
+        isBeingEdited: Boolean = this.isBeingEdited,
+        isEdited: Boolean = this.isEdited,
+        isPostedToChatPage: Boolean = this.isPostedToChatPage,
+        isVisibleOnlyForSelf: Boolean = this.isVisibleOnlyForSelf,
+        canBeAddedToAlbum: Boolean = this.canBeAddedToAlbum,
+        canBeDeleted: Boolean = this.canBeDeleted,
+        canBeEdited: Boolean = this.canBeEdited,
+        canBeForwarded: Boolean = this.canBeForwarded,
+        canBeReplied: Boolean = this.canBeReplied,
+        canSetPrivacySettings: Boolean = this.canSetPrivacySettings,
+        canToggleIsPostedToChatPage: Boolean = this.canToggleIsPostedToChatPage,
+        canGetStatistics: Boolean = this.canGetStatistics,
+        canGetInteractions: Boolean = this.canGetInteractions,
+        hasExpiredViewers: Boolean = this.hasExpiredViewers,
+        repostInfo: StoryRepostInfo? = this.repostInfo,
+        interactionInfo: StoryInteractionInfo? = this.interactionInfo,
+        chosenReactionType: ReactionType? = this.chosenReactionType,
+        privacySettings: StoryPrivacySettings = this.privacySettings,
+        content: StoryContent = this.content,
+        areas: Array<StoryArea> = this.areas,
+        caption: FormattedText = this.caption,
+        music: Audio? = this.music,
+        albumIds: IntArray = this.albumIds,
+    ): Story {
+        return Story(
+            id = id,
+            posterChatId = posterChatId,
+            posterId = posterId,
+            date = date,
+            isBeingPosted = isBeingPosted,
+            isBeingEdited = isBeingEdited,
+            isEdited = isEdited,
+            isPostedToChatPage = isPostedToChatPage,
+            isVisibleOnlyForSelf = isVisibleOnlyForSelf,
+            canBeAddedToAlbum = canBeAddedToAlbum,
+            canBeDeleted = canBeDeleted,
+            canBeEdited = canBeEdited,
+            canBeForwarded = canBeForwarded,
+            canBeReplied = canBeReplied,
+            canSetPrivacySettings = canSetPrivacySettings,
+            canToggleIsPostedToChatPage = canToggleIsPostedToChatPage,
+            canGetStatistics = canGetStatistics,
+            canGetInteractions = canGetInteractions,
+            hasExpiredViewers = hasExpiredViewers,
+            repostInfo = repostInfo,
+            interactionInfo = interactionInfo,
+            chosenReactionType = chosenReactionType,
+            privacySettings = privacySettings,
+            content = content,
+            areas = areas,
+            caption = caption,
+            music = music,
+            albumIds = albumIds,
+        )
+    }
 }

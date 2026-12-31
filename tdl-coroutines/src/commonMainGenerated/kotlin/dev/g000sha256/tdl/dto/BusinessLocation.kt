@@ -67,4 +67,14 @@ public class BusinessLocation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(location: Location? = this.location, address: String = this.address): BusinessLocation {
+        return BusinessLocation(
+            location = location,
+            address = address,
+        )
+    }
 }

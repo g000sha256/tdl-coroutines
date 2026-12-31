@@ -42,4 +42,11 @@ public class SuggestedActionSetBirthdate public constructor() : SuggestedAction(
     override fun toString(): String {
         return "SuggestedActionSetBirthdate()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SuggestedActionSetBirthdate {
+        return SuggestedActionSetBirthdate()
+    }
 }

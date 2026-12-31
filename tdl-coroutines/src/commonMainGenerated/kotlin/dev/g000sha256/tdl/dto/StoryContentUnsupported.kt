@@ -42,4 +42,11 @@ public class StoryContentUnsupported public constructor() : StoryContent() {
     override fun toString(): String {
         return "StoryContentUnsupported()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): StoryContentUnsupported {
+        return StoryContentUnsupported()
+    }
 }

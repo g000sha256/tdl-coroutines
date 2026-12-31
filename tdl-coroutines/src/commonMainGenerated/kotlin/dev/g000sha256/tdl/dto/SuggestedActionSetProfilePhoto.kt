@@ -42,4 +42,11 @@ public class SuggestedActionSetProfilePhoto public constructor() : SuggestedActi
     override fun toString(): String {
         return "SuggestedActionSetProfilePhoto()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SuggestedActionSetProfilePhoto {
+        return SuggestedActionSetProfilePhoto()
+    }
 }

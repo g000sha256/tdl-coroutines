@@ -119,4 +119,27 @@ public class UpgradedGiftColors public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        modelCustomEmojiId: Long = this.modelCustomEmojiId,
+        symbolCustomEmojiId: Long = this.symbolCustomEmojiId,
+        lightThemeAccentColor: Int = this.lightThemeAccentColor,
+        lightThemeColors: IntArray = this.lightThemeColors,
+        darkThemeAccentColor: Int = this.darkThemeAccentColor,
+        darkThemeColors: IntArray = this.darkThemeColors,
+    ): UpgradedGiftColors {
+        return UpgradedGiftColors(
+            id = id,
+            modelCustomEmojiId = modelCustomEmojiId,
+            symbolCustomEmojiId = symbolCustomEmojiId,
+            lightThemeAccentColor = lightThemeAccentColor,
+            lightThemeColors = lightThemeColors,
+            darkThemeAccentColor = darkThemeAccentColor,
+            darkThemeColors = darkThemeColors,
+        )
+    }
 }

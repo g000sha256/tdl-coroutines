@@ -42,4 +42,11 @@ public class CanPostStoryResultBoostNeeded public constructor() : CanPostStoryRe
     override fun toString(): String {
         return "CanPostStoryResultBoostNeeded()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): CanPostStoryResultBoostNeeded {
+        return CanPostStoryResultBoostNeeded()
+    }
 }

@@ -98,4 +98,23 @@ public class OnRampPaymentAvailability public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        isAllowed: Boolean = this.isAllowed,
+        isPurchaseAllowed: Boolean = this.isPurchaseAllowed,
+        methods: Array<OnRampPaymentMethod> = this.methods,
+        countryCode: String = this.countryCode,
+        state: String = this.state,
+    ): OnRampPaymentAvailability {
+        return OnRampPaymentAvailability(
+            isAllowed = isAllowed,
+            isPurchaseAllowed = isPurchaseAllowed,
+            methods = methods,
+            countryCode = countryCode,
+            state = state,
+        )
+    }
 }

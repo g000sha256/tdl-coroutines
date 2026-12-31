@@ -79,4 +79,19 @@ public class InputVoiceNote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        voiceNote: InputFile = this.voiceNote,
+        duration: Int = this.duration,
+        waveform: ByteArray = this.waveform,
+    ): InputVoiceNote {
+        return InputVoiceNote(
+            voiceNote = voiceNote,
+            duration = duration,
+            waveform = waveform,
+        )
+    }
 }

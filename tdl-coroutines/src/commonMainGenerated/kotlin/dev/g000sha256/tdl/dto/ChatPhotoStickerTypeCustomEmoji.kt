@@ -59,4 +59,13 @@ public class ChatPhotoStickerTypeCustomEmoji public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(customEmojiId: Long = this.customEmojiId): ChatPhotoStickerTypeCustomEmoji {
+        return ChatPhotoStickerTypeCustomEmoji(
+            customEmojiId = customEmojiId,
+        )
+    }
 }

@@ -77,4 +77,19 @@ public class UpdateTopicMessageCount public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        topicId: MessageTopic = this.topicId,
+        messageCount: Int = this.messageCount,
+    ): UpdateTopicMessageCount {
+        return UpdateTopicMessageCount(
+            chatId = chatId,
+            topicId = topicId,
+            messageCount = messageCount,
+        )
+    }
 }

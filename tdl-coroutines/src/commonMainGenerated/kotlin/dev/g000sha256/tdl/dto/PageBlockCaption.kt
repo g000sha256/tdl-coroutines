@@ -67,4 +67,14 @@ public class PageBlockCaption public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: RichText = this.text, credit: RichText? = this.credit): PageBlockCaption {
+        return PageBlockCaption(
+            text = text,
+            credit = credit,
+        )
+    }
 }

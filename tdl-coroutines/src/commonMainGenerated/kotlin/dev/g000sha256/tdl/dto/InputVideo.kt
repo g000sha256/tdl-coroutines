@@ -134,4 +134,31 @@ public class InputVideo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        video: InputFile = this.video,
+        thumbnail: InputThumbnail? = this.thumbnail,
+        cover: InputFile? = this.cover,
+        startTimestamp: Int = this.startTimestamp,
+        addedStickerFileIds: IntArray = this.addedStickerFileIds,
+        duration: Int = this.duration,
+        width: Int = this.width,
+        height: Int = this.height,
+        supportsStreaming: Boolean = this.supportsStreaming,
+    ): InputVideo {
+        return InputVideo(
+            video = video,
+            thumbnail = thumbnail,
+            cover = cover,
+            startTimestamp = startTimestamp,
+            addedStickerFileIds = addedStickerFileIds,
+            duration = duration,
+            width = width,
+            height = height,
+            supportsStreaming = supportsStreaming,
+        )
+    }
 }

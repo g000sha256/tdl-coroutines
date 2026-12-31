@@ -59,4 +59,13 @@ public class SearchMessagesChatTypeFilterCommunity public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(communityId: Long = this.communityId): SearchMessagesChatTypeFilterCommunity {
+        return SearchMessagesChatTypeFilterCommunity(
+            communityId = communityId,
+        )
+    }
 }

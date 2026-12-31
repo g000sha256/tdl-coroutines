@@ -42,4 +42,11 @@ public class PremiumFeatureProtectPrivateChatContent public constructor() : Prem
     override fun toString(): String {
         return "PremiumFeatureProtectPrivateChatContent()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PremiumFeatureProtectPrivateChatContent {
+        return PremiumFeatureProtectPrivateChatContent()
+    }
 }

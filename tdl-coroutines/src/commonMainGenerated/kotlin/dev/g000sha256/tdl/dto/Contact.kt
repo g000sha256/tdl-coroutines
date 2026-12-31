@@ -95,4 +95,23 @@ public class Contact public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        phoneNumber: String = this.phoneNumber,
+        firstName: String = this.firstName,
+        lastName: String = this.lastName,
+        vcard: String = this.vcard,
+        userId: Long = this.userId,
+    ): Contact {
+        return Contact(
+            phoneNumber = phoneNumber,
+            firstName = firstName,
+            lastName = lastName,
+            vcard = vcard,
+            userId = userId,
+        )
+    }
 }

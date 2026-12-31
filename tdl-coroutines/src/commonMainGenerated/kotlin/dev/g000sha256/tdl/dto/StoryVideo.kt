@@ -142,4 +142,33 @@ public class StoryVideo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        duration: Double = this.duration,
+        width: Int = this.width,
+        height: Int = this.height,
+        hasStickers: Boolean = this.hasStickers,
+        isAnimation: Boolean = this.isAnimation,
+        minithumbnail: Minithumbnail? = this.minithumbnail,
+        thumbnail: Thumbnail? = this.thumbnail,
+        preloadPrefixSize: Int = this.preloadPrefixSize,
+        coverFrameTimestamp: Double = this.coverFrameTimestamp,
+        video: File = this.video,
+    ): StoryVideo {
+        return StoryVideo(
+            duration = duration,
+            width = width,
+            height = height,
+            hasStickers = hasStickers,
+            isAnimation = isAnimation,
+            minithumbnail = minithumbnail,
+            thumbnail = thumbnail,
+            preloadPrefixSize = preloadPrefixSize,
+            coverFrameTimestamp = coverFrameTimestamp,
+            video = video,
+        )
+    }
 }

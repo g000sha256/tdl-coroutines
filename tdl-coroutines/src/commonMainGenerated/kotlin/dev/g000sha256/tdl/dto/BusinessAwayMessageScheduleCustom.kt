@@ -67,4 +67,14 @@ public class BusinessAwayMessageScheduleCustom public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(startDate: Int = this.startDate, endDate: Int = this.endDate): BusinessAwayMessageScheduleCustom {
+        return BusinessAwayMessageScheduleCustom(
+            startDate = startDate,
+            endDate = endDate,
+        )
+    }
 }

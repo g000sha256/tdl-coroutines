@@ -77,4 +77,19 @@ public class UpdateMessageInteractionInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        messageId: Long = this.messageId,
+        interactionInfo: MessageInteractionInfo? = this.interactionInfo,
+    ): UpdateMessageInteractionInfo {
+        return UpdateMessageInteractionInfo(
+            chatId = chatId,
+            messageId = messageId,
+            interactionInfo = interactionInfo,
+        )
+    }
 }

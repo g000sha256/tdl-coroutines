@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -103,5 +103,26 @@ public class EmojiStatusTypeUpgradedGift public constructor(
             append(backdropColors)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        upgradedGiftId: Long = this.upgradedGiftId,
+        giftTitle: String = this.giftTitle,
+        giftName: String = this.giftName,
+        modelCustomEmojiId: Long = this.modelCustomEmojiId,
+        symbolCustomEmojiId: Long = this.symbolCustomEmojiId,
+        backdropColors: UpgradedGiftBackdropColors = this.backdropColors,
+    ): EmojiStatusTypeUpgradedGift {
+        return EmojiStatusTypeUpgradedGift(
+            upgradedGiftId = upgradedGiftId,
+            giftTitle = giftTitle,
+            giftName = giftName,
+            modelCustomEmojiId = modelCustomEmojiId,
+            symbolCustomEmojiId = symbolCustomEmojiId,
+            backdropColors = backdropColors,
+        )
     }
 }

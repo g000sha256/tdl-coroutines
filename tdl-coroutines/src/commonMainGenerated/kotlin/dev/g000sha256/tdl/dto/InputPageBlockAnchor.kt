@@ -58,4 +58,13 @@ public class InputPageBlockAnchor public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(name: String = this.name): InputPageBlockAnchor {
+        return InputPageBlockAnchor(
+            name = name,
+        )
+    }
 }

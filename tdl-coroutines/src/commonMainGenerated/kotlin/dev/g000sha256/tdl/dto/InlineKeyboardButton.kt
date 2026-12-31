@@ -86,4 +86,21 @@ public class InlineKeyboardButton public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        text: String = this.text,
+        iconCustomEmojiId: Long = this.iconCustomEmojiId,
+        style: ButtonStyle = this.style,
+        type: InlineKeyboardButtonType = this.type,
+    ): InlineKeyboardButton {
+        return InlineKeyboardButton(
+            text = text,
+            iconCustomEmojiId = iconCustomEmojiId,
+            style = style,
+            type = type,
+        )
+    }
 }

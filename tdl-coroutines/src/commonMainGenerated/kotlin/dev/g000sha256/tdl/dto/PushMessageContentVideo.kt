@@ -85,4 +85,21 @@ public class PushMessageContentVideo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        video: Video? = this.video,
+        caption: String = this.caption,
+        isSecret: Boolean = this.isSecret,
+        isPinned: Boolean = this.isPinned,
+    ): PushMessageContentVideo {
+        return PushMessageContentVideo(
+            video = video,
+            caption = caption,
+            isSecret = isSecret,
+            isPinned = isPinned,
+        )
+    }
 }

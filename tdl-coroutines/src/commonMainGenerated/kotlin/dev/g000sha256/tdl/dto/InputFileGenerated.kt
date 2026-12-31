@@ -77,4 +77,19 @@ public class InputFileGenerated public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        originalPath: String = this.originalPath,
+        conversion: String = this.conversion,
+        expectedSize: Long = this.expectedSize,
+    ): InputFileGenerated {
+        return InputFileGenerated(
+            originalPath = originalPath,
+            conversion = conversion,
+            expectedSize = expectedSize,
+        )
+    }
 }

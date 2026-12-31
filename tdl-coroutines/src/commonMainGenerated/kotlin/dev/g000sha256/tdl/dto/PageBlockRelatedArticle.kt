@@ -103,4 +103,25 @@ public class PageBlockRelatedArticle public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        url: String = this.url,
+        title: String = this.title,
+        description: String = this.description,
+        photo: Photo? = this.photo,
+        author: String = this.author,
+        publishDate: Int = this.publishDate,
+    ): PageBlockRelatedArticle {
+        return PageBlockRelatedArticle(
+            url = url,
+            title = title,
+            description = description,
+            photo = photo,
+            author = author,
+            publishDate = publishDate,
+        )
+    }
 }

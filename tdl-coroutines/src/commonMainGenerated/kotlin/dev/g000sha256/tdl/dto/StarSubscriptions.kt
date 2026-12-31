@@ -90,4 +90,21 @@ public class StarSubscriptions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        starAmount: StarAmount = this.starAmount,
+        subscriptions: Array<StarSubscription> = this.subscriptions,
+        requiredStarCount: Long = this.requiredStarCount,
+        nextOffset: String = this.nextOffset,
+    ): StarSubscriptions {
+        return StarSubscriptions(
+            starAmount = starAmount,
+            subscriptions = subscriptions,
+            requiredStarCount = requiredStarCount,
+            nextOffset = nextOffset,
+        )
+    }
 }

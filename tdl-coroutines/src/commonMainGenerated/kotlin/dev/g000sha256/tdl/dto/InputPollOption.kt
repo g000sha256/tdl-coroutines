@@ -67,4 +67,14 @@ public class InputPollOption public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: FormattedText = this.text, media: InputPollMedia? = this.media): InputPollOption {
+        return InputPollOption(
+            text = text,
+            media = media,
+        )
+    }
 }

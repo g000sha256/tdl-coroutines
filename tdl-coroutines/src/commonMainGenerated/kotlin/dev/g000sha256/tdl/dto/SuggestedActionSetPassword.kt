@@ -58,4 +58,13 @@ public class SuggestedActionSetPassword public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(authorizationDelay: Int = this.authorizationDelay): SuggestedActionSetPassword {
+        return SuggestedActionSetPassword(
+            authorizationDelay = authorizationDelay,
+        )
+    }
 }

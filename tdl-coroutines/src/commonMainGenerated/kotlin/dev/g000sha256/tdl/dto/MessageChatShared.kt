@@ -67,4 +67,14 @@ public class MessageChatShared public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chat: SharedChat = this.chat, buttonId: Int = this.buttonId): MessageChatShared {
+        return MessageChatShared(
+            chat = chat,
+            buttonId = buttonId,
+        )
+    }
 }

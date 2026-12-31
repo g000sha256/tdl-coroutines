@@ -85,4 +85,21 @@ public class ChecklistTask public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        text: FormattedText = this.text,
+        completedBy: MessageSender? = this.completedBy,
+        completionDate: Int = this.completionDate,
+    ): ChecklistTask {
+        return ChecklistTask(
+            id = id,
+            text = text,
+            completedBy = completedBy,
+            completionDate = completionDate,
+        )
+    }
 }

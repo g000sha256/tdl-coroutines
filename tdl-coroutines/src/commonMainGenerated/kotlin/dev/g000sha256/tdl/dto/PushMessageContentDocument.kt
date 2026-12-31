@@ -67,4 +67,14 @@ public class PushMessageContentDocument public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(document: Document? = this.document, isPinned: Boolean = this.isPinned): PushMessageContentDocument {
+        return PushMessageContentDocument(
+            document = document,
+            isPinned = isPinned,
+        )
+    }
 }

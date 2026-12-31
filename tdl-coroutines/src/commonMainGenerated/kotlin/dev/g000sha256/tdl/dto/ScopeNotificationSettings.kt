@@ -131,4 +131,31 @@ public class ScopeNotificationSettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        muteFor: Int = this.muteFor,
+        soundId: Long = this.soundId,
+        showPreview: Boolean = this.showPreview,
+        useDefaultMuteStories: Boolean = this.useDefaultMuteStories,
+        muteStories: Boolean = this.muteStories,
+        storySoundId: Long = this.storySoundId,
+        showStoryPoster: Boolean = this.showStoryPoster,
+        disablePinnedMessageNotifications: Boolean = this.disablePinnedMessageNotifications,
+        disableMentionNotifications: Boolean = this.disableMentionNotifications,
+    ): ScopeNotificationSettings {
+        return ScopeNotificationSettings(
+            muteFor = muteFor,
+            soundId = soundId,
+            showPreview = showPreview,
+            useDefaultMuteStories = useDefaultMuteStories,
+            muteStories = muteStories,
+            storySoundId = storySoundId,
+            showStoryPoster = showStoryPoster,
+            disablePinnedMessageNotifications = disablePinnedMessageNotifications,
+            disableMentionNotifications = disableMentionNotifications,
+        )
+    }
 }

@@ -104,4 +104,25 @@ public class Background public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        isDefault: Boolean = this.isDefault,
+        isDark: Boolean = this.isDark,
+        name: String = this.name,
+        document: Document? = this.document,
+        type: BackgroundType = this.type,
+    ): Background {
+        return Background(
+            id = id,
+            isDefault = isDefault,
+            isDark = isDark,
+            name = name,
+            document = document,
+            type = type,
+        )
+    }
 }

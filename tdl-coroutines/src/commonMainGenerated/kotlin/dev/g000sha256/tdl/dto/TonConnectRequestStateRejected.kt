@@ -42,4 +42,11 @@ public class TonConnectRequestStateRejected public constructor() : TonConnectReq
     override fun toString(): String {
         return "TonConnectRequestStateRejected()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): TonConnectRequestStateRejected {
+        return TonConnectRequestStateRejected()
+    }
 }

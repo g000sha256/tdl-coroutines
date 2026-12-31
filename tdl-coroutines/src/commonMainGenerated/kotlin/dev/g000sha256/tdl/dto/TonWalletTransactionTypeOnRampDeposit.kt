@@ -68,4 +68,14 @@ public class TonWalletTransactionTypeOnRampDeposit public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(amount: Long = this.amount, providerName: String = this.providerName): TonWalletTransactionTypeOnRampDeposit {
+        return TonWalletTransactionTypeOnRampDeposit(
+            amount = amount,
+            providerName = providerName,
+        )
+    }
 }

@@ -104,4 +104,25 @@ public class SavedMessagesTopic public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        type: SavedMessagesTopicType = this.type,
+        isPinned: Boolean = this.isPinned,
+        order: Long = this.order,
+        lastMessage: Message? = this.lastMessage,
+        draftMessage: DraftMessage? = this.draftMessage,
+    ): SavedMessagesTopic {
+        return SavedMessagesTopic(
+            id = id,
+            type = type,
+            isPinned = isPinned,
+            order = order,
+            lastMessage = lastMessage,
+            draftMessage = draftMessage,
+        )
+    }
 }

@@ -73,4 +73,14 @@ public class UpdateAvailableMessageEffects public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(reactionEffectIds: LongArray = this.reactionEffectIds, stickerEffectIds: LongArray = this.stickerEffectIds): UpdateAvailableMessageEffects {
+        return UpdateAvailableMessageEffects(
+            reactionEffectIds = reactionEffectIds,
+            stickerEffectIds = stickerEffectIds,
+        )
+    }
 }

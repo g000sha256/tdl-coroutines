@@ -58,4 +58,13 @@ public class AuthorizationStateWaitOtherDeviceConfirmation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(link: String = this.link): AuthorizationStateWaitOtherDeviceConfirmation {
+        return AuthorizationStateWaitOtherDeviceConfirmation(
+            link = link,
+        )
+    }
 }

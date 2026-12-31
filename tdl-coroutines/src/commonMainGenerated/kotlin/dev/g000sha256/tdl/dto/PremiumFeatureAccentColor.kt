@@ -42,4 +42,11 @@ public class PremiumFeatureAccentColor public constructor() : PremiumFeature() {
     override fun toString(): String {
         return "PremiumFeatureAccentColor()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PremiumFeatureAccentColor {
+        return PremiumFeatureAccentColor()
+    }
 }

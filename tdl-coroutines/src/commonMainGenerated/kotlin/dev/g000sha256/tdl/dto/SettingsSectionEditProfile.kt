@@ -58,4 +58,13 @@ public class SettingsSectionEditProfile public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(subsection: String = this.subsection): SettingsSectionEditProfile {
+        return SettingsSectionEditProfile(
+            subsection = subsection,
+        )
+    }
 }

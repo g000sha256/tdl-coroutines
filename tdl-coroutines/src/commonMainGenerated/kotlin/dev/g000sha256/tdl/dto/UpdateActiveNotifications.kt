@@ -61,4 +61,13 @@ public class UpdateActiveNotifications public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(groups: Array<NotificationGroup> = this.groups): UpdateActiveNotifications {
+        return UpdateActiveNotifications(
+            groups = groups,
+        )
+    }
 }

@@ -42,4 +42,11 @@ public class StarTransactionTypeTelegramAdsWithdrawal public constructor() : Sta
     override fun toString(): String {
         return "StarTransactionTypeTelegramAdsWithdrawal()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): StarTransactionTypeTelegramAdsWithdrawal {
+        return StarTransactionTypeTelegramAdsWithdrawal()
+    }
 }

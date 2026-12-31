@@ -70,4 +70,14 @@ public class GroupCallParticipants public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(totalCount: Int = this.totalCount, participantIds: Array<MessageSender> = this.participantIds): GroupCallParticipants {
+        return GroupCallParticipants(
+            totalCount = totalCount,
+            participantIds = participantIds,
+        )
+    }
 }

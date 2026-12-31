@@ -42,4 +42,11 @@ public class NewsfeedItemInterestCategories public constructor() : NewsfeedItem(
     override fun toString(): String {
         return "NewsfeedItemInterestCategories()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): NewsfeedItemInterestCategories {
+        return NewsfeedItemInterestCategories()
+    }
 }

@@ -77,4 +77,19 @@ public class MessageSuggestedPostApproved public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        suggestedPostMessageId: Long = this.suggestedPostMessageId,
+        price: SuggestedPostPrice? = this.price,
+        sendDate: Int = this.sendDate,
+    ): MessageSuggestedPostApproved {
+        return MessageSuggestedPostApproved(
+            suggestedPostMessageId = suggestedPostMessageId,
+            price = price,
+            sendDate = sendDate,
+        )
+    }
 }

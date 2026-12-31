@@ -68,4 +68,14 @@ public class NewsfeedHiddenChat public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, hideDate: Int = this.hideDate): NewsfeedHiddenChat {
+        return NewsfeedHiddenChat(
+            chatId = chatId,
+            hideDate = hideDate,
+        )
+    }
 }

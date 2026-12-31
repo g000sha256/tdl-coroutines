@@ -94,4 +94,23 @@ public class PageBlockMap public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        location: Location = this.location,
+        zoom: Int = this.zoom,
+        width: Int = this.width,
+        height: Int = this.height,
+        caption: PageBlockCaption? = this.caption,
+    ): PageBlockMap {
+        return PageBlockMap(
+            location = location,
+            zoom = zoom,
+            width = width,
+            height = height,
+            caption = caption,
+        )
+    }
 }

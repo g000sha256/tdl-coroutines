@@ -148,4 +148,33 @@ public class ChatBoostStatus public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        boostUrl: String = this.boostUrl,
+        appliedSlotIds: IntArray = this.appliedSlotIds,
+        level: Int = this.level,
+        giftCodeBoostCount: Int = this.giftCodeBoostCount,
+        boostCount: Int = this.boostCount,
+        currentLevelBoostCount: Int = this.currentLevelBoostCount,
+        nextLevelBoostCount: Int = this.nextLevelBoostCount,
+        premiumMemberCount: Int = this.premiumMemberCount,
+        premiumMemberPercentage: Double = this.premiumMemberPercentage,
+        prepaidGiveaways: Array<PrepaidGiveaway> = this.prepaidGiveaways,
+    ): ChatBoostStatus {
+        return ChatBoostStatus(
+            boostUrl = boostUrl,
+            appliedSlotIds = appliedSlotIds,
+            level = level,
+            giftCodeBoostCount = giftCodeBoostCount,
+            boostCount = boostCount,
+            currentLevelBoostCount = currentLevelBoostCount,
+            nextLevelBoostCount = nextLevelBoostCount,
+            premiumMemberCount = premiumMemberCount,
+            premiumMemberPercentage = premiumMemberPercentage,
+            prepaidGiveaways = prepaidGiveaways,
+        )
+    }
 }

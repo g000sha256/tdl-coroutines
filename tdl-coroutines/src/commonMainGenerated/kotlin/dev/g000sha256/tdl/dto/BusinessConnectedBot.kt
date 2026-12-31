@@ -77,4 +77,19 @@ public class BusinessConnectedBot public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        botUserId: Long = this.botUserId,
+        recipients: BusinessRecipients = this.recipients,
+        rights: BusinessBotRights = this.rights,
+    ): BusinessConnectedBot {
+        return BusinessConnectedBot(
+            botUserId = botUserId,
+            recipients = recipients,
+            rights = rights,
+        )
+    }
 }

@@ -58,4 +58,13 @@ public class InternalLinkTypeMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(url: String = this.url): InternalLinkTypeMessage {
+        return InternalLinkTypeMessage(
+            url = url,
+        )
+    }
 }

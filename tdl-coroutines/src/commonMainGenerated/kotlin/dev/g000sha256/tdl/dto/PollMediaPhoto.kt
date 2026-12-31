@@ -67,4 +67,14 @@ public class PollMediaPhoto public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(photo: Photo = this.photo, video: Video? = this.video): PollMediaPhoto {
+        return PollMediaPhoto(
+            photo = photo,
+            video = video,
+        )
+    }
 }

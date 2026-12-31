@@ -58,4 +58,13 @@ public class BotSettingCanManageBots public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(canManageBots: Boolean = this.canManageBots): BotSettingCanManageBots {
+        return BotSettingCanManageBots(
+            canManageBots = canManageBots,
+        )
+    }
 }

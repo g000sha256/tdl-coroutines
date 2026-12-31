@@ -42,4 +42,11 @@ public class PremiumFeatureAdvancedChatManagement public constructor() : Premium
     override fun toString(): String {
         return "PremiumFeatureAdvancedChatManagement()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PremiumFeatureAdvancedChatManagement {
+        return PremiumFeatureAdvancedChatManagement()
+    }
 }

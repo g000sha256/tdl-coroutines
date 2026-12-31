@@ -226,4 +226,49 @@ public class Poll public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        question: FormattedText = this.question,
+        options: Array<PollOption> = this.options,
+        totalVoterCount: Int = this.totalVoterCount,
+        recentVoterIds: Array<MessageSender> = this.recentVoterIds,
+        canGetVoters: Boolean = this.canGetVoters,
+        canSeeResults: Boolean = this.canSeeResults,
+        isAnonymous: Boolean = this.isAnonymous,
+        allowsMultipleAnswers: Boolean = this.allowsMultipleAnswers,
+        allowsRevoting: Boolean = this.allowsRevoting,
+        membersOnly: Boolean = this.membersOnly,
+        countryCodes: Array<String> = this.countryCodes,
+        optionOrder: IntArray = this.optionOrder,
+        type: PollType = this.type,
+        openPeriod: Int = this.openPeriod,
+        closeDate: Int = this.closeDate,
+        isClosed: Boolean = this.isClosed,
+        voteRestrictionReason: PollVoteRestrictionReason? = this.voteRestrictionReason,
+    ): Poll {
+        return Poll(
+            id = id,
+            question = question,
+            options = options,
+            totalVoterCount = totalVoterCount,
+            recentVoterIds = recentVoterIds,
+            canGetVoters = canGetVoters,
+            canSeeResults = canSeeResults,
+            isAnonymous = isAnonymous,
+            allowsMultipleAnswers = allowsMultipleAnswers,
+            allowsRevoting = allowsRevoting,
+            membersOnly = membersOnly,
+            countryCodes = countryCodes,
+            optionOrder = optionOrder,
+            type = type,
+            openPeriod = openPeriod,
+            closeDate = closeDate,
+            isClosed = isClosed,
+            voteRestrictionReason = voteRestrictionReason,
+        )
+    }
 }

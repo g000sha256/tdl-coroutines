@@ -85,4 +85,21 @@ public class MessageGiveaway public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        parameters: GiveawayParameters = this.parameters,
+        winnerCount: Int = this.winnerCount,
+        prize: GiveawayPrize = this.prize,
+        sticker: Sticker? = this.sticker,
+    ): MessageGiveaway {
+        return MessageGiveaway(
+            parameters = parameters,
+            winnerCount = winnerCount,
+            prize = prize,
+            sticker = sticker,
+        )
+    }
 }

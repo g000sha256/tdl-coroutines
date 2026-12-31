@@ -59,4 +59,13 @@ public class MessageChatOwnerChanged public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(newOwnerUserId: Long = this.newOwnerUserId): MessageChatOwnerChanged {
+        return MessageChatOwnerChanged(
+            newOwnerUserId = newOwnerUserId,
+        )
+    }
 }

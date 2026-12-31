@@ -104,4 +104,23 @@ public class Usernames public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        activeUsernames: Array<String> = this.activeUsernames,
+        disabledUsernames: Array<String> = this.disabledUsernames,
+        editableUsername: String = this.editableUsername,
+        collectibleUsernames: Array<String> = this.collectibleUsernames,
+        secondaryUsername: String = this.secondaryUsername,
+    ): Usernames {
+        return Usernames(
+            activeUsernames = activeUsernames,
+            disabledUsernames = disabledUsernames,
+            editableUsername = editableUsername,
+            collectibleUsernames = collectibleUsernames,
+            secondaryUsername = secondaryUsername,
+        )
+    }
 }

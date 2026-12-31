@@ -113,4 +113,27 @@ public class MessageTonWalletTransfer public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        senderUserId: Long = this.senderUserId,
+        transactionId: String = this.transactionId,
+        peerAddress: String = this.peerAddress,
+        amount: Long = this.amount,
+        comment: String = this.comment,
+        isCommentEncrypted: Boolean = this.isCommentEncrypted,
+        onRampProviderName: String = this.onRampProviderName,
+    ): MessageTonWalletTransfer {
+        return MessageTonWalletTransfer(
+            senderUserId = senderUserId,
+            transactionId = transactionId,
+            peerAddress = peerAddress,
+            amount = amount,
+            comment = comment,
+            isCommentEncrypted = isCommentEncrypted,
+            onRampProviderName = onRampProviderName,
+        )
+    }
 }

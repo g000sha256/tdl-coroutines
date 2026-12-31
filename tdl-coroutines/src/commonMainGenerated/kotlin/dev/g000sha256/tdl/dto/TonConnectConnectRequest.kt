@@ -70,4 +70,14 @@ public class TonConnectConnectRequest public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(manifestUrl: String = this.manifestUrl, items: Array<TonConnectConnectItem> = this.items): TonConnectConnectRequest {
+        return TonConnectConnectRequest(
+            manifestUrl = manifestUrl,
+            items = items,
+        )
+    }
 }

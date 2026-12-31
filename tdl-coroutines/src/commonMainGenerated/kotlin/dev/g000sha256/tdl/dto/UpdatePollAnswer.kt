@@ -93,4 +93,21 @@ public class UpdatePollAnswer public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        pollId: Long = this.pollId,
+        voterId: MessageSender = this.voterId,
+        optionIds: Array<String> = this.optionIds,
+        optionPositions: IntArray = this.optionPositions,
+    ): UpdatePollAnswer {
+        return UpdatePollAnswer(
+            pollId = pollId,
+            voterId = voterId,
+            optionIds = optionIds,
+            optionPositions = optionPositions,
+        )
+    }
 }

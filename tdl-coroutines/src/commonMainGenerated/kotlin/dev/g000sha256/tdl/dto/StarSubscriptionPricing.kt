@@ -68,4 +68,14 @@ public class StarSubscriptionPricing public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(period: Int = this.period, starCount: Long = this.starCount): StarSubscriptionPricing {
+        return StarSubscriptionPricing(
+            period = period,
+            starCount = starCount,
+        )
+    }
 }

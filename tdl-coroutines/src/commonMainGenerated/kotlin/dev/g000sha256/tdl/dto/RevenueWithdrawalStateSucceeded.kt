@@ -67,4 +67,14 @@ public class RevenueWithdrawalStateSucceeded public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(date: Int = this.date, url: String = this.url): RevenueWithdrawalStateSucceeded {
+        return RevenueWithdrawalStateSucceeded(
+            date = date,
+            url = url,
+        )
+    }
 }
