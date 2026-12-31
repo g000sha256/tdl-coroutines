@@ -14,32 +14,12 @@
  * limitations under the License.
  */
 
-package dev.g000sha256.tdl.dto
+package dev.g000sha256.tdl.function
 
-import kotlin.Any
-import kotlin.Boolean
-import kotlin.Int
+import kotlin.Array
 import kotlin.String
 
-/**
- * The chat was hidden in the newsfeed.
- */
-public class NewsfeedActionHideChat public constructor() : NewsfeedAction() {
-    override fun equals(other: Any?): Boolean {
-        if (other === this) {
-            return true
-        }
-        if (other == null) {
-            return false
-        }
-        return this::class == other::class
-    }
-
-    override fun hashCode(): Int {
-        return this::class.hashCode()
-    }
-
-    override fun toString(): String {
-        return "NewsfeedActionHideChat()"
-    }
-}
+internal class SetRecommendedNewsfeedTranslationSettings internal constructor(
+    internal val languageCode: String,
+    internal val doNotTranslateLanguageCodes: Array<String>,
+)

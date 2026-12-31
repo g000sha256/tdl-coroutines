@@ -172,6 +172,7 @@ import dev.g000sha256.tdl.dto.FileDownloadedPrefixSize
 import dev.g000sha256.tdl.dto.FileType
 import dev.g000sha256.tdl.dto.FixedText
 import dev.g000sha256.tdl.dto.FormattedText
+import dev.g000sha256.tdl.dto.FormattedTexts
 import dev.g000sha256.tdl.dto.ForumTopic
 import dev.g000sha256.tdl.dto.ForumTopicIcon
 import dev.g000sha256.tdl.dto.ForumTopicInfo
@@ -274,6 +275,7 @@ import dev.g000sha256.tdl.dto.MessageAutoDeleteTime
 import dev.g000sha256.tdl.dto.MessageCalendar
 import dev.g000sha256.tdl.dto.MessageEffect
 import dev.g000sha256.tdl.dto.MessageFileType
+import dev.g000sha256.tdl.dto.MessageFullId
 import dev.g000sha256.tdl.dto.MessageLink
 import dev.g000sha256.tdl.dto.MessageLinkInfo
 import dev.g000sha256.tdl.dto.MessagePositions
@@ -295,6 +297,7 @@ import dev.g000sha256.tdl.dto.NetworkType
 import dev.g000sha256.tdl.dto.NewChatPrivacySettings
 import dev.g000sha256.tdl.dto.NewSticker
 import dev.g000sha256.tdl.dto.NewsfeedAction
+import dev.g000sha256.tdl.dto.NewsfeedHiddenChats
 import dev.g000sha256.tdl.dto.NewsfeedInterestCategories
 import dev.g000sha256.tdl.dto.NewsfeedPosition
 import dev.g000sha256.tdl.dto.NewsfeedRecommendation
@@ -378,6 +381,7 @@ import dev.g000sha256.tdl.dto.SecretChat
 import dev.g000sha256.tdl.dto.Session
 import dev.g000sha256.tdl.dto.Sessions
 import dev.g000sha256.tdl.dto.ShippingOption
+import dev.g000sha256.tdl.dto.SimBindingDiagnosticEvent
 import dev.g000sha256.tdl.dto.SpeechRecognitionLanguages
 import dev.g000sha256.tdl.dto.SpeechRecognitionModels
 import dev.g000sha256.tdl.dto.SponsoredChats
@@ -600,6 +604,7 @@ import dev.g000sha256.tdl.dto.UpdateNewShippingQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetCopyQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetQuery
 import dev.g000sha256.tdl.dto.UpdateNewsfeedReadPosition
+import dev.g000sha256.tdl.dto.UpdateNewsfeedSettings
 import dev.g000sha256.tdl.dto.UpdateNotification
 import dev.g000sha256.tdl.dto.UpdateNotificationGroup
 import dev.g000sha256.tdl.dto.UpdateOption
@@ -624,6 +629,7 @@ import dev.g000sha256.tdl.dto.UpdateSavedNotificationSounds
 import dev.g000sha256.tdl.dto.UpdateScopeNotificationSettings
 import dev.g000sha256.tdl.dto.UpdateSecretChat
 import dev.g000sha256.tdl.dto.UpdateServiceNotification
+import dev.g000sha256.tdl.dto.UpdateSimBindingState
 import dev.g000sha256.tdl.dto.UpdateSpeechRecognitionInFile
 import dev.g000sha256.tdl.dto.UpdateSpeechRecognitionTrial
 import dev.g000sha256.tdl.dto.UpdateSpeedLimitNotification
@@ -1198,6 +1204,7 @@ import dev.g000sha256.tdl.function.GetMessages
 import dev.g000sha256.tdl.function.GetNetworkStatistics
 import dev.g000sha256.tdl.function.GetNewChatPrivacySettings
 import dev.g000sha256.tdl.function.GetNewsfeed
+import dev.g000sha256.tdl.function.GetNewsfeedHiddenChats
 import dev.g000sha256.tdl.function.GetNewsfeedInterestCategories
 import dev.g000sha256.tdl.function.GetNewsfeedSponsoredMessages
 import dev.g000sha256.tdl.function.GetOauthLinkInfo
@@ -1484,6 +1491,7 @@ import dev.g000sha256.tdl.function.ReportChatSponsoredMessage
 import dev.g000sha256.tdl.function.ReportMessageReactions
 import dev.g000sha256.tdl.function.ReportNewsfeedSponsoredMessage
 import dev.g000sha256.tdl.function.ReportPhoneNumberCodeMissing
+import dev.g000sha256.tdl.function.ReportSimBindingDiagnostics
 import dev.g000sha256.tdl.function.ReportSponsoredChat
 import dev.g000sha256.tdl.function.ReportStory
 import dev.g000sha256.tdl.function.ReportSupergroupAntiSpamFalsePositive
@@ -1683,8 +1691,12 @@ import dev.g000sha256.tdl.function.SetMessageSenderBotVerification
 import dev.g000sha256.tdl.function.SetName
 import dev.g000sha256.tdl.function.SetNetworkType
 import dev.g000sha256.tdl.function.SetNewChatPrivacySettings
+import dev.g000sha256.tdl.function.SetNewsfeedChatIsHidden
+import dev.g000sha256.tdl.function.SetNewsfeedExpandedView
 import dev.g000sha256.tdl.function.SetNewsfeedInterestCategories
 import dev.g000sha256.tdl.function.SetNewsfeedMessageInterest
+import dev.g000sha256.tdl.function.SetNewsfeedRecommendedTabSelected
+import dev.g000sha256.tdl.function.SetNewsfeedSources
 import dev.g000sha256.tdl.function.SetOption
 import dev.g000sha256.tdl.function.SetPaidMessageReactionType
 import dev.g000sha256.tdl.function.SetPassportElement
@@ -1703,6 +1715,7 @@ import dev.g000sha256.tdl.function.SetProfileShareTheme
 import dev.g000sha256.tdl.function.SetQuickReplyShortcutName
 import dev.g000sha256.tdl.function.SetReactionNotificationSettings
 import dev.g000sha256.tdl.function.SetReadDatePrivacySettings
+import dev.g000sha256.tdl.function.SetRecommendedNewsfeedTranslationSettings
 import dev.g000sha256.tdl.function.SetRecoveryEmailAddress
 import dev.g000sha256.tdl.function.SetSavedMessagesTagLabel
 import dev.g000sha256.tdl.function.SetScopeNotificationSettings
@@ -1813,6 +1826,7 @@ import dev.g000sha256.tdl.function.TransferChatOwnership
 import dev.g000sha256.tdl.function.TransferGift
 import dev.g000sha256.tdl.function.TranslateMessageRichMessage
 import dev.g000sha256.tdl.function.TranslateMessageText
+import dev.g000sha256.tdl.function.TranslateNewsfeedMessages
 import dev.g000sha256.tdl.function.TranslateRichMessage
 import dev.g000sha256.tdl.function.TranslateText
 import dev.g000sha256.tdl.function.UnpinAllChatMessages
@@ -2018,6 +2032,9 @@ internal class TdlClientImpl internal constructor(
         get() = repository.updates.filterIsInstance()
 
     override val newsfeedReadPositionUpdates: Flow<UpdateNewsfeedReadPosition>
+        get() = repository.updates.filterIsInstance()
+
+    override val newsfeedSettingsUpdates: Flow<UpdateNewsfeedSettings>
         get() = repository.updates.filterIsInstance()
 
     override val chatOnlineMemberCountUpdates: Flow<UpdateChatOnlineMemberCount>
@@ -2293,6 +2310,9 @@ internal class TdlClientImpl internal constructor(
         get() = repository.updates.filterIsInstance()
 
     override val unconfirmedSessionUpdates: Flow<UpdateUnconfirmedSession>
+        get() = repository.updates.filterIsInstance()
+
+    override val simBindingStateUpdates: Flow<UpdateSimBindingState>
         get() = repository.updates.filterIsInstance()
 
     override val attachmentMenuBotsUpdates: Flow<UpdateAttachmentMenuBots>
@@ -7233,16 +7253,27 @@ internal class TdlClientImpl internal constructor(
     }
 
     override suspend fun getNewsfeed(
-        chatFolderId: Int,
         fromPosition: NewsfeedPosition?,
         fromReadPosition: Boolean,
         offset: Int,
         limit: Int,
     ): TdlResult<Messages> {
         val function = GetNewsfeed(
-            chatFolderId = chatFolderId,
             fromPosition = fromPosition,
             fromReadPosition = fromReadPosition,
+            offset = offset,
+            limit = limit,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun getNewsfeedHiddenChats(
+        query: String,
+        offset: String,
+        limit: Int,
+    ): TdlResult<NewsfeedHiddenChats> {
+        val function = GetNewsfeedHiddenChats(
+            query = query,
             offset = offset,
             limit = limit,
         )
@@ -9194,9 +9225,8 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
-    override suspend fun readNewsfeed(chatFolderId: Int, position: NewsfeedPosition): TdlResult<Ok> {
+    override suspend fun readNewsfeed(position: NewsfeedPosition): TdlResult<Ok> {
         val function = ReadNewsfeed(
-            chatFolderId = chatFolderId,
             position = position,
         )
         return repository.send(function = function)
@@ -9762,6 +9792,13 @@ internal class TdlClientImpl internal constructor(
     override suspend fun reportPhoneNumberCodeMissing(mobileNetworkCode: String): TdlResult<Ok> {
         val function = ReportPhoneNumberCodeMissing(
             mobileNetworkCode = mobileNetworkCode,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun reportSimBindingDiagnostics(events: Array<SimBindingDiagnosticEvent>): TdlResult<Ok> {
+        val function = ReportSimBindingDiagnostics(
+            events = events,
         )
         return repository.send(function = function)
     }
@@ -11889,6 +11926,21 @@ internal class TdlClientImpl internal constructor(
         return repository.send(function = function)
     }
 
+    override suspend fun setNewsfeedChatIsHidden(chatId: Long, isHidden: Boolean): TdlResult<Ok> {
+        val function = SetNewsfeedChatIsHidden(
+            chatId = chatId,
+            isHidden = isHidden,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun setNewsfeedExpandedView(useExpandedView: Boolean): TdlResult<Ok> {
+        val function = SetNewsfeedExpandedView(
+            useExpandedView = useExpandedView,
+        )
+        return repository.send(function = function)
+    }
+
     override suspend fun setNewsfeedInterestCategories(categoryIds: IntArray): TdlResult<Ok> {
         val function = SetNewsfeedInterestCategories(
             categoryIds = categoryIds,
@@ -11905,6 +11957,21 @@ internal class TdlClientImpl internal constructor(
             chatId = chatId,
             messageId = messageId,
             isInteresting = isInteresting,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun setNewsfeedRecommendedTabSelected(isSelected: Boolean): TdlResult<Ok> {
+        val function = SetNewsfeedRecommendedTabSelected(
+            isSelected = isSelected,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun setNewsfeedSources(excludeArchivedChats: Boolean, chatFolderIds: IntArray): TdlResult<Ok> {
+        val function = SetNewsfeedSources(
+            excludeArchivedChats = excludeArchivedChats,
+            chatFolderIds = chatFolderIds,
         )
         return repository.send(function = function)
     }
@@ -12064,6 +12131,14 @@ internal class TdlClientImpl internal constructor(
     override suspend fun setReadDatePrivacySettings(settings: ReadDatePrivacySettings): TdlResult<Ok> {
         val function = SetReadDatePrivacySettings(
             settings = settings,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun setRecommendedNewsfeedTranslationSettings(languageCode: String, doNotTranslateLanguageCodes: Array<String>): TdlResult<Ok> {
+        val function = SetRecommendedNewsfeedTranslationSettings(
+            languageCode = languageCode,
+            doNotTranslateLanguageCodes = doNotTranslateLanguageCodes,
         )
         return repository.send(function = function)
     }
@@ -13125,6 +13200,14 @@ internal class TdlClientImpl internal constructor(
             messageId = messageId,
             toLanguageCode = toLanguageCode,
             tone = tone,
+        )
+        return repository.send(function = function)
+    }
+
+    override suspend fun translateNewsfeedMessages(messageFullIds: Array<MessageFullId>, toLanguageCode: String): TdlResult<FormattedTexts> {
+        val function = TranslateNewsfeedMessages(
+            messageFullIds = messageFullIds,
+            toLanguageCode = toLanguageCode,
         )
         return repository.send(function = function)
     }

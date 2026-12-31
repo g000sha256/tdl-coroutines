@@ -172,6 +172,7 @@ import dev.g000sha256.tdl.dto.FileDownloadedPrefixSize
 import dev.g000sha256.tdl.dto.FileType
 import dev.g000sha256.tdl.dto.FixedText
 import dev.g000sha256.tdl.dto.FormattedText
+import dev.g000sha256.tdl.dto.FormattedTexts
 import dev.g000sha256.tdl.dto.ForumTopic
 import dev.g000sha256.tdl.dto.ForumTopicIcon
 import dev.g000sha256.tdl.dto.ForumTopicInfo
@@ -274,6 +275,7 @@ import dev.g000sha256.tdl.dto.MessageAutoDeleteTime
 import dev.g000sha256.tdl.dto.MessageCalendar
 import dev.g000sha256.tdl.dto.MessageEffect
 import dev.g000sha256.tdl.dto.MessageFileType
+import dev.g000sha256.tdl.dto.MessageFullId
 import dev.g000sha256.tdl.dto.MessageLink
 import dev.g000sha256.tdl.dto.MessageLinkInfo
 import dev.g000sha256.tdl.dto.MessagePositions
@@ -295,6 +297,7 @@ import dev.g000sha256.tdl.dto.NetworkType
 import dev.g000sha256.tdl.dto.NewChatPrivacySettings
 import dev.g000sha256.tdl.dto.NewSticker
 import dev.g000sha256.tdl.dto.NewsfeedAction
+import dev.g000sha256.tdl.dto.NewsfeedHiddenChats
 import dev.g000sha256.tdl.dto.NewsfeedInterestCategories
 import dev.g000sha256.tdl.dto.NewsfeedPosition
 import dev.g000sha256.tdl.dto.NewsfeedRecommendation
@@ -378,6 +381,7 @@ import dev.g000sha256.tdl.dto.SecretChat
 import dev.g000sha256.tdl.dto.Session
 import dev.g000sha256.tdl.dto.Sessions
 import dev.g000sha256.tdl.dto.ShippingOption
+import dev.g000sha256.tdl.dto.SimBindingDiagnosticEvent
 import dev.g000sha256.tdl.dto.SpeechRecognitionLanguages
 import dev.g000sha256.tdl.dto.SpeechRecognitionModels
 import dev.g000sha256.tdl.dto.SponsoredChats
@@ -600,6 +604,7 @@ import dev.g000sha256.tdl.dto.UpdateNewShippingQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetCopyQuery
 import dev.g000sha256.tdl.dto.UpdateNewWidgetQuery
 import dev.g000sha256.tdl.dto.UpdateNewsfeedReadPosition
+import dev.g000sha256.tdl.dto.UpdateNewsfeedSettings
 import dev.g000sha256.tdl.dto.UpdateNotification
 import dev.g000sha256.tdl.dto.UpdateNotificationGroup
 import dev.g000sha256.tdl.dto.UpdateOption
@@ -624,6 +629,7 @@ import dev.g000sha256.tdl.dto.UpdateSavedNotificationSounds
 import dev.g000sha256.tdl.dto.UpdateScopeNotificationSettings
 import dev.g000sha256.tdl.dto.UpdateSecretChat
 import dev.g000sha256.tdl.dto.UpdateServiceNotification
+import dev.g000sha256.tdl.dto.UpdateSimBindingState
 import dev.g000sha256.tdl.dto.UpdateSpeechRecognitionInFile
 import dev.g000sha256.tdl.dto.UpdateSpeechRecognitionTrial
 import dev.g000sha256.tdl.dto.UpdateSpeedLimitNotification
@@ -1001,6 +1007,11 @@ public abstract class TdlClient internal constructor() {
      * The position of the last read message in the newsfeed has changed.
      */
     public abstract val newsfeedReadPositionUpdates: Flow<UpdateNewsfeedReadPosition>
+
+    /**
+     * Settings of the newsfeed have changed.
+     */
+    public abstract val newsfeedSettingsUpdates: Flow<UpdateNewsfeedSettings>
 
     /**
      * The number of online group members has changed. This update with a non-zero number of online group members is sent only for currently opened chats. There is no guarantee that it is sent just after the number of online users has changed.
@@ -1460,6 +1471,11 @@ public abstract class TdlClient internal constructor() {
      * The first unconfirmed session has changed.
      */
     public abstract val unconfirmedSessionUpdates: Flow<UpdateUnconfirmedSession>
+
+    /**
+     * The state of binding of the SIM card to a session has changed.
+     */
+    public abstract val simBindingStateUpdates: Flow<UpdateSimBindingState>
 
     /**
      * The list of bots added to the attachment or side menu has changed.
@@ -3189,7 +3205,7 @@ public abstract class TdlClient internal constructor() {
     /**
      * Creates a new rich message using an AI model. May return an error with a message &quot;AICOMPOSE&#95;FLOOD&#95;PREMIUM&quot; if Telegram Premium is required to send further requests.
      *
-     * @param prompt Prompt that will be used to create the message; 0-getOption(&quot;text&#95;composition&#95;style&#95;prompt&#95;length&#95;max&quot;) characters.
+     * @param prompt Prompt that will be used to create the message; 1-getOption(&quot;text&#95;composition&#95;style&#95;prompt&#95;length&#95;max&quot;) characters.
      * @param languageCode Pass a language code in which the text will be created.
      * @param addEmojis Pass true to add emoji to the text.
      */
@@ -6514,21 +6530,32 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getNewChatPrivacySettings(): TdlResult<NewChatPrivacySettings>
 
     /**
-     * Returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from all channels joined by the current user, including the channels hidden from chat lists, or only from the channels in a chat folder. Can be used only if getOption(&quot;is&#95;newsfeed&#95;available&quot;). If getOption(&quot;need&#95;premium&#95;for&#95;newsfeed&quot;), then the method can be used only by Telegram Premium users.
+     * Returns messages from the newsfeed in reverse chronological order. The newsfeed contains messages from the channels chosen in newsfeedSettings, including the channels hidden from chat lists. Can be used only if getOption(&quot;is&#95;newsfeed&#95;available&quot;). If getOption(&quot;need&#95;premium&#95;for&#95;newsfeed&quot;), then the method can be used only by Telegram Premium users.
      *
-     * @param chatFolderId Identifier of the chat folder from whose channels messages must be returned; pass 0 to get messages from all joined channels.
      * @param fromPosition Position of the message starting from which messages must be returned; pass null to get results from the newest message. Ignored if fromReadPosition is true.
      * @param fromReadPosition Pass true to get results starting from the position of the last read message.
      * @param offset Specify 0 to get results from exactly the specified position or a negative number from -99 to -1 to get additionally -offset newer messages.
      * @param limit The maximum number of messages to be returned; must be positive and can't be greater than 100. If the offset is negative, then the limit must be greater than or equal to -offset. For optimal performance, the number of returned messages is chosen by the server and can be smaller than the specified limit.
      */
     public abstract suspend fun getNewsfeed(
-        chatFolderId: Int,
         fromPosition: NewsfeedPosition? = null,
         fromReadPosition: Boolean,
         offset: Int,
         limit: Int,
     ): TdlResult<Messages>
+
+    /**
+     * Returns the list of channel chats hidden from the recommended newsfeed in reverse chronological order of their hiding.
+     *
+     * @param query Query to search for in titles and usernames of the chats; pass an empty string to return all hidden chats.
+     * @param offset Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results.
+     * @param limit The maximum number of chats to be returned; up to 100.
+     */
+    public abstract suspend fun getNewsfeedHiddenChats(
+        query: String,
+        offset: String,
+        limit: Int,
+    ): TdlResult<NewsfeedHiddenChats>
 
     /**
      * Returns the list of interest categories, which are used to recommend messages for the newsfeed, and the categories chosen by the current user.
@@ -7067,7 +7094,7 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun getSpeechRecognitionLanguages(chatId: Long): TdlResult<SpeechRecognitionLanguages>
 
     /**
-     * Returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can&#95;recognize&#95;speech&quot;) is true.
+     * Returns the newest models for on-device speech recognition supported by the given version of the speech recognition library, including models for speech language and voice activity detection and for splitting of recognized text into paragraphs. If the request fails or no models are returned, then built-in models or recognizeSpeech must be used instead. The method is supposed to be called after an application update, before the first on-device speech recognition, and from application settings. On-device speech recognition can be used only if getOption(&quot;can&#95;recognize&#95;speech&quot;) is true.
      *
      * @param version Version of the speech recognition library built into the application; must be positive.
      */
@@ -8478,10 +8505,9 @@ public abstract class TdlClient internal constructor() {
     /**
      * Marks messages in the newsfeed as read up to the specified position.
      *
-     * @param chatFolderId Identifier of the chat folder whose newsfeed is read; pass 0 to read the newsfeed of all joined channels.
      * @param position Position of the last read message in the newsfeed.
      */
-    public abstract suspend fun readNewsfeed(chatFolderId: Int, position: NewsfeedPosition): TdlResult<Ok>
+    public abstract suspend fun readNewsfeed(position: NewsfeedPosition): TdlResult<Ok>
 
     /**
      * Re-adds quick reply messages that failed to add. Can be called only for messages for which messageSendingStateFailed.canRetry is true and after the time specified in messageSendingStateFailed.retryAfter has passed. If a message is re-added, the corresponding message that failed to send is deleted. Returns the sent messages in the same order as the message identifiers passed in messageIds. If a message can't be re-added, null will be returned instead of the message.
@@ -9046,6 +9072,13 @@ public abstract class TdlClient internal constructor() {
      * @param mobileNetworkCode Current mobile network code.
      */
     public abstract suspend fun reportPhoneNumberCodeMissing(mobileNetworkCode: String): TdlResult<Ok>
+
+    /**
+     * Reports diagnostic events for SIM card binding; for official mobile applications only.
+     *
+     * @param events The events to report in the order they happened; 1-20 events.
+     */
+    public abstract suspend fun reportSimBindingDiagnostics(events: Array<SimBindingDiagnosticEvent>): TdlResult<Ok>
 
     /**
      * Reports a sponsored chat to Telegram moderators.
@@ -10023,7 +10056,7 @@ public abstract class TdlClient internal constructor() {
      * Informs TDLib about an action with a message or a chat from the newsfeed that can't be observed by the server.
      *
      * @param chatId Identifier of the channel chat.
-     * @param messageId Identifier of the message; pass 0 for newsfeedActionHideChat and newsfeedActionOpenChat if the action isn't related to a message.
+     * @param messageId Identifier of the message; pass 0 for newsfeedActionOpenChat if the action isn't related to a message.
      * @param action The action.
      * @param durationMs Duration of the action, in milliseconds; for example, the time before returning to the app after a link was opened or the duration of media viewing; 0 if unknown.
      * @param source Source of the action; pass null if unknown.
@@ -11171,6 +11204,21 @@ public abstract class TdlClient internal constructor() {
     public abstract suspend fun setNewChatPrivacySettings(settings: NewChatPrivacySettings): TdlResult<Ok>
 
     /**
+     * Changes whether a channel chat is hidden from the recommended newsfeed, including search results. The newsfeed returned by getNewsfeed isn't affected.
+     *
+     * @param chatId Chat identifier of the channel.
+     * @param isHidden Pass true to hide the chat; pass false to unhide the chat. Messages from an unhidden chat may not appear in the recommended newsfeed immediately. There can be up to 1000 hidden chats.
+     */
+    public abstract suspend fun setNewsfeedChatIsHidden(chatId: Long, isHidden: Boolean): TdlResult<Ok>
+
+    /**
+     * Changes whether messages in the newsfeed are shown in an expanded view with larger media.
+     *
+     * @param useExpandedView Pass true to show messages in the expanded view.
+     */
+    public abstract suspend fun setNewsfeedExpandedView(useExpandedView: Boolean): TdlResult<Ok>
+
+    /**
      * Changes the list of interest categories chosen by the current user, which are used to recommend messages for the newsfeed.
      *
      * @param categoryIds Identifiers of the chosen interest categories; replaces the previously chosen categories.
@@ -11189,6 +11237,21 @@ public abstract class TdlClient internal constructor() {
         messageId: Long,
         isInteresting: Boolean,
     ): TdlResult<Ok>
+
+    /**
+     * Changes the newsfeed tab selected by the user. Must be called only if the user explicitly selected the tab.
+     *
+     * @param isSelected Pass true if the recommended newsfeed was selected; pass false if the newsfeed returned by getNewsfeed was selected.
+     */
+    public abstract suspend fun setNewsfeedRecommendedTabSelected(isSelected: Boolean): TdlResult<Ok>
+
+    /**
+     * Changes the channels, messages from which are returned by getNewsfeed.
+     *
+     * @param excludeArchivedChats Pass true to exclude messages from archived channels.
+     * @param chatFolderIds Identifiers of chat folders, messages from channels of which must be returned; pass an empty list to return messages from all joined channels.
+     */
+    public abstract suspend fun setNewsfeedSources(excludeArchivedChats: Boolean, chatFolderIds: IntArray): TdlResult<Ok>
 
     /**
      * Sets the value of an option. (Check the list of available options on https://core.telegram.org/tdlib/options.) Only writable options can be set. Can be called before authorization.
@@ -11348,6 +11411,14 @@ public abstract class TdlClient internal constructor() {
      * @param settings New settings.
      */
     public abstract suspend fun setReadDatePrivacySettings(settings: ReadDatePrivacySettings): TdlResult<Ok>
+
+    /**
+     * Changes settings of automatic translation of messages in the recommended newsfeed.
+     *
+     * @param languageCode Language code of the language to which messages must be translated automatically; pass an empty string to disable automatic translation.
+     * @param doNotTranslateLanguageCodes Language codes of languages, messages in which must not be translated automatically; replaces the previous list.
+     */
+    public abstract suspend fun setRecommendedNewsfeedTranslationSettings(languageCode: String, doNotTranslateLanguageCodes: Array<String>): TdlResult<Ok>
 
     /**
      * Changes the 2-step verification recovery email address of the user. If a new recovery email address is specified, then the change will not be applied until the new recovery email address is confirmed. If newRecoveryEmailAddress is the same as the email address that is currently set up, this call succeeds immediately and aborts all other requests waiting for an email confirmation.
@@ -12411,6 +12482,14 @@ public abstract class TdlClient internal constructor() {
     ): TdlResult<FormattedText>
 
     /**
+     * Extracts texts or captions of the given messages from channel chats and translates them to the given language. Returns translated texts in the same order; an empty text is returned for unavailable messages and messages without text. Use the method to translate messages from the recommended newsfeed.
+     *
+     * @param messageFullIds Identifiers of the messages to translate; up to 20 messages with up to 32000 characters in total. The messages can belong to different chats.
+     * @param toLanguageCode Language code of the language to which the messages are translated. See translateText.toLanguageCode for the list of supported values.
+     */
+    public abstract suspend fun translateNewsfeedMessages(messageFullIds: Array<MessageFullId>, toLanguageCode: String): TdlResult<FormattedTexts>
+
+    /**
      * Translates a rich message to the given language.
      *
      * @param message Rich message to translate.
@@ -12587,12 +12666,12 @@ public abstract class TdlClient internal constructor() {
         /**
          * The Git commit hash of the TDLib.
          */
-        public const val TDL_GIT_COMMIT_HASH: String = "13dc0eb1222c037858df722cb0141ec436bb23b2"
+        public const val TDL_GIT_COMMIT_HASH: String = "61f2c63ee8aa0020f00d1d937b3eefb47a466767"
 
         /**
          * The version of the TDLib.
          */
-        public const val TDL_VERSION: String = "1.8.72"
+        public const val TDL_VERSION: String = "1.8.73"
 
         /**
          * Creates a new instance of the [TdlClient].

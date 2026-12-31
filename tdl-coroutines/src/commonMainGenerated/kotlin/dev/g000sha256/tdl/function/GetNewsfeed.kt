@@ -21,7 +21,6 @@ import kotlin.Boolean
 import kotlin.Int
 
 internal class GetNewsfeed internal constructor(
-    internal val chatFolderId: Int,
     internal val fromPosition: NewsfeedPosition?,
     internal val fromReadPosition: Boolean,
     internal val offset: Int,

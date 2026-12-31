@@ -18,6 +18,7 @@ package dev.g000sha256.tdl.dto
 
 import kotlin.Any
 import kotlin.Boolean
+import kotlin.ByteArray
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
@@ -33,7 +34,7 @@ import kotlin.String
 public class UpdateNewShippingQuery public constructor(
     public val id: Long,
     public val senderUserId: Long,
-    public val invoicePayload: String,
+    public val invoicePayload: ByteArray,
     public val shippingAddress: Address,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
@@ -53,7 +54,8 @@ public class UpdateNewShippingQuery public constructor(
         if (other.senderUserId != senderUserId) {
             return false
         }
-        if (other.invoicePayload != invoicePayload) {
+        val invoicePayloadEquals = other.invoicePayload.contentEquals(invoicePayload)
+        if (!invoicePayloadEquals) {
             return false
         }
         return other.shippingAddress == shippingAddress
@@ -63,7 +65,7 @@ public class UpdateNewShippingQuery public constructor(
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + id.hashCode()
         hashCode = 31 * hashCode + senderUserId.hashCode()
-        hashCode = 31 * hashCode + invoicePayload.hashCode()
+        hashCode = 31 * hashCode + invoicePayload.contentHashCode()
         hashCode = 31 * hashCode + shippingAddress.hashCode()
         return hashCode
     }
@@ -79,7 +81,9 @@ public class UpdateNewShippingQuery public constructor(
             append(senderUserId)
             append(", ")
             append("invoicePayload=")
-            append(invoicePayload)
+            invoicePayload
+                .contentToString()
+                .also { append(it) }
             append(", ")
             append("shippingAddress=")
             append(shippingAddress)

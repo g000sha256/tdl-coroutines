@@ -19,6 +19,7 @@ package dev.g000sha256.tdl.dto
 import kotlin.Any
 import kotlin.Array
 import kotlin.Boolean
+import kotlin.ByteArray
 import kotlin.Int
 import kotlin.Long
 import kotlin.String
@@ -34,7 +35,7 @@ import kotlin.String
 public class StarTransactionTypeBotPaidMediaSale public constructor(
     public val userId: Long,
     public val media: Array<PaidMedia>,
-    public val payload: String,
+    public val payload: ByteArray,
     public val affiliate: AffiliateInfo?,
 ) : StarTransactionType() {
     override fun equals(other: Any?): Boolean {
@@ -55,7 +56,8 @@ public class StarTransactionTypeBotPaidMediaSale public constructor(
         if (!mediaEquals) {
             return false
         }
-        if (other.payload != payload) {
+        val payloadEquals = other.payload.contentEquals(payload)
+        if (!payloadEquals) {
             return false
         }
         return other.affiliate == affiliate
@@ -65,7 +67,7 @@ public class StarTransactionTypeBotPaidMediaSale public constructor(
         var hashCode = this::class.hashCode()
         hashCode = 31 * hashCode + userId.hashCode()
         hashCode = 31 * hashCode + media.contentDeepHashCode()
-        hashCode = 31 * hashCode + payload.hashCode()
+        hashCode = 31 * hashCode + payload.contentHashCode()
         hashCode = 31 * hashCode + affiliate.hashCode()
         return hashCode
     }
@@ -83,7 +85,9 @@ public class StarTransactionTypeBotPaidMediaSale public constructor(
                 .also { append(it) }
             append(", ")
             append("payload=")
-            append(payload)
+            payload
+                .contentToString()
+                .also { append(it) }
             append(", ")
             append("affiliate=")
             append(affiliate)
