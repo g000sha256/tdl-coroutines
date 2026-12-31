@@ -68,4 +68,14 @@ public class ChatStatisticsInviterInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userId: Long = this.userId, addedMemberCount: Int = this.addedMemberCount): ChatStatisticsInviterInfo {
+        return ChatStatisticsInviterInfo(
+            userId = userId,
+            addedMemberCount = addedMemberCount,
+        )
+    }
 }

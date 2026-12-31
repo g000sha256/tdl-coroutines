@@ -58,4 +58,13 @@ public class DeviceTokenSimplePush public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(endpoint: String = this.endpoint): DeviceTokenSimplePush {
+        return DeviceTokenSimplePush(
+            endpoint = endpoint,
+        )
+    }
 }

@@ -61,4 +61,13 @@ public class EmojiStatusCustomEmojis public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(customEmojiIds: LongArray = this.customEmojiIds): EmojiStatusCustomEmojis {
+        return EmojiStatusCustomEmojis(
+            customEmojiIds = customEmojiIds,
+        )
+    }
 }

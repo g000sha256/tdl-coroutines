@@ -59,4 +59,13 @@ public class MessageSenderUser public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userId: Long = this.userId): MessageSenderUser {
+        return MessageSenderUser(
+            userId = userId,
+        )
+    }
 }

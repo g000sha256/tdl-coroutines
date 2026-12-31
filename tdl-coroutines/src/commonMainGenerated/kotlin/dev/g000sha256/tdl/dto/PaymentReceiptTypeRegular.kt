@@ -104,4 +104,25 @@ public class PaymentReceiptTypeRegular public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        paymentProviderUserId: Long = this.paymentProviderUserId,
+        invoice: Invoice = this.invoice,
+        orderInfo: OrderInfo? = this.orderInfo,
+        shippingOption: ShippingOption? = this.shippingOption,
+        credentialsTitle: String = this.credentialsTitle,
+        tipAmount: Long = this.tipAmount,
+    ): PaymentReceiptTypeRegular {
+        return PaymentReceiptTypeRegular(
+            paymentProviderUserId = paymentProviderUserId,
+            invoice = invoice,
+            orderInfo = orderInfo,
+            shippingOption = shippingOption,
+            credentialsTitle = credentialsTitle,
+            tipAmount = tipAmount,
+        )
+    }
 }

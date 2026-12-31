@@ -90,4 +90,21 @@ public class TonWalletCard public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        address: String = this.address,
+        gramAmount: Long = this.gramAmount,
+        stickers: Array<TonWalletCardSticker> = this.stickers,
+        backgroundNftAddress: String = this.backgroundNftAddress,
+    ): TonWalletCard {
+        return TonWalletCard(
+            address = address,
+            gramAmount = gramAmount,
+            stickers = stickers,
+            backgroundNftAddress = backgroundNftAddress,
+        )
+    }
 }

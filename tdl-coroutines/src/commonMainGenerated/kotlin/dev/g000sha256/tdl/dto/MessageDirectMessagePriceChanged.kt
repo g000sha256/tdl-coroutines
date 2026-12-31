@@ -68,4 +68,14 @@ public class MessageDirectMessagePriceChanged public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(isEnabled: Boolean = this.isEnabled, paidMessageStarCount: Long = this.paidMessageStarCount): MessageDirectMessagePriceChanged {
+        return MessageDirectMessagePriceChanged(
+            isEnabled = isEnabled,
+            paidMessageStarCount = paidMessageStarCount,
+        )
+    }
 }

@@ -116,4 +116,25 @@ public class GiftsForResale public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCount: Int = this.totalCount,
+        gifts: Array<GiftForResale> = this.gifts,
+        models: Array<UpgradedGiftModelCount> = this.models,
+        symbols: Array<UpgradedGiftSymbolCount> = this.symbols,
+        backdrops: Array<UpgradedGiftBackdropCount> = this.backdrops,
+        nextOffset: String = this.nextOffset,
+    ): GiftsForResale {
+        return GiftsForResale(
+            totalCount = totalCount,
+            gifts = gifts,
+            models = models,
+            symbols = symbols,
+            backdrops = backdrops,
+            nextOffset = nextOffset,
+        )
+    }
 }

@@ -67,4 +67,14 @@ public class BotMediaPreview public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(date: Int = this.date, content: StoryContent = this.content): BotMediaPreview {
+        return BotMediaPreview(
+            date = date,
+            content = content,
+        )
+    }
 }

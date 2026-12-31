@@ -42,4 +42,11 @@ public class TonConnectManifestInvalid public constructor() : TonConnectManifest
     override fun toString(): String {
         return "TonConnectManifestInvalid()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): TonConnectManifestInvalid {
+        return TonConnectManifestInvalid()
+    }
 }

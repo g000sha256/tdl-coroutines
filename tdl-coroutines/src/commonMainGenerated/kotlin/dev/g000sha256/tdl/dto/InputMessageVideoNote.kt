@@ -67,4 +67,14 @@ public class InputMessageVideoNote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(videoNote: InputVideoNote = this.videoNote, selfDestructType: MessageSelfDestructType? = this.selfDestructType): InputMessageVideoNote {
+        return InputMessageVideoNote(
+            videoNote = videoNote,
+            selfDestructType = selfDestructType,
+        )
+    }
 }

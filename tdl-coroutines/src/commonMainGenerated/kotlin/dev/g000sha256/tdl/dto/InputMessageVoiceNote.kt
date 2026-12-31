@@ -76,4 +76,19 @@ public class InputMessageVoiceNote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        voiceNote: InputVoiceNote = this.voiceNote,
+        caption: FormattedText? = this.caption,
+        selfDestructType: MessageSelfDestructType? = this.selfDestructType,
+    ): InputMessageVoiceNote {
+        return InputMessageVoiceNote(
+            voiceNote = voiceNote,
+            caption = caption,
+            selfDestructType = selfDestructType,
+        )
+    }
 }

@@ -61,4 +61,13 @@ public class InputPassportElementErrorSourceReverseSide public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(fileHash: ByteArray = this.fileHash): InputPassportElementErrorSourceReverseSide {
+        return InputPassportElementErrorSourceReverseSide(
+            fileHash = fileHash,
+        )
+    }
 }

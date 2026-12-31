@@ -42,4 +42,11 @@ public class FileTypeSelfDestructingLivePhotoVideo public constructor() : FileTy
     override fun toString(): String {
         return "FileTypeSelfDestructingLivePhotoVideo()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): FileTypeSelfDestructingLivePhotoVideo {
+        return FileTypeSelfDestructingLivePhotoVideo()
+    }
 }

@@ -42,4 +42,11 @@ public class SearchMessagesFilterPoll public constructor() : SearchMessagesFilte
     override fun toString(): String {
         return "SearchMessagesFilterPoll()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SearchMessagesFilterPoll {
+        return SearchMessagesFilterPoll()
+    }
 }

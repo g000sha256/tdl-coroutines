@@ -42,4 +42,11 @@ public class TonConnectManifestFailed public constructor() : TonConnectManifest(
     override fun toString(): String {
         return "TonConnectManifestFailed()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): TonConnectManifestFailed {
+        return TonConnectManifestFailed()
+    }
 }

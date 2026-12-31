@@ -61,4 +61,13 @@ public class MessagePassportDataSent public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(types: Array<PassportElementType> = this.types): MessagePassportDataSent {
+        return MessagePassportDataSent(
+            types = types,
+        )
+    }
 }

@@ -90,4 +90,21 @@ public class GiftOnChainSaleTransactionFragment public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        nftAddress: String = this.nftAddress,
+        payload: ByteArray = this.payload,
+        gramAmount: Long = this.gramAmount,
+        isGaslessTransferAvailable: Boolean = this.isGaslessTransferAvailable,
+    ): GiftOnChainSaleTransactionFragment {
+        return GiftOnChainSaleTransactionFragment(
+            nftAddress = nftAddress,
+            payload = payload,
+            gramAmount = gramAmount,
+            isGaslessTransferAvailable = isGaslessTransferAvailable,
+        )
+    }
 }

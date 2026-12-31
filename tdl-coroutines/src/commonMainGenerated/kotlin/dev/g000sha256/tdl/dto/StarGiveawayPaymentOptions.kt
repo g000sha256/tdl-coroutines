@@ -61,4 +61,13 @@ public class StarGiveawayPaymentOptions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(options: Array<StarGiveawayPaymentOption> = this.options): StarGiveawayPaymentOptions {
+        return StarGiveawayPaymentOptions(
+            options = options,
+        )
+    }
 }

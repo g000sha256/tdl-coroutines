@@ -61,4 +61,13 @@ public class UpdateTrustedMiniAppBots public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(botUserIds: LongArray = this.botUserIds): UpdateTrustedMiniAppBots {
+        return UpdateTrustedMiniAppBots(
+            botUserIds = botUserIds,
+        )
+    }
 }

@@ -76,4 +76,19 @@ public class DownloadedFileCounts public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        activeCount: Int = this.activeCount,
+        pausedCount: Int = this.pausedCount,
+        completedCount: Int = this.completedCount,
+    ): DownloadedFileCounts {
+        return DownloadedFileCounts(
+            activeCount = activeCount,
+            pausedCount = pausedCount,
+            completedCount = completedCount,
+        )
+    }
 }

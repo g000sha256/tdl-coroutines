@@ -86,4 +86,21 @@ public class ChatEvent public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        date: Int = this.date,
+        memberId: MessageSender = this.memberId,
+        action: ChatEventAction = this.action,
+    ): ChatEvent {
+        return ChatEvent(
+            id = id,
+            date = date,
+            memberId = memberId,
+            action = action,
+        )
+    }
 }

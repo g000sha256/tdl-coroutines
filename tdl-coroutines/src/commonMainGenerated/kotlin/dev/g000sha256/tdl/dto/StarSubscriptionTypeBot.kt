@@ -85,4 +85,21 @@ public class StarSubscriptionTypeBot public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        isCanceledByBot: Boolean = this.isCanceledByBot,
+        title: String = this.title,
+        photo: Photo? = this.photo,
+        invoiceLink: String = this.invoiceLink,
+    ): StarSubscriptionTypeBot {
+        return StarSubscriptionTypeBot(
+            isCanceledByBot = isCanceledByBot,
+            title = title,
+            photo = photo,
+            invoiceLink = invoiceLink,
+        )
+    }
 }

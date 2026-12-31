@@ -93,4 +93,21 @@ public class GiftsForCrafting public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCount: Int = this.totalCount,
+        gifts: Array<ReceivedGift> = this.gifts,
+        attributePersistenceProbabilities: Array<AttributeCraftPersistenceProbability> = this.attributePersistenceProbabilities,
+        nextOffset: String = this.nextOffset,
+    ): GiftsForCrafting {
+        return GiftsForCrafting(
+            totalCount = totalCount,
+            gifts = gifts,
+            attributePersistenceProbabilities = attributePersistenceProbabilities,
+            nextOffset = nextOffset,
+        )
+    }
 }

@@ -153,4 +153,35 @@ public class MessageGiveawayWinners public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        boostedChatId: Long = this.boostedChatId,
+        giveawayMessageId: Long = this.giveawayMessageId,
+        additionalChatCount: Int = this.additionalChatCount,
+        actualWinnersSelectionDate: Int = this.actualWinnersSelectionDate,
+        onlyNewMembers: Boolean = this.onlyNewMembers,
+        wasRefunded: Boolean = this.wasRefunded,
+        prize: GiveawayPrize = this.prize,
+        prizeDescription: String = this.prizeDescription,
+        winnerCount: Int = this.winnerCount,
+        winnerUserIds: LongArray = this.winnerUserIds,
+        unclaimedPrizeCount: Int = this.unclaimedPrizeCount,
+    ): MessageGiveawayWinners {
+        return MessageGiveawayWinners(
+            boostedChatId = boostedChatId,
+            giveawayMessageId = giveawayMessageId,
+            additionalChatCount = additionalChatCount,
+            actualWinnersSelectionDate = actualWinnersSelectionDate,
+            onlyNewMembers = onlyNewMembers,
+            wasRefunded = wasRefunded,
+            prize = prize,
+            prizeDescription = prizeDescription,
+            winnerCount = winnerCount,
+            winnerUserIds = winnerUserIds,
+            unclaimedPrizeCount = unclaimedPrizeCount,
+        )
+    }
 }

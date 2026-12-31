@@ -58,4 +58,13 @@ public class UpdateSimBindingState public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(state: SimBindingState = this.state): UpdateSimBindingState {
+        return UpdateSimBindingState(
+            state = state,
+        )
+    }
 }

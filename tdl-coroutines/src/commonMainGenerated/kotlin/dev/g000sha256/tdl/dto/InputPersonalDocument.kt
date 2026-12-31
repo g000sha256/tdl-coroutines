@@ -73,4 +73,14 @@ public class InputPersonalDocument public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(files: Array<InputFile> = this.files, translation: Array<InputFile> = this.translation): InputPersonalDocument {
+        return InputPersonalDocument(
+            files = files,
+            translation = translation,
+        )
+    }
 }

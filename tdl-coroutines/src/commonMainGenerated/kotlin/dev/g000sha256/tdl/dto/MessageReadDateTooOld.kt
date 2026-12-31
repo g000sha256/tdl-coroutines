@@ -42,4 +42,11 @@ public class MessageReadDateTooOld public constructor() : MessageReadDate() {
     override fun toString(): String {
         return "MessageReadDateTooOld()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): MessageReadDateTooOld {
+        return MessageReadDateTooOld()
+    }
 }

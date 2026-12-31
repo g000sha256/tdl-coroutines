@@ -76,4 +76,19 @@ public class TonWalletTransactionTypeTelegramGiftTransfer public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        nft: TonNft = this.nft,
+        isOutgoing: Boolean = this.isOutgoing,
+        isSaved: Boolean = this.isSaved,
+    ): TonWalletTransactionTypeTelegramGiftTransfer {
+        return TonWalletTransactionTypeTelegramGiftTransfer(
+            nft = nft,
+            isOutgoing = isOutgoing,
+            isSaved = isSaved,
+        )
+    }
 }

@@ -89,4 +89,21 @@ public class StorageStatisticsByChat public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        size: Long = this.size,
+        count: Int = this.count,
+        byFileType: Array<StorageStatisticsByFileType> = this.byFileType,
+    ): StorageStatisticsByChat {
+        return StorageStatisticsByChat(
+            chatId = chatId,
+            size = size,
+            count = count,
+            byFileType = byFileType,
+        )
+    }
 }

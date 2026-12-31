@@ -131,4 +131,31 @@ public class TextCompositionStyle public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        name: String = this.name,
+        customEmojiId: Long = this.customEmojiId,
+        title: String = this.title,
+        isCustom: Boolean = this.isCustom,
+        isCreator: Boolean = this.isCreator,
+        installCount: Int = this.installCount,
+        prompt: String = this.prompt,
+        creatorUserId: Long = this.creatorUserId,
+        englishExample: TextCompositionStyleExample? = this.englishExample,
+    ): TextCompositionStyle {
+        return TextCompositionStyle(
+            name = name,
+            customEmojiId = customEmojiId,
+            title = title,
+            isCustom = isCustom,
+            isCreator = isCreator,
+            installCount = installCount,
+            prompt = prompt,
+            creatorUserId = creatorUserId,
+            englishExample = englishExample,
+        )
+    }
 }

@@ -59,4 +59,13 @@ public class UpgradedGiftOriginOnChainOffer public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(gramAmount: Long = this.gramAmount): UpgradedGiftOriginOnChainOffer {
+        return UpgradedGiftOriginOnChainOffer(
+            gramAmount = gramAmount,
+        )
+    }
 }

@@ -103,4 +103,25 @@ public class ChatFolderInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        name: ChatFolderName = this.name,
+        icon: ChatFolderIcon = this.icon,
+        colorId: Int = this.colorId,
+        isShareable: Boolean = this.isShareable,
+        hasMyInviteLinks: Boolean = this.hasMyInviteLinks,
+    ): ChatFolderInfo {
+        return ChatFolderInfo(
+            id = id,
+            name = name,
+            icon = icon,
+            colorId = colorId,
+            isShareable = isShareable,
+            hasMyInviteLinks = hasMyInviteLinks,
+        )
+    }
 }

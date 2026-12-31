@@ -58,4 +58,13 @@ public class UpdateCommunity public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(community: Community = this.community): UpdateCommunity {
+        return UpdateCommunity(
+            community = community,
+        )
+    }
 }

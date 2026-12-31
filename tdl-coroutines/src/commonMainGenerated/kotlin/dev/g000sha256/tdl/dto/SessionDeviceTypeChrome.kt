@@ -42,4 +42,11 @@ public class SessionDeviceTypeChrome public constructor() : SessionDeviceType() 
     override fun toString(): String {
         return "SessionDeviceTypeChrome()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SessionDeviceTypeChrome {
+        return SessionDeviceTypeChrome()
+    }
 }

@@ -76,4 +76,19 @@ public class ProductInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        title: String = this.title,
+        description: FormattedText = this.description,
+        photo: Photo? = this.photo,
+    ): ProductInfo {
+        return ProductInfo(
+            title = title,
+            description = description,
+            photo = photo,
+        )
+    }
 }

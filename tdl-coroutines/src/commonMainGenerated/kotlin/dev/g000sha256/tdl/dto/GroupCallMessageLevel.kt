@@ -113,4 +113,27 @@ public class GroupCallMessageLevel public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        minStarCount: Long = this.minStarCount,
+        pinDuration: Int = this.pinDuration,
+        maxTextLength: Int = this.maxTextLength,
+        maxCustomEmojiCount: Int = this.maxCustomEmojiCount,
+        firstColor: Int = this.firstColor,
+        secondColor: Int = this.secondColor,
+        backgroundColor: Int = this.backgroundColor,
+    ): GroupCallMessageLevel {
+        return GroupCallMessageLevel(
+            minStarCount = minStarCount,
+            pinDuration = pinDuration,
+            maxTextLength = maxTextLength,
+            maxCustomEmojiCount = maxCustomEmojiCount,
+            firstColor = firstColor,
+            secondColor = secondColor,
+            backgroundColor = backgroundColor,
+        )
+    }
 }

@@ -76,4 +76,19 @@ public class MessageProximityAlertTriggered public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        travelerId: MessageSender = this.travelerId,
+        watcherId: MessageSender = this.watcherId,
+        distance: Int = this.distance,
+    ): MessageProximityAlertTriggered {
+        return MessageProximityAlertTriggered(
+            travelerId = travelerId,
+            watcherId = watcherId,
+            distance = distance,
+        )
+    }
 }

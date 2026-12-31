@@ -67,4 +67,14 @@ public class StoryRepostInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(origin: StoryOrigin = this.origin, isContentModified: Boolean = this.isContentModified): StoryRepostInfo {
+        return StoryRepostInfo(
+            origin = origin,
+            isContentModified = isContentModified,
+        )
+    }
 }

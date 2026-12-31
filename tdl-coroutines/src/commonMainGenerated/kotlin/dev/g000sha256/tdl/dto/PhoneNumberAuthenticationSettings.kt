@@ -115,4 +115,27 @@ public class PhoneNumberAuthenticationSettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        allowFlashCall: Boolean = this.allowFlashCall,
+        allowMissedCall: Boolean = this.allowMissedCall,
+        isCurrentPhoneNumber: Boolean = this.isCurrentPhoneNumber,
+        hasUnknownPhoneNumber: Boolean = this.hasUnknownPhoneNumber,
+        allowSmsRetrieverApi: Boolean = this.allowSmsRetrieverApi,
+        firebaseAuthenticationSettings: FirebaseAuthenticationSettings? = this.firebaseAuthenticationSettings,
+        authenticationTokens: Array<String> = this.authenticationTokens,
+    ): PhoneNumberAuthenticationSettings {
+        return PhoneNumberAuthenticationSettings(
+            allowFlashCall = allowFlashCall,
+            allowMissedCall = allowMissedCall,
+            isCurrentPhoneNumber = isCurrentPhoneNumber,
+            hasUnknownPhoneNumber = hasUnknownPhoneNumber,
+            allowSmsRetrieverApi = allowSmsRetrieverApi,
+            firebaseAuthenticationSettings = firebaseAuthenticationSettings,
+            authenticationTokens = authenticationTokens,
+        )
+    }
 }

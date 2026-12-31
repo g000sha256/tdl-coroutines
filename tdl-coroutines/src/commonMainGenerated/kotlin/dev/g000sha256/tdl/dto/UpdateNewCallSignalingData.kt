@@ -70,4 +70,14 @@ public class UpdateNewCallSignalingData public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(callId: Int = this.callId, data: ByteArray = this.data): UpdateNewCallSignalingData {
+        return UpdateNewCallSignalingData(
+            callId = callId,
+            data = data,
+        )
+    }
 }

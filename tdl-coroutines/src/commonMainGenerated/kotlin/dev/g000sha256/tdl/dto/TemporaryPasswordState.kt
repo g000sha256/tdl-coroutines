@@ -67,4 +67,14 @@ public class TemporaryPasswordState public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(hasPassword: Boolean = this.hasPassword, validFor: Int = this.validFor): TemporaryPasswordState {
+        return TemporaryPasswordState(
+            hasPassword = hasPassword,
+            validFor = validFor,
+        )
+    }
 }

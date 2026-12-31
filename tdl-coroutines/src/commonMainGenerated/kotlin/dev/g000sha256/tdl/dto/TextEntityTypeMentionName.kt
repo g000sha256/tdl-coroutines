@@ -59,4 +59,13 @@ public class TextEntityTypeMentionName public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userId: Long = this.userId): TextEntityTypeMentionName {
+        return TextEntityTypeMentionName(
+            userId = userId,
+        )
+    }
 }

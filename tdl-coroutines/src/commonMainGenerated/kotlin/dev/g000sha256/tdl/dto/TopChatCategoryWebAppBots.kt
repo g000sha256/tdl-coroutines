@@ -42,4 +42,11 @@ public class TopChatCategoryWebAppBots public constructor() : TopChatCategory() 
     override fun toString(): String {
         return "TopChatCategoryWebAppBots()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): TopChatCategoryWebAppBots {
+        return TopChatCategoryWebAppBots()
+    }
 }

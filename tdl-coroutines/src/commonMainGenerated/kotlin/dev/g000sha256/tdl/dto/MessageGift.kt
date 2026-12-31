@@ -230,4 +230,53 @@ public class MessageGift public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        gift: Gift = this.gift,
+        senderId: MessageSender? = this.senderId,
+        receiverId: MessageSender = this.receiverId,
+        receivedGiftId: String = this.receivedGiftId,
+        text: FormattedText = this.text,
+        uniqueGiftNumber: Int = this.uniqueGiftNumber,
+        sellStarCount: Long = this.sellStarCount,
+        prepaidUpgradeStarCount: Long = this.prepaidUpgradeStarCount,
+        isUpgradeSeparate: Boolean = this.isUpgradeSeparate,
+        isFromAuction: Boolean = this.isFromAuction,
+        isPrivate: Boolean = this.isPrivate,
+        isSaved: Boolean = this.isSaved,
+        isPrepaidUpgrade: Boolean = this.isPrepaidUpgrade,
+        canBeUpgraded: Boolean = this.canBeUpgraded,
+        canBeDeleted: Boolean = this.canBeDeleted,
+        wasConverted: Boolean = this.wasConverted,
+        wasUpgraded: Boolean = this.wasUpgraded,
+        wasRefunded: Boolean = this.wasRefunded,
+        upgradedReceivedGiftId: String = this.upgradedReceivedGiftId,
+        prepaidUpgradeHash: String = this.prepaidUpgradeHash,
+    ): MessageGift {
+        return MessageGift(
+            gift = gift,
+            senderId = senderId,
+            receiverId = receiverId,
+            receivedGiftId = receivedGiftId,
+            text = text,
+            uniqueGiftNumber = uniqueGiftNumber,
+            sellStarCount = sellStarCount,
+            prepaidUpgradeStarCount = prepaidUpgradeStarCount,
+            isUpgradeSeparate = isUpgradeSeparate,
+            isFromAuction = isFromAuction,
+            isPrivate = isPrivate,
+            isSaved = isSaved,
+            isPrepaidUpgrade = isPrepaidUpgrade,
+            canBeUpgraded = canBeUpgraded,
+            canBeDeleted = canBeDeleted,
+            wasConverted = wasConverted,
+            wasUpgraded = wasUpgraded,
+            wasRefunded = wasRefunded,
+            upgradedReceivedGiftId = upgradedReceivedGiftId,
+            prepaidUpgradeHash = prepaidUpgradeHash,
+        )
+    }
 }

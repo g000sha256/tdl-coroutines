@@ -42,4 +42,11 @@ public class WebBrowserTypeExternal public constructor() : WebBrowserType() {
     override fun toString(): String {
         return "WebBrowserTypeExternal()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): WebBrowserTypeExternal {
+        return WebBrowserTypeExternal()
+    }
 }

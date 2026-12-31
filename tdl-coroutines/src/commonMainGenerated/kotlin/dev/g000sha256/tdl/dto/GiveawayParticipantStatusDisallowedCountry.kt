@@ -58,4 +58,13 @@ public class GiveawayParticipantStatusDisallowedCountry public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userCountryCode: String = this.userCountryCode): GiveawayParticipantStatusDisallowedCountry {
+        return GiveawayParticipantStatusDisallowedCountry(
+            userCountryCode = userCountryCode,
+        )
+    }
 }

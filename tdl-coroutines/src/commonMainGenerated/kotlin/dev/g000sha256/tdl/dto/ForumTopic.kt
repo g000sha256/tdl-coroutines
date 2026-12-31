@@ -158,4 +158,37 @@ public class ForumTopic public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        info: ForumTopicInfo = this.info,
+        lastMessage: Message? = this.lastMessage,
+        order: Long = this.order,
+        isPinned: Boolean = this.isPinned,
+        unreadCount: Int = this.unreadCount,
+        lastReadInboxMessageId: Long = this.lastReadInboxMessageId,
+        lastReadOutboxMessageId: Long = this.lastReadOutboxMessageId,
+        unreadMentionCount: Int = this.unreadMentionCount,
+        unreadReactionCount: Int = this.unreadReactionCount,
+        unreadPollVoteCount: Int = this.unreadPollVoteCount,
+        notificationSettings: ChatNotificationSettings = this.notificationSettings,
+        draftMessage: DraftMessage? = this.draftMessage,
+    ): ForumTopic {
+        return ForumTopic(
+            info = info,
+            lastMessage = lastMessage,
+            order = order,
+            isPinned = isPinned,
+            unreadCount = unreadCount,
+            lastReadInboxMessageId = lastReadInboxMessageId,
+            lastReadOutboxMessageId = lastReadOutboxMessageId,
+            unreadMentionCount = unreadMentionCount,
+            unreadReactionCount = unreadReactionCount,
+            unreadPollVoteCount = unreadPollVoteCount,
+            notificationSettings = notificationSettings,
+            draftMessage = draftMessage,
+        )
+    }
 }

@@ -98,4 +98,23 @@ public class NotificationGroup public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        type: NotificationGroupType = this.type,
+        chatId: Long = this.chatId,
+        totalCount: Int = this.totalCount,
+        notifications: Array<Notification> = this.notifications,
+    ): NotificationGroup {
+        return NotificationGroup(
+            id = id,
+            type = type,
+            chatId = chatId,
+            totalCount = totalCount,
+            notifications = notifications,
+        )
+    }
 }

@@ -42,4 +42,11 @@ public class UpgradedGiftAttributeRarityLegendary public constructor() : Upgrade
     override fun toString(): String {
         return "UpgradedGiftAttributeRarityLegendary()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): UpgradedGiftAttributeRarityLegendary {
+        return UpgradedGiftAttributeRarityLegendary()
+    }
 }

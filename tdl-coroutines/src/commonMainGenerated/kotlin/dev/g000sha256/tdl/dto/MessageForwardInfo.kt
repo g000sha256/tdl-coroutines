@@ -85,4 +85,21 @@ public class MessageForwardInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        origin: MessageOrigin = this.origin,
+        date: Int = this.date,
+        source: ForwardSource? = this.source,
+        publicServiceAnnouncementType: String = this.publicServiceAnnouncementType,
+    ): MessageForwardInfo {
+        return MessageForwardInfo(
+            origin = origin,
+            date = date,
+            source = source,
+            publicServiceAnnouncementType = publicServiceAnnouncementType,
+        )
+    }
 }

@@ -94,4 +94,23 @@ public class OnRampPaymentLimits public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        paymentMethod: String = this.paymentMethod,
+        baseCurrencyMinAmount: String = this.baseCurrencyMinAmount,
+        baseCurrencyMaxAmount: String = this.baseCurrencyMaxAmount,
+        cryptocurrencyMinAmount: String = this.cryptocurrencyMinAmount,
+        cryptocurrencyMaxAmount: String = this.cryptocurrencyMaxAmount,
+    ): OnRampPaymentLimits {
+        return OnRampPaymentLimits(
+            paymentMethod = paymentMethod,
+            baseCurrencyMinAmount = baseCurrencyMinAmount,
+            baseCurrencyMaxAmount = baseCurrencyMaxAmount,
+            cryptocurrencyMinAmount = cryptocurrencyMinAmount,
+            cryptocurrencyMaxAmount = cryptocurrencyMaxAmount,
+        )
+    }
 }

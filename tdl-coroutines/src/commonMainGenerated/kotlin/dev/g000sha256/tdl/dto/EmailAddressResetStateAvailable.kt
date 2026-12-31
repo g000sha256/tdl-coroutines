@@ -58,4 +58,13 @@ public class EmailAddressResetStateAvailable public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(waitPeriod: Int = this.waitPeriod): EmailAddressResetStateAvailable {
+        return EmailAddressResetStateAvailable(
+            waitPeriod = waitPeriod,
+        )
+    }
 }

@@ -70,4 +70,14 @@ public class FormattedText public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: String = this.text, entities: Array<TextEntity> = this.entities): FormattedText {
+        return FormattedText(
+            text = text,
+            entities = entities,
+        )
+    }
 }

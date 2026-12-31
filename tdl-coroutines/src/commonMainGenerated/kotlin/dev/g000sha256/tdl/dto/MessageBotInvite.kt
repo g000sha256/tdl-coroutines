@@ -59,4 +59,13 @@ public class MessageBotInvite public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(inviterUserId: Long = this.inviterUserId): MessageBotInvite {
+        return MessageBotInvite(
+            inviterUserId = inviterUserId,
+        )
+    }
 }

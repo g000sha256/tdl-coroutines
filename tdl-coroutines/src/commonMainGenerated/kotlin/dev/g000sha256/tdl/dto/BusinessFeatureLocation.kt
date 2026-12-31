@@ -42,4 +42,11 @@ public class BusinessFeatureLocation public constructor() : BusinessFeature() {
     override fun toString(): String {
         return "BusinessFeatureLocation()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): BusinessFeatureLocation {
+        return BusinessFeatureLocation()
+    }
 }

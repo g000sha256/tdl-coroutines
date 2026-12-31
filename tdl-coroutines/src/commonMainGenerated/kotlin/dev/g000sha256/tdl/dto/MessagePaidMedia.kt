@@ -90,4 +90,21 @@ public class MessagePaidMedia public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        starCount: Long = this.starCount,
+        media: Array<PaidMedia> = this.media,
+        caption: FormattedText = this.caption,
+        showCaptionAboveMedia: Boolean = this.showCaptionAboveMedia,
+    ): MessagePaidMedia {
+        return MessagePaidMedia(
+            starCount = starCount,
+            media = media,
+            caption = caption,
+            showCaptionAboveMedia = showCaptionAboveMedia,
+        )
+    }
 }

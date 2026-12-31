@@ -73,4 +73,14 @@ public class CommunityMemberChats public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(ownedChatIds: LongArray = this.ownedChatIds, joinedChatIds: LongArray = this.joinedChatIds): CommunityMemberChats {
+        return CommunityMemberChats(
+            ownedChatIds = ownedChatIds,
+            joinedChatIds = joinedChatIds,
+        )
+    }
 }

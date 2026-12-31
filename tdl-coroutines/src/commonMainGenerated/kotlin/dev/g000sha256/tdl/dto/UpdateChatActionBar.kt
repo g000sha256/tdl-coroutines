@@ -68,4 +68,14 @@ public class UpdateChatActionBar public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, actionBar: ChatActionBar? = this.actionBar): UpdateChatActionBar {
+        return UpdateChatActionBar(
+            chatId = chatId,
+            actionBar = actionBar,
+        )
+    }
 }

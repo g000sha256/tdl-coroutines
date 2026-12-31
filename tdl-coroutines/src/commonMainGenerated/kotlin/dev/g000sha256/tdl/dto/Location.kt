@@ -79,4 +79,19 @@ public class Location public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        latitude: Double = this.latitude,
+        longitude: Double = this.longitude,
+        horizontalAccuracy: Double = this.horizontalAccuracy,
+    ): Location {
+        return Location(
+            latitude = latitude,
+            longitude = longitude,
+            horizontalAccuracy = horizontalAccuracy,
+        )
+    }
 }

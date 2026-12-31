@@ -59,4 +59,13 @@ public class GiveawayParticipantStatusAdministrator public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId): GiveawayParticipantStatusAdministrator {
+        return GiveawayParticipantStatusAdministrator(
+            chatId = chatId,
+        )
+    }
 }

@@ -77,4 +77,19 @@ public class PushMessageContentTonWalletTransfer public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        senderUserId: Long = this.senderUserId,
+        amount: String = this.amount,
+        comment: String = this.comment,
+    ): PushMessageContentTonWalletTransfer {
+        return PushMessageContentTonWalletTransfer(
+            senderUserId = senderUserId,
+            amount = amount,
+            comment = comment,
+        )
+    }
 }

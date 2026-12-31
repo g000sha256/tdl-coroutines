@@ -68,4 +68,14 @@ public class MessageChatSetMessageAutoDeleteTime public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(messageAutoDeleteTime: Int = this.messageAutoDeleteTime, fromUserId: Long = this.fromUserId): MessageChatSetMessageAutoDeleteTime {
+        return MessageChatSetMessageAutoDeleteTime(
+            messageAutoDeleteTime = messageAutoDeleteTime,
+            fromUserId = fromUserId,
+        )
+    }
 }

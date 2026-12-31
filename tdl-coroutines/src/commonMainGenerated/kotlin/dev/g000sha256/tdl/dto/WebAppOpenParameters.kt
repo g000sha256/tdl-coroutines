@@ -76,4 +76,19 @@ public class WebAppOpenParameters public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        theme: ThemeParameters? = this.theme,
+        applicationName: String = this.applicationName,
+        mode: WebAppOpenMode? = this.mode,
+    ): WebAppOpenParameters {
+        return WebAppOpenParameters(
+            theme = theme,
+            applicationName = applicationName,
+            mode = mode,
+        )
+    }
 }

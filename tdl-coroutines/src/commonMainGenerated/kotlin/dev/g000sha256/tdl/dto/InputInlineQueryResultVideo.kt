@@ -148,4 +148,35 @@ public class InputInlineQueryResultVideo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        title: String = this.title,
+        description: String = this.description,
+        thumbnailUrl: String = this.thumbnailUrl,
+        videoUrl: String = this.videoUrl,
+        mimeType: String = this.mimeType,
+        videoWidth: Int = this.videoWidth,
+        videoHeight: Int = this.videoHeight,
+        videoDuration: Int = this.videoDuration,
+        replyMarkup: ReplyMarkup? = this.replyMarkup,
+        inputMessageContent: InputMessageContent = this.inputMessageContent,
+    ): InputInlineQueryResultVideo {
+        return InputInlineQueryResultVideo(
+            id = id,
+            title = title,
+            description = description,
+            thumbnailUrl = thumbnailUrl,
+            videoUrl = videoUrl,
+            mimeType = mimeType,
+            videoWidth = videoWidth,
+            videoHeight = videoHeight,
+            videoDuration = videoDuration,
+            replyMarkup = replyMarkup,
+            inputMessageContent = inputMessageContent,
+        )
+    }
 }

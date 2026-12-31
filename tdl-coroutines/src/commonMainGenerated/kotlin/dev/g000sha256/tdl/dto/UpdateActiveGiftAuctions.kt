@@ -61,4 +61,13 @@ public class UpdateActiveGiftAuctions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(states: Array<GiftAuctionState> = this.states): UpdateActiveGiftAuctions {
+        return UpdateActiveGiftAuctions(
+            states = states,
+        )
+    }
 }

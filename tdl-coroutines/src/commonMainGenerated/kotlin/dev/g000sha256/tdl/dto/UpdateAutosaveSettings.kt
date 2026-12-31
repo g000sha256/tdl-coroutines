@@ -67,4 +67,14 @@ public class UpdateAutosaveSettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(scope: AutosaveSettingsScope = this.scope, settings: ScopeAutosaveSettings? = this.settings): UpdateAutosaveSettings {
+        return UpdateAutosaveSettings(
+            scope = scope,
+            settings = settings,
+        )
+    }
 }

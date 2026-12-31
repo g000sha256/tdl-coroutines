@@ -67,4 +67,14 @@ public class StarSubscriptionTypeChannel public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(canReuse: Boolean = this.canReuse, inviteLink: String = this.inviteLink): StarSubscriptionTypeChannel {
+        return StarSubscriptionTypeChannel(
+            canReuse = canReuse,
+            inviteLink = inviteLink,
+        )
+    }
 }

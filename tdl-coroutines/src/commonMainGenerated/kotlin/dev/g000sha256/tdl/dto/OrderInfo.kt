@@ -85,4 +85,21 @@ public class OrderInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        name: String = this.name,
+        phoneNumber: String = this.phoneNumber,
+        emailAddress: String = this.emailAddress,
+        shippingAddress: Address? = this.shippingAddress,
+    ): OrderInfo {
+        return OrderInfo(
+            name = name,
+            phoneNumber = phoneNumber,
+            emailAddress = emailAddress,
+            shippingAddress = shippingAddress,
+        )
+    }
 }

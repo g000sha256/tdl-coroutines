@@ -67,4 +67,14 @@ public class BackgroundTypeWallpaper public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(isBlurred: Boolean = this.isBlurred, isMoving: Boolean = this.isMoving): BackgroundTypeWallpaper {
+        return BackgroundTypeWallpaper(
+            isBlurred = isBlurred,
+            isMoving = isMoving,
+        )
+    }
 }

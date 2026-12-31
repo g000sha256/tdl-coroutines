@@ -70,4 +70,14 @@ public class MessageCalendar public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(totalCount: Int = this.totalCount, days: Array<MessageCalendarDay> = this.days): MessageCalendar {
+        return MessageCalendar(
+            totalCount = totalCount,
+            days = days,
+        )
+    }
 }

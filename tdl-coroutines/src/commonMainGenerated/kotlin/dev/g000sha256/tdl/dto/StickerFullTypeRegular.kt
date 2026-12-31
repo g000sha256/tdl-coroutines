@@ -58,4 +58,13 @@ public class StickerFullTypeRegular public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(premiumAnimation: File? = this.premiumAnimation): StickerFullTypeRegular {
+        return StickerFullTypeRegular(
+            premiumAnimation = premiumAnimation,
+        )
+    }
 }

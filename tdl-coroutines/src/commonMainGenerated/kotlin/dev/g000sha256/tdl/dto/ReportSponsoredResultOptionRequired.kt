@@ -70,4 +70,14 @@ public class ReportSponsoredResultOptionRequired public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(title: String = this.title, options: Array<ReportOption> = this.options): ReportSponsoredResultOptionRequired {
+        return ReportSponsoredResultOptionRequired(
+            title = title,
+            options = options,
+        )
+    }
 }

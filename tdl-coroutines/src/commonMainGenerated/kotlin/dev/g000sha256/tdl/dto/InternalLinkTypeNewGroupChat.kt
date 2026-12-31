@@ -42,4 +42,11 @@ public class InternalLinkTypeNewGroupChat public constructor() : InternalLinkTyp
     override fun toString(): String {
         return "InternalLinkTypeNewGroupChat()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): InternalLinkTypeNewGroupChat {
+        return InternalLinkTypeNewGroupChat()
+    }
 }

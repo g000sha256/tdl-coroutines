@@ -61,4 +61,13 @@ public class UpdateFavoriteStickers public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(stickerIds: IntArray = this.stickerIds): UpdateFavoriteStickers {
+        return UpdateFavoriteStickers(
+            stickerIds = stickerIds,
+        )
+    }
 }

@@ -67,4 +67,14 @@ public class RichTextCashtag public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: RichText = this.text, cashtag: String = this.cashtag): RichTextCashtag {
+        return RichTextCashtag(
+            text = text,
+            cashtag = cashtag,
+        )
+    }
 }

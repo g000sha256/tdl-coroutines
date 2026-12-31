@@ -67,4 +67,14 @@ public class GroupCallRecentSpeaker public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(participantId: MessageSender = this.participantId, isSpeaking: Boolean = this.isSpeaking): GroupCallRecentSpeaker {
+        return GroupCallRecentSpeaker(
+            participantId = participantId,
+            isSpeaking = isSpeaking,
+        )
+    }
 }

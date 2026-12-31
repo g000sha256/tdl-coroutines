@@ -58,4 +58,13 @@ public class InputPollMediaSticker public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(sticker: InputSticker = this.sticker): InputPollMediaSticker {
+        return InputPollMediaSticker(
+            sticker = sticker,
+        )
+    }
 }

@@ -80,4 +80,19 @@ public class PassportAuthorizationForm public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        requiredElements: Array<PassportRequiredElement> = this.requiredElements,
+        privacyPolicyUrl: String = this.privacyPolicyUrl,
+    ): PassportAuthorizationForm {
+        return PassportAuthorizationForm(
+            id = id,
+            requiredElements = requiredElements,
+            privacyPolicyUrl = privacyPolicyUrl,
+        )
+    }
 }

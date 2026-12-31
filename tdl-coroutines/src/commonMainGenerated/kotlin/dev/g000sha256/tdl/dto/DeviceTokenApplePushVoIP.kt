@@ -76,4 +76,19 @@ public class DeviceTokenApplePushVoIP public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        deviceToken: String = this.deviceToken,
+        isAppSandbox: Boolean = this.isAppSandbox,
+        encrypt: Boolean = this.encrypt,
+    ): DeviceTokenApplePushVoIP {
+        return DeviceTokenApplePushVoIP(
+            deviceToken = deviceToken,
+            isAppSandbox = isAppSandbox,
+            encrypt = encrypt,
+        )
+    }
 }

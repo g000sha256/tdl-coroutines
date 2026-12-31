@@ -42,4 +42,11 @@ public class MessageSourceNewsfeed public constructor() : MessageSource() {
     override fun toString(): String {
         return "MessageSourceNewsfeed()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): MessageSourceNewsfeed {
+        return MessageSourceNewsfeed()
+    }
 }

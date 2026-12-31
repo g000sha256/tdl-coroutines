@@ -61,4 +61,13 @@ public class ConnectedWebsites public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(websites: Array<ConnectedWebsite> = this.websites): ConnectedWebsites {
+        return ConnectedWebsites(
+            websites = websites,
+        )
+    }
 }

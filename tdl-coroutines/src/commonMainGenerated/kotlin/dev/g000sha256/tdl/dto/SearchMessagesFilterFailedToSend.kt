@@ -42,4 +42,11 @@ public class SearchMessagesFilterFailedToSend public constructor() : SearchMessa
     override fun toString(): String {
         return "SearchMessagesFilterFailedToSend()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SearchMessagesFilterFailedToSend {
+        return SearchMessagesFilterFailedToSend()
+    }
 }

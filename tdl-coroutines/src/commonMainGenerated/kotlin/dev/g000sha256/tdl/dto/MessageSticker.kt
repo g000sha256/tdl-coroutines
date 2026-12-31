@@ -67,4 +67,14 @@ public class MessageSticker public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(sticker: Sticker = this.sticker, isPremium: Boolean = this.isPremium): MessageSticker {
+        return MessageSticker(
+            sticker = sticker,
+            isPremium = isPremium,
+        )
+    }
 }

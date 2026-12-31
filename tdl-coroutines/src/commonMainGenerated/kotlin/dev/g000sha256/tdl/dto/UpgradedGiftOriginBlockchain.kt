@@ -42,4 +42,11 @@ public class UpgradedGiftOriginBlockchain public constructor() : UpgradedGiftOri
     override fun toString(): String {
         return "UpgradedGiftOriginBlockchain()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): UpgradedGiftOriginBlockchain {
+        return UpgradedGiftOriginBlockchain()
+    }
 }

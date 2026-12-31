@@ -113,4 +113,25 @@ public class AvailableReactions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        topReactions: Array<AvailableReaction> = this.topReactions,
+        recentReactions: Array<AvailableReaction> = this.recentReactions,
+        popularReactions: Array<AvailableReaction> = this.popularReactions,
+        allowCustomEmoji: Boolean = this.allowCustomEmoji,
+        areTags: Boolean = this.areTags,
+        unavailabilityReason: ReactionUnavailabilityReason? = this.unavailabilityReason,
+    ): AvailableReactions {
+        return AvailableReactions(
+            topReactions = topReactions,
+            recentReactions = recentReactions,
+            popularReactions = popularReactions,
+            allowCustomEmoji = allowCustomEmoji,
+            areTags = areTags,
+            unavailabilityReason = unavailabilityReason,
+        )
+    }
 }

@@ -58,4 +58,13 @@ public class InternalLinkTypeDirectMessagesChat public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(channelUsername: String = this.channelUsername): InternalLinkTypeDirectMessagesChat {
+        return InternalLinkTypeDirectMessagesChat(
+            channelUsername = channelUsername,
+        )
+    }
 }

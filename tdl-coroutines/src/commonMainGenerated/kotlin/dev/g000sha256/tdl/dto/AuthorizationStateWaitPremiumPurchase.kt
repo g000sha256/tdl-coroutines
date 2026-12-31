@@ -85,4 +85,21 @@ public class AuthorizationStateWaitPremiumPurchase public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        storeProductId: String = this.storeProductId,
+        premiumDayCount: Int = this.premiumDayCount,
+        supportEmailAddress: String = this.supportEmailAddress,
+        supportEmailSubject: String = this.supportEmailSubject,
+    ): AuthorizationStateWaitPremiumPurchase {
+        return AuthorizationStateWaitPremiumPurchase(
+            storeProductId = storeProductId,
+            premiumDayCount = premiumDayCount,
+            supportEmailAddress = supportEmailAddress,
+            supportEmailSubject = supportEmailSubject,
+        )
+    }
 }

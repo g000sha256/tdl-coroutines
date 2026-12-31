@@ -76,4 +76,19 @@ public class PassportElementError public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        type: PassportElementType = this.type,
+        message: String = this.message,
+        source: PassportElementErrorSource = this.source,
+    ): PassportElementError {
+        return PassportElementError(
+            type = type,
+            message = message,
+            source = source,
+        )
+    }
 }

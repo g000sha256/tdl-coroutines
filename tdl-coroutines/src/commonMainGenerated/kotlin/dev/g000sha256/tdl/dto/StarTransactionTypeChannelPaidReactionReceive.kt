@@ -68,4 +68,14 @@ public class StarTransactionTypeChannelPaidReactionReceive public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userId: Long = this.userId, messageId: Long = this.messageId): StarTransactionTypeChannelPaidReactionReceive {
+        return StarTransactionTypeChannelPaidReactionReceive(
+            userId = userId,
+            messageId = messageId,
+        )
+    }
 }

@@ -68,4 +68,14 @@ public class UpdateChatRevenueAmount public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, revenueAmount: ChatRevenueAmount = this.revenueAmount): UpdateChatRevenueAmount {
+        return UpdateChatRevenueAmount(
+            chatId = chatId,
+            revenueAmount = revenueAmount,
+        )
+    }
 }

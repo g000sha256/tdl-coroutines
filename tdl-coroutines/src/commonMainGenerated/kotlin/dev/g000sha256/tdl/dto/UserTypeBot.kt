@@ -193,4 +193,45 @@ public class UserTypeBot public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        canBeEdited: Boolean = this.canBeEdited,
+        canJoinGroups: Boolean = this.canJoinGroups,
+        canReadAllGroupMessages: Boolean = this.canReadAllGroupMessages,
+        hasMainWebApp: Boolean = this.hasMainWebApp,
+        hasTopics: Boolean = this.hasTopics,
+        hasTopicSidebar: Boolean = this.hasTopicSidebar,
+        allowsUsersToCreateTopics: Boolean = this.allowsUsersToCreateTopics,
+        canManageBots: Boolean = this.canManageBots,
+        isInline: Boolean = this.isInline,
+        inlineQueryPlaceholder: String = this.inlineQueryPlaceholder,
+        supportsGuestQueries: Boolean = this.supportsGuestQueries,
+        isGuard: Boolean = this.isGuard,
+        needLocation: Boolean = this.needLocation,
+        canConnectToBusiness: Boolean = this.canConnectToBusiness,
+        canBeAddedToAttachmentMenu: Boolean = this.canBeAddedToAttachmentMenu,
+        activeUserCount: Int = this.activeUserCount,
+    ): UserTypeBot {
+        return UserTypeBot(
+            canBeEdited = canBeEdited,
+            canJoinGroups = canJoinGroups,
+            canReadAllGroupMessages = canReadAllGroupMessages,
+            hasMainWebApp = hasMainWebApp,
+            hasTopics = hasTopics,
+            hasTopicSidebar = hasTopicSidebar,
+            allowsUsersToCreateTopics = allowsUsersToCreateTopics,
+            canManageBots = canManageBots,
+            isInline = isInline,
+            inlineQueryPlaceholder = inlineQueryPlaceholder,
+            supportsGuestQueries = supportsGuestQueries,
+            isGuard = isGuard,
+            needLocation = needLocation,
+            canConnectToBusiness = canConnectToBusiness,
+            canBeAddedToAttachmentMenu = canBeAddedToAttachmentMenu,
+            activeUserCount = activeUserCount,
+        )
+    }
 }

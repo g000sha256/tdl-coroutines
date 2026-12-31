@@ -58,4 +58,13 @@ public class PaymentFormTypeStarSubscription public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(pricing: StarSubscriptionPricing = this.pricing): PaymentFormTypeStarSubscription {
+        return PaymentFormTypeStarSubscription(
+            pricing = pricing,
+        )
+    }
 }

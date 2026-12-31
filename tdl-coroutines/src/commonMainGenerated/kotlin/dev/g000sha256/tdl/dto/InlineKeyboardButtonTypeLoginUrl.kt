@@ -77,4 +77,19 @@ public class InlineKeyboardButtonTypeLoginUrl public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        url: String = this.url,
+        id: Long = this.id,
+        forwardText: String = this.forwardText,
+    ): InlineKeyboardButtonTypeLoginUrl {
+        return InlineKeyboardButtonTypeLoginUrl(
+            url = url,
+            id = id,
+            forwardText = forwardText,
+        )
+    }
 }

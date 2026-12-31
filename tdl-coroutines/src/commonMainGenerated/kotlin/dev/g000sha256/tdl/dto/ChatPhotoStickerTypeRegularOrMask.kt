@@ -68,4 +68,14 @@ public class ChatPhotoStickerTypeRegularOrMask public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(stickerSetId: Long = this.stickerSetId, stickerId: Long = this.stickerId): ChatPhotoStickerTypeRegularOrMask {
+        return ChatPhotoStickerTypeRegularOrMask(
+            stickerSetId = stickerSetId,
+            stickerId = stickerId,
+        )
+    }
 }

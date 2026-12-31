@@ -70,4 +70,14 @@ public class StickerSets public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(totalCount: Int = this.totalCount, sets: Array<StickerSetInfo> = this.sets): StickerSets {
+        return StickerSets(
+            totalCount = totalCount,
+            sets = sets,
+        )
+    }
 }

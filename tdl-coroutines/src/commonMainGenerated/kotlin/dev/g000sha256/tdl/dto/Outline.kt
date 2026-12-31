@@ -61,4 +61,13 @@ public class Outline public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(paths: Array<ClosedVectorPath> = this.paths): Outline {
+        return Outline(
+            paths = paths,
+        )
+    }
 }

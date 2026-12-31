@@ -122,4 +122,29 @@ public class MessageLinkInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        isPublic: Boolean = this.isPublic,
+        chatId: Long = this.chatId,
+        topicId: MessageTopic? = this.topicId,
+        message: Message? = this.message,
+        mediaTimestamp: Int = this.mediaTimestamp,
+        checklistTaskId: Int = this.checklistTaskId,
+        pollOptionId: String = this.pollOptionId,
+        forAlbum: Boolean = this.forAlbum,
+    ): MessageLinkInfo {
+        return MessageLinkInfo(
+            isPublic = isPublic,
+            chatId = chatId,
+            topicId = topicId,
+            message = message,
+            mediaTimestamp = mediaTimestamp,
+            checklistTaskId = checklistTaskId,
+            pollOptionId = pollOptionId,
+            forAlbum = forAlbum,
+        )
+    }
 }

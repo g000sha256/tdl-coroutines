@@ -85,4 +85,21 @@ public class GroupCallJoinParameters public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        audioSourceId: Int = this.audioSourceId,
+        payload: String = this.payload,
+        isMuted: Boolean = this.isMuted,
+        isMyVideoEnabled: Boolean = this.isMyVideoEnabled,
+    ): GroupCallJoinParameters {
+        return GroupCallJoinParameters(
+            audioSourceId = audioSourceId,
+            payload = payload,
+            isMuted = isMuted,
+            isMyVideoEnabled = isMyVideoEnabled,
+        )
+    }
 }

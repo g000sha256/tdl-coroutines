@@ -42,4 +42,11 @@ public class ProfileTabPosts public constructor() : ProfileTab() {
     override fun toString(): String {
         return "ProfileTabPosts()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): ProfileTabPosts {
+        return ProfileTabPosts()
+    }
 }

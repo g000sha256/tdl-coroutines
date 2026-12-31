@@ -42,4 +42,11 @@ public class SuggestedActionViewChecksHint public constructor() : SuggestedActio
     override fun toString(): String {
         return "SuggestedActionViewChecksHint()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SuggestedActionViewChecksHint {
+        return SuggestedActionViewChecksHint()
+    }
 }

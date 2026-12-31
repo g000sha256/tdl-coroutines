@@ -58,4 +58,13 @@ public class PageBlockHeader public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(header: RichText = this.header): PageBlockHeader {
+        return PageBlockHeader(
+            header = header,
+        )
+    }
 }

@@ -85,4 +85,21 @@ public class PhoneNumberInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        country: CountryInfo? = this.country,
+        countryCallingCode: String = this.countryCallingCode,
+        formattedPhoneNumber: String = this.formattedPhoneNumber,
+        isAnonymous: Boolean = this.isAnonymous,
+    ): PhoneNumberInfo {
+        return PhoneNumberInfo(
+            country = country,
+            countryCallingCode = countryCallingCode,
+            formattedPhoneNumber = formattedPhoneNumber,
+            isAnonymous = isAnonymous,
+        )
+    }
 }

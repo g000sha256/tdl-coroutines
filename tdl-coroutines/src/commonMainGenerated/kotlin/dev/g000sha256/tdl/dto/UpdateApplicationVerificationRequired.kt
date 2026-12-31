@@ -77,4 +77,19 @@ public class UpdateApplicationVerificationRequired public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        verificationId: Long = this.verificationId,
+        nonce: String = this.nonce,
+        cloudProjectNumber: Long = this.cloudProjectNumber,
+    ): UpdateApplicationVerificationRequired {
+        return UpdateApplicationVerificationRequired(
+            verificationId = verificationId,
+            nonce = nonce,
+            cloudProjectNumber = cloudProjectNumber,
+        )
+    }
 }

@@ -193,4 +193,43 @@ public class Invoice public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        currency: String = this.currency,
+        priceParts: Array<LabeledPricePart> = this.priceParts,
+        subscriptionPeriod: Int = this.subscriptionPeriod,
+        maxTipAmount: Long = this.maxTipAmount,
+        suggestedTipAmounts: LongArray = this.suggestedTipAmounts,
+        recurringPaymentTermsOfServiceUrl: String = this.recurringPaymentTermsOfServiceUrl,
+        termsOfServiceUrl: String = this.termsOfServiceUrl,
+        isTest: Boolean = this.isTest,
+        needName: Boolean = this.needName,
+        needPhoneNumber: Boolean = this.needPhoneNumber,
+        needEmailAddress: Boolean = this.needEmailAddress,
+        needShippingAddress: Boolean = this.needShippingAddress,
+        sendPhoneNumberToProvider: Boolean = this.sendPhoneNumberToProvider,
+        sendEmailAddressToProvider: Boolean = this.sendEmailAddressToProvider,
+        isFlexible: Boolean = this.isFlexible,
+    ): Invoice {
+        return Invoice(
+            currency = currency,
+            priceParts = priceParts,
+            subscriptionPeriod = subscriptionPeriod,
+            maxTipAmount = maxTipAmount,
+            suggestedTipAmounts = suggestedTipAmounts,
+            recurringPaymentTermsOfServiceUrl = recurringPaymentTermsOfServiceUrl,
+            termsOfServiceUrl = termsOfServiceUrl,
+            isTest = isTest,
+            needName = needName,
+            needPhoneNumber = needPhoneNumber,
+            needEmailAddress = needEmailAddress,
+            needShippingAddress = needShippingAddress,
+            sendPhoneNumberToProvider = sendPhoneNumberToProvider,
+            sendEmailAddressToProvider = sendEmailAddressToProvider,
+            isFlexible = isFlexible,
+        )
+    }
 }

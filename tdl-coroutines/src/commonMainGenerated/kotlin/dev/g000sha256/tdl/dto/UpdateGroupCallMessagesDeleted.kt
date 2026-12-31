@@ -70,4 +70,14 @@ public class UpdateGroupCallMessagesDeleted public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(groupCallId: Int = this.groupCallId, messageIds: IntArray = this.messageIds): UpdateGroupCallMessagesDeleted {
+        return UpdateGroupCallMessagesDeleted(
+            groupCallId = groupCallId,
+            messageIds = messageIds,
+        )
+    }
 }

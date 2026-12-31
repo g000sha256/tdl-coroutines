@@ -80,4 +80,19 @@ public class ConnectedAffiliatePrograms public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCount: Int = this.totalCount,
+        programs: Array<ConnectedAffiliateProgram> = this.programs,
+        nextOffset: String = this.nextOffset,
+    ): ConnectedAffiliatePrograms {
+        return ConnectedAffiliatePrograms(
+            totalCount = totalCount,
+            programs = programs,
+            nextOffset = nextOffset,
+        )
+    }
 }

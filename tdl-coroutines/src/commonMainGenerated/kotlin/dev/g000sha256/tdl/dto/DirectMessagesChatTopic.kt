@@ -158,4 +158,37 @@ public class DirectMessagesChatTopic public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        id: Long = this.id,
+        senderId: MessageSender = this.senderId,
+        order: Long = this.order,
+        canSendUnpaidMessages: Boolean = this.canSendUnpaidMessages,
+        isMarkedAsUnread: Boolean = this.isMarkedAsUnread,
+        unreadCount: Long = this.unreadCount,
+        lastReadInboxMessageId: Long = this.lastReadInboxMessageId,
+        lastReadOutboxMessageId: Long = this.lastReadOutboxMessageId,
+        unreadReactionCount: Long = this.unreadReactionCount,
+        lastMessage: Message? = this.lastMessage,
+        draftMessage: DraftMessage? = this.draftMessage,
+    ): DirectMessagesChatTopic {
+        return DirectMessagesChatTopic(
+            chatId = chatId,
+            id = id,
+            senderId = senderId,
+            order = order,
+            canSendUnpaidMessages = canSendUnpaidMessages,
+            isMarkedAsUnread = isMarkedAsUnread,
+            unreadCount = unreadCount,
+            lastReadInboxMessageId = lastReadInboxMessageId,
+            lastReadOutboxMessageId = lastReadOutboxMessageId,
+            unreadReactionCount = unreadReactionCount,
+            lastMessage = lastMessage,
+            draftMessage = draftMessage,
+        )
+    }
 }

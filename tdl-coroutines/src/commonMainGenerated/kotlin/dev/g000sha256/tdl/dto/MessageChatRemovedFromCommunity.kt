@@ -42,4 +42,11 @@ public class MessageChatRemovedFromCommunity public constructor() : MessageConte
     override fun toString(): String {
         return "MessageChatRemovedFromCommunity()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): MessageChatRemovedFromCommunity {
+        return MessageChatRemovedFromCommunity()
+    }
 }

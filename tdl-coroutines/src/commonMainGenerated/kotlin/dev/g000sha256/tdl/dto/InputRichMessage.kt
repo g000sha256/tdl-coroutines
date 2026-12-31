@@ -76,4 +76,19 @@ public class InputRichMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        source: RichMessageSource = this.source,
+        isRtl: Boolean = this.isRtl,
+        detectAutomaticBlocks: Boolean = this.detectAutomaticBlocks,
+    ): InputRichMessage {
+        return InputRichMessage(
+            source = source,
+            isRtl = isRtl,
+            detectAutomaticBlocks = detectAutomaticBlocks,
+        )
+    }
 }

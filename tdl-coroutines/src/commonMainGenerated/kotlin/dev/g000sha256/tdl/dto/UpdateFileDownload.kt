@@ -85,4 +85,21 @@ public class UpdateFileDownload public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        fileId: Int = this.fileId,
+        completeDate: Int = this.completeDate,
+        isPaused: Boolean = this.isPaused,
+        counts: DownloadedFileCounts = this.counts,
+    ): UpdateFileDownload {
+        return UpdateFileDownload(
+            fileId = fileId,
+            completeDate = completeDate,
+            isPaused = isPaused,
+            counts = counts,
+        )
+    }
 }

@@ -85,4 +85,21 @@ public class UpgradedGiftBackdrop public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        name: String = this.name,
+        colors: UpgradedGiftBackdropColors = this.colors,
+        rarity: UpgradedGiftAttributeRarity = this.rarity,
+    ): UpgradedGiftBackdrop {
+        return UpgradedGiftBackdrop(
+            id = id,
+            name = name,
+            colors = colors,
+            rarity = rarity,
+        )
+    }
 }

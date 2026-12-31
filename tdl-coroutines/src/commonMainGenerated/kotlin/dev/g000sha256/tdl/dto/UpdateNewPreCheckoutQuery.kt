@@ -117,4 +117,27 @@ public class UpdateNewPreCheckoutQuery public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        senderUserId: Long = this.senderUserId,
+        currency: String = this.currency,
+        totalAmount: Long = this.totalAmount,
+        invoicePayload: ByteArray = this.invoicePayload,
+        shippingOptionId: String = this.shippingOptionId,
+        orderInfo: OrderInfo? = this.orderInfo,
+    ): UpdateNewPreCheckoutQuery {
+        return UpdateNewPreCheckoutQuery(
+            id = id,
+            senderUserId = senderUserId,
+            currency = currency,
+            totalAmount = totalAmount,
+            invoicePayload = invoicePayload,
+            shippingOptionId = shippingOptionId,
+            orderInfo = orderInfo,
+        )
+    }
 }

@@ -80,4 +80,19 @@ public class VideoMessageAdvertisements public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        advertisements: Array<VideoMessageAdvertisement> = this.advertisements,
+        startDelay: Int = this.startDelay,
+        betweenDelay: Int = this.betweenDelay,
+    ): VideoMessageAdvertisements {
+        return VideoMessageAdvertisements(
+            advertisements = advertisements,
+            startDelay = startDelay,
+            betweenDelay = betweenDelay,
+        )
+    }
 }

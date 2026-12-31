@@ -67,4 +67,14 @@ public class InputSuggestedPostInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(price: SuggestedPostPrice? = this.price, sendDate: Int = this.sendDate): InputSuggestedPostInfo {
+        return InputSuggestedPostInfo(
+            price = price,
+            sendDate = sendDate,
+        )
+    }
 }

@@ -85,4 +85,21 @@ public class PageBlockAnimation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        animation: Animation? = this.animation,
+        caption: PageBlockCaption? = this.caption,
+        needAutoplay: Boolean = this.needAutoplay,
+        hasSpoiler: Boolean = this.hasSpoiler,
+    ): PageBlockAnimation {
+        return PageBlockAnimation(
+            animation = animation,
+            caption = caption,
+            needAutoplay = needAutoplay,
+            hasSpoiler = hasSpoiler,
+        )
+    }
 }

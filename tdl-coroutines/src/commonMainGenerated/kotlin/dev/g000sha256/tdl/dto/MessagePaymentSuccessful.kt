@@ -122,4 +122,29 @@ public class MessagePaymentSuccessful public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        invoiceChatId: Long = this.invoiceChatId,
+        invoiceMessageId: Long = this.invoiceMessageId,
+        currency: String = this.currency,
+        totalAmount: Long = this.totalAmount,
+        subscriptionUntilDate: Int = this.subscriptionUntilDate,
+        isRecurring: Boolean = this.isRecurring,
+        isFirstRecurring: Boolean = this.isFirstRecurring,
+        invoiceName: String = this.invoiceName,
+    ): MessagePaymentSuccessful {
+        return MessagePaymentSuccessful(
+            invoiceChatId = invoiceChatId,
+            invoiceMessageId = invoiceMessageId,
+            currency = currency,
+            totalAmount = totalAmount,
+            subscriptionUntilDate = subscriptionUntilDate,
+            isRecurring = isRecurring,
+            isFirstRecurring = isFirstRecurring,
+            invoiceName = invoiceName,
+        )
+    }
 }

@@ -67,4 +67,14 @@ public class DraftMessageContentText public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: FormattedText = this.text, linkPreviewOptions: LinkPreviewOptions? = this.linkPreviewOptions): DraftMessageContentText {
+        return DraftMessageContentText(
+            text = text,
+            linkPreviewOptions = linkPreviewOptions,
+        )
+    }
 }

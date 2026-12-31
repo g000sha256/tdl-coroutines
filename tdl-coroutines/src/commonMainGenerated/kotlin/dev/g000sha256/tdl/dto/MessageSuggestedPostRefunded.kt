@@ -68,4 +68,14 @@ public class MessageSuggestedPostRefunded public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(suggestedPostMessageId: Long = this.suggestedPostMessageId, reason: SuggestedPostRefundReason = this.reason): MessageSuggestedPostRefunded {
+        return MessageSuggestedPostRefunded(
+            suggestedPostMessageId = suggestedPostMessageId,
+            reason = reason,
+        )
+    }
 }

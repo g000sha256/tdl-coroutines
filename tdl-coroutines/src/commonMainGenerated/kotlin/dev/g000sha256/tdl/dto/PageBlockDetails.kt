@@ -80,4 +80,19 @@ public class PageBlockDetails public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        header: RichText = this.header,
+        blocks: Array<PageBlock> = this.blocks,
+        isOpen: Boolean = this.isOpen,
+    ): PageBlockDetails {
+        return PageBlockDetails(
+            header = header,
+            blocks = blocks,
+            isOpen = isOpen,
+        )
+    }
 }

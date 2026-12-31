@@ -95,4 +95,23 @@ public class RemoteFile public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        uniqueId: String = this.uniqueId,
+        isUploadingActive: Boolean = this.isUploadingActive,
+        isUploadingCompleted: Boolean = this.isUploadingCompleted,
+        uploadedSize: Long = this.uploadedSize,
+    ): RemoteFile {
+        return RemoteFile(
+            id = id,
+            uniqueId = uniqueId,
+            isUploadingActive = isUploadingActive,
+            isUploadingCompleted = isUploadingCompleted,
+            uploadedSize = uploadedSize,
+        )
+    }
 }

@@ -70,4 +70,14 @@ public class InputPassportElementErrorSourceDataField public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(fieldName: String = this.fieldName, dataHash: ByteArray = this.dataHash): InputPassportElementErrorSourceDataField {
+        return InputPassportElementErrorSourceDataField(
+            fieldName = fieldName,
+            dataHash = dataHash,
+        )
+    }
 }

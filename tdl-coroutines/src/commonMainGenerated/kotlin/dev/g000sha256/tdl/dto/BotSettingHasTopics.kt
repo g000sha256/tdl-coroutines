@@ -58,4 +58,13 @@ public class BotSettingHasTopics public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(hasTopics: Boolean = this.hasTopics): BotSettingHasTopics {
+        return BotSettingHasTopics(
+            hasTopics = hasTopics,
+        )
+    }
 }

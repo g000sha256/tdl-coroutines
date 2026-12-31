@@ -67,4 +67,14 @@ public class RichTextEmailAddress public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: RichText = this.text, emailAddress: String = this.emailAddress): RichTextEmailAddress {
+        return RichTextEmailAddress(
+            text = text,
+            emailAddress = emailAddress,
+        )
+    }
 }

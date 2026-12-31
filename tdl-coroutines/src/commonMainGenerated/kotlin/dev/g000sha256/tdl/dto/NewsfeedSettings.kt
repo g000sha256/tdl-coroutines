@@ -110,4 +110,25 @@ public class NewsfeedSettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        excludeArchivedChats: Boolean = this.excludeArchivedChats,
+        chatFolderIds: IntArray = this.chatFolderIds,
+        isRecommendedNewsfeedSelected: Boolean = this.isRecommendedNewsfeedSelected,
+        useExpandedView: Boolean = this.useExpandedView,
+        recommendedNewsfeedTranslationLanguageCode: String = this.recommendedNewsfeedTranslationLanguageCode,
+        recommendedNewsfeedDoNotTranslateLanguageCodes: Array<String> = this.recommendedNewsfeedDoNotTranslateLanguageCodes,
+    ): NewsfeedSettings {
+        return NewsfeedSettings(
+            excludeArchivedChats = excludeArchivedChats,
+            chatFolderIds = chatFolderIds,
+            isRecommendedNewsfeedSelected = isRecommendedNewsfeedSelected,
+            useExpandedView = useExpandedView,
+            recommendedNewsfeedTranslationLanguageCode = recommendedNewsfeedTranslationLanguageCode,
+            recommendedNewsfeedDoNotTranslateLanguageCodes = recommendedNewsfeedDoNotTranslateLanguageCodes,
+        )
+    }
 }

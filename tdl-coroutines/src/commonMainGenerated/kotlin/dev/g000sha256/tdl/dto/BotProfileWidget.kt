@@ -103,4 +103,25 @@ public class BotProfileWidget public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        html: String = this.html,
+        publicData: String = this.publicData,
+        chatData: String = this.chatData,
+        isBotStarted: Boolean = this.isBotStarted,
+        canSendQueries: Boolean = this.canSendQueries,
+        canSendBackgroundQueries: Boolean = this.canSendBackgroundQueries,
+    ): BotProfileWidget {
+        return BotProfileWidget(
+            html = html,
+            publicData = publicData,
+            chatData = chatData,
+            isBotStarted = isBotStarted,
+            canSendQueries = canSendQueries,
+            canSendBackgroundQueries = canSendBackgroundQueries,
+        )
+    }
 }

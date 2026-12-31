@@ -104,4 +104,25 @@ public class InputMessageForwarded public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        fromChatId: Long = this.fromChatId,
+        messageId: Long = this.messageId,
+        inGameShare: Boolean = this.inGameShare,
+        replaceVideoStartTimestamp: Boolean = this.replaceVideoStartTimestamp,
+        newVideoStartTimestamp: Int = this.newVideoStartTimestamp,
+        copyOptions: MessageCopyOptions? = this.copyOptions,
+    ): InputMessageForwarded {
+        return InputMessageForwarded(
+            fromChatId = fromChatId,
+            messageId = messageId,
+            inGameShare = inGameShare,
+            replaceVideoStartTimestamp = replaceVideoStartTimestamp,
+            newVideoStartTimestamp = newVideoStartTimestamp,
+            copyOptions = copyOptions,
+        )
+    }
 }

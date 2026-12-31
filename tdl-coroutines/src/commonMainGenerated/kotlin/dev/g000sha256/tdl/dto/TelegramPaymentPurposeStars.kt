@@ -86,4 +86,21 @@ public class TelegramPaymentPurposeStars public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        currency: String = this.currency,
+        amount: Long = this.amount,
+        starCount: Long = this.starCount,
+        chatId: Long = this.chatId,
+    ): TelegramPaymentPurposeStars {
+        return TelegramPaymentPurposeStars(
+            currency = currency,
+            amount = amount,
+            starCount = starCount,
+            chatId = chatId,
+        )
+    }
 }

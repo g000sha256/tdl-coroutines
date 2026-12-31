@@ -79,4 +79,19 @@ public class UpdateLanguagePackStrings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        localizationTarget: String = this.localizationTarget,
+        languagePackId: String = this.languagePackId,
+        strings: Array<LanguagePackString> = this.strings,
+    ): UpdateLanguagePackStrings {
+        return UpdateLanguagePackStrings(
+            localizationTarget = localizationTarget,
+            languagePackId = languagePackId,
+            strings = strings,
+        )
+    }
 }

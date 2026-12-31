@@ -71,4 +71,14 @@ public class UpdateChatWelcomeMessages public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, messages: Array<WelcomeMessage> = this.messages): UpdateChatWelcomeMessages {
+        return UpdateChatWelcomeMessages(
+            chatId = chatId,
+            messages = messages,
+        )
+    }
 }

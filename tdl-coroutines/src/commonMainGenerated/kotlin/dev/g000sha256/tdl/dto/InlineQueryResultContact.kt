@@ -76,4 +76,19 @@ public class InlineQueryResultContact public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        contact: Contact = this.contact,
+        thumbnail: Thumbnail? = this.thumbnail,
+    ): InlineQueryResultContact {
+        return InlineQueryResultContact(
+            id = id,
+            contact = contact,
+            thumbnail = thumbnail,
+        )
+    }
 }

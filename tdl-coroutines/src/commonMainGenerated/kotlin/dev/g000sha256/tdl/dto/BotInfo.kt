@@ -270,4 +270,61 @@ public class BotInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        shortDescription: String = this.shortDescription,
+        description: String = this.description,
+        photo: Photo? = this.photo,
+        animation: Animation? = this.animation,
+        managerBotUserId: Long = this.managerBotUserId,
+        menuButton: BotMenuButton? = this.menuButton,
+        commands: Array<BotCommand> = this.commands,
+        privacyPolicyUrl: String = this.privacyPolicyUrl,
+        defaultGroupAdministratorRights: ChatAdministratorRights? = this.defaultGroupAdministratorRights,
+        defaultChannelAdministratorRights: ChatAdministratorRights? = this.defaultChannelAdministratorRights,
+        affiliateProgram: AffiliateProgramInfo? = this.affiliateProgram,
+        webAppBackgroundLightColor: Int = this.webAppBackgroundLightColor,
+        webAppBackgroundDarkColor: Int = this.webAppBackgroundDarkColor,
+        webAppHeaderLightColor: Int = this.webAppHeaderLightColor,
+        webAppHeaderDarkColor: Int = this.webAppHeaderDarkColor,
+        verificationParameters: BotVerificationParameters? = this.verificationParameters,
+        canGetRevenueStatistics: Boolean = this.canGetRevenueStatistics,
+        canManageEmojiStatus: Boolean = this.canManageEmojiStatus,
+        hasMediaPreviews: Boolean = this.hasMediaPreviews,
+        profileWidget: BotProfileWidget? = this.profileWidget,
+        editCommandsLink: InternalLinkType? = this.editCommandsLink,
+        editDescriptionLink: InternalLinkType? = this.editDescriptionLink,
+        editDescriptionMediaLink: InternalLinkType? = this.editDescriptionMediaLink,
+        editSettingsLink: InternalLinkType? = this.editSettingsLink,
+    ): BotInfo {
+        return BotInfo(
+            shortDescription = shortDescription,
+            description = description,
+            photo = photo,
+            animation = animation,
+            managerBotUserId = managerBotUserId,
+            menuButton = menuButton,
+            commands = commands,
+            privacyPolicyUrl = privacyPolicyUrl,
+            defaultGroupAdministratorRights = defaultGroupAdministratorRights,
+            defaultChannelAdministratorRights = defaultChannelAdministratorRights,
+            affiliateProgram = affiliateProgram,
+            webAppBackgroundLightColor = webAppBackgroundLightColor,
+            webAppBackgroundDarkColor = webAppBackgroundDarkColor,
+            webAppHeaderLightColor = webAppHeaderLightColor,
+            webAppHeaderDarkColor = webAppHeaderDarkColor,
+            verificationParameters = verificationParameters,
+            canGetRevenueStatistics = canGetRevenueStatistics,
+            canManageEmojiStatus = canManageEmojiStatus,
+            hasMediaPreviews = hasMediaPreviews,
+            profileWidget = profileWidget,
+            editCommandsLink = editCommandsLink,
+            editDescriptionLink = editDescriptionLink,
+            editDescriptionMediaLink = editDescriptionMediaLink,
+            editSettingsLink = editSettingsLink,
+        )
+    }
 }

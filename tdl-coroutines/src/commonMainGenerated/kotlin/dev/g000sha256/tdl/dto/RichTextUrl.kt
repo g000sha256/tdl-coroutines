@@ -76,4 +76,19 @@ public class RichTextUrl public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        text: RichText = this.text,
+        url: String = this.url,
+        isCached: Boolean = this.isCached,
+    ): RichTextUrl {
+        return RichTextUrl(
+            text = text,
+            url = url,
+            isCached = isCached,
+        )
+    }
 }

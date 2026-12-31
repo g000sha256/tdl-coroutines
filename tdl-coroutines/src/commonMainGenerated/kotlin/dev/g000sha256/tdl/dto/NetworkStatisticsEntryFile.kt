@@ -86,4 +86,21 @@ public class NetworkStatisticsEntryFile public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        fileType: FileType? = this.fileType,
+        networkType: NetworkType = this.networkType,
+        sentBytes: Long = this.sentBytes,
+        receivedBytes: Long = this.receivedBytes,
+    ): NetworkStatisticsEntryFile {
+        return NetworkStatisticsEntryFile(
+            fileType = fileType,
+            networkType = networkType,
+            sentBytes = sentBytes,
+            receivedBytes = receivedBytes,
+        )
+    }
 }

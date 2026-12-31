@@ -77,4 +77,19 @@ public class MessageSuggestedPostPaid public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        suggestedPostMessageId: Long = this.suggestedPostMessageId,
+        starAmount: StarAmount = this.starAmount,
+        gramAmount: Long = this.gramAmount,
+    ): MessageSuggestedPostPaid {
+        return MessageSuggestedPostPaid(
+            suggestedPostMessageId = suggestedPostMessageId,
+            starAmount = starAmount,
+            gramAmount = gramAmount,
+        )
+    }
 }

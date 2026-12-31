@@ -42,4 +42,11 @@ public class PollVoteRestrictionReasonOther public constructor() : PollVoteRestr
     override fun toString(): String {
         return "PollVoteRestrictionReasonOther()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PollVoteRestrictionReasonOther {
+        return PollVoteRestrictionReasonOther()
+    }
 }

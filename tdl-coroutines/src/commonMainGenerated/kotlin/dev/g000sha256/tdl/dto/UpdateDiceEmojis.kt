@@ -61,4 +61,13 @@ public class UpdateDiceEmojis public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(emojis: Array<String> = this.emojis): UpdateDiceEmojis {
+        return UpdateDiceEmojis(
+            emojis = emojis,
+        )
+    }
 }

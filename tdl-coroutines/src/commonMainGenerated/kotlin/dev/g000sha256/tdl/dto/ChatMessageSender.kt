@@ -67,4 +67,14 @@ public class ChatMessageSender public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(sender: MessageSender = this.sender, needsPremium: Boolean = this.needsPremium): ChatMessageSender {
+        return ChatMessageSender(
+            sender = sender,
+            needsPremium = needsPremium,
+        )
+    }
 }

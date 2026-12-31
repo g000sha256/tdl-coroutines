@@ -61,4 +61,13 @@ public class ChatInviteLinkCounts public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(inviteLinkCounts: Array<ChatInviteLinkCount> = this.inviteLinkCounts): ChatInviteLinkCounts {
+        return ChatInviteLinkCounts(
+            inviteLinkCounts = inviteLinkCounts,
+        )
+    }
 }

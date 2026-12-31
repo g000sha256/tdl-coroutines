@@ -58,4 +58,13 @@ public class InputPollMediaDocument public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(document: InputDocument = this.document): InputPollMediaDocument {
+        return InputPollMediaDocument(
+            document = document,
+        )
+    }
 }

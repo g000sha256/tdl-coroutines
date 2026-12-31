@@ -80,4 +80,19 @@ public class UpdateNewGuestQuery public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        message: Message = this.message,
+        referenceMessages: Array<Message> = this.referenceMessages,
+    ): UpdateNewGuestQuery {
+        return UpdateNewGuestQuery(
+            id = id,
+            message = message,
+            referenceMessages = referenceMessages,
+        )
+    }
 }

@@ -76,4 +76,19 @@ public class PushMessageContentAnimation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        animation: Animation? = this.animation,
+        caption: String = this.caption,
+        isPinned: Boolean = this.isPinned,
+    ): PushMessageContentAnimation {
+        return PushMessageContentAnimation(
+            animation = animation,
+            caption = caption,
+            isPinned = isPinned,
+        )
+    }
 }

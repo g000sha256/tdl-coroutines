@@ -42,4 +42,11 @@ public class SuggestedActionUpgradePremium public constructor() : SuggestedActio
     override fun toString(): String {
         return "SuggestedActionUpgradePremium()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SuggestedActionUpgradePremium {
+        return SuggestedActionUpgradePremium()
+    }
 }

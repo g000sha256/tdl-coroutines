@@ -42,4 +42,11 @@ public class DateTimePartPrecisionNone public constructor() : DateTimePartPrecis
     override fun toString(): String {
         return "DateTimePartPrecisionNone()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): DateTimePartPrecisionNone {
+        return DateTimePartPrecisionNone()
+    }
 }

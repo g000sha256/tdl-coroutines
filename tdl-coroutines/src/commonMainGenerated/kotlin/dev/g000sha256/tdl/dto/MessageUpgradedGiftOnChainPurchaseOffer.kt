@@ -122,4 +122,29 @@ public class MessageUpgradedGiftOnChainPurchaseOffer public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        gift: UpgradedGift = this.gift,
+        isBuyer: Boolean = this.isBuyer,
+        state: GiftOnChainPurchaseOfferState = this.state,
+        offerAddress: String = this.offerAddress,
+        gramAmount: Long = this.gramAmount,
+        feeBasisPoints: Int = this.feeBasisPoints,
+        expirationDate: Int = this.expirationDate,
+        offerMessageId: Long = this.offerMessageId,
+    ): MessageUpgradedGiftOnChainPurchaseOffer {
+        return MessageUpgradedGiftOnChainPurchaseOffer(
+            gift = gift,
+            isBuyer = isBuyer,
+            state = state,
+            offerAddress = offerAddress,
+            gramAmount = gramAmount,
+            feeBasisPoints = feeBasisPoints,
+            expirationDate = expirationDate,
+            offerMessageId = offerMessageId,
+        )
+    }
 }

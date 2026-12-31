@@ -59,4 +59,13 @@ public class ChatBoostSourcePremium public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userId: Long = this.userId): ChatBoostSourcePremium {
+        return ChatBoostSourcePremium(
+            userId = userId,
+        )
+    }
 }

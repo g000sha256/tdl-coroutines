@@ -67,4 +67,14 @@ public class ChatPhotoSticker public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(type: ChatPhotoStickerType = this.type, backgroundFill: BackgroundFill = this.backgroundFill): ChatPhotoSticker {
+        return ChatPhotoSticker(
+            type = type,
+            backgroundFill = backgroundFill,
+        )
+    }
 }

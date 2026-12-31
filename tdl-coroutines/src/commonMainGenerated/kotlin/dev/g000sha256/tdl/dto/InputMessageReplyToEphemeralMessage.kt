@@ -58,4 +58,13 @@ public class InputMessageReplyToEphemeralMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(ephemeralMessageId: Int = this.ephemeralMessageId): InputMessageReplyToEphemeralMessage {
+        return InputMessageReplyToEphemeralMessage(
+            ephemeralMessageId = ephemeralMessageId,
+        )
+    }
 }

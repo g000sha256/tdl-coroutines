@@ -99,4 +99,23 @@ public class UpdateNewBotProfileWidgetQuery public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        senderUserId: Long = this.senderUserId,
+        queryType: WidgetQueryType = this.queryType,
+        data: ByteArray = this.data,
+        walletCard: TonWalletCard? = this.walletCard,
+    ): UpdateNewBotProfileWidgetQuery {
+        return UpdateNewBotProfileWidgetQuery(
+            id = id,
+            senderUserId = senderUserId,
+            queryType = queryType,
+            data = data,
+            walletCard = walletCard,
+        )
+    }
 }

@@ -58,4 +58,13 @@ public class LinkPreviewTypeSupergroupBoost public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(photo: ChatPhoto? = this.photo): LinkPreviewTypeSupergroupBoost {
+        return LinkPreviewTypeSupergroupBoost(
+            photo = photo,
+        )
+    }
 }

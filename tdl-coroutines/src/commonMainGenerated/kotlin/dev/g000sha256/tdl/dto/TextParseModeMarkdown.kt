@@ -58,4 +58,13 @@ public class TextParseModeMarkdown public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(version: Int = this.version): TextParseModeMarkdown {
+        return TextParseModeMarkdown(
+            version = version,
+        )
+    }
 }

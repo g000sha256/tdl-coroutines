@@ -58,4 +58,13 @@ public class LinkPreviewTypeChannelBoost public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(photo: ChatPhoto? = this.photo): LinkPreviewTypeChannelBoost {
+        return LinkPreviewTypeChannelBoost(
+            photo = photo,
+        )
+    }
 }

@@ -58,4 +58,13 @@ public class MessageRichMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(message: RichMessage = this.message): MessageRichMessage {
+        return MessageRichMessage(
+            message = message,
+        )
+    }
 }

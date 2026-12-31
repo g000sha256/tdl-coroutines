@@ -148,4 +148,35 @@ public class InputInlineQueryResultAnimation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        title: String = this.title,
+        thumbnailUrl: String = this.thumbnailUrl,
+        thumbnailMimeType: String = this.thumbnailMimeType,
+        videoUrl: String = this.videoUrl,
+        videoMimeType: String = this.videoMimeType,
+        videoDuration: Int = this.videoDuration,
+        videoWidth: Int = this.videoWidth,
+        videoHeight: Int = this.videoHeight,
+        replyMarkup: ReplyMarkup? = this.replyMarkup,
+        inputMessageContent: InputMessageContent = this.inputMessageContent,
+    ): InputInlineQueryResultAnimation {
+        return InputInlineQueryResultAnimation(
+            id = id,
+            title = title,
+            thumbnailUrl = thumbnailUrl,
+            thumbnailMimeType = thumbnailMimeType,
+            videoUrl = videoUrl,
+            videoMimeType = videoMimeType,
+            videoDuration = videoDuration,
+            videoWidth = videoWidth,
+            videoHeight = videoHeight,
+            replyMarkup = replyMarkup,
+            inputMessageContent = inputMessageContent,
+        )
+    }
 }

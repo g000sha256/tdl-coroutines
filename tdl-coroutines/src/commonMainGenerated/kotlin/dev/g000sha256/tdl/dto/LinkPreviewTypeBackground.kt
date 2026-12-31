@@ -67,4 +67,14 @@ public class LinkPreviewTypeBackground public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(document: Document? = this.document, backgroundType: BackgroundType? = this.backgroundType): LinkPreviewTypeBackground {
+        return LinkPreviewTypeBackground(
+            document = document,
+            backgroundType = backgroundType,
+        )
+    }
 }

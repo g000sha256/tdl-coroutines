@@ -83,4 +83,19 @@ public class PremiumFeatures public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        features: Array<PremiumFeature> = this.features,
+        limits: Array<PremiumLimit> = this.limits,
+        paymentLink: InternalLinkType? = this.paymentLink,
+    ): PremiumFeatures {
+        return PremiumFeatures(
+            features = features,
+            limits = limits,
+            paymentLink = paymentLink,
+        )
+    }
 }

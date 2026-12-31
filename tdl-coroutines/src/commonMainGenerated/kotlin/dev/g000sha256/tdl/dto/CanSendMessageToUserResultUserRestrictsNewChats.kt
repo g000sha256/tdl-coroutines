@@ -42,4 +42,11 @@ public class CanSendMessageToUserResultUserRestrictsNewChats public constructor(
     override fun toString(): String {
         return "CanSendMessageToUserResultUserRestrictsNewChats()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): CanSendMessageToUserResultUserRestrictsNewChats {
+        return CanSendMessageToUserResultUserRestrictsNewChats()
+    }
 }

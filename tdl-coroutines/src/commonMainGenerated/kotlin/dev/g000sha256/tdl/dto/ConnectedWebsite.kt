@@ -131,4 +131,31 @@ public class ConnectedWebsite public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        domainName: String = this.domainName,
+        botUserId: Long = this.botUserId,
+        browser: String = this.browser,
+        platform: String = this.platform,
+        logInDate: Int = this.logInDate,
+        lastActiveDate: Int = this.lastActiveDate,
+        ipAddress: String = this.ipAddress,
+        location: String = this.location,
+    ): ConnectedWebsite {
+        return ConnectedWebsite(
+            id = id,
+            domainName = domainName,
+            botUserId = botUserId,
+            browser = browser,
+            platform = platform,
+            logInDate = logInDate,
+            lastActiveDate = lastActiveDate,
+            ipAddress = ipAddress,
+            location = location,
+        )
+    }
 }

@@ -130,4 +130,31 @@ public class Animation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        duration: Int = this.duration,
+        width: Int = this.width,
+        height: Int = this.height,
+        fileName: String = this.fileName,
+        mimeType: String = this.mimeType,
+        hasStickers: Boolean = this.hasStickers,
+        minithumbnail: Minithumbnail? = this.minithumbnail,
+        thumbnail: Thumbnail? = this.thumbnail,
+        animation: File = this.animation,
+    ): Animation {
+        return Animation(
+            duration = duration,
+            width = width,
+            height = height,
+            fileName = fileName,
+            mimeType = mimeType,
+            hasStickers = hasStickers,
+            minithumbnail = minithumbnail,
+            thumbnail = thumbnail,
+            animation = animation,
+        )
+    }
 }

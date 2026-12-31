@@ -58,4 +58,13 @@ public class AuthenticationCodeTypeSmsWord public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(firstLetter: String = this.firstLetter): AuthenticationCodeTypeSmsWord {
+        return AuthenticationCodeTypeSmsWord(
+            firstLetter = firstLetter,
+        )
+    }
 }

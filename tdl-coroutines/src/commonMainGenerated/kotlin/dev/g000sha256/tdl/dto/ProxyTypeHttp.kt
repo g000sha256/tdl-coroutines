@@ -76,4 +76,19 @@ public class ProxyTypeHttp public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        username: String = this.username,
+        password: String = this.password,
+        httpOnly: Boolean = this.httpOnly,
+    ): ProxyTypeHttp {
+        return ProxyTypeHttp(
+            username = username,
+            password = password,
+            httpOnly = httpOnly,
+        )
+    }
 }

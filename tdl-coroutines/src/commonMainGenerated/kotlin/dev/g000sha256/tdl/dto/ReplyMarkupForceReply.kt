@@ -67,4 +67,14 @@ public class ReplyMarkupForceReply public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(isPersonal: Boolean = this.isPersonal, inputFieldPlaceholder: String = this.inputFieldPlaceholder): ReplyMarkupForceReply {
+        return ReplyMarkupForceReply(
+            isPersonal = isPersonal,
+            inputFieldPlaceholder = inputFieldPlaceholder,
+        )
+    }
 }

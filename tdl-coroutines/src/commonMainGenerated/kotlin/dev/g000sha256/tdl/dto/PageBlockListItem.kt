@@ -107,4 +107,25 @@ public class PageBlockListItem public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        label: String = this.label,
+        blocks: Array<PageBlock> = this.blocks,
+        hasCheckbox: Boolean = this.hasCheckbox,
+        isChecked: Boolean = this.isChecked,
+        value: Int = this.value,
+        type: String = this.type,
+    ): PageBlockListItem {
+        return PageBlockListItem(
+            label = label,
+            blocks = blocks,
+            hasCheckbox = hasCheckbox,
+            isChecked = isChecked,
+            value = value,
+            type = type,
+        )
+    }
 }

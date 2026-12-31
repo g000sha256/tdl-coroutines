@@ -112,4 +112,27 @@ public class ThemeSettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        baseTheme: BuiltInTheme = this.baseTheme,
+        accentColor: Int = this.accentColor,
+        background: Background? = this.background,
+        outgoingMessageFill: BackgroundFill? = this.outgoingMessageFill,
+        animateOutgoingMessageFill: Boolean = this.animateOutgoingMessageFill,
+        hasOutgoingMessageAccentColor: Boolean = this.hasOutgoingMessageAccentColor,
+        outgoingMessageAccentColor: Int = this.outgoingMessageAccentColor,
+    ): ThemeSettings {
+        return ThemeSettings(
+            baseTheme = baseTheme,
+            accentColor = accentColor,
+            background = background,
+            outgoingMessageFill = outgoingMessageFill,
+            animateOutgoingMessageFill = animateOutgoingMessageFill,
+            hasOutgoingMessageAccentColor = hasOutgoingMessageAccentColor,
+            outgoingMessageAccentColor = outgoingMessageAccentColor,
+        )
+    }
 }

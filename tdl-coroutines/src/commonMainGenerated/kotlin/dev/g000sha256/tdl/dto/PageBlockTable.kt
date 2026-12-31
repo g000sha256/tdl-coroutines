@@ -98,4 +98,23 @@ public class PageBlockTable public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        caption: RichText? = this.caption,
+        cells: Array<Array<PageBlockTableCell>> = this.cells,
+        isBordered: Boolean = this.isBordered,
+        isStriped: Boolean = this.isStriped,
+        isCompact: Boolean = this.isCompact,
+    ): PageBlockTable {
+        return PageBlockTable(
+            caption = caption,
+            cells = cells,
+            isBordered = isBordered,
+            isStriped = isStriped,
+            isCompact = isCompact,
+        )
+    }
 }

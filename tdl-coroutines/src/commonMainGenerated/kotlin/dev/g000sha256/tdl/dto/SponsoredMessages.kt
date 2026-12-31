@@ -71,4 +71,14 @@ public class SponsoredMessages public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(messages: Array<SponsoredMessage> = this.messages, messagesBetween: Int = this.messagesBetween): SponsoredMessages {
+        return SponsoredMessages(
+            messages = messages,
+            messagesBetween = messagesBetween,
+        )
+    }
 }

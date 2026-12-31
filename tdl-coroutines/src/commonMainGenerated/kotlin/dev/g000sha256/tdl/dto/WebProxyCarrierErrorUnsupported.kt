@@ -42,4 +42,11 @@ public class WebProxyCarrierErrorUnsupported public constructor() : WebProxyCarr
     override fun toString(): String {
         return "WebProxyCarrierErrorUnsupported()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): WebProxyCarrierErrorUnsupported {
+        return WebProxyCarrierErrorUnsupported()
+    }
 }

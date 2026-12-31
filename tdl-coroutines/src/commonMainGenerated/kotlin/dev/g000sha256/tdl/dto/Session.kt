@@ -212,4 +212,49 @@ public class Session public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        isCurrent: Boolean = this.isCurrent,
+        isPasswordPending: Boolean = this.isPasswordPending,
+        isUnconfirmed: Boolean = this.isUnconfirmed,
+        canAcceptSecretChats: Boolean = this.canAcceptSecretChats,
+        canAcceptCalls: Boolean = this.canAcceptCalls,
+        deviceType: SessionDeviceType = this.deviceType,
+        apiId: Int = this.apiId,
+        applicationName: String = this.applicationName,
+        applicationVersion: String = this.applicationVersion,
+        isOfficialApplication: Boolean = this.isOfficialApplication,
+        deviceModel: String = this.deviceModel,
+        platform: String = this.platform,
+        systemVersion: String = this.systemVersion,
+        logInDate: Int = this.logInDate,
+        lastActiveDate: Int = this.lastActiveDate,
+        ipAddress: String = this.ipAddress,
+        location: String = this.location,
+    ): Session {
+        return Session(
+            id = id,
+            isCurrent = isCurrent,
+            isPasswordPending = isPasswordPending,
+            isUnconfirmed = isUnconfirmed,
+            canAcceptSecretChats = canAcceptSecretChats,
+            canAcceptCalls = canAcceptCalls,
+            deviceType = deviceType,
+            apiId = apiId,
+            applicationName = applicationName,
+            applicationVersion = applicationVersion,
+            isOfficialApplication = isOfficialApplication,
+            deviceModel = deviceModel,
+            platform = platform,
+            systemVersion = systemVersion,
+            logInDate = logInDate,
+            lastActiveDate = lastActiveDate,
+            ipAddress = ipAddress,
+            location = location,
+        )
+    }
 }

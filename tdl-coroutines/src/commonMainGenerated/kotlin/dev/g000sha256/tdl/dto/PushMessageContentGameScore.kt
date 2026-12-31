@@ -76,4 +76,19 @@ public class PushMessageContentGameScore public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        title: String = this.title,
+        score: Int = this.score,
+        isPinned: Boolean = this.isPinned,
+    ): PushMessageContentGameScore {
+        return PushMessageContentGameScore(
+            title = title,
+            score = score,
+            isPinned = isPinned,
+        )
+    }
 }

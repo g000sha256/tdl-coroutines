@@ -139,4 +139,33 @@ public class Video public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        duration: Int = this.duration,
+        width: Int = this.width,
+        height: Int = this.height,
+        fileName: String = this.fileName,
+        mimeType: String = this.mimeType,
+        hasStickers: Boolean = this.hasStickers,
+        supportsStreaming: Boolean = this.supportsStreaming,
+        minithumbnail: Minithumbnail? = this.minithumbnail,
+        thumbnail: Thumbnail? = this.thumbnail,
+        video: File = this.video,
+    ): Video {
+        return Video(
+            duration = duration,
+            width = width,
+            height = height,
+            fileName = fileName,
+            mimeType = mimeType,
+            hasStickers = hasStickers,
+            supportsStreaming = supportsStreaming,
+            minithumbnail = minithumbnail,
+            thumbnail = thumbnail,
+            video = video,
+        )
+    }
 }

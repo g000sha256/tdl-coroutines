@@ -58,4 +58,13 @@ public class InputCallDiscarded public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(callId: Int = this.callId): InputCallDiscarded {
+        return InputCallDiscarded(
+            callId = callId,
+        )
+    }
 }

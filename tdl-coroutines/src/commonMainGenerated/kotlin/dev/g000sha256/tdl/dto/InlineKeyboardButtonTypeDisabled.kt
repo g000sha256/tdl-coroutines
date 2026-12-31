@@ -42,4 +42,11 @@ public class InlineKeyboardButtonTypeDisabled public constructor() : InlineKeybo
     override fun toString(): String {
         return "InlineKeyboardButtonTypeDisabled()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): InlineKeyboardButtonTypeDisabled {
+        return InlineKeyboardButtonTypeDisabled()
+    }
 }

@@ -59,4 +59,13 @@ public class MessageChatJoinFromCommunity public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(communityId: Long = this.communityId): MessageChatJoinFromCommunity {
+        return MessageChatJoinFromCommunity(
+            communityId = communityId,
+        )
+    }
 }

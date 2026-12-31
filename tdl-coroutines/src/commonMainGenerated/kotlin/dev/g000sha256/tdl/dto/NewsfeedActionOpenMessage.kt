@@ -42,4 +42,11 @@ public class NewsfeedActionOpenMessage public constructor() : NewsfeedAction() {
     override fun toString(): String {
         return "NewsfeedActionOpenMessage()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): NewsfeedActionOpenMessage {
+        return NewsfeedActionOpenMessage()
+    }
 }

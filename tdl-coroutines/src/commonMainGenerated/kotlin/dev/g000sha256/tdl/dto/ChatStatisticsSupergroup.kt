@@ -202,4 +202,45 @@ public class ChatStatisticsSupergroup public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        period: DateRange = this.period,
+        memberCount: StatisticalValue = this.memberCount,
+        messageCount: StatisticalValue = this.messageCount,
+        viewerCount: StatisticalValue = this.viewerCount,
+        senderCount: StatisticalValue = this.senderCount,
+        memberCountGraph: StatisticalGraph = this.memberCountGraph,
+        joinGraph: StatisticalGraph = this.joinGraph,
+        joinBySourceGraph: StatisticalGraph = this.joinBySourceGraph,
+        languageGraph: StatisticalGraph = this.languageGraph,
+        messageContentGraph: StatisticalGraph = this.messageContentGraph,
+        actionGraph: StatisticalGraph = this.actionGraph,
+        dayGraph: StatisticalGraph = this.dayGraph,
+        weekGraph: StatisticalGraph = this.weekGraph,
+        topSenders: Array<ChatStatisticsMessageSenderInfo> = this.topSenders,
+        topAdministrators: Array<ChatStatisticsAdministratorActionsInfo> = this.topAdministrators,
+        topInviters: Array<ChatStatisticsInviterInfo> = this.topInviters,
+    ): ChatStatisticsSupergroup {
+        return ChatStatisticsSupergroup(
+            period = period,
+            memberCount = memberCount,
+            messageCount = messageCount,
+            viewerCount = viewerCount,
+            senderCount = senderCount,
+            memberCountGraph = memberCountGraph,
+            joinGraph = joinGraph,
+            joinBySourceGraph = joinBySourceGraph,
+            languageGraph = languageGraph,
+            messageContentGraph = messageContentGraph,
+            actionGraph = actionGraph,
+            dayGraph = dayGraph,
+            weekGraph = weekGraph,
+            topSenders = topSenders,
+            topAdministrators = topAdministrators,
+            topInviters = topInviters,
+        )
+    }
 }

@@ -61,4 +61,13 @@ public class PageBlockList public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(items: Array<PageBlockListItem> = this.items): PageBlockList {
+        return PageBlockList(
+            items = items,
+        )
+    }
 }

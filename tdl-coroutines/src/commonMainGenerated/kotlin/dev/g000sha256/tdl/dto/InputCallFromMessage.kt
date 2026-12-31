@@ -68,4 +68,14 @@ public class InputCallFromMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, messageId: Long = this.messageId): InputCallFromMessage {
+        return InputCallFromMessage(
+            chatId = chatId,
+            messageId = messageId,
+        )
+    }
 }

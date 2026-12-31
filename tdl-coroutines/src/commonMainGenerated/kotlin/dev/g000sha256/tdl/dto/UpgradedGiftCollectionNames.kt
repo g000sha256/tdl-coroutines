@@ -61,4 +61,13 @@ public class UpgradedGiftCollectionNames public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(names: Array<String> = this.names): UpgradedGiftCollectionNames {
+        return UpgradedGiftCollectionNames(
+            names = names,
+        )
+    }
 }

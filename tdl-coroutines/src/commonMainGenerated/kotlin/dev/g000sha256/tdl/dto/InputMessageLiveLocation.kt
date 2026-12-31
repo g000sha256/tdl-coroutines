@@ -58,4 +58,13 @@ public class InputMessageLiveLocation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(location: LiveLocation = this.location): InputMessageLiveLocation {
+        return InputMessageLiveLocation(
+            location = location,
+        )
+    }
 }

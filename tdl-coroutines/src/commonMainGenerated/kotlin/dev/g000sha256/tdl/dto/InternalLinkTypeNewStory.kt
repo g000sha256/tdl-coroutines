@@ -58,4 +58,13 @@ public class InternalLinkTypeNewStory public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(contentType: StoryContentType? = this.contentType): InternalLinkTypeNewStory {
+        return InternalLinkTypeNewStory(
+            contentType = contentType,
+        )
+    }
 }

@@ -77,4 +77,19 @@ public class StarGiveawayWinnerOption public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        winnerCount: Int = this.winnerCount,
+        wonStarCount: Long = this.wonStarCount,
+        isDefault: Boolean = this.isDefault,
+    ): StarGiveawayWinnerOption {
+        return StarGiveawayWinnerOption(
+            winnerCount = winnerCount,
+            wonStarCount = wonStarCount,
+            isDefault = isDefault,
+        )
+    }
 }

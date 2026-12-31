@@ -68,4 +68,14 @@ public class PushMessageContentPaidMedia public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(starCount: Long = this.starCount, isPinned: Boolean = this.isPinned): PushMessageContentPaidMedia {
+        return PushMessageContentPaidMedia(
+            starCount = starCount,
+            isPinned = isPinned,
+        )
+    }
 }

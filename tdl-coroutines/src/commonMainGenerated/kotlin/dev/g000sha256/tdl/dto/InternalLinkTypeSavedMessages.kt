@@ -42,4 +42,11 @@ public class InternalLinkTypeSavedMessages public constructor() : InternalLinkTy
     override fun toString(): String {
         return "InternalLinkTypeSavedMessages()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): InternalLinkTypeSavedMessages {
+        return InternalLinkTypeSavedMessages()
+    }
 }

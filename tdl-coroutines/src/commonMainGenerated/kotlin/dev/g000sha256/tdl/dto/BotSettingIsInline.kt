@@ -58,4 +58,13 @@ public class BotSettingIsInline public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(isInline: Boolean = this.isInline): BotSettingIsInline {
+        return BotSettingIsInline(
+            isInline = isInline,
+        )
+    }
 }

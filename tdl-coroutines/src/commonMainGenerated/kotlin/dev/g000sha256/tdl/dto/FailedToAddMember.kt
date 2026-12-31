@@ -77,4 +77,19 @@ public class FailedToAddMember public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        userId: Long = this.userId,
+        premiumWouldAllowInvite: Boolean = this.premiumWouldAllowInvite,
+        premiumRequiredToSendMessages: Boolean = this.premiumRequiredToSendMessages,
+    ): FailedToAddMember {
+        return FailedToAddMember(
+            userId = userId,
+            premiumWouldAllowInvite = premiumWouldAllowInvite,
+            premiumRequiredToSendMessages = premiumRequiredToSendMessages,
+        )
+    }
 }

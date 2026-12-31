@@ -76,4 +76,19 @@ public class KeyboardButtonTypeRequestManagedBot public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        suggestedName: String = this.suggestedName,
+        suggestedUsername: String = this.suggestedUsername,
+    ): KeyboardButtonTypeRequestManagedBot {
+        return KeyboardButtonTypeRequestManagedBot(
+            id = id,
+            suggestedName = suggestedName,
+            suggestedUsername = suggestedUsername,
+        )
+    }
 }

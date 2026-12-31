@@ -67,4 +67,14 @@ public class NewsfeedItemMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(message: Message = this.message, recommendationRank: Int = this.recommendationRank): NewsfeedItemMessage {
+        return NewsfeedItemMessage(
+            message = message,
+            recommendationRank = recommendationRank,
+        )
+    }
 }

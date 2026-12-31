@@ -166,4 +166,39 @@ public class LanguagePackInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        baseLanguagePackId: String = this.baseLanguagePackId,
+        name: String = this.name,
+        nativeName: String = this.nativeName,
+        pluralCode: String = this.pluralCode,
+        isOfficial: Boolean = this.isOfficial,
+        isRtl: Boolean = this.isRtl,
+        isBeta: Boolean = this.isBeta,
+        isInstalled: Boolean = this.isInstalled,
+        totalStringCount: Int = this.totalStringCount,
+        translatedStringCount: Int = this.translatedStringCount,
+        localStringCount: Int = this.localStringCount,
+        translationUrl: String = this.translationUrl,
+    ): LanguagePackInfo {
+        return LanguagePackInfo(
+            id = id,
+            baseLanguagePackId = baseLanguagePackId,
+            name = name,
+            nativeName = nativeName,
+            pluralCode = pluralCode,
+            isOfficial = isOfficial,
+            isRtl = isRtl,
+            isBeta = isBeta,
+            isInstalled = isInstalled,
+            totalStringCount = totalStringCount,
+            translatedStringCount = translatedStringCount,
+            localStringCount = localStringCount,
+            translationUrl = translationUrl,
+        )
+    }
 }

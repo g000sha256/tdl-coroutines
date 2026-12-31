@@ -67,4 +67,14 @@ public class TonWalletOwnershipProofChallenge public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(payload: String = this.payload, domain: String = this.domain): TonWalletOwnershipProofChallenge {
+        return TonWalletOwnershipProofChallenge(
+            payload = payload,
+            domain = domain,
+        )
+    }
 }

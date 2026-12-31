@@ -61,4 +61,13 @@ public class StoryPrivacySettingsEveryone public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(exceptUserIds: LongArray = this.exceptUserIds): StoryPrivacySettingsEveryone {
+        return StoryPrivacySettingsEveryone(
+            exceptUserIds = exceptUserIds,
+        )
+    }
 }

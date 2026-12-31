@@ -140,4 +140,33 @@ public class SponsoredMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        messageId: Long = this.messageId,
+        isRecommended: Boolean = this.isRecommended,
+        canBeReported: Boolean = this.canBeReported,
+        content: MessageContent = this.content,
+        sponsor: AdvertisementSponsor = this.sponsor,
+        title: String = this.title,
+        buttonText: String = this.buttonText,
+        accentColorId: Int = this.accentColorId,
+        backgroundCustomEmojiId: Long = this.backgroundCustomEmojiId,
+        additionalInfo: String = this.additionalInfo,
+    ): SponsoredMessage {
+        return SponsoredMessage(
+            messageId = messageId,
+            isRecommended = isRecommended,
+            canBeReported = canBeReported,
+            content = content,
+            sponsor = sponsor,
+            title = title,
+            buttonText = buttonText,
+            accentColorId = accentColorId,
+            backgroundCustomEmojiId = backgroundCustomEmojiId,
+            additionalInfo = additionalInfo,
+        )
+    }
 }

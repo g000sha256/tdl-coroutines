@@ -42,4 +42,11 @@ public class CommunityMemberStatusLeft public constructor() : CommunityMemberSta
     override fun toString(): String {
         return "CommunityMemberStatusLeft()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): CommunityMemberStatusLeft {
+        return CommunityMemberStatusLeft()
+    }
 }

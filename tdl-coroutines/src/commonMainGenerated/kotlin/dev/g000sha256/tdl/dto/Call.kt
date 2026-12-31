@@ -104,4 +104,25 @@ public class Call public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        uniqueId: Long = this.uniqueId,
+        userId: Long = this.userId,
+        isOutgoing: Boolean = this.isOutgoing,
+        isVideo: Boolean = this.isVideo,
+        state: CallState = this.state,
+    ): Call {
+        return Call(
+            id = id,
+            uniqueId = uniqueId,
+            userId = userId,
+            isOutgoing = isOutgoing,
+            isVideo = isVideo,
+            state = state,
+        )
+    }
 }

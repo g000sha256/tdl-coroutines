@@ -131,4 +131,31 @@ public class TonWalletTransaction public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        peerAddress: String = this.peerAddress,
+        peerUserId: Long = this.peerUserId,
+        peerDomain: String = this.peerDomain,
+        date: Int = this.date,
+        feeAmount: Long = this.feeAmount,
+        isSuspectedSpam: Boolean = this.isSuspectedSpam,
+        state: TonWalletTransactionState = this.state,
+        type: TonWalletTransactionType = this.type,
+    ): TonWalletTransaction {
+        return TonWalletTransaction(
+            id = id,
+            peerAddress = peerAddress,
+            peerUserId = peerUserId,
+            peerDomain = peerDomain,
+            date = date,
+            feeAmount = feeAmount,
+            isSuspectedSpam = isSuspectedSpam,
+            state = state,
+            type = type,
+        )
+    }
 }

@@ -58,4 +58,13 @@ public class BotSettingIsGuard public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(isGuard: Boolean = this.isGuard): BotSettingIsGuard {
+        return BotSettingIsGuard(
+            isGuard = isGuard,
+        )
+    }
 }

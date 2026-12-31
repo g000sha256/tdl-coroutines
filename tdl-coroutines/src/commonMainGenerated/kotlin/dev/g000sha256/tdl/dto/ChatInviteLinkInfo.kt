@@ -171,4 +171,39 @@ public class ChatInviteLinkInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        accessibleFor: Int = this.accessibleFor,
+        type: InviteLinkChatType = this.type,
+        title: String = this.title,
+        photo: ChatPhotoInfo? = this.photo,
+        accentColorId: Int = this.accentColorId,
+        description: String = this.description,
+        memberCount: Int = this.memberCount,
+        memberUserIds: LongArray = this.memberUserIds,
+        subscriptionInfo: ChatInviteLinkSubscriptionInfo? = this.subscriptionInfo,
+        createsJoinRequest: Boolean = this.createsJoinRequest,
+        isPublic: Boolean = this.isPublic,
+        verificationStatus: VerificationStatus? = this.verificationStatus,
+    ): ChatInviteLinkInfo {
+        return ChatInviteLinkInfo(
+            chatId = chatId,
+            accessibleFor = accessibleFor,
+            type = type,
+            title = title,
+            photo = photo,
+            accentColorId = accentColorId,
+            description = description,
+            memberCount = memberCount,
+            memberUserIds = memberUserIds,
+            subscriptionInfo = subscriptionInfo,
+            createsJoinRequest = createsJoinRequest,
+            isPublic = isPublic,
+            verificationStatus = verificationStatus,
+        )
+    }
 }

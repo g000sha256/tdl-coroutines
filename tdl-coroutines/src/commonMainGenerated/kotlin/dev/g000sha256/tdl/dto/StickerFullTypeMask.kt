@@ -58,4 +58,13 @@ public class StickerFullTypeMask public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(maskPosition: MaskPosition? = this.maskPosition): StickerFullTypeMask {
+        return StickerFullTypeMask(
+            maskPosition = maskPosition,
+        )
+    }
 }

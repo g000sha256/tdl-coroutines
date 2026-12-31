@@ -158,4 +158,37 @@ public class MessagePremiumGiftCode public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        creatorId: MessageSender? = this.creatorId,
+        text: FormattedText = this.text,
+        isFromGiveaway: Boolean = this.isFromGiveaway,
+        isUnclaimed: Boolean = this.isUnclaimed,
+        currency: String = this.currency,
+        amount: Long = this.amount,
+        cryptocurrency: String = this.cryptocurrency,
+        cryptocurrencyAmount: Long = this.cryptocurrencyAmount,
+        monthCount: Int = this.monthCount,
+        dayCount: Int = this.dayCount,
+        sticker: Sticker? = this.sticker,
+        code: String = this.code,
+    ): MessagePremiumGiftCode {
+        return MessagePremiumGiftCode(
+            creatorId = creatorId,
+            text = text,
+            isFromGiveaway = isFromGiveaway,
+            isUnclaimed = isUnclaimed,
+            currency = currency,
+            amount = amount,
+            cryptocurrency = cryptocurrency,
+            cryptocurrencyAmount = cryptocurrencyAmount,
+            monthCount = monthCount,
+            dayCount = dayCount,
+            sticker = sticker,
+            code = code,
+        )
+    }
 }

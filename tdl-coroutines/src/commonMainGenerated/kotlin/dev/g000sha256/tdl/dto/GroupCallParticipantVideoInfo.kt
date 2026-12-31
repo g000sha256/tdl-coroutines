@@ -80,4 +80,19 @@ public class GroupCallParticipantVideoInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        sourceGroups: Array<GroupCallVideoSourceGroup> = this.sourceGroups,
+        endpointId: String = this.endpointId,
+        isPaused: Boolean = this.isPaused,
+    ): GroupCallParticipantVideoInfo {
+        return GroupCallParticipantVideoInfo(
+            sourceGroups = sourceGroups,
+            endpointId = endpointId,
+            isPaused = isPaused,
+        )
+    }
 }

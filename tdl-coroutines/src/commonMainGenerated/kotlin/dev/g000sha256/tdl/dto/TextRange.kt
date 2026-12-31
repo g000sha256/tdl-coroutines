@@ -67,4 +67,14 @@ public class TextRange public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(offset: Int = this.offset, length: Int = this.length): TextRange {
+        return TextRange(
+            offset = offset,
+            length = length,
+        )
+    }
 }

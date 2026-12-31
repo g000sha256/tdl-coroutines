@@ -67,4 +67,14 @@ public class PollVoter public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(voterId: MessageSender = this.voterId, date: Int = this.date): PollVoter {
+        return PollVoter(
+            voterId = voterId,
+            date = date,
+        )
+    }
 }

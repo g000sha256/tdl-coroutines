@@ -85,4 +85,21 @@ public class MessageRefundedUpgradedGift public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        gift: Gift = this.gift,
+        senderId: MessageSender = this.senderId,
+        receiverId: MessageSender = this.receiverId,
+        origin: UpgradedGiftOrigin = this.origin,
+    ): MessageRefundedUpgradedGift {
+        return MessageRefundedUpgradedGift(
+            gift = gift,
+            senderId = senderId,
+            receiverId = receiverId,
+            origin = origin,
+        )
+    }
 }

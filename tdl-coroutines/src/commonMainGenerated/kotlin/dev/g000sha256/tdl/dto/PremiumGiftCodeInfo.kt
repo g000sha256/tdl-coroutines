@@ -122,4 +122,29 @@ public class PremiumGiftCodeInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        creatorId: MessageSender? = this.creatorId,
+        creationDate: Int = this.creationDate,
+        isFromGiveaway: Boolean = this.isFromGiveaway,
+        giveawayMessageId: Long = this.giveawayMessageId,
+        monthCount: Int = this.monthCount,
+        dayCount: Int = this.dayCount,
+        userId: Long = this.userId,
+        useDate: Int = this.useDate,
+    ): PremiumGiftCodeInfo {
+        return PremiumGiftCodeInfo(
+            creatorId = creatorId,
+            creationDate = creationDate,
+            isFromGiveaway = isFromGiveaway,
+            giveawayMessageId = giveawayMessageId,
+            monthCount = monthCount,
+            dayCount = dayCount,
+            userId = userId,
+            useDate = useDate,
+        )
+    }
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -103,5 +103,26 @@ public class NotificationSound public constructor(
             append(sound)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        duration: Int = this.duration,
+        date: Int = this.date,
+        title: String = this.title,
+        data: String = this.data,
+        sound: File = this.sound,
+    ): NotificationSound {
+        return NotificationSound(
+            id = id,
+            duration = duration,
+            date = date,
+            title = title,
+            data = data,
+            sound = sound,
+        )
     }
 }

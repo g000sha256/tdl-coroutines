@@ -59,4 +59,13 @@ public class UpgradedGiftOriginUpgrade public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(giftMessageId: Long = this.giftMessageId): UpgradedGiftOriginUpgrade {
+        return UpgradedGiftOriginUpgrade(
+            giftMessageId = giftMessageId,
+        )
+    }
 }

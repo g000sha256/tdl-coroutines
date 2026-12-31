@@ -67,4 +67,14 @@ public class CraftGiftResultSuccess public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(gift: UpgradedGift = this.gift, receivedGiftId: String = this.receivedGiftId): CraftGiftResultSuccess {
+        return CraftGiftResultSuccess(
+            gift = gift,
+            receivedGiftId = receivedGiftId,
+        )
+    }
 }

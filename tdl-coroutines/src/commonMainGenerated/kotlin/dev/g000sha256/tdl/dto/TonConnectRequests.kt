@@ -70,4 +70,14 @@ public class TonConnectRequests public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(session: TonConnectSession = this.session, requests: Array<TonConnectRequest> = this.requests): TonConnectRequests {
+        return TonConnectRequests(
+            session = session,
+            requests = requests,
+        )
+    }
 }

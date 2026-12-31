@@ -59,4 +59,13 @@ public class UpdateOwnedGramCount public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(gramAmount: Long = this.gramAmount): UpdateOwnedGramCount {
+        return UpdateOwnedGramCount(
+            gramAmount = gramAmount,
+        )
+    }
 }

@@ -76,4 +76,19 @@ public class OnRampPaymentSession public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        sessionId: String = this.sessionId,
+        expirationDate: Int = this.expirationDate,
+        url: String = this.url,
+    ): OnRampPaymentSession {
+        return OnRampPaymentSession(
+            sessionId = sessionId,
+            expirationDate = expirationDate,
+            url = url,
+        )
+    }
 }

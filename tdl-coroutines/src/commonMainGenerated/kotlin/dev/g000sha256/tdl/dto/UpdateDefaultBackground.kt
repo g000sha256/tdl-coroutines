@@ -67,4 +67,14 @@ public class UpdateDefaultBackground public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(forDarkTheme: Boolean = this.forDarkTheme, background: Background? = this.background): UpdateDefaultBackground {
+        return UpdateDefaultBackground(
+            forDarkTheme = forDarkTheme,
+            background = background,
+        )
+    }
 }

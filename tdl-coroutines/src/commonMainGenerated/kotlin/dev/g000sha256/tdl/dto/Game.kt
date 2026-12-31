@@ -113,4 +113,27 @@ public class Game public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        shortName: String = this.shortName,
+        title: String = this.title,
+        text: FormattedText = this.text,
+        description: String = this.description,
+        photo: Photo = this.photo,
+        animation: Animation? = this.animation,
+    ): Game {
+        return Game(
+            id = id,
+            shortName = shortName,
+            title = title,
+            text = text,
+            description = description,
+            photo = photo,
+            animation = animation,
+        )
+    }
 }

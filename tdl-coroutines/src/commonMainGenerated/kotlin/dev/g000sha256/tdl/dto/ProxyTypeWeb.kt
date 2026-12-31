@@ -67,4 +67,14 @@ public class ProxyTypeWeb public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(path: String = this.path, secret: String = this.secret): ProxyTypeWeb {
+        return ProxyTypeWeb(
+            path = path,
+            secret = secret,
+        )
+    }
 }

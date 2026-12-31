@@ -67,4 +67,14 @@ public class InternalLinkTypeBotAddToChannel public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(botUsername: String = this.botUsername, administratorRights: ChatAdministratorRights = this.administratorRights): InternalLinkTypeBotAddToChannel {
+        return InternalLinkTypeBotAddToChannel(
+            botUsername = botUsername,
+            administratorRights = administratorRights,
+        )
+    }
 }

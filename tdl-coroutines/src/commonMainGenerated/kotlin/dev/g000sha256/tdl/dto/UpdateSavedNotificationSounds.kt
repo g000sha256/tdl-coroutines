@@ -61,4 +61,13 @@ public class UpdateSavedNotificationSounds public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(notificationSoundIds: LongArray = this.notificationSoundIds): UpdateSavedNotificationSounds {
+        return UpdateSavedNotificationSounds(
+            notificationSoundIds = notificationSoundIds,
+        )
+    }
 }

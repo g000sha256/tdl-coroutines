@@ -103,4 +103,25 @@ public class InputInlineQueryResultVoiceNote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        title: String = this.title,
+        voiceNoteUrl: String = this.voiceNoteUrl,
+        voiceNoteDuration: Int = this.voiceNoteDuration,
+        replyMarkup: ReplyMarkup? = this.replyMarkup,
+        inputMessageContent: InputMessageContent = this.inputMessageContent,
+    ): InputInlineQueryResultVoiceNote {
+        return InputInlineQueryResultVoiceNote(
+            id = id,
+            title = title,
+            voiceNoteUrl = voiceNoteUrl,
+            voiceNoteDuration = voiceNoteDuration,
+            replyMarkup = replyMarkup,
+            inputMessageContent = inputMessageContent,
+        )
+    }
 }

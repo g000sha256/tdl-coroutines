@@ -85,4 +85,21 @@ public class PushMessageContentPhoto public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        photo: Photo? = this.photo,
+        caption: String = this.caption,
+        isSecret: Boolean = this.isSecret,
+        isPinned: Boolean = this.isPinned,
+    ): PushMessageContentPhoto {
+        return PushMessageContentPhoto(
+            photo = photo,
+            caption = caption,
+            isSecret = isSecret,
+            isPinned = isPinned,
+        )
+    }
 }

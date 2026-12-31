@@ -112,4 +112,27 @@ public class WebProxyCarrier public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        proxyId: Int = this.proxyId,
+        url: String = this.url,
+        origin: String = this.origin,
+        pathPrefix: String = this.pathPrefix,
+        bridgeObjectName: String = this.bridgeObjectName,
+        isTemporary: Boolean = this.isTemporary,
+    ): WebProxyCarrier {
+        return WebProxyCarrier(
+            id = id,
+            proxyId = proxyId,
+            url = url,
+            origin = origin,
+            pathPrefix = pathPrefix,
+            bridgeObjectName = bridgeObjectName,
+            isTemporary = isTemporary,
+        )
+    }
 }

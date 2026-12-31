@@ -76,4 +76,19 @@ public class AutoDownloadSettingsPresets public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        low: AutoDownloadSettings = this.low,
+        medium: AutoDownloadSettings = this.medium,
+        high: AutoDownloadSettings = this.high,
+    ): AutoDownloadSettingsPresets {
+        return AutoDownloadSettingsPresets(
+            low = low,
+            medium = medium,
+            high = high,
+        )
+    }
 }

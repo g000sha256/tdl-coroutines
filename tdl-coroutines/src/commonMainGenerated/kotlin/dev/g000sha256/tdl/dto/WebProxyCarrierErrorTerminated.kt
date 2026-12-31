@@ -42,4 +42,11 @@ public class WebProxyCarrierErrorTerminated public constructor() : WebProxyCarri
     override fun toString(): String {
         return "WebProxyCarrierErrorTerminated()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): WebProxyCarrierErrorTerminated {
+        return WebProxyCarrierErrorTerminated()
+    }
 }

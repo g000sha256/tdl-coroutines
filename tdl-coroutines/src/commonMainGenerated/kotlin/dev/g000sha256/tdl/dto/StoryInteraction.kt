@@ -85,4 +85,21 @@ public class StoryInteraction public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        actorId: MessageSender = this.actorId,
+        interactionDate: Int = this.interactionDate,
+        blockList: BlockList? = this.blockList,
+        type: StoryInteractionType = this.type,
+    ): StoryInteraction {
+        return StoryInteraction(
+            actorId = actorId,
+            interactionDate = interactionDate,
+            blockList = blockList,
+            type = type,
+        )
+    }
 }

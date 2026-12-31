@@ -116,4 +116,27 @@ public class ReplyMarkupShowKeyboard public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        rows: Array<Array<KeyboardButton>> = this.rows,
+        isPersistent: Boolean = this.isPersistent,
+        resizeKeyboard: Boolean = this.resizeKeyboard,
+        oneTime: Boolean = this.oneTime,
+        isPersonal: Boolean = this.isPersonal,
+        forceReply: Boolean = this.forceReply,
+        inputFieldPlaceholder: String = this.inputFieldPlaceholder,
+    ): ReplyMarkupShowKeyboard {
+        return ReplyMarkupShowKeyboard(
+            rows = rows,
+            isPersistent = isPersistent,
+            resizeKeyboard = resizeKeyboard,
+            oneTime = oneTime,
+            isPersonal = isPersonal,
+            forceReply = forceReply,
+            inputFieldPlaceholder = inputFieldPlaceholder,
+        )
+    }
 }

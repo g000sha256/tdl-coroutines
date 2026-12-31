@@ -194,4 +194,43 @@ public class ChatFolder public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        name: ChatFolderName = this.name,
+        icon: ChatFolderIcon? = this.icon,
+        colorId: Int = this.colorId,
+        isShareable: Boolean = this.isShareable,
+        pinnedChatIds: LongArray = this.pinnedChatIds,
+        includedChatIds: LongArray = this.includedChatIds,
+        excludedChatIds: LongArray = this.excludedChatIds,
+        excludeMuted: Boolean = this.excludeMuted,
+        excludeRead: Boolean = this.excludeRead,
+        excludeArchived: Boolean = this.excludeArchived,
+        includeContacts: Boolean = this.includeContacts,
+        includeNonContacts: Boolean = this.includeNonContacts,
+        includeBots: Boolean = this.includeBots,
+        includeGroups: Boolean = this.includeGroups,
+        includeChannels: Boolean = this.includeChannels,
+    ): ChatFolder {
+        return ChatFolder(
+            name = name,
+            icon = icon,
+            colorId = colorId,
+            isShareable = isShareable,
+            pinnedChatIds = pinnedChatIds,
+            includedChatIds = includedChatIds,
+            excludedChatIds = excludedChatIds,
+            excludeMuted = excludeMuted,
+            excludeRead = excludeRead,
+            excludeArchived = excludeArchived,
+            includeContacts = includeContacts,
+            includeNonContacts = includeNonContacts,
+            includeBots = includeBots,
+            includeGroups = includeGroups,
+            includeChannels = includeChannels,
+        )
+    }
 }

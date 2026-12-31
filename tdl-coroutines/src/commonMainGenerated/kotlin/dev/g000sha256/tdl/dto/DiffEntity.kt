@@ -76,4 +76,19 @@ public class DiffEntity public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        offset: Int = this.offset,
+        length: Int = this.length,
+        type: DiffEntityType = this.type,
+    ): DiffEntity {
+        return DiffEntity(
+            offset = offset,
+            length = length,
+            type = type,
+        )
+    }
 }

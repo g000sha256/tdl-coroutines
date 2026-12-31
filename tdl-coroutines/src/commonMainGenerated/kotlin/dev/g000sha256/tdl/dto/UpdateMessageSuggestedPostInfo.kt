@@ -77,4 +77,19 @@ public class UpdateMessageSuggestedPostInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        messageId: Long = this.messageId,
+        suggestedPostInfo: SuggestedPostInfo? = this.suggestedPostInfo,
+    ): UpdateMessageSuggestedPostInfo {
+        return UpdateMessageSuggestedPostInfo(
+            chatId = chatId,
+            messageId = messageId,
+            suggestedPostInfo = suggestedPostInfo,
+        )
+    }
 }

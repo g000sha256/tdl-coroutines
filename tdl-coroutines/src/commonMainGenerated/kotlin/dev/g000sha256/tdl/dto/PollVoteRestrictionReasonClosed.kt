@@ -42,4 +42,11 @@ public class PollVoteRestrictionReasonClosed public constructor() : PollVoteRest
     override fun toString(): String {
         return "PollVoteRestrictionReasonClosed()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PollVoteRestrictionReasonClosed {
+        return PollVoteRestrictionReasonClosed()
+    }
 }

@@ -77,4 +77,19 @@ public class ChatJoinRequest public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        userId: Long = this.userId,
+        date: Int = this.date,
+        bio: String = this.bio,
+    ): ChatJoinRequest {
+        return ChatJoinRequest(
+            userId = userId,
+            date = date,
+            bio = bio,
+        )
+    }
 }

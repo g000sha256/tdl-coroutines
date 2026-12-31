@@ -94,4 +94,23 @@ public class LinkPreviewOptions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        isDisabled: Boolean = this.isDisabled,
+        url: String = this.url,
+        forceSmallMedia: Boolean = this.forceSmallMedia,
+        forceLargeMedia: Boolean = this.forceLargeMedia,
+        showAboveText: Boolean = this.showAboveText,
+    ): LinkPreviewOptions {
+        return LinkPreviewOptions(
+            isDisabled = isDisabled,
+            url = url,
+            forceSmallMedia = forceSmallMedia,
+            forceLargeMedia = forceLargeMedia,
+            showAboveText = showAboveText,
+        )
+    }
 }

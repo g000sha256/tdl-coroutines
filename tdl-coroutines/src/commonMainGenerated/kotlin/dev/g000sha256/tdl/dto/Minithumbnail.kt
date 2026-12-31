@@ -79,4 +79,19 @@ public class Minithumbnail public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        width: Int = this.width,
+        height: Int = this.height,
+        data: ByteArray = this.data,
+    ): Minithumbnail {
+        return Minithumbnail(
+            width = width,
+            height = height,
+            data = data,
+        )
+    }
 }

@@ -70,4 +70,14 @@ public class UpdateWebProxyCarrierData public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(carrierId: Int = this.carrierId, data: ByteArray = this.data): UpdateWebProxyCarrierData {
+        return UpdateWebProxyCarrierData(
+            carrierId = carrierId,
+            data = data,
+        )
+    }
 }

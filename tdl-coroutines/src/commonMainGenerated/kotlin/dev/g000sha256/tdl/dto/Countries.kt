@@ -61,4 +61,13 @@ public class Countries public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(countries: Array<CountryInfo> = this.countries): Countries {
+        return Countries(
+            countries = countries,
+        )
+    }
 }

@@ -132,4 +132,29 @@ public class CallStateReady public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        protocol: CallProtocol = this.protocol,
+        servers: Array<CallServer> = this.servers,
+        config: String = this.config,
+        encryptionKey: ByteArray = this.encryptionKey,
+        emojis: Array<String> = this.emojis,
+        allowP2p: Boolean = this.allowP2p,
+        isGroupCallSupported: Boolean = this.isGroupCallSupported,
+        customParameters: String = this.customParameters,
+    ): CallStateReady {
+        return CallStateReady(
+            protocol = protocol,
+            servers = servers,
+            config = config,
+            encryptionKey = encryptionKey,
+            emojis = emojis,
+            allowP2p = allowP2p,
+            isGroupCallSupported = isGroupCallSupported,
+            customParameters = customParameters,
+        )
+    }
 }

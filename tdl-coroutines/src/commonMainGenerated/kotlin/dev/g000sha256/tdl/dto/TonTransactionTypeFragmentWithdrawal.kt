@@ -58,4 +58,13 @@ public class TonTransactionTypeFragmentWithdrawal public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(withdrawalState: RevenueWithdrawalState? = this.withdrawalState): TonTransactionTypeFragmentWithdrawal {
+        return TonTransactionTypeFragmentWithdrawal(
+            withdrawalState = withdrawalState,
+        )
+    }
 }

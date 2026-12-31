@@ -103,4 +103,25 @@ public class AnimatedEmoji public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        sticker: Sticker? = this.sticker,
+        stickerWidth: Int = this.stickerWidth,
+        stickerHeight: Int = this.stickerHeight,
+        fitzpatrickType: Int = this.fitzpatrickType,
+        sound: File? = this.sound,
+        isRegularEmoji: Boolean = this.isRegularEmoji,
+    ): AnimatedEmoji {
+        return AnimatedEmoji(
+            sticker = sticker,
+            stickerWidth = stickerWidth,
+            stickerHeight = stickerHeight,
+            fitzpatrickType = fitzpatrickType,
+            sound = sound,
+            isRegularEmoji = isRegularEmoji,
+        )
+    }
 }

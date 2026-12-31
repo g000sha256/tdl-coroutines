@@ -58,4 +58,13 @@ public class MessageChatSetTheme public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(theme: ChatTheme? = this.theme): MessageChatSetTheme {
+        return MessageChatSetTheme(
+            theme = theme,
+        )
+    }
 }

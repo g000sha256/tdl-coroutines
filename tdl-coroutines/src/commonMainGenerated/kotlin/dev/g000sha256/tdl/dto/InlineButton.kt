@@ -76,4 +76,19 @@ public class InlineButton public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        text: RichText = this.text,
+        style: ButtonStyle = this.style,
+        type: InlineKeyboardButtonType = this.type,
+    ): InlineButton {
+        return InlineButton(
+            text = text,
+            style = style,
+            type = type,
+        )
+    }
 }

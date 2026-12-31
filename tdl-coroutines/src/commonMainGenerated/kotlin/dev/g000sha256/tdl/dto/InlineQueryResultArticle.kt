@@ -94,4 +94,23 @@ public class InlineQueryResultArticle public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        url: String = this.url,
+        title: String = this.title,
+        description: String = this.description,
+        thumbnail: Thumbnail? = this.thumbnail,
+    ): InlineQueryResultArticle {
+        return InlineQueryResultArticle(
+            id = id,
+            url = url,
+            title = title,
+            description = description,
+            thumbnail = thumbnail,
+        )
+    }
 }

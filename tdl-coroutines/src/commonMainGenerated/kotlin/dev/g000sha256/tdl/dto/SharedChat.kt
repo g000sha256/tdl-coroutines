@@ -86,4 +86,21 @@ public class SharedChat public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        title: String = this.title,
+        username: String = this.username,
+        photo: Photo? = this.photo,
+    ): SharedChat {
+        return SharedChat(
+            chatId = chatId,
+            title = title,
+            username = username,
+            photo = photo,
+        )
+    }
 }

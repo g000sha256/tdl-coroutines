@@ -67,4 +67,14 @@ public class ChatEventVideoChatParticipantVolumeLevelChanged public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(participantId: MessageSender = this.participantId, volumeLevel: Int = this.volumeLevel): ChatEventVideoChatParticipantVolumeLevelChanged {
+        return ChatEventVideoChatParticipantVolumeLevelChanged(
+            participantId = participantId,
+            volumeLevel = volumeLevel,
+        )
+    }
 }

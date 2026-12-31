@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -183,5 +183,44 @@ public class ThemeParameters public constructor(
             append(buttonTextColor)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        backgroundColor: Int = this.backgroundColor,
+        secondaryBackgroundColor: Int = this.secondaryBackgroundColor,
+        headerBackgroundColor: Int = this.headerBackgroundColor,
+        bottomBarBackgroundColor: Int = this.bottomBarBackgroundColor,
+        sectionBackgroundColor: Int = this.sectionBackgroundColor,
+        sectionSeparatorColor: Int = this.sectionSeparatorColor,
+        textColor: Int = this.textColor,
+        accentTextColor: Int = this.accentTextColor,
+        sectionHeaderTextColor: Int = this.sectionHeaderTextColor,
+        subtitleTextColor: Int = this.subtitleTextColor,
+        destructiveTextColor: Int = this.destructiveTextColor,
+        hintColor: Int = this.hintColor,
+        linkColor: Int = this.linkColor,
+        buttonColor: Int = this.buttonColor,
+        buttonTextColor: Int = this.buttonTextColor,
+    ): ThemeParameters {
+        return ThemeParameters(
+            backgroundColor = backgroundColor,
+            secondaryBackgroundColor = secondaryBackgroundColor,
+            headerBackgroundColor = headerBackgroundColor,
+            bottomBarBackgroundColor = bottomBarBackgroundColor,
+            sectionBackgroundColor = sectionBackgroundColor,
+            sectionSeparatorColor = sectionSeparatorColor,
+            textColor = textColor,
+            accentTextColor = accentTextColor,
+            sectionHeaderTextColor = sectionHeaderTextColor,
+            subtitleTextColor = subtitleTextColor,
+            destructiveTextColor = destructiveTextColor,
+            hintColor = hintColor,
+            linkColor = linkColor,
+            buttonColor = buttonColor,
+            buttonTextColor = buttonTextColor,
+        )
     }
 }

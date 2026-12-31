@@ -58,4 +58,13 @@ public class MessageOriginHiddenUser public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(senderName: String = this.senderName): MessageOriginHiddenUser {
+        return MessageOriginHiddenUser(
+            senderName = senderName,
+        )
+    }
 }

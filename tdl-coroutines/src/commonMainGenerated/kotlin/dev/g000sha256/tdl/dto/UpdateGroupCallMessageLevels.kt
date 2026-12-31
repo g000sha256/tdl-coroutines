@@ -61,4 +61,13 @@ public class UpdateGroupCallMessageLevels public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(levels: Array<GroupCallMessageLevel> = this.levels): UpdateGroupCallMessageLevels {
+        return UpdateGroupCallMessageLevels(
+            levels = levels,
+        )
+    }
 }

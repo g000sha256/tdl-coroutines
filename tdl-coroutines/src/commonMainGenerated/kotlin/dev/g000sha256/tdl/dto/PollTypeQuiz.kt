@@ -80,4 +80,19 @@ public class PollTypeQuiz public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        correctOptionIds: IntArray = this.correctOptionIds,
+        explanation: FormattedText = this.explanation,
+        explanationMedia: PollMedia? = this.explanationMedia,
+    ): PollTypeQuiz {
+        return PollTypeQuiz(
+            correctOptionIds = correctOptionIds,
+            explanation = explanation,
+            explanationMedia = explanationMedia,
+        )
+    }
 }

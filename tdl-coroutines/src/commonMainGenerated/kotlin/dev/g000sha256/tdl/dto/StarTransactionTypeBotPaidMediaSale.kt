@@ -94,4 +94,21 @@ public class StarTransactionTypeBotPaidMediaSale public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        userId: Long = this.userId,
+        media: Array<PaidMedia> = this.media,
+        payload: ByteArray = this.payload,
+        affiliate: AffiliateInfo? = this.affiliate,
+    ): StarTransactionTypeBotPaidMediaSale {
+        return StarTransactionTypeBotPaidMediaSale(
+            userId = userId,
+            media = media,
+            payload = payload,
+            affiliate = affiliate,
+        )
+    }
 }

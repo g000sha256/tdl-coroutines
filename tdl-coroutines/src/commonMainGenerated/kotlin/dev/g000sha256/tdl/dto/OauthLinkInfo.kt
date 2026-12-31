@@ -215,4 +215,49 @@ public class OauthLinkInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        userId: Long = this.userId,
+        url: String = this.url,
+        domain: String = this.domain,
+        fromApp: Boolean = this.fromApp,
+        verifiedAppName: String = this.verifiedAppName,
+        botUserId: Long = this.botUserId,
+        requestWriteAccess: Boolean = this.requestWriteAccess,
+        requestPhoneNumberAccess: Boolean = this.requestPhoneNumberAccess,
+        requestTonWalletAccess: Boolean = this.requestTonWalletAccess,
+        dappClientId: String = this.dappClientId,
+        tonConnectManifestUrl: String = this.tonConnectManifestUrl,
+        tonProofPayload: String = this.tonProofPayload,
+        browser: String = this.browser,
+        platform: String = this.platform,
+        ipAddress: String = this.ipAddress,
+        location: String = this.location,
+        matchCodeFirst: Boolean = this.matchCodeFirst,
+        matchCodes: Array<String> = this.matchCodes,
+    ): OauthLinkInfo {
+        return OauthLinkInfo(
+            userId = userId,
+            url = url,
+            domain = domain,
+            fromApp = fromApp,
+            verifiedAppName = verifiedAppName,
+            botUserId = botUserId,
+            requestWriteAccess = requestWriteAccess,
+            requestPhoneNumberAccess = requestPhoneNumberAccess,
+            requestTonWalletAccess = requestTonWalletAccess,
+            dappClientId = dappClientId,
+            tonConnectManifestUrl = tonConnectManifestUrl,
+            tonProofPayload = tonProofPayload,
+            browser = browser,
+            platform = platform,
+            ipAddress = ipAddress,
+            location = location,
+            matchCodeFirst = matchCodeFirst,
+            matchCodes = matchCodes,
+        )
+    }
 }

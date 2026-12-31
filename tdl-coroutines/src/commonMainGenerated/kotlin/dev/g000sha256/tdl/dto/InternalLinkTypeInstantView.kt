@@ -67,4 +67,14 @@ public class InternalLinkTypeInstantView public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(url: String = this.url, fallbackUrl: String = this.fallbackUrl): InternalLinkTypeInstantView {
+        return InternalLinkTypeInstantView(
+            url = url,
+            fallbackUrl = fallbackUrl,
+        )
+    }
 }

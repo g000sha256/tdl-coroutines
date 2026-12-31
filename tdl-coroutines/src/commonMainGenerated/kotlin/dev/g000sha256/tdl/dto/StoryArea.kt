@@ -67,4 +67,14 @@ public class StoryArea public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(position: AreaPosition = this.position, type: StoryAreaType = this.type): StoryArea {
+        return StoryArea(
+            position = position,
+            type = type,
+        )
+    }
 }

@@ -101,4 +101,23 @@ public class InputStoryContentVideo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        video: InputFile = this.video,
+        addedStickerFileIds: IntArray = this.addedStickerFileIds,
+        duration: Double = this.duration,
+        coverFrameTimestamp: Double = this.coverFrameTimestamp,
+        isAnimation: Boolean = this.isAnimation,
+    ): InputStoryContentVideo {
+        return InputStoryContentVideo(
+            video = video,
+            addedStickerFileIds = addedStickerFileIds,
+            duration = duration,
+            coverFrameTimestamp = coverFrameTimestamp,
+            isAnimation = isAnimation,
+        )
+    }
 }

@@ -80,4 +80,19 @@ public class FoundStories public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCount: Int = this.totalCount,
+        stories: Array<Story> = this.stories,
+        nextOffset: String = this.nextOffset,
+    ): FoundStories {
+        return FoundStories(
+            totalCount = totalCount,
+            stories = stories,
+            nextOffset = nextOffset,
+        )
+    }
 }

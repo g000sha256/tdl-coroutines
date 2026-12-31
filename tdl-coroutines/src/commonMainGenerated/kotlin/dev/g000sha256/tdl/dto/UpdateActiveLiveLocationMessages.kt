@@ -61,4 +61,13 @@ public class UpdateActiveLiveLocationMessages public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(messages: Array<Message> = this.messages): UpdateActiveLiveLocationMessages {
+        return UpdateActiveLiveLocationMessages(
+            messages = messages,
+        )
+    }
 }

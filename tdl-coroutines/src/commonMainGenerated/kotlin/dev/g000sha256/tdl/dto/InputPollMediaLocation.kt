@@ -58,4 +58,13 @@ public class InputPollMediaLocation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(location: Location = this.location): InputPollMediaLocation {
+        return InputPollMediaLocation(
+            location = location,
+        )
+    }
 }

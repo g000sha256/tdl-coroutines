@@ -67,4 +67,14 @@ public class AttachmentMenuBotColor public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(lightColor: Int = this.lightColor, darkColor: Int = this.darkColor): AttachmentMenuBotColor {
+        return AttachmentMenuBotColor(
+            lightColor = lightColor,
+            darkColor = darkColor,
+        )
+    }
 }

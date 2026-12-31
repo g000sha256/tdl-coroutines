@@ -70,4 +70,14 @@ public class PollVoters public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(totalCount: Int = this.totalCount, voters: Array<PollVoter> = this.voters): PollVoters {
+        return PollVoters(
+            totalCount = totalCount,
+            voters = voters,
+        )
+    }
 }

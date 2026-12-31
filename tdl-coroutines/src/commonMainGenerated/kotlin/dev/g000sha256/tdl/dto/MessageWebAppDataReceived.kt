@@ -67,4 +67,14 @@ public class MessageWebAppDataReceived public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(buttonText: String = this.buttonText, data: String = this.data): MessageWebAppDataReceived {
+        return MessageWebAppDataReceived(
+            buttonText = buttonText,
+            data = data,
+        )
+    }
 }

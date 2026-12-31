@@ -42,4 +42,11 @@ public class PollVoteRestrictionReasonYetUnsent public constructor() : PollVoteR
     override fun toString(): String {
         return "PollVoteRestrictionReasonYetUnsent()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PollVoteRestrictionReasonYetUnsent {
+        return PollVoteRestrictionReasonYetUnsent()
+    }
 }

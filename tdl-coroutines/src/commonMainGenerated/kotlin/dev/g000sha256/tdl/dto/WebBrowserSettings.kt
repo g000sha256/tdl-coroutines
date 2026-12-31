@@ -92,4 +92,21 @@ public class WebBrowserSettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        openExternalBrowser: Boolean = this.openExternalBrowser,
+        externalExceptions: Array<WebDomainException> = this.externalExceptions,
+        inAppExceptions: Array<WebDomainException> = this.inAppExceptions,
+        displayCloseButton: Boolean = this.displayCloseButton,
+    ): WebBrowserSettings {
+        return WebBrowserSettings(
+            openExternalBrowser = openExternalBrowser,
+            externalExceptions = externalExceptions,
+            inAppExceptions = inAppExceptions,
+            displayCloseButton = displayCloseButton,
+        )
+    }
 }

@@ -95,4 +95,23 @@ public class ChatMember public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        memberId: MessageSender = this.memberId,
+        tag: String = this.tag,
+        inviterUserId: Long = this.inviterUserId,
+        joinedChatDate: Int = this.joinedChatDate,
+        status: ChatMemberStatus = this.status,
+    ): ChatMember {
+        return ChatMember(
+            memberId = memberId,
+            tag = tag,
+            inviterUserId = inviterUserId,
+            joinedChatDate = joinedChatDate,
+            status = status,
+        )
+    }
 }

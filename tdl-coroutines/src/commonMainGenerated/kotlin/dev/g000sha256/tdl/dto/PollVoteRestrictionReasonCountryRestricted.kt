@@ -58,4 +58,13 @@ public class PollVoteRestrictionReasonCountryRestricted public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(countryCode: String = this.countryCode): PollVoteRestrictionReasonCountryRestricted {
+        return PollVoteRestrictionReasonCountryRestricted(
+            countryCode = countryCode,
+        )
+    }
 }

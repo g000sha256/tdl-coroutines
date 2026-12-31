@@ -42,4 +42,11 @@ public class ChatJoinRequestResultDeclined public constructor() : ChatJoinReques
     override fun toString(): String {
         return "ChatJoinRequestResultDeclined()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): ChatJoinRequestResultDeclined {
+        return ChatJoinRequestResultDeclined()
+    }
 }

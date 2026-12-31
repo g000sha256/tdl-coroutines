@@ -67,4 +67,14 @@ public class UpdateStoryListChatCount public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(storyList: StoryList = this.storyList, chatCount: Int = this.chatCount): UpdateStoryListChatCount {
+        return UpdateStoryListChatCount(
+            storyList = storyList,
+            chatCount = chatCount,
+        )
+    }
 }

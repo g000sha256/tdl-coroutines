@@ -81,4 +81,19 @@ public class FoundChatMessages public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCount: Int = this.totalCount,
+        messages: Array<Message> = this.messages,
+        nextFromMessageId: Long = this.nextFromMessageId,
+    ): FoundChatMessages {
+        return FoundChatMessages(
+            totalCount = totalCount,
+            messages = messages,
+            nextFromMessageId = nextFromMessageId,
+        )
+    }
 }

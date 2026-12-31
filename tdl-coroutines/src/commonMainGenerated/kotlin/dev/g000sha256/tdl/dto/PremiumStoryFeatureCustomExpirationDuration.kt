@@ -42,4 +42,11 @@ public class PremiumStoryFeatureCustomExpirationDuration public constructor() : 
     override fun toString(): String {
         return "PremiumStoryFeatureCustomExpirationDuration()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PremiumStoryFeatureCustomExpirationDuration {
+        return PremiumStoryFeatureCustomExpirationDuration()
+    }
 }

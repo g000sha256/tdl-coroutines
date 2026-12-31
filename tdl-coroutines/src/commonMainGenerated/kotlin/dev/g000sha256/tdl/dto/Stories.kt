@@ -83,4 +83,19 @@ public class Stories public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCount: Int = this.totalCount,
+        stories: Array<Story> = this.stories,
+        pinnedStoryIds: IntArray = this.pinnedStoryIds,
+    ): Stories {
+        return Stories(
+            totalCount = totalCount,
+            stories = stories,
+            pinnedStoryIds = pinnedStoryIds,
+        )
+    }
 }

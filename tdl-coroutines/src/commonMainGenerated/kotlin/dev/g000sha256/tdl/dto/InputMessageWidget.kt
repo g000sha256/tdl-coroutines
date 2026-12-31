@@ -130,4 +130,31 @@ public class InputMessageWidget public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        width: Int = this.width,
+        height: Int = this.height,
+        html: String = this.html,
+        publicData: String = this.publicData,
+        chatData: String = this.chatData,
+        caption: FormattedText? = this.caption,
+        showCaptionAboveMedia: Boolean = this.showCaptionAboveMedia,
+        allowQueries: Boolean = this.allowQueries,
+        isShared: Boolean = this.isShared,
+    ): InputMessageWidget {
+        return InputMessageWidget(
+            width = width,
+            height = height,
+            html = html,
+            publicData = publicData,
+            chatData = chatData,
+            caption = caption,
+            showCaptionAboveMedia = showCaptionAboveMedia,
+            allowQueries = allowQueries,
+            isShared = isShared,
+        )
+    }
 }

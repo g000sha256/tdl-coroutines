@@ -97,4 +97,23 @@ public class MessageReaction public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        type: ReactionType = this.type,
+        totalCount: Int = this.totalCount,
+        isChosen: Boolean = this.isChosen,
+        usedSenderId: MessageSender? = this.usedSenderId,
+        recentSenderIds: Array<MessageSender> = this.recentSenderIds,
+    ): MessageReaction {
+        return MessageReaction(
+            type = type,
+            totalCount = totalCount,
+            isChosen = isChosen,
+            usedSenderId = usedSenderId,
+            recentSenderIds = recentSenderIds,
+        )
+    }
 }

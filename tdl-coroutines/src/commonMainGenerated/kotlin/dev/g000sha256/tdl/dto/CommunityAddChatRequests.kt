@@ -80,4 +80,19 @@ public class CommunityAddChatRequests public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCount: Int = this.totalCount,
+        requests: Array<CommunityAddChatRequest> = this.requests,
+        nextOffset: String = this.nextOffset,
+    ): CommunityAddChatRequests {
+        return CommunityAddChatRequests(
+            totalCount = totalCount,
+            requests = requests,
+            nextOffset = nextOffset,
+        )
+    }
 }

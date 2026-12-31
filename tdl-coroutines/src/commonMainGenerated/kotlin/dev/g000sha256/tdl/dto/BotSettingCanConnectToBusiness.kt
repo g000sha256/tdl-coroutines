@@ -58,4 +58,13 @@ public class BotSettingCanConnectToBusiness public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(canConnectToBusiness: Boolean = this.canConnectToBusiness): BotSettingCanConnectToBusiness {
+        return BotSettingCanConnectToBusiness(
+            canConnectToBusiness = canConnectToBusiness,
+        )
+    }
 }

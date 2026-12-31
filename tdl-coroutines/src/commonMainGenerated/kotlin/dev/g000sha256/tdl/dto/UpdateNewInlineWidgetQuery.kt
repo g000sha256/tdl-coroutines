@@ -135,4 +135,31 @@ public class UpdateNewInlineWidgetQuery public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        senderUserId: Long = this.senderUserId,
+        inlineMessageId: String = this.inlineMessageId,
+        chatInstance: Long = this.chatInstance,
+        chatType: String = this.chatType,
+        queryType: WidgetQueryType = this.queryType,
+        data: ByteArray = this.data,
+        widgetId: Long = this.widgetId,
+        walletCard: TonWalletCard? = this.walletCard,
+    ): UpdateNewInlineWidgetQuery {
+        return UpdateNewInlineWidgetQuery(
+            id = id,
+            senderUserId = senderUserId,
+            inlineMessageId = inlineMessageId,
+            chatInstance = chatInstance,
+            chatType = chatType,
+            queryType = queryType,
+            data = data,
+            widgetId = widgetId,
+            walletCard = walletCard,
+        )
+    }
 }

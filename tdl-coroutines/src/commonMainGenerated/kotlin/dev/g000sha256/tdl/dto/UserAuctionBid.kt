@@ -95,4 +95,23 @@ public class UserAuctionBid public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        starCount: Long = this.starCount,
+        bidDate: Int = this.bidDate,
+        nextBidStarCount: Long = this.nextBidStarCount,
+        ownerId: MessageSender = this.ownerId,
+        wasReturned: Boolean = this.wasReturned,
+    ): UserAuctionBid {
+        return UserAuctionBid(
+            starCount = starCount,
+            bidDate = bidDate,
+            nextBidStarCount = nextBidStarCount,
+            ownerId = ownerId,
+            wasReturned = wasReturned,
+        )
+    }
 }

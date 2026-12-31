@@ -86,4 +86,21 @@ public class LoginUrlInfoRequestConfirmation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        url: String = this.url,
+        domain: String = this.domain,
+        botUserId: Long = this.botUserId,
+        requestWriteAccess: Boolean = this.requestWriteAccess,
+    ): LoginUrlInfoRequestConfirmation {
+        return LoginUrlInfoRequestConfirmation(
+            url = url,
+            domain = domain,
+            botUserId = botUserId,
+            requestWriteAccess = requestWriteAccess,
+        )
+    }
 }

@@ -76,4 +76,19 @@ public class BusinessGreetingMessageSettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        shortcutId: Int = this.shortcutId,
+        recipients: BusinessRecipients = this.recipients,
+        inactivityDays: Int = this.inactivityDays,
+    ): BusinessGreetingMessageSettings {
+        return BusinessGreetingMessageSettings(
+            shortcutId = shortcutId,
+            recipients = recipients,
+            inactivityDays = inactivityDays,
+        )
+    }
 }

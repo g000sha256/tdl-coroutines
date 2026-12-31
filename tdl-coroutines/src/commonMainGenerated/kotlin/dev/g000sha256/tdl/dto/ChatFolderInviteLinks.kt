@@ -61,4 +61,13 @@ public class ChatFolderInviteLinks public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(inviteLinks: Array<ChatFolderInviteLink> = this.inviteLinks): ChatFolderInviteLinks {
+        return ChatFolderInviteLinks(
+            inviteLinks = inviteLinks,
+        )
+    }
 }

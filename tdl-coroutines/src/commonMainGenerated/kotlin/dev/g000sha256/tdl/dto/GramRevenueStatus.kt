@@ -86,4 +86,21 @@ public class GramRevenueStatus public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalAmount: Long = this.totalAmount,
+        balanceAmount: Long = this.balanceAmount,
+        availableAmount: Long = this.availableAmount,
+        withdrawalEnabled: Boolean = this.withdrawalEnabled,
+    ): GramRevenueStatus {
+        return GramRevenueStatus(
+            totalAmount = totalAmount,
+            balanceAmount = balanceAmount,
+            availableAmount = availableAmount,
+            withdrawalEnabled = withdrawalEnabled,
+        )
+    }
 }

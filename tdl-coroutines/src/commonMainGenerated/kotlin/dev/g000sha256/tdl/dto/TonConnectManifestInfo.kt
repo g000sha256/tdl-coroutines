@@ -76,4 +76,19 @@ public class TonConnectManifestInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        url: String = this.url,
+        name: String = this.name,
+        icon: Document? = this.icon,
+    ): TonConnectManifestInfo {
+        return TonConnectManifestInfo(
+            url = url,
+            name = name,
+            icon = icon,
+        )
+    }
 }

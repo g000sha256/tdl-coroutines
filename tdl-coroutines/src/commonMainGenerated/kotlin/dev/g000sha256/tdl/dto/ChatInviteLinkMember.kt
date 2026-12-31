@@ -86,4 +86,21 @@ public class ChatInviteLinkMember public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        userId: Long = this.userId,
+        joinedChatDate: Int = this.joinedChatDate,
+        viaChatFolderInviteLink: Boolean = this.viaChatFolderInviteLink,
+        approverUserId: Long = this.approverUserId,
+    ): ChatInviteLinkMember {
+        return ChatInviteLinkMember(
+            userId = userId,
+            joinedChatDate = joinedChatDate,
+            viaChatFolderInviteLink = viaChatFolderInviteLink,
+            approverUserId = approverUserId,
+        )
+    }
 }

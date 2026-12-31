@@ -61,4 +61,13 @@ public class GiftAuctionAcquiredGifts public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(gifts: Array<GiftAuctionAcquiredGift> = this.gifts): GiftAuctionAcquiredGifts {
+        return GiftAuctionAcquiredGifts(
+            gifts = gifts,
+        )
+    }
 }

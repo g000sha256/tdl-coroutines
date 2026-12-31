@@ -61,4 +61,13 @@ public class UpdateEmojiChatThemes public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatThemes: Array<EmojiChatTheme> = this.chatThemes): UpdateEmojiChatThemes {
+        return UpdateEmojiChatThemes(
+            chatThemes = chatThemes,
+        )
+    }
 }

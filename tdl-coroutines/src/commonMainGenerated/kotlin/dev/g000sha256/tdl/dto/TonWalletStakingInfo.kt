@@ -142,4 +142,33 @@ public class TonWalletStakingInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        isHalted: Boolean = this.isHalted,
+        areDepositsClosed: Boolean = this.areDepositsClosed,
+        annualRate: Double = this.annualRate,
+        stakedAmount: Long = this.stakedAmount,
+        availableAmount: Long = this.availableAmount,
+        pendingAmount: Long = this.pendingAmount,
+        roundCloseDate: Int = this.roundCloseDate,
+        expectedDailyProfitAmount: Long = this.expectedDailyProfitAmount,
+        expectedMonthlyProfitAmount: Long = this.expectedMonthlyProfitAmount,
+        totalProfitAmount: Long = this.totalProfitAmount,
+    ): TonWalletStakingInfo {
+        return TonWalletStakingInfo(
+            isHalted = isHalted,
+            areDepositsClosed = areDepositsClosed,
+            annualRate = annualRate,
+            stakedAmount = stakedAmount,
+            availableAmount = availableAmount,
+            pendingAmount = pendingAmount,
+            roundCloseDate = roundCloseDate,
+            expectedDailyProfitAmount = expectedDailyProfitAmount,
+            expectedMonthlyProfitAmount = expectedMonthlyProfitAmount,
+            totalProfitAmount = totalProfitAmount,
+        )
+    }
 }

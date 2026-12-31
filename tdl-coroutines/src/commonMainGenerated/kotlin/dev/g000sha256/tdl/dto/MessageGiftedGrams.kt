@@ -95,4 +95,23 @@ public class MessageGiftedGrams public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        gifterUserId: Long = this.gifterUserId,
+        receiverUserId: Long = this.receiverUserId,
+        gramAmount: Long = this.gramAmount,
+        transactionId: String = this.transactionId,
+        sticker: Sticker? = this.sticker,
+    ): MessageGiftedGrams {
+        return MessageGiftedGrams(
+            gifterUserId = gifterUserId,
+            receiverUserId = receiverUserId,
+            gramAmount = gramAmount,
+            transactionId = transactionId,
+            sticker = sticker,
+        )
+    }
 }

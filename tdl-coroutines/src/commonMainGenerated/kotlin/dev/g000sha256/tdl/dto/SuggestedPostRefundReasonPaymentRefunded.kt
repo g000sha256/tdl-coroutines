@@ -42,4 +42,11 @@ public class SuggestedPostRefundReasonPaymentRefunded public constructor() : Sug
     override fun toString(): String {
         return "SuggestedPostRefundReasonPaymentRefunded()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SuggestedPostRefundReasonPaymentRefunded {
+        return SuggestedPostRefundReasonPaymentRefunded()
+    }
 }

@@ -76,4 +76,19 @@ public class DeviceTokenWebPush public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        endpoint: String = this.endpoint,
+        p256dhBase64url: String = this.p256dhBase64url,
+        authBase64url: String = this.authBase64url,
+    ): DeviceTokenWebPush {
+        return DeviceTokenWebPush(
+            endpoint = endpoint,
+            p256dhBase64url = p256dhBase64url,
+            authBase64url = authBase64url,
+        )
+    }
 }

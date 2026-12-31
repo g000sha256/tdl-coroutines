@@ -42,4 +42,11 @@ public class SearchChatTypeFilterChannel public constructor() : SearchChatTypeFi
     override fun toString(): String {
         return "SearchChatTypeFilterChannel()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SearchChatTypeFilterChannel {
+        return SearchChatTypeFilterChannel()
+    }
 }

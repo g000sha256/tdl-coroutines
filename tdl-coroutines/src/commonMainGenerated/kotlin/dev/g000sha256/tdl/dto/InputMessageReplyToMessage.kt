@@ -86,4 +86,21 @@ public class InputMessageReplyToMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        messageId: Long = this.messageId,
+        quote: InputTextQuote? = this.quote,
+        checklistTaskId: Int = this.checklistTaskId,
+        pollOptionId: String = this.pollOptionId,
+    ): InputMessageReplyToMessage {
+        return InputMessageReplyToMessage(
+            messageId = messageId,
+            quote = quote,
+            checklistTaskId = checklistTaskId,
+            pollOptionId = pollOptionId,
+        )
+    }
 }

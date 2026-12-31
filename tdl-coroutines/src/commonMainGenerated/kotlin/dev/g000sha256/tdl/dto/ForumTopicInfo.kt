@@ -149,4 +149,35 @@ public class ForumTopicInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        forumTopicId: Int = this.forumTopicId,
+        name: String = this.name,
+        icon: ForumTopicIcon = this.icon,
+        creationDate: Int = this.creationDate,
+        creatorId: MessageSender = this.creatorId,
+        isGeneral: Boolean = this.isGeneral,
+        isOutgoing: Boolean = this.isOutgoing,
+        isClosed: Boolean = this.isClosed,
+        isHidden: Boolean = this.isHidden,
+        isNameImplicit: Boolean = this.isNameImplicit,
+    ): ForumTopicInfo {
+        return ForumTopicInfo(
+            chatId = chatId,
+            forumTopicId = forumTopicId,
+            name = name,
+            icon = icon,
+            creationDate = creationDate,
+            creatorId = creatorId,
+            isGeneral = isGeneral,
+            isOutgoing = isOutgoing,
+            isClosed = isClosed,
+            isHidden = isHidden,
+            isNameImplicit = isNameImplicit,
+        )
+    }
 }

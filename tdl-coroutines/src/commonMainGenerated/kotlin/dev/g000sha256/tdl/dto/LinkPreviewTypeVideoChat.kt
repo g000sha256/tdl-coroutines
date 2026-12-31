@@ -76,4 +76,19 @@ public class LinkPreviewTypeVideoChat public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        photo: ChatPhoto? = this.photo,
+        isLiveStream: Boolean = this.isLiveStream,
+        joinsAsSpeaker: Boolean = this.joinsAsSpeaker,
+    ): LinkPreviewTypeVideoChat {
+        return LinkPreviewTypeVideoChat(
+            photo = photo,
+            isLiveStream = isLiveStream,
+            joinsAsSpeaker = joinsAsSpeaker,
+        )
+    }
 }

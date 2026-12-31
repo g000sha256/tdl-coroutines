@@ -42,4 +42,11 @@ public class ButtonStyleSuccess public constructor() : ButtonStyle() {
     override fun toString(): String {
         return "ButtonStyleSuccess()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): ButtonStyleSuccess {
+        return ButtonStyleSuccess()
+    }
 }

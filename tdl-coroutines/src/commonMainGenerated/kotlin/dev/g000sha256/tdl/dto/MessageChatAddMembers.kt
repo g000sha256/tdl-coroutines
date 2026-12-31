@@ -61,4 +61,13 @@ public class MessageChatAddMembers public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(memberUserIds: LongArray = this.memberUserIds): MessageChatAddMembers {
+        return MessageChatAddMembers(
+            memberUserIds = memberUserIds,
+        )
+    }
 }

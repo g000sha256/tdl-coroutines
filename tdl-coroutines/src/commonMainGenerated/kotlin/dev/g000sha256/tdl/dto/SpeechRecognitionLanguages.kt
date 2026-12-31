@@ -61,4 +61,13 @@ public class SpeechRecognitionLanguages public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(languageCodes: Array<String> = this.languageCodes): SpeechRecognitionLanguages {
+        return SpeechRecognitionLanguages(
+            languageCodes = languageCodes,
+        )
+    }
 }

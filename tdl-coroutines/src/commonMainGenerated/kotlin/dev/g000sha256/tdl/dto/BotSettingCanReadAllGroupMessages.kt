@@ -58,4 +58,13 @@ public class BotSettingCanReadAllGroupMessages public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(canReadAllGroupMessages: Boolean = this.canReadAllGroupMessages): BotSettingCanReadAllGroupMessages {
+        return BotSettingCanReadAllGroupMessages(
+            canReadAllGroupMessages = canReadAllGroupMessages,
+        )
+    }
 }

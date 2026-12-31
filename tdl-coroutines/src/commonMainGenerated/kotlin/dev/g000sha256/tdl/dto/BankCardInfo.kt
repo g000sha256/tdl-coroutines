@@ -70,4 +70,14 @@ public class BankCardInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(title: String = this.title, actions: Array<BankCardActionOpenUrl> = this.actions): BankCardInfo {
+        return BankCardInfo(
+            title = title,
+            actions = actions,
+        )
+    }
 }

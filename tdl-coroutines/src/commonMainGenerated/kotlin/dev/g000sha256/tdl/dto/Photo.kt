@@ -79,4 +79,19 @@ public class Photo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        hasStickers: Boolean = this.hasStickers,
+        minithumbnail: Minithumbnail? = this.minithumbnail,
+        sizes: Array<PhotoSize> = this.sizes,
+    ): Photo {
+        return Photo(
+            hasStickers = hasStickers,
+            minithumbnail = minithumbnail,
+            sizes = sizes,
+        )
+    }
 }

@@ -71,4 +71,14 @@ public class PageBlockExpandableBlockQuote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(blocks: Array<PageBlock> = this.blocks, credit: RichText? = this.credit): PageBlockExpandableBlockQuote {
+        return PageBlockExpandableBlockQuote(
+            blocks = blocks,
+            credit = credit,
+        )
+    }
 }

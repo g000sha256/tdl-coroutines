@@ -42,4 +42,11 @@ public class TextEntityTypeTonAddress public constructor() : TextEntityType() {
     override fun toString(): String {
         return "TextEntityTypeTonAddress()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): TextEntityTypeTonAddress {
+        return TextEntityTypeTonAddress()
+    }
 }

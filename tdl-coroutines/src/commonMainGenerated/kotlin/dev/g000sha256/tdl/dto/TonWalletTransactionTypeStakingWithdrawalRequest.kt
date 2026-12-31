@@ -42,4 +42,11 @@ public class TonWalletTransactionTypeStakingWithdrawalRequest public constructor
     override fun toString(): String {
         return "TonWalletTransactionTypeStakingWithdrawalRequest()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): TonWalletTransactionTypeStakingWithdrawalRequest {
+        return TonWalletTransactionTypeStakingWithdrawalRequest()
+    }
 }

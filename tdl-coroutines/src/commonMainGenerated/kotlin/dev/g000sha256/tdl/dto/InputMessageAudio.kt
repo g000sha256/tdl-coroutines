@@ -67,4 +67,14 @@ public class InputMessageAudio public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(audio: InputAudio = this.audio, caption: FormattedText? = this.caption): InputMessageAudio {
+        return InputMessageAudio(
+            audio = audio,
+            caption = caption,
+        )
+    }
 }

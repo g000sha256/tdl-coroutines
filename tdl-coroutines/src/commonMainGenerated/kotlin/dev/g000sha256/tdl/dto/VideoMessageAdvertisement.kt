@@ -122,4 +122,29 @@ public class VideoMessageAdvertisement public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        uniqueId: Long = this.uniqueId,
+        text: String = this.text,
+        minDisplayDuration: Int = this.minDisplayDuration,
+        maxDisplayDuration: Int = this.maxDisplayDuration,
+        canBeReported: Boolean = this.canBeReported,
+        sponsor: AdvertisementSponsor = this.sponsor,
+        title: String = this.title,
+        additionalInfo: String = this.additionalInfo,
+    ): VideoMessageAdvertisement {
+        return VideoMessageAdvertisement(
+            uniqueId = uniqueId,
+            text = text,
+            minDisplayDuration = minDisplayDuration,
+            maxDisplayDuration = maxDisplayDuration,
+            canBeReported = canBeReported,
+            sponsor = sponsor,
+            title = title,
+            additionalInfo = additionalInfo,
+        )
+    }
 }

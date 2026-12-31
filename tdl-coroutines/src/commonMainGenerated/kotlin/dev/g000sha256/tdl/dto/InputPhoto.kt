@@ -107,4 +107,25 @@ public class InputPhoto public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        photo: InputFile = this.photo,
+        thumbnail: InputThumbnail? = this.thumbnail,
+        video: InputFile? = this.video,
+        addedStickerFileIds: IntArray = this.addedStickerFileIds,
+        width: Int = this.width,
+        height: Int = this.height,
+    ): InputPhoto {
+        return InputPhoto(
+            photo = photo,
+            thumbnail = thumbnail,
+            video = video,
+            addedStickerFileIds = addedStickerFileIds,
+            width = width,
+            height = height,
+        )
+    }
 }

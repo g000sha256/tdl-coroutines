@@ -76,4 +76,19 @@ public class AgeVerificationParameters public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        minAge: Int = this.minAge,
+        verificationBotUsername: String = this.verificationBotUsername,
+        country: String = this.country,
+    ): AgeVerificationParameters {
+        return AgeVerificationParameters(
+            minAge = minAge,
+            verificationBotUsername = verificationBotUsername,
+            country = country,
+        )
+    }
 }

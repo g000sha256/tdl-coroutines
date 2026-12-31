@@ -95,4 +95,23 @@ public class Passkey public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        name: String = this.name,
+        additionDate: Int = this.additionDate,
+        lastUsageDate: Int = this.lastUsageDate,
+        softwareIconCustomEmojiId: Long = this.softwareIconCustomEmojiId,
+    ): Passkey {
+        return Passkey(
+            id = id,
+            name = name,
+            additionDate = additionDate,
+            lastUsageDate = lastUsageDate,
+            softwareIconCustomEmojiId = softwareIconCustomEmojiId,
+        )
+    }
 }

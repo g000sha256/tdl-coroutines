@@ -58,4 +58,13 @@ public class BotSettingInlineQueryPlaceholder public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(placeholder: String = this.placeholder): BotSettingInlineQueryPlaceholder {
+        return BotSettingInlineQueryPlaceholder(
+            placeholder = placeholder,
+        )
+    }
 }

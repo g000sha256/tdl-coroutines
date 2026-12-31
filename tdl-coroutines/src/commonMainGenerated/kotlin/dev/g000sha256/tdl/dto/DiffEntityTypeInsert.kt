@@ -42,4 +42,11 @@ public class DiffEntityTypeInsert public constructor() : DiffEntityType() {
     override fun toString(): String {
         return "DiffEntityTypeInsert()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): DiffEntityTypeInsert {
+        return DiffEntityTypeInsert()
+    }
 }

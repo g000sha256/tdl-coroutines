@@ -58,4 +58,13 @@ public class InputPollTypeRegular public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(allowAddingOptions: Boolean = this.allowAddingOptions): InputPollTypeRegular {
+        return InputPollTypeRegular(
+            allowAddingOptions = allowAddingOptions,
+        )
+    }
 }

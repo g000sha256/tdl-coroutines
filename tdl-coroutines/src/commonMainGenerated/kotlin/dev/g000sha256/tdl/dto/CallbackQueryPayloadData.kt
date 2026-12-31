@@ -61,4 +61,13 @@ public class CallbackQueryPayloadData public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(data: ByteArray = this.data): CallbackQueryPayloadData {
+        return CallbackQueryPayloadData(
+            data = data,
+        )
+    }
 }

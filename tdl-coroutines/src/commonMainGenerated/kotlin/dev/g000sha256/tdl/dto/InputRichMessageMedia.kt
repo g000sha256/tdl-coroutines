@@ -67,4 +67,14 @@ public class InputRichMessageMedia public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(id: String = this.id, media: InputMessageContent = this.media): InputRichMessageMedia {
+        return InputRichMessageMedia(
+            id = id,
+            media = media,
+        )
+    }
 }

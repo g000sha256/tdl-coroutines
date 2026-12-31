@@ -58,4 +58,13 @@ public class LinkPreviewTypeDirectMessagesChat public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(photo: ChatPhoto? = this.photo): LinkPreviewTypeDirectMessagesChat {
+        return LinkPreviewTypeDirectMessagesChat(
+            photo = photo,
+        )
+    }
 }

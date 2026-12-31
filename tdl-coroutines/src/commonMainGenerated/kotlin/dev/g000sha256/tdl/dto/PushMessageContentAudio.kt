@@ -67,4 +67,14 @@ public class PushMessageContentAudio public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(audio: Audio? = this.audio, isPinned: Boolean = this.isPinned): PushMessageContentAudio {
+        return PushMessageContentAudio(
+            audio = audio,
+            isPinned = isPinned,
+        )
+    }
 }

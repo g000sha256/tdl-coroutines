@@ -58,4 +58,13 @@ public class WidgetQueryAnswer public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(data: String = this.data): WidgetQueryAnswer {
+        return WidgetQueryAnswer(
+            data = data,
+        )
+    }
 }

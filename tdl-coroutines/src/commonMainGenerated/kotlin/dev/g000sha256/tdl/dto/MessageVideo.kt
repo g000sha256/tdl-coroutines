@@ -137,4 +137,31 @@ public class MessageVideo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        video: Video = this.video,
+        alternativeVideos: Array<AlternativeVideo> = this.alternativeVideos,
+        storyboards: Array<VideoStoryboard> = this.storyboards,
+        cover: Photo? = this.cover,
+        startTimestamp: Int = this.startTimestamp,
+        caption: FormattedText = this.caption,
+        showCaptionAboveMedia: Boolean = this.showCaptionAboveMedia,
+        hasSpoiler: Boolean = this.hasSpoiler,
+        isSecret: Boolean = this.isSecret,
+    ): MessageVideo {
+        return MessageVideo(
+            video = video,
+            alternativeVideos = alternativeVideos,
+            storyboards = storyboards,
+            cover = cover,
+            startTimestamp = startTimestamp,
+            caption = caption,
+            showCaptionAboveMedia = showCaptionAboveMedia,
+            hasSpoiler = hasSpoiler,
+            isSecret = isSecret,
+        )
+    }
 }

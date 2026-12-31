@@ -61,4 +61,13 @@ public class CurrencyExchangeRates public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(rates: Array<CurrencyExchangeRate> = this.rates): CurrencyExchangeRates {
+        return CurrencyExchangeRates(
+            rates = rates,
+        )
+    }
 }

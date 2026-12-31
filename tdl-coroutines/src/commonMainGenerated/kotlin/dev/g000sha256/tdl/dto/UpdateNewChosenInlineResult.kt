@@ -95,4 +95,23 @@ public class UpdateNewChosenInlineResult public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        senderUserId: Long = this.senderUserId,
+        userLocation: Location? = this.userLocation,
+        query: String = this.query,
+        resultId: String = this.resultId,
+        inlineMessageId: String = this.inlineMessageId,
+    ): UpdateNewChosenInlineResult {
+        return UpdateNewChosenInlineResult(
+            senderUserId = senderUserId,
+            userLocation = userLocation,
+            query = query,
+            resultId = resultId,
+            inlineMessageId = inlineMessageId,
+        )
+    }
 }

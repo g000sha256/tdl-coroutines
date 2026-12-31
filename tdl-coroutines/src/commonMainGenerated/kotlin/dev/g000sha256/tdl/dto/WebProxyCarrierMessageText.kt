@@ -58,4 +58,13 @@ public class WebProxyCarrierMessageText public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: String = this.text): WebProxyCarrierMessageText {
+        return WebProxyCarrierMessageText(
+            text = text,
+        )
+    }
 }

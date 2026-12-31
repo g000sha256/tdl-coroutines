@@ -85,4 +85,21 @@ public class PaidMediaPreview public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        width: Int = this.width,
+        height: Int = this.height,
+        duration: Int = this.duration,
+        minithumbnail: Minithumbnail? = this.minithumbnail,
+    ): PaidMediaPreview {
+        return PaidMediaPreview(
+            width = width,
+            height = height,
+            duration = duration,
+            minithumbnail = minithumbnail,
+        )
+    }
 }

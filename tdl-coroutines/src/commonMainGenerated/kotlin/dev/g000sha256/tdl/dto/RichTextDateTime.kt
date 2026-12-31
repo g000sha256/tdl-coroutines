@@ -76,4 +76,19 @@ public class RichTextDateTime public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        text: RichText = this.text,
+        unixTime: Int = this.unixTime,
+        formattingType: DateTimeFormattingType? = this.formattingType,
+    ): RichTextDateTime {
+        return RichTextDateTime(
+            text = text,
+            unixTime = unixTime,
+            formattingType = formattingType,
+        )
+    }
 }

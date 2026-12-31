@@ -80,4 +80,19 @@ public class FoundFileDownloads public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCounts: DownloadedFileCounts = this.totalCounts,
+        files: Array<FileDownload> = this.files,
+        nextOffset: String = this.nextOffset,
+    ): FoundFileDownloads {
+        return FoundFileDownloads(
+            totalCounts = totalCounts,
+            files = files,
+            nextOffset = nextOffset,
+        )
+    }
 }

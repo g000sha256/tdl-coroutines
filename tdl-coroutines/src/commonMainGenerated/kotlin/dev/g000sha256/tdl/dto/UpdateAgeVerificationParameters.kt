@@ -58,4 +58,13 @@ public class UpdateAgeVerificationParameters public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(parameters: AgeVerificationParameters? = this.parameters): UpdateAgeVerificationParameters {
+        return UpdateAgeVerificationParameters(
+            parameters = parameters,
+        )
+    }
 }

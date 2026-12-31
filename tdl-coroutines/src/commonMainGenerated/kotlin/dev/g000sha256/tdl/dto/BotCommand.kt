@@ -76,4 +76,19 @@ public class BotCommand public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        command: String = this.command,
+        description: String = this.description,
+        isEphemeral: Boolean = this.isEphemeral,
+    ): BotCommand {
+        return BotCommand(
+            command = command,
+            description = description,
+            isEphemeral = isEphemeral,
+        )
+    }
 }

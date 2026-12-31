@@ -67,4 +67,14 @@ public class BusinessOpeningHoursInterval public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(startMinute: Int = this.startMinute, endMinute: Int = this.endMinute): BusinessOpeningHoursInterval {
+        return BusinessOpeningHoursInterval(
+            startMinute = startMinute,
+            endMinute = endMinute,
+        )
+    }
 }

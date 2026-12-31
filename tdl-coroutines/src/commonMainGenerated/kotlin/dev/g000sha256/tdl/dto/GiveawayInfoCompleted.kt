@@ -122,4 +122,29 @@ public class GiveawayInfoCompleted public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        creationDate: Int = this.creationDate,
+        actualWinnersSelectionDate: Int = this.actualWinnersSelectionDate,
+        wasRefunded: Boolean = this.wasRefunded,
+        isWinner: Boolean = this.isWinner,
+        winnerCount: Int = this.winnerCount,
+        activationCount: Int = this.activationCount,
+        giftCode: String = this.giftCode,
+        wonStarCount: Long = this.wonStarCount,
+    ): GiveawayInfoCompleted {
+        return GiveawayInfoCompleted(
+            creationDate = creationDate,
+            actualWinnersSelectionDate = actualWinnersSelectionDate,
+            wasRefunded = wasRefunded,
+            isWinner = isWinner,
+            winnerCount = winnerCount,
+            activationCount = activationCount,
+            giftCode = giftCode,
+            wonStarCount = wonStarCount,
+        )
+    }
 }

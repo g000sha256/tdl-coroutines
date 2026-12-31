@@ -58,4 +58,13 @@ public class InternalLinkTypeBackground public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(backgroundName: String = this.backgroundName): InternalLinkTypeBackground {
+        return InternalLinkTypeBackground(
+            backgroundName = backgroundName,
+        )
+    }
 }

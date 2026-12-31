@@ -104,4 +104,25 @@ public class ProfilePhoto public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        small: File = this.small,
+        big: File = this.big,
+        minithumbnail: Minithumbnail? = this.minithumbnail,
+        hasAnimation: Boolean = this.hasAnimation,
+        isPersonal: Boolean = this.isPersonal,
+    ): ProfilePhoto {
+        return ProfilePhoto(
+            id = id,
+            small = small,
+            big = big,
+            minithumbnail = minithumbnail,
+            hasAnimation = hasAnimation,
+            isPersonal = isPersonal,
+        )
+    }
 }

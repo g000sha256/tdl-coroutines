@@ -58,4 +58,13 @@ public class ChatEventIsForumToggled public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(isForum: Boolean = this.isForum): ChatEventIsForumToggled {
+        return ChatEventIsForumToggled(
+            isForum = isForum,
+        )
+    }
 }

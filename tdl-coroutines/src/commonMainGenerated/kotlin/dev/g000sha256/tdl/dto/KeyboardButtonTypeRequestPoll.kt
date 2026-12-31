@@ -67,4 +67,14 @@ public class KeyboardButtonTypeRequestPoll public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(forceRegular: Boolean = this.forceRegular, forceQuiz: Boolean = this.forceQuiz): KeyboardButtonTypeRequestPoll {
+        return KeyboardButtonTypeRequestPoll(
+            forceRegular = forceRegular,
+            forceQuiz = forceQuiz,
+        )
+    }
 }

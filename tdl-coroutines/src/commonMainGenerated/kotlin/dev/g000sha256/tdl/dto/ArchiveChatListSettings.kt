@@ -76,4 +76,19 @@ public class ArchiveChatListSettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        archiveAndMuteNewChatsFromUnknownUsers: Boolean = this.archiveAndMuteNewChatsFromUnknownUsers,
+        keepUnmutedChatsArchived: Boolean = this.keepUnmutedChatsArchived,
+        keepChatsFromFoldersArchived: Boolean = this.keepChatsFromFoldersArchived,
+    ): ArchiveChatListSettings {
+        return ArchiveChatListSettings(
+            archiveAndMuteNewChatsFromUnknownUsers = archiveAndMuteNewChatsFromUnknownUsers,
+            keepUnmutedChatsArchived = keepUnmutedChatsArchived,
+            keepChatsFromFoldersArchived = keepChatsFromFoldersArchived,
+        )
+    }
 }

@@ -61,4 +61,13 @@ public class TestVectorInt public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(value: IntArray = this.value): TestVectorInt {
+        return TestVectorInt(
+            value = value,
+        )
+    }
 }

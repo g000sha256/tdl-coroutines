@@ -58,4 +58,13 @@ public class SupergroupMembersFilterContacts public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(query: String = this.query): SupergroupMembersFilterContacts {
+        return SupergroupMembersFilterContacts(
+            query = query,
+        )
+    }
 }

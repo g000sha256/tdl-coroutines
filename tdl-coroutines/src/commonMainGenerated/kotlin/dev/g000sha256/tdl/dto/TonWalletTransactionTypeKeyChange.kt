@@ -42,4 +42,11 @@ public class TonWalletTransactionTypeKeyChange public constructor() : TonWalletT
     override fun toString(): String {
         return "TonWalletTransactionTypeKeyChange()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): TonWalletTransactionTypeKeyChange {
+        return TonWalletTransactionTypeKeyChange()
+    }
 }

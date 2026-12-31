@@ -99,4 +99,23 @@ public class TonWalletMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        destinationAddress: String = this.destinationAddress,
+        gramAmount: Long = this.gramAmount,
+        sendMode: Int = this.sendMode,
+        body: ByteArray = this.body,
+        initialState: TonSmartContractInitialState? = this.initialState,
+    ): TonWalletMessage {
+        return TonWalletMessage(
+            destinationAddress = destinationAddress,
+            gramAmount = gramAmount,
+            sendMode = sendMode,
+            body = body,
+            initialState = initialState,
+        )
+    }
 }

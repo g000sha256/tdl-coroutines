@@ -85,4 +85,21 @@ public class StoryAreaTypeSuggestedReaction public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        reactionType: ReactionType = this.reactionType,
+        totalCount: Int = this.totalCount,
+        isDark: Boolean = this.isDark,
+        isFlipped: Boolean = this.isFlipped,
+    ): StoryAreaTypeSuggestedReaction {
+        return StoryAreaTypeSuggestedReaction(
+            reactionType = reactionType,
+            totalCount = totalCount,
+            isDark = isDark,
+            isFlipped = isFlipped,
+        )
+    }
 }

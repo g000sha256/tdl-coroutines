@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -75,5 +75,20 @@ public class PushMessageContentChatAddMembers public constructor(
             append(isReturned)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        memberName: String = this.memberName,
+        isCurrentUser: Boolean = this.isCurrentUser,
+        isReturned: Boolean = this.isReturned,
+    ): PushMessageContentChatAddMembers {
+        return PushMessageContentChatAddMembers(
+            memberName = memberName,
+            isCurrentUser = isCurrentUser,
+            isReturned = isReturned,
+        )
     }
 }

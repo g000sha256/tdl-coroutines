@@ -61,4 +61,13 @@ public class LinkPreviewTypeStickerSet public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(stickers: Array<Sticker> = this.stickers): LinkPreviewTypeStickerSet {
+        return LinkPreviewTypeStickerSet(
+            stickers = stickers,
+        )
+    }
 }

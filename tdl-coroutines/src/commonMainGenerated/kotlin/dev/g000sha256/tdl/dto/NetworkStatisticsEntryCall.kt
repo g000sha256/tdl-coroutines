@@ -87,4 +87,21 @@ public class NetworkStatisticsEntryCall public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        networkType: NetworkType = this.networkType,
+        sentBytes: Long = this.sentBytes,
+        receivedBytes: Long = this.receivedBytes,
+        duration: Double = this.duration,
+    ): NetworkStatisticsEntryCall {
+        return NetworkStatisticsEntryCall(
+            networkType = networkType,
+            sentBytes = sentBytes,
+            receivedBytes = receivedBytes,
+            duration = duration,
+        )
+    }
 }

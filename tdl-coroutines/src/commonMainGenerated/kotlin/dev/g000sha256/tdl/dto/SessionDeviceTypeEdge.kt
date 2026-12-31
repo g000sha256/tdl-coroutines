@@ -42,4 +42,11 @@ public class SessionDeviceTypeEdge public constructor() : SessionDeviceType() {
     override fun toString(): String {
         return "SessionDeviceTypeEdge()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SessionDeviceTypeEdge {
+        return SessionDeviceTypeEdge()
+    }
 }

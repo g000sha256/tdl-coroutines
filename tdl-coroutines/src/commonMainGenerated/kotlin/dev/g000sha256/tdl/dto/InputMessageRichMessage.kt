@@ -67,4 +67,14 @@ public class InputMessageRichMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(message: InputRichMessage = this.message, clearDraft: Boolean = this.clearDraft): InputMessageRichMessage {
+        return InputMessageRichMessage(
+            message = message,
+            clearDraft = clearDraft,
+        )
+    }
 }

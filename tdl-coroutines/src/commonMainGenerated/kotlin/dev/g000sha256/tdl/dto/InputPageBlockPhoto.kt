@@ -76,4 +76,19 @@ public class InputPageBlockPhoto public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        photo: InputPhoto = this.photo,
+        caption: PageBlockCaption? = this.caption,
+        hasSpoiler: Boolean = this.hasSpoiler,
+    ): InputPageBlockPhoto {
+        return InputPageBlockPhoto(
+            photo = photo,
+            caption = caption,
+            hasSpoiler = hasSpoiler,
+        )
+    }
 }

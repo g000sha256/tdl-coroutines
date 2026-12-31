@@ -58,4 +58,13 @@ public class GiveawayParticipantStatusAlreadyWasMember public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(joinedChatDate: Int = this.joinedChatDate): GiveawayParticipantStatusAlreadyWasMember {
+        return GiveawayParticipantStatusAlreadyWasMember(
+            joinedChatDate = joinedChatDate,
+        )
+    }
 }

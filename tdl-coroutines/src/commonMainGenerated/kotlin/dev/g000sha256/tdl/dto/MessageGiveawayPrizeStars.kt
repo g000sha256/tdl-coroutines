@@ -104,4 +104,25 @@ public class MessageGiveawayPrizeStars public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        starCount: Long = this.starCount,
+        transactionId: String = this.transactionId,
+        boostedChatId: Long = this.boostedChatId,
+        giveawayMessageId: Long = this.giveawayMessageId,
+        isUnclaimed: Boolean = this.isUnclaimed,
+        sticker: Sticker? = this.sticker,
+    ): MessageGiveawayPrizeStars {
+        return MessageGiveawayPrizeStars(
+            starCount = starCount,
+            transactionId = transactionId,
+            boostedChatId = boostedChatId,
+            giveawayMessageId = giveawayMessageId,
+            isUnclaimed = isUnclaimed,
+            sticker = sticker,
+        )
+    }
 }

@@ -42,4 +42,11 @@ public class SearchMessagesFilterUnreadReaction public constructor() : SearchMes
     override fun toString(): String {
         return "SearchMessagesFilterUnreadReaction()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SearchMessagesFilterUnreadReaction {
+        return SearchMessagesFilterUnreadReaction()
+    }
 }

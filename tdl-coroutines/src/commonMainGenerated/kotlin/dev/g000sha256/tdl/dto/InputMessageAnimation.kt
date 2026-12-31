@@ -85,4 +85,21 @@ public class InputMessageAnimation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        animation: InputAnimation = this.animation,
+        caption: FormattedText? = this.caption,
+        showCaptionAboveMedia: Boolean = this.showCaptionAboveMedia,
+        hasSpoiler: Boolean = this.hasSpoiler,
+    ): InputMessageAnimation {
+        return InputMessageAnimation(
+            animation = animation,
+            caption = caption,
+            showCaptionAboveMedia = showCaptionAboveMedia,
+            hasSpoiler = hasSpoiler,
+        )
+    }
 }

@@ -58,4 +58,13 @@ public class SettingsSectionDataAndStorage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(subsection: String = this.subsection): SettingsSectionDataAndStorage {
+        return SettingsSectionDataAndStorage(
+            subsection = subsection,
+        )
+    }
 }

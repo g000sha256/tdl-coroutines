@@ -85,4 +85,21 @@ public class ImportedContact public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        phoneNumber: String = this.phoneNumber,
+        firstName: String = this.firstName,
+        lastName: String = this.lastName,
+        note: FormattedText? = this.note,
+    ): ImportedContact {
+        return ImportedContact(
+            phoneNumber = phoneNumber,
+            firstName = firstName,
+            lastName = lastName,
+            note = note,
+        )
+    }
 }

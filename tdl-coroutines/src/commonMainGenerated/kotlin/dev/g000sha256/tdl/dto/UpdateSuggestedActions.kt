@@ -73,4 +73,14 @@ public class UpdateSuggestedActions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(addedActions: Array<SuggestedAction> = this.addedActions, removedActions: Array<SuggestedAction> = this.removedActions): UpdateSuggestedActions {
+        return UpdateSuggestedActions(
+            addedActions = addedActions,
+            removedActions = removedActions,
+        )
+    }
 }

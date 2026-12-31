@@ -61,4 +61,13 @@ public class TextEntities public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(entities: Array<TextEntity> = this.entities): TextEntities {
+        return TextEntities(
+            entities = entities,
+        )
+    }
 }

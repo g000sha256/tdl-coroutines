@@ -74,4 +74,14 @@ public class NewsfeedInterestCategories public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(categories: Array<NewsfeedInterestCategory> = this.categories, selectedCategoryIds: IntArray = this.selectedCategoryIds): NewsfeedInterestCategories {
+        return NewsfeedInterestCategories(
+            categories = categories,
+            selectedCategoryIds = selectedCategoryIds,
+        )
+    }
 }

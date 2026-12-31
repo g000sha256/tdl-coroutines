@@ -58,4 +58,13 @@ public class WidgetQueryTypeData public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(withWallet: Boolean = this.withWallet): WidgetQueryTypeData {
+        return WidgetQueryTypeData(
+            withWallet = withWallet,
+        )
+    }
 }

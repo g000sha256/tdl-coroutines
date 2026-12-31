@@ -131,4 +131,31 @@ public class MessageInvoice public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        productInfo: ProductInfo = this.productInfo,
+        currency: String = this.currency,
+        totalAmount: Long = this.totalAmount,
+        startParameter: String = this.startParameter,
+        isTest: Boolean = this.isTest,
+        needShippingAddress: Boolean = this.needShippingAddress,
+        receiptMessageId: Long = this.receiptMessageId,
+        paidMedia: PaidMedia? = this.paidMedia,
+        paidMediaCaption: FormattedText? = this.paidMediaCaption,
+    ): MessageInvoice {
+        return MessageInvoice(
+            productInfo = productInfo,
+            currency = currency,
+            totalAmount = totalAmount,
+            startParameter = startParameter,
+            isTest = isTest,
+            needShippingAddress = needShippingAddress,
+            receiptMessageId = receiptMessageId,
+            paidMedia = paidMedia,
+            paidMediaCaption = paidMediaCaption,
+        )
+    }
 }

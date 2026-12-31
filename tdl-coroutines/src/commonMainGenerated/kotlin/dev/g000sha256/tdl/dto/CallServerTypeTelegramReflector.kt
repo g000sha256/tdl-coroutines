@@ -71,4 +71,14 @@ public class CallServerTypeTelegramReflector public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(peerTag: ByteArray = this.peerTag, isTcp: Boolean = this.isTcp): CallServerTypeTelegramReflector {
+        return CallServerTypeTelegramReflector(
+            peerTag = peerTag,
+            isTcp = isTcp,
+        )
+    }
 }

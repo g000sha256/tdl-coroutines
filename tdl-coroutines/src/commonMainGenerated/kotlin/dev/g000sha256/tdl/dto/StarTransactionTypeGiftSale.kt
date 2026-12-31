@@ -68,4 +68,14 @@ public class StarTransactionTypeGiftSale public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userId: Long = this.userId, gift: Gift = this.gift): StarTransactionTypeGiftSale {
+        return StarTransactionTypeGiftSale(
+            userId = userId,
+            gift = gift,
+        )
+    }
 }

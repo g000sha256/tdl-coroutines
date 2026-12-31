@@ -80,4 +80,19 @@ public class InputProfileShareThemeEmoji public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        emojis: Array<EmojiType> = this.emojis,
+        useDefaultBackground: Boolean = this.useDefaultBackground,
+        backgroundBackdropId: Int = this.backgroundBackdropId,
+    ): InputProfileShareThemeEmoji {
+        return InputProfileShareThemeEmoji(
+            emojis = emojis,
+            useDefaultBackground = useDefaultBackground,
+            backgroundBackdropId = backgroundBackdropId,
+        )
+    }
 }

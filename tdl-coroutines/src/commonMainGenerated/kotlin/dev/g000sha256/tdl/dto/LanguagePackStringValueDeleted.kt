@@ -42,4 +42,11 @@ public class LanguagePackStringValueDeleted public constructor() : LanguagePackS
     override fun toString(): String {
         return "LanguagePackStringValueDeleted()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): LanguagePackStringValueDeleted {
+        return LanguagePackStringValueDeleted()
+    }
 }

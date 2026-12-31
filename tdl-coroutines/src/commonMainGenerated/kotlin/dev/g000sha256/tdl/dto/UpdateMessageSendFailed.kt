@@ -77,4 +77,19 @@ public class UpdateMessageSendFailed public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        message: Message = this.message,
+        oldMessageId: Long = this.oldMessageId,
+        error: Error = this.error,
+    ): UpdateMessageSendFailed {
+        return UpdateMessageSendFailed(
+            message = message,
+            oldMessageId = oldMessageId,
+            error = error,
+        )
+    }
 }

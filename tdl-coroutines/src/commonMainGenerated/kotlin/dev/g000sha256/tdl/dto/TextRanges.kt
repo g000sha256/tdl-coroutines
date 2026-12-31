@@ -61,4 +61,13 @@ public class TextRanges public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(ranges: Array<TextRange> = this.ranges): TextRanges {
+        return TextRanges(
+            ranges = ranges,
+        )
+    }
 }

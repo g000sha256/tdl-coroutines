@@ -58,4 +58,13 @@ public class PushMessageContentMessageForwards public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(totalCount: Int = this.totalCount): PushMessageContentMessageForwards {
+        return PushMessageContentMessageForwards(
+            totalCount = totalCount,
+        )
+    }
 }

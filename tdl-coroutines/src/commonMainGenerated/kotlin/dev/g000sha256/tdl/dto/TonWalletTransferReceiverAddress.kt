@@ -58,4 +58,13 @@ public class TonWalletTransferReceiverAddress public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(address: String = this.address): TonWalletTransferReceiverAddress {
+        return TonWalletTransferReceiverAddress(
+            address = address,
+        )
+    }
 }

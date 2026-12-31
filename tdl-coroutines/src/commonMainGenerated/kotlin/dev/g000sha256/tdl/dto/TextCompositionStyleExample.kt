@@ -67,4 +67,14 @@ public class TextCompositionStyleExample public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(sourceText: FormattedText = this.sourceText, resultText: FormattedText = this.resultText): TextCompositionStyleExample {
+        return TextCompositionStyleExample(
+            sourceText = sourceText,
+            resultText = resultText,
+        )
+    }
 }

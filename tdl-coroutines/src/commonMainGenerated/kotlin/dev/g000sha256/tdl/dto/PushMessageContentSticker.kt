@@ -76,4 +76,19 @@ public class PushMessageContentSticker public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        sticker: Sticker? = this.sticker,
+        emoji: String = this.emoji,
+        isPinned: Boolean = this.isPinned,
+    ): PushMessageContentSticker {
+        return PushMessageContentSticker(
+            sticker = sticker,
+            emoji = emoji,
+            isPinned = isPinned,
+        )
+    }
 }

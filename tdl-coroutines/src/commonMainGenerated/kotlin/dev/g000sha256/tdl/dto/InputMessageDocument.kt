@@ -67,4 +67,14 @@ public class InputMessageDocument public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(document: InputDocument = this.document, caption: FormattedText? = this.caption): InputMessageDocument {
+        return InputMessageDocument(
+            document = document,
+            caption = caption,
+        )
+    }
 }

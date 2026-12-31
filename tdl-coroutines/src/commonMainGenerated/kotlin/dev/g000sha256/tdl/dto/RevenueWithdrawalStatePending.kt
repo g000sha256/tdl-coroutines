@@ -42,4 +42,11 @@ public class RevenueWithdrawalStatePending public constructor() : RevenueWithdra
     override fun toString(): String {
         return "RevenueWithdrawalStatePending()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): RevenueWithdrawalStatePending {
+        return RevenueWithdrawalStatePending()
+    }
 }

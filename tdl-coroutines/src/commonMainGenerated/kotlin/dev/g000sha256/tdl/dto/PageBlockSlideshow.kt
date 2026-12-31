@@ -71,4 +71,14 @@ public class PageBlockSlideshow public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(blocks: Array<PageBlock> = this.blocks, caption: PageBlockCaption? = this.caption): PageBlockSlideshow {
+        return PageBlockSlideshow(
+            blocks = blocks,
+            caption = caption,
+        )
+    }
 }

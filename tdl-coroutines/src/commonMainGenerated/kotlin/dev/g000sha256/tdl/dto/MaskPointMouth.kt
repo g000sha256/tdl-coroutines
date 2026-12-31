@@ -42,4 +42,11 @@ public class MaskPointMouth public constructor() : MaskPoint() {
     override fun toString(): String {
         return "MaskPointMouth()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): MaskPointMouth {
+        return MaskPointMouth()
+    }
 }

@@ -128,4 +128,29 @@ public class BasicGroupFullInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        photo: ChatPhoto? = this.photo,
+        description: String = this.description,
+        creatorUserId: Long = this.creatorUserId,
+        members: Array<ChatMember> = this.members,
+        canHideMembers: Boolean = this.canHideMembers,
+        canToggleAggressiveAntiSpam: Boolean = this.canToggleAggressiveAntiSpam,
+        inviteLink: ChatInviteLink? = this.inviteLink,
+        botCommands: Array<BotCommands> = this.botCommands,
+    ): BasicGroupFullInfo {
+        return BasicGroupFullInfo(
+            photo = photo,
+            description = description,
+            creatorUserId = creatorUserId,
+            members = members,
+            canHideMembers = canHideMembers,
+            canToggleAggressiveAntiSpam = canToggleAggressiveAntiSpam,
+            inviteLink = inviteLink,
+            botCommands = botCommands,
+        )
+    }
 }

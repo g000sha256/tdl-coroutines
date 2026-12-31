@@ -58,4 +58,13 @@ public class PremiumSourceLink public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(referrer: String = this.referrer): PremiumSourceLink {
+        return PremiumSourceLink(
+            referrer = referrer,
+        )
+    }
 }

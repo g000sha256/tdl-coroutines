@@ -42,4 +42,11 @@ public class StoryListMain public constructor() : StoryList() {
     override fun toString(): String {
         return "StoryListMain()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): StoryListMain {
+        return StoryListMain()
+    }
 }

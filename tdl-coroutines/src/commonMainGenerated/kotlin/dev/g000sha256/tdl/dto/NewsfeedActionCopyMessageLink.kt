@@ -42,4 +42,11 @@ public class NewsfeedActionCopyMessageLink public constructor() : NewsfeedAction
     override fun toString(): String {
         return "NewsfeedActionCopyMessageLink()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): NewsfeedActionCopyMessageLink {
+        return NewsfeedActionCopyMessageLink()
+    }
 }

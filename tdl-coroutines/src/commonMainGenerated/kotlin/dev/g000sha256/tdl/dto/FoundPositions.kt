@@ -70,4 +70,14 @@ public class FoundPositions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(totalCount: Int = this.totalCount, positions: IntArray = this.positions): FoundPositions {
+        return FoundPositions(
+            totalCount = totalCount,
+            positions = positions,
+        )
+    }
 }

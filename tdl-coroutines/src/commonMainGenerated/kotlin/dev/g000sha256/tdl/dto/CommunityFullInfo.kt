@@ -107,4 +107,25 @@ public class CommunityFullInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        photo: ChatPhoto? = this.photo,
+        chats: Array<CommunityChat> = this.chats,
+        administratorCount: Int = this.administratorCount,
+        bannedCount: Int = this.bannedCount,
+        addChatRequestCount: Int = this.addChatRequestCount,
+        notificationSettings: ChatNotificationSettings = this.notificationSettings,
+    ): CommunityFullInfo {
+        return CommunityFullInfo(
+            photo = photo,
+            chats = chats,
+            administratorCount = administratorCount,
+            bannedCount = bannedCount,
+            addChatRequestCount = addChatRequestCount,
+            notificationSettings = notificationSettings,
+        )
+    }
 }

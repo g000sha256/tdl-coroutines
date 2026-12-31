@@ -107,4 +107,25 @@ public class ChatActiveStories public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        list: StoryList? = this.list,
+        order: Long = this.order,
+        canBeArchived: Boolean = this.canBeArchived,
+        maxReadStoryId: Int = this.maxReadStoryId,
+        stories: Array<StoryInfo> = this.stories,
+    ): ChatActiveStories {
+        return ChatActiveStories(
+            chatId = chatId,
+            list = list,
+            order = order,
+            canBeArchived = canBeArchived,
+            maxReadStoryId = maxReadStoryId,
+            stories = stories,
+        )
+    }
 }

@@ -86,4 +86,21 @@ public class UpdateFileGenerationStart public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        generationId: Long = this.generationId,
+        originalPath: String = this.originalPath,
+        destinationPath: String = this.destinationPath,
+        conversion: String = this.conversion,
+    ): UpdateFileGenerationStart {
+        return UpdateFileGenerationStart(
+            generationId = generationId,
+            originalPath = originalPath,
+            destinationPath = destinationPath,
+            conversion = conversion,
+        )
+    }
 }

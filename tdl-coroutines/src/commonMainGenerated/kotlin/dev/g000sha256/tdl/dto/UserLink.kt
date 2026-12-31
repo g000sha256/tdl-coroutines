@@ -76,4 +76,19 @@ public class UserLink public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        url: String = this.url,
+        expiresIn: Int = this.expiresIn,
+        canGetPermanentLink: Boolean = this.canGetPermanentLink,
+    ): UserLink {
+        return UserLink(
+            url = url,
+            expiresIn = expiresIn,
+            canGetPermanentLink = canGetPermanentLink,
+        )
+    }
 }

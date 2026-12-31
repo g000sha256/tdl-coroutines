@@ -76,4 +76,19 @@ public class InputMessageText public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        text: FormattedText = this.text,
+        linkPreviewOptions: LinkPreviewOptions? = this.linkPreviewOptions,
+        clearDraft: Boolean = this.clearDraft,
+    ): InputMessageText {
+        return InputMessageText(
+            text = text,
+            linkPreviewOptions = linkPreviewOptions,
+            clearDraft = clearDraft,
+        )
+    }
 }

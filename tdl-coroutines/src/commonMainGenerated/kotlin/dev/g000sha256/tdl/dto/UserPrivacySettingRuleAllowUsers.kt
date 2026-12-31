@@ -61,4 +61,13 @@ public class UserPrivacySettingRuleAllowUsers public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userIds: LongArray = this.userIds): UserPrivacySettingRuleAllowUsers {
+        return UserPrivacySettingRuleAllowUsers(
+            userIds = userIds,
+        )
+    }
 }

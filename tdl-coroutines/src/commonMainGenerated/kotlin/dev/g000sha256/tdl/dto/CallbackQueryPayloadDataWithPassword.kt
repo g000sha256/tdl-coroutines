@@ -70,4 +70,14 @@ public class CallbackQueryPayloadDataWithPassword public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(password: String = this.password, data: ByteArray = this.data): CallbackQueryPayloadDataWithPassword {
+        return CallbackQueryPayloadDataWithPassword(
+            password = password,
+            data = data,
+        )
+    }
 }

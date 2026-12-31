@@ -82,4 +82,19 @@ public class ChatFolderInviteLinkInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatFolderInfo: ChatFolderInfo = this.chatFolderInfo,
+        missingChatIds: LongArray = this.missingChatIds,
+        addedChatIds: LongArray = this.addedChatIds,
+    ): ChatFolderInviteLinkInfo {
+        return ChatFolderInviteLinkInfo(
+            chatFolderInfo = chatFolderInfo,
+            missingChatIds = missingChatIds,
+            addedChatIds = addedChatIds,
+        )
+    }
 }

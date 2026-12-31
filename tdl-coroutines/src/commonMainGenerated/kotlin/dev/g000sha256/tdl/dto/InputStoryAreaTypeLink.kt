@@ -58,4 +58,13 @@ public class InputStoryAreaTypeLink public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(url: String = this.url): InputStoryAreaTypeLink {
+        return InputStoryAreaTypeLink(
+            url = url,
+        )
+    }
 }

@@ -85,4 +85,21 @@ public class BusinessConnectedBotInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        bot: BusinessConnectedBot = this.bot,
+        connectionDate: Int = this.connectionDate,
+        deviceModel: String = this.deviceModel,
+        location: String = this.location,
+    ): BusinessConnectedBotInfo {
+        return BusinessConnectedBotInfo(
+            bot = bot,
+            connectionDate = connectionDate,
+            deviceModel = deviceModel,
+            location = location,
+        )
+    }
 }

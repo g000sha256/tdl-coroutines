@@ -85,4 +85,21 @@ public class GiftCollection public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        name: String = this.name,
+        icon: Sticker? = this.icon,
+        giftCount: Int = this.giftCount,
+    ): GiftCollection {
+        return GiftCollection(
+            id = id,
+            name = name,
+            icon = icon,
+            giftCount = giftCount,
+        )
+    }
 }

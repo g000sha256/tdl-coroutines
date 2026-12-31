@@ -58,4 +58,13 @@ public class EmojiTypeRegular public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(emoji: String = this.emoji): EmojiTypeRegular {
+        return EmojiTypeRegular(
+            emoji = emoji,
+        )
+    }
 }

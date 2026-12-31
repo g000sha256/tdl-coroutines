@@ -104,4 +104,25 @@ public class PremiumPaymentOption public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        currency: String = this.currency,
+        amount: Long = this.amount,
+        discountPercentage: Int = this.discountPercentage,
+        monthCount: Int = this.monthCount,
+        storeProductId: String = this.storeProductId,
+        paymentLink: InternalLinkType? = this.paymentLink,
+    ): PremiumPaymentOption {
+        return PremiumPaymentOption(
+            currency = currency,
+            amount = amount,
+            discountPercentage = discountPercentage,
+            monthCount = monthCount,
+            storeProductId = storeProductId,
+            paymentLink = paymentLink,
+        )
+    }
 }

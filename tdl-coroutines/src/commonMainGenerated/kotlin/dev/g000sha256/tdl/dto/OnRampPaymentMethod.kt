@@ -67,4 +67,14 @@ public class OnRampPaymentMethod public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(name: String = this.name, isAvailable: Boolean = this.isAvailable): OnRampPaymentMethod {
+        return OnRampPaymentMethod(
+            name = name,
+            isAvailable = isAvailable,
+        )
+    }
 }

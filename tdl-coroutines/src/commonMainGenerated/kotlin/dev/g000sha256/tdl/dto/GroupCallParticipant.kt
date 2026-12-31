@@ -211,4 +211,49 @@ public class GroupCallParticipant public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        participantId: MessageSender = this.participantId,
+        audioSourceId: Int = this.audioSourceId,
+        screenSharingAudioSourceId: Int = this.screenSharingAudioSourceId,
+        videoInfo: GroupCallParticipantVideoInfo? = this.videoInfo,
+        screenSharingVideoInfo: GroupCallParticipantVideoInfo? = this.screenSharingVideoInfo,
+        bio: String = this.bio,
+        isCurrentUser: Boolean = this.isCurrentUser,
+        isSpeaking: Boolean = this.isSpeaking,
+        isHandRaised: Boolean = this.isHandRaised,
+        canBeMutedForAllUsers: Boolean = this.canBeMutedForAllUsers,
+        canBeUnmutedForAllUsers: Boolean = this.canBeUnmutedForAllUsers,
+        canBeMutedForCurrentUser: Boolean = this.canBeMutedForCurrentUser,
+        canBeUnmutedForCurrentUser: Boolean = this.canBeUnmutedForCurrentUser,
+        isMutedForAllUsers: Boolean = this.isMutedForAllUsers,
+        isMutedForCurrentUser: Boolean = this.isMutedForCurrentUser,
+        canUnmuteSelf: Boolean = this.canUnmuteSelf,
+        volumeLevel: Int = this.volumeLevel,
+        order: String = this.order,
+    ): GroupCallParticipant {
+        return GroupCallParticipant(
+            participantId = participantId,
+            audioSourceId = audioSourceId,
+            screenSharingAudioSourceId = screenSharingAudioSourceId,
+            videoInfo = videoInfo,
+            screenSharingVideoInfo = screenSharingVideoInfo,
+            bio = bio,
+            isCurrentUser = isCurrentUser,
+            isSpeaking = isSpeaking,
+            isHandRaised = isHandRaised,
+            canBeMutedForAllUsers = canBeMutedForAllUsers,
+            canBeUnmutedForAllUsers = canBeUnmutedForAllUsers,
+            canBeMutedForCurrentUser = canBeMutedForCurrentUser,
+            canBeUnmutedForCurrentUser = canBeUnmutedForCurrentUser,
+            isMutedForAllUsers = isMutedForAllUsers,
+            isMutedForCurrentUser = isMutedForCurrentUser,
+            canUnmuteSelf = canUnmuteSelf,
+            volumeLevel = volumeLevel,
+            order = order,
+        )
+    }
 }

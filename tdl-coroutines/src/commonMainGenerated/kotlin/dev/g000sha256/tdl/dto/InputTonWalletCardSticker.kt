@@ -67,4 +67,14 @@ public class InputTonWalletCardSticker public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(position: AreaPosition = this.position, nftAddress: String = this.nftAddress): InputTonWalletCardSticker {
+        return InputTonWalletCardSticker(
+            position = position,
+            nftAddress = nftAddress,
+        )
+    }
 }

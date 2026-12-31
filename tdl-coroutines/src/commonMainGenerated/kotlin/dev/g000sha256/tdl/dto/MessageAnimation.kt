@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -93,5 +93,24 @@ public class MessageAnimation public constructor(
             append(isSecret)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        animation: Animation = this.animation,
+        caption: FormattedText = this.caption,
+        showCaptionAboveMedia: Boolean = this.showCaptionAboveMedia,
+        hasSpoiler: Boolean = this.hasSpoiler,
+        isSecret: Boolean = this.isSecret,
+    ): MessageAnimation {
+        return MessageAnimation(
+            animation = animation,
+            caption = caption,
+            showCaptionAboveMedia = showCaptionAboveMedia,
+            hasSpoiler = hasSpoiler,
+            isSecret = isSecret,
+        )
     }
 }

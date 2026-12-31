@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -75,5 +75,20 @@ public class InlineQueryResultAnimation public constructor(
             append(title)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        animation: Animation = this.animation,
+        title: String = this.title,
+    ): InlineQueryResultAnimation {
+        return InlineQueryResultAnimation(
+            id = id,
+            animation = animation,
+            title = title,
+        )
     }
 }

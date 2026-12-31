@@ -77,4 +77,19 @@ public class ChatInviteLinkSubscriptionInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        pricing: StarSubscriptionPricing = this.pricing,
+        canReuse: Boolean = this.canReuse,
+        formId: Long = this.formId,
+    ): ChatInviteLinkSubscriptionInfo {
+        return ChatInviteLinkSubscriptionInfo(
+            pricing = pricing,
+            canReuse = canReuse,
+            formId = formId,
+        )
+    }
 }

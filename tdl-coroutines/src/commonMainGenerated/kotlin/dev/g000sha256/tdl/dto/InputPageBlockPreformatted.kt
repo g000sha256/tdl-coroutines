@@ -67,4 +67,14 @@ public class InputPageBlockPreformatted public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: RichText = this.text, language: String = this.language): InputPageBlockPreformatted {
+        return InputPageBlockPreformatted(
+            text = text,
+            language = language,
+        )
+    }
 }

@@ -103,4 +103,25 @@ public class LanguagePackStringValuePluralized public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        zeroValue: String = this.zeroValue,
+        oneValue: String = this.oneValue,
+        twoValue: String = this.twoValue,
+        fewValue: String = this.fewValue,
+        manyValue: String = this.manyValue,
+        otherValue: String = this.otherValue,
+    ): LanguagePackStringValuePluralized {
+        return LanguagePackStringValuePluralized(
+            zeroValue = zeroValue,
+            oneValue = oneValue,
+            twoValue = twoValue,
+            fewValue = fewValue,
+            manyValue = manyValue,
+            otherValue = otherValue,
+        )
+    }
 }

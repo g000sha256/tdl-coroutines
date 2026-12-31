@@ -76,4 +76,19 @@ public class ProfileShareThemeBackdrop public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        name: String = this.name,
+        colors: UpgradedGiftBackdropColors = this.colors,
+    ): ProfileShareThemeBackdrop {
+        return ProfileShareThemeBackdrop(
+            id = id,
+            name = name,
+            colors = colors,
+        )
+    }
 }

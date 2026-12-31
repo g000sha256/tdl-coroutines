@@ -176,4 +176,41 @@ public class ChatInviteLink public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        inviteLink: String = this.inviteLink,
+        name: String = this.name,
+        creatorUserId: Long = this.creatorUserId,
+        date: Int = this.date,
+        editDate: Int = this.editDate,
+        expirationDate: Int = this.expirationDate,
+        subscriptionPricing: StarSubscriptionPricing? = this.subscriptionPricing,
+        memberLimit: Int = this.memberLimit,
+        memberCount: Int = this.memberCount,
+        expiredMemberCount: Int = this.expiredMemberCount,
+        pendingJoinRequestCount: Int = this.pendingJoinRequestCount,
+        createsJoinRequest: Boolean = this.createsJoinRequest,
+        isPrimary: Boolean = this.isPrimary,
+        isRevoked: Boolean = this.isRevoked,
+    ): ChatInviteLink {
+        return ChatInviteLink(
+            inviteLink = inviteLink,
+            name = name,
+            creatorUserId = creatorUserId,
+            date = date,
+            editDate = editDate,
+            expirationDate = expirationDate,
+            subscriptionPricing = subscriptionPricing,
+            memberLimit = memberLimit,
+            memberCount = memberCount,
+            expiredMemberCount = expiredMemberCount,
+            pendingJoinRequestCount = pendingJoinRequestCount,
+            createsJoinRequest = createsJoinRequest,
+            isPrimary = isPrimary,
+            isRevoked = isRevoked,
+        )
+    }
 }

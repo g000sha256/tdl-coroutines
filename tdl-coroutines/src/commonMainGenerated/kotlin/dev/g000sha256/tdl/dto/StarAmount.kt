@@ -68,4 +68,14 @@ public class StarAmount public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(starCount: Long = this.starCount, nanostarCount: Int = this.nanostarCount): StarAmount {
+        return StarAmount(
+            starCount = starCount,
+            nanostarCount = nanostarCount,
+        )
+    }
 }

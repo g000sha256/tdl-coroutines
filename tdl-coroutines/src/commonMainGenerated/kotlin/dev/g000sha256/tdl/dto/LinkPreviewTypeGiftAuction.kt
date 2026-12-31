@@ -67,4 +67,14 @@ public class LinkPreviewTypeGiftAuction public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(gift: Gift = this.gift, auctionEndDate: Int = this.auctionEndDate): LinkPreviewTypeGiftAuction {
+        return LinkPreviewTypeGiftAuction(
+            gift = gift,
+            auctionEndDate = auctionEndDate,
+        )
+    }
 }

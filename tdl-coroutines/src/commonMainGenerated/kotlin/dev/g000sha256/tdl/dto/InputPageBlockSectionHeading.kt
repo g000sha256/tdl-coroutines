@@ -67,4 +67,14 @@ public class InputPageBlockSectionHeading public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: RichText = this.text, size: Int = this.size): InputPageBlockSectionHeading {
+        return InputPageBlockSectionHeading(
+            text = text,
+            size = size,
+        )
+    }
 }

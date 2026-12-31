@@ -68,4 +68,14 @@ public class StarTransactionTypeChannelSubscriptionSale public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userId: Long = this.userId, subscriptionPeriod: Int = this.subscriptionPeriod): StarTransactionTypeChannelSubscriptionSale {
+        return StarTransactionTypeChannelSubscriptionSale(
+            userId = userId,
+            subscriptionPeriod = subscriptionPeriod,
+        )
+    }
 }

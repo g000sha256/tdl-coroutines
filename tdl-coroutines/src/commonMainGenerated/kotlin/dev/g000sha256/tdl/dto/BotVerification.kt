@@ -77,4 +77,19 @@ public class BotVerification public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        botUserId: Long = this.botUserId,
+        iconCustomEmojiId: Long = this.iconCustomEmojiId,
+        customDescription: FormattedText = this.customDescription,
+    ): BotVerification {
+        return BotVerification(
+            botUserId = botUserId,
+            iconCustomEmojiId = iconCustomEmojiId,
+            customDescription = customDescription,
+        )
+    }
 }

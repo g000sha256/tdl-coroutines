@@ -58,4 +58,13 @@ public class BotSettingNeedLocation public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(needLocation: Boolean = this.needLocation): BotSettingNeedLocation {
+        return BotSettingNeedLocation(
+            needLocation = needLocation,
+        )
+    }
 }

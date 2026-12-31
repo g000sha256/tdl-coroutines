@@ -86,4 +86,21 @@ public class ChatRevenueStatistics public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        revenueByHourGraph: StatisticalGraph = this.revenueByHourGraph,
+        revenueGraph: StatisticalGraph = this.revenueGraph,
+        revenueAmount: ChatRevenueAmount = this.revenueAmount,
+        usdRate: Double = this.usdRate,
+    ): ChatRevenueStatistics {
+        return ChatRevenueStatistics(
+            revenueByHourGraph = revenueByHourGraph,
+            revenueGraph = revenueGraph,
+            revenueAmount = revenueAmount,
+            usdRate = usdRate,
+        )
+    }
 }

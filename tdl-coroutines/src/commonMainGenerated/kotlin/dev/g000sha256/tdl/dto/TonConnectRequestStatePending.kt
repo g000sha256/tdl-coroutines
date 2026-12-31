@@ -58,4 +58,13 @@ public class TonConnectRequestStatePending public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(expirationDate: Int = this.expirationDate): TonConnectRequestStatePending {
+        return TonConnectRequestStatePending(
+            expirationDate = expirationDate,
+        )
+    }
 }

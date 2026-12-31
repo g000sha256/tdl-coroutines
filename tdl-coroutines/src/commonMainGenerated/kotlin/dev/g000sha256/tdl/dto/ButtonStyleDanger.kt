@@ -42,4 +42,11 @@ public class ButtonStyleDanger public constructor() : ButtonStyle() {
     override fun toString(): String {
         return "ButtonStyleDanger()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): ButtonStyleDanger {
+        return ButtonStyleDanger()
+    }
 }

@@ -58,4 +58,13 @@ public class TextEntityTypeMediaTimestamp public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(mediaTimestamp: Int = this.mediaTimestamp): TextEntityTypeMediaTimestamp {
+        return TextEntityTypeMediaTimestamp(
+            mediaTimestamp = mediaTimestamp,
+        )
+    }
 }

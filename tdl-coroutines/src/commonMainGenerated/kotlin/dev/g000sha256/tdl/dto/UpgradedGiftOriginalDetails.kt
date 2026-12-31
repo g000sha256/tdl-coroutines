@@ -85,4 +85,21 @@ public class UpgradedGiftOriginalDetails public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        senderId: MessageSender? = this.senderId,
+        receiverId: MessageSender = this.receiverId,
+        text: FormattedText = this.text,
+        date: Int = this.date,
+    ): UpgradedGiftOriginalDetails {
+        return UpgradedGiftOriginalDetails(
+            senderId = senderId,
+            receiverId = receiverId,
+            text = text,
+            date = date,
+        )
+    }
 }

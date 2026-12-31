@@ -85,4 +85,21 @@ public class EmojiCategory public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        name: String = this.name,
+        icon: Sticker = this.icon,
+        source: EmojiCategorySource = this.source,
+        isGreeting: Boolean = this.isGreeting,
+    ): EmojiCategory {
+        return EmojiCategory(
+            name = name,
+            icon = icon,
+            source = source,
+            isGreeting = isGreeting,
+        )
+    }
 }

@@ -149,4 +149,35 @@ public class MessageSendOptions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        suggestedPostInfo: InputSuggestedPostInfo? = this.suggestedPostInfo,
+        disableNotification: Boolean = this.disableNotification,
+        fromBackground: Boolean = this.fromBackground,
+        protectContent: Boolean = this.protectContent,
+        allowPaidBroadcast: Boolean = this.allowPaidBroadcast,
+        paidMessageStarCount: Long = this.paidMessageStarCount,
+        updateOrderOfInstalledStickerSets: Boolean = this.updateOrderOfInstalledStickerSets,
+        schedulingState: MessageSchedulingState? = this.schedulingState,
+        effectId: Long = this.effectId,
+        sendingId: Int = this.sendingId,
+        onlyPreview: Boolean = this.onlyPreview,
+    ): MessageSendOptions {
+        return MessageSendOptions(
+            suggestedPostInfo = suggestedPostInfo,
+            disableNotification = disableNotification,
+            fromBackground = fromBackground,
+            protectContent = protectContent,
+            allowPaidBroadcast = allowPaidBroadcast,
+            paidMessageStarCount = paidMessageStarCount,
+            updateOrderOfInstalledStickerSets = updateOrderOfInstalledStickerSets,
+            schedulingState = schedulingState,
+            effectId = effectId,
+            sendingId = sendingId,
+            onlyPreview = onlyPreview,
+        )
+    }
 }

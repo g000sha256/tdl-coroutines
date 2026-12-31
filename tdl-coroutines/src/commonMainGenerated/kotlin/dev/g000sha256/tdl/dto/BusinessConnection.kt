@@ -104,4 +104,25 @@ public class BusinessConnection public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        userId: Long = this.userId,
+        userChatId: Long = this.userChatId,
+        date: Int = this.date,
+        rights: BusinessBotRights? = this.rights,
+        isEnabled: Boolean = this.isEnabled,
+    ): BusinessConnection {
+        return BusinessConnection(
+            id = id,
+            userId = userId,
+            userChatId = userChatId,
+            date = date,
+            rights = rights,
+            isEnabled = isEnabled,
+        )
+    }
 }

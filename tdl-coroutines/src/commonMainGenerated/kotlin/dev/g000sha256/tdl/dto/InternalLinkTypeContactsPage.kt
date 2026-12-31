@@ -58,4 +58,13 @@ public class InternalLinkTypeContactsPage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(section: String = this.section): InternalLinkTypeContactsPage {
+        return InternalLinkTypeContactsPage(
+            section = section,
+        )
+    }
 }

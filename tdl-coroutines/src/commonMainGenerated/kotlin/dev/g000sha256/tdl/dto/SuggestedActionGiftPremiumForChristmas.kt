@@ -42,4 +42,11 @@ public class SuggestedActionGiftPremiumForChristmas public constructor() : Sugge
     override fun toString(): String {
         return "SuggestedActionGiftPremiumForChristmas()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SuggestedActionGiftPremiumForChristmas {
+        return SuggestedActionGiftPremiumForChristmas()
+    }
 }

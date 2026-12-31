@@ -70,4 +70,14 @@ public class RichMessageSourceMarkdown public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: String = this.text, media: Array<InputRichMessageMedia> = this.media): RichMessageSourceMarkdown {
+        return RichMessageSourceMarkdown(
+            text = text,
+            media = media,
+        )
+    }
 }

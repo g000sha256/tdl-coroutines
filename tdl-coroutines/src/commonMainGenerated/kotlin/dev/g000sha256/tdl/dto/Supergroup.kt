@@ -293,4 +293,67 @@ public class Supergroup public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        usernames: Usernames? = this.usernames,
+        date: Int = this.date,
+        status: ChatMemberStatus = this.status,
+        memberCount: Int = this.memberCount,
+        boostLevel: Int = this.boostLevel,
+        hasAutomaticTranslation: Boolean = this.hasAutomaticTranslation,
+        hasLinkedChat: Boolean = this.hasLinkedChat,
+        hasLocation: Boolean = this.hasLocation,
+        signMessages: Boolean = this.signMessages,
+        showMessageSender: Boolean = this.showMessageSender,
+        isHiddenFromChatLists: Boolean = this.isHiddenFromChatLists,
+        joinToSendMessages: Boolean = this.joinToSendMessages,
+        joinByRequest: Boolean = this.joinByRequest,
+        isSlowModeEnabled: Boolean = this.isSlowModeEnabled,
+        isChannel: Boolean = this.isChannel,
+        isBroadcastGroup: Boolean = this.isBroadcastGroup,
+        isForum: Boolean = this.isForum,
+        isDirectMessagesGroup: Boolean = this.isDirectMessagesGroup,
+        isAdministeredDirectMessagesGroup: Boolean = this.isAdministeredDirectMessagesGroup,
+        verificationStatus: VerificationStatus? = this.verificationStatus,
+        hasDirectMessagesGroup: Boolean = this.hasDirectMessagesGroup,
+        hasForumTabs: Boolean = this.hasForumTabs,
+        hasForumSidebar: Boolean = this.hasForumSidebar,
+        restrictionInfo: RestrictionInfo? = this.restrictionInfo,
+        paidMessageStarCount: Long = this.paidMessageStarCount,
+        activeStoryState: ActiveStoryState? = this.activeStoryState,
+    ): Supergroup {
+        return Supergroup(
+            id = id,
+            usernames = usernames,
+            date = date,
+            status = status,
+            memberCount = memberCount,
+            boostLevel = boostLevel,
+            hasAutomaticTranslation = hasAutomaticTranslation,
+            hasLinkedChat = hasLinkedChat,
+            hasLocation = hasLocation,
+            signMessages = signMessages,
+            showMessageSender = showMessageSender,
+            isHiddenFromChatLists = isHiddenFromChatLists,
+            joinToSendMessages = joinToSendMessages,
+            joinByRequest = joinByRequest,
+            isSlowModeEnabled = isSlowModeEnabled,
+            isChannel = isChannel,
+            isBroadcastGroup = isBroadcastGroup,
+            isForum = isForum,
+            isDirectMessagesGroup = isDirectMessagesGroup,
+            isAdministeredDirectMessagesGroup = isAdministeredDirectMessagesGroup,
+            verificationStatus = verificationStatus,
+            hasDirectMessagesGroup = hasDirectMessagesGroup,
+            hasForumTabs = hasForumTabs,
+            hasForumSidebar = hasForumSidebar,
+            restrictionInfo = restrictionInfo,
+            paidMessageStarCount = paidMessageStarCount,
+            activeStoryState = activeStoryState,
+        )
+    }
 }

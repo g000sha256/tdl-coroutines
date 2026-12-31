@@ -95,4 +95,23 @@ public class InternalLinkTypePassportDataRequest public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        botUserId: Long = this.botUserId,
+        scope: String = this.scope,
+        publicKey: String = this.publicKey,
+        nonce: String = this.nonce,
+        callbackUrl: String = this.callbackUrl,
+    ): InternalLinkTypePassportDataRequest {
+        return InternalLinkTypePassportDataRequest(
+            botUserId = botUserId,
+            scope = scope,
+            publicKey = publicKey,
+            nonce = nonce,
+            callbackUrl = callbackUrl,
+        )
+    }
 }

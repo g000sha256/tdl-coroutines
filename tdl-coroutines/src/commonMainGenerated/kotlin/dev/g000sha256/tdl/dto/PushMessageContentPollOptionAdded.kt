@@ -58,4 +58,13 @@ public class PushMessageContentPollOptionAdded public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: String = this.text): PushMessageContentPollOptionAdded {
+        return PushMessageContentPollOptionAdded(
+            text = text,
+        )
+    }
 }

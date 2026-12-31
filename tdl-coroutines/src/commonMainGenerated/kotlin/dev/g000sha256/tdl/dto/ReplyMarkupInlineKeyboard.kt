@@ -71,4 +71,14 @@ public class ReplyMarkupInlineKeyboard public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(rows: Array<Array<InlineKeyboardButton>> = this.rows, forceReply: Boolean = this.forceReply): ReplyMarkupInlineKeyboard {
+        return ReplyMarkupInlineKeyboard(
+            rows = rows,
+            forceReply = forceReply,
+        )
+    }
 }

@@ -70,4 +70,14 @@ public class UpdateInstalledStickerSets public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(stickerType: StickerType = this.stickerType, stickerSetIds: LongArray = this.stickerSetIds): UpdateInstalledStickerSets {
+        return UpdateInstalledStickerSets(
+            stickerType = stickerType,
+            stickerSetIds = stickerSetIds,
+        )
+    }
 }

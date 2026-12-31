@@ -95,4 +95,23 @@ public class MessageStakeDice public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        initialState: DiceStickers? = this.initialState,
+        finalState: DiceStickers? = this.finalState,
+        value: Int = this.value,
+        stakeGramAmount: Long = this.stakeGramAmount,
+        prizeGramAmount: Long = this.prizeGramAmount,
+    ): MessageStakeDice {
+        return MessageStakeDice(
+            initialState = initialState,
+            finalState = finalState,
+            value = value,
+            stakeGramAmount = stakeGramAmount,
+            prizeGramAmount = prizeGramAmount,
+        )
+    }
 }

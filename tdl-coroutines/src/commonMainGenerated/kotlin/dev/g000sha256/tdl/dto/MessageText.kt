@@ -76,4 +76,19 @@ public class MessageText public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        text: FormattedText = this.text,
+        linkPreview: LinkPreview? = this.linkPreview,
+        linkPreviewOptions: LinkPreviewOptions? = this.linkPreviewOptions,
+    ): MessageText {
+        return MessageText(
+            text = text,
+            linkPreview = linkPreview,
+            linkPreviewOptions = linkPreviewOptions,
+        )
+    }
 }

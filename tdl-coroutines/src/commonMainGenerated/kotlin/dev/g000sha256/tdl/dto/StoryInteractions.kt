@@ -98,4 +98,23 @@ public class StoryInteractions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCount: Int = this.totalCount,
+        totalForwardCount: Int = this.totalForwardCount,
+        totalReactionCount: Int = this.totalReactionCount,
+        interactions: Array<StoryInteraction> = this.interactions,
+        nextOffset: String = this.nextOffset,
+    ): StoryInteractions {
+        return StoryInteractions(
+            totalCount = totalCount,
+            totalForwardCount = totalForwardCount,
+            totalReactionCount = totalReactionCount,
+            interactions = interactions,
+            nextOffset = nextOffset,
+        )
+    }
 }

@@ -68,4 +68,14 @@ public class UpdateChatIsMarkedAsSpam public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, isMarkedAsSpam: Boolean = this.isMarkedAsSpam): UpdateChatIsMarkedAsSpam {
+        return UpdateChatIsMarkedAsSpam(
+            chatId = chatId,
+            isMarkedAsSpam = isMarkedAsSpam,
+        )
+    }
 }

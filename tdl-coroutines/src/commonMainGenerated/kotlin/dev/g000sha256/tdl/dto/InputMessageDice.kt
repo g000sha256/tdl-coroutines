@@ -67,4 +67,14 @@ public class InputMessageDice public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(emoji: String = this.emoji, clearDraft: Boolean = this.clearDraft): InputMessageDice {
+        return InputMessageDice(
+            emoji = emoji,
+            clearDraft = clearDraft,
+        )
+    }
 }

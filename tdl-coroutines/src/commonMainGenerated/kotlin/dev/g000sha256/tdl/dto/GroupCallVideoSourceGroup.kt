@@ -70,4 +70,14 @@ public class GroupCallVideoSourceGroup public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(semantics: String = this.semantics, sourceIds: IntArray = this.sourceIds): GroupCallVideoSourceGroup {
+        return GroupCallVideoSourceGroup(
+            semantics = semantics,
+            sourceIds = sourceIds,
+        )
+    }
 }

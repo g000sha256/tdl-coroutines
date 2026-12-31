@@ -86,4 +86,21 @@ public class ChatAdministrator public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        userId: Long = this.userId,
+        customTitle: String = this.customTitle,
+        isOwner: Boolean = this.isOwner,
+        canBeEdited: Boolean = this.canBeEdited,
+    ): ChatAdministrator {
+        return ChatAdministrator(
+            userId = userId,
+            customTitle = customTitle,
+            isOwner = isOwner,
+            canBeEdited = canBeEdited,
+        )
+    }
 }

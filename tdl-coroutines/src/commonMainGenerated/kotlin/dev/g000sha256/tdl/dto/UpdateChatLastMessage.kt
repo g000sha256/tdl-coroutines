@@ -80,4 +80,19 @@ public class UpdateChatLastMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        lastMessage: Message? = this.lastMessage,
+        positions: Array<ChatPosition> = this.positions,
+    ): UpdateChatLastMessage {
+        return UpdateChatLastMessage(
+            chatId = chatId,
+            lastMessage = lastMessage,
+            positions = positions,
+        )
+    }
 }

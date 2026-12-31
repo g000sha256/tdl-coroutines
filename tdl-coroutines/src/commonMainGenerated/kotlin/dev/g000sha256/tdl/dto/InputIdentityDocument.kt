@@ -106,4 +106,25 @@ public class InputIdentityDocument public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        number: String = this.number,
+        expirationDate: Date? = this.expirationDate,
+        frontSide: InputFile = this.frontSide,
+        reverseSide: InputFile? = this.reverseSide,
+        selfie: InputFile? = this.selfie,
+        translation: Array<InputFile> = this.translation,
+    ): InputIdentityDocument {
+        return InputIdentityDocument(
+            number = number,
+            expirationDate = expirationDate,
+            frontSide = frontSide,
+            reverseSide = reverseSide,
+            selfie = selfie,
+            translation = translation,
+        )
+    }
 }

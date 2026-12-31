@@ -86,4 +86,21 @@ public class StorePaymentPurposePremiumGift public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        currency: String = this.currency,
+        amount: Long = this.amount,
+        userId: Long = this.userId,
+        text: FormattedText = this.text,
+    ): StorePaymentPurposePremiumGift {
+        return StorePaymentPurposePremiumGift(
+            currency = currency,
+            amount = amount,
+            userId = userId,
+            text = text,
+        )
+    }
 }

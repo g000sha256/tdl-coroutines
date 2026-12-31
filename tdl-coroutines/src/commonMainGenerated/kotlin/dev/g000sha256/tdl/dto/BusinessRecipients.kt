@@ -119,4 +119,27 @@ public class BusinessRecipients public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatIds: LongArray = this.chatIds,
+        excludedChatIds: LongArray = this.excludedChatIds,
+        selectExistingChats: Boolean = this.selectExistingChats,
+        selectNewChats: Boolean = this.selectNewChats,
+        selectContacts: Boolean = this.selectContacts,
+        selectNonContacts: Boolean = this.selectNonContacts,
+        excludeSelected: Boolean = this.excludeSelected,
+    ): BusinessRecipients {
+        return BusinessRecipients(
+            chatIds = chatIds,
+            excludedChatIds = excludedChatIds,
+            selectExistingChats = selectExistingChats,
+            selectNewChats = selectNewChats,
+            selectContacts = selectContacts,
+            selectNonContacts = selectNonContacts,
+            excludeSelected = excludeSelected,
+        )
+    }
 }

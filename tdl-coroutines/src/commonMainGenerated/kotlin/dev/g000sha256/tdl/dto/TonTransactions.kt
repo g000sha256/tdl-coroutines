@@ -81,4 +81,19 @@ public class TonTransactions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        gramAmount: Long = this.gramAmount,
+        transactions: Array<TonTransaction> = this.transactions,
+        nextOffset: String = this.nextOffset,
+    ): TonTransactions {
+        return TonTransactions(
+            gramAmount = gramAmount,
+            transactions = transactions,
+            nextOffset = nextOffset,
+        )
+    }
 }

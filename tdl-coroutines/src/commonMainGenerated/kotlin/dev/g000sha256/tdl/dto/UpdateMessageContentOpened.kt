@@ -68,4 +68,14 @@ public class UpdateMessageContentOpened public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, messageId: Long = this.messageId): UpdateMessageContentOpened {
+        return UpdateMessageContentOpened(
+            chatId = chatId,
+            messageId = messageId,
+        )
+    }
 }

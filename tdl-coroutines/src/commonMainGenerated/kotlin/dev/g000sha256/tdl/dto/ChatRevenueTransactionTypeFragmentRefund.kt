@@ -58,4 +58,13 @@ public class ChatRevenueTransactionTypeFragmentRefund public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(refundDate: Int = this.refundDate): ChatRevenueTransactionTypeFragmentRefund {
+        return ChatRevenueTransactionTypeFragmentRefund(
+            refundDate = refundDate,
+        )
+    }
 }

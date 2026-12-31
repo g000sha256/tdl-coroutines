@@ -126,4 +126,29 @@ public class StarGiveawayPaymentOption public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        currency: String = this.currency,
+        amount: Long = this.amount,
+        starCount: Long = this.starCount,
+        storeProductId: String = this.storeProductId,
+        yearlyBoostCount: Int = this.yearlyBoostCount,
+        winnerOptions: Array<StarGiveawayWinnerOption> = this.winnerOptions,
+        isDefault: Boolean = this.isDefault,
+        isAdditional: Boolean = this.isAdditional,
+    ): StarGiveawayPaymentOption {
+        return StarGiveawayPaymentOption(
+            currency = currency,
+            amount = amount,
+            starCount = starCount,
+            storeProductId = storeProductId,
+            yearlyBoostCount = yearlyBoostCount,
+            winnerOptions = winnerOptions,
+            isDefault = isDefault,
+            isAdditional = isAdditional,
+        )
+    }
 }

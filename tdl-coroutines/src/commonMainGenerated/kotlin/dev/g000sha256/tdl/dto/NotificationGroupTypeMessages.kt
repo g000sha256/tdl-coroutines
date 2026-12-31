@@ -42,4 +42,11 @@ public class NotificationGroupTypeMessages public constructor() : NotificationGr
     override fun toString(): String {
         return "NotificationGroupTypeMessages()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): NotificationGroupTypeMessages {
+        return NotificationGroupTypeMessages()
+    }
 }

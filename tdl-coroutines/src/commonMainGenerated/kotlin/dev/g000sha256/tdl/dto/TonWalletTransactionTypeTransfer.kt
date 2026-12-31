@@ -86,4 +86,21 @@ public class TonWalletTransactionTypeTransfer public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        amount: Long = this.amount,
+        isGasless: Boolean = this.isGasless,
+        comment: String = this.comment,
+        isCommentEncrypted: Boolean = this.isCommentEncrypted,
+    ): TonWalletTransactionTypeTransfer {
+        return TonWalletTransactionTypeTransfer(
+            amount = amount,
+            isGasless = isGasless,
+            comment = comment,
+            isCommentEncrypted = isCommentEncrypted,
+        )
+    }
 }

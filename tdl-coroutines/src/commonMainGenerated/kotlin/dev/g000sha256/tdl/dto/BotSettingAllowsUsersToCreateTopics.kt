@@ -58,4 +58,13 @@ public class BotSettingAllowsUsersToCreateTopics public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(allowsUsersToCreateTopics: Boolean = this.allowsUsersToCreateTopics): BotSettingAllowsUsersToCreateTopics {
+        return BotSettingAllowsUsersToCreateTopics(
+            allowsUsersToCreateTopics = allowsUsersToCreateTopics,
+        )
+    }
 }

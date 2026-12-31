@@ -85,4 +85,21 @@ public class InputPaidMediaTypeVideo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        cover: InputFile? = this.cover,
+        startTimestamp: Int = this.startTimestamp,
+        duration: Int = this.duration,
+        supportsStreaming: Boolean = this.supportsStreaming,
+    ): InputPaidMediaTypeVideo {
+        return InputPaidMediaTypeVideo(
+            cover = cover,
+            startTimestamp = startTimestamp,
+            duration = duration,
+            supportsStreaming = supportsStreaming,
+        )
+    }
 }

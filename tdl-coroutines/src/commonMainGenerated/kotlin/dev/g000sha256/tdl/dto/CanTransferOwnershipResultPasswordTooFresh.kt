@@ -58,4 +58,13 @@ public class CanTransferOwnershipResultPasswordTooFresh public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(retryAfter: Int = this.retryAfter): CanTransferOwnershipResultPasswordTooFresh {
+        return CanTransferOwnershipResultPasswordTooFresh(
+            retryAfter = retryAfter,
+        )
+    }
 }

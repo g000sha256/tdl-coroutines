@@ -76,4 +76,19 @@ public class VideoChat public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        groupCallId: Int = this.groupCallId,
+        hasParticipants: Boolean = this.hasParticipants,
+        defaultParticipantId: MessageSender? = this.defaultParticipantId,
+    ): VideoChat {
+        return VideoChat(
+            groupCallId = groupCallId,
+            hasParticipants = hasParticipants,
+            defaultParticipantId = defaultParticipantId,
+        )
+    }
 }

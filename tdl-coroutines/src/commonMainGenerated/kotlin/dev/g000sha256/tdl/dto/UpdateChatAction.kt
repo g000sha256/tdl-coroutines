@@ -86,4 +86,21 @@ public class UpdateChatAction public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        topicId: MessageTopic? = this.topicId,
+        senderId: MessageSender = this.senderId,
+        action: ChatAction = this.action,
+    ): UpdateChatAction {
+        return UpdateChatAction(
+            chatId = chatId,
+            topicId = topicId,
+            senderId = senderId,
+            action = action,
+        )
+    }
 }

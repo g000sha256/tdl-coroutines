@@ -79,4 +79,19 @@ public class StatisticalValue public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        value: Double = this.value,
+        previousValue: Double = this.previousValue,
+        growthRatePercentage: Double = this.growthRatePercentage,
+    ): StatisticalValue {
+        return StatisticalValue(
+            value = value,
+            previousValue = previousValue,
+            growthRatePercentage = growthRatePercentage,
+        )
+    }
 }

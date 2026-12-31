@@ -80,4 +80,19 @@ public class FoundMessages public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        totalCount: Int = this.totalCount,
+        messages: Array<Message> = this.messages,
+        nextOffset: String = this.nextOffset,
+    ): FoundMessages {
+        return FoundMessages(
+            totalCount = totalCount,
+            messages = messages,
+            nextOffset = nextOffset,
+        )
+    }
 }

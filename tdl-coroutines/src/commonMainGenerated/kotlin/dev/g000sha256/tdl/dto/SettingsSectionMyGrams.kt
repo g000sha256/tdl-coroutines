@@ -42,4 +42,11 @@ public class SettingsSectionMyGrams public constructor() : SettingsSection() {
     override fun toString(): String {
         return "SettingsSectionMyGrams()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SettingsSectionMyGrams {
+        return SettingsSectionMyGrams()
+    }
 }

@@ -90,4 +90,21 @@ public class UpdateMessageUnreadReactions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        messageId: Long = this.messageId,
+        unreadReactions: Array<UnreadReaction> = this.unreadReactions,
+        unreadReactionCount: Int = this.unreadReactionCount,
+    ): UpdateMessageUnreadReactions {
+        return UpdateMessageUnreadReactions(
+            chatId = chatId,
+            messageId = messageId,
+            unreadReactions = unreadReactions,
+            unreadReactionCount = unreadReactionCount,
+        )
+    }
 }

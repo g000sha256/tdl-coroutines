@@ -76,4 +76,19 @@ public class InternalLinkTypeAttachmentMenuBot public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        targetChat: TargetChat = this.targetChat,
+        botUsername: String = this.botUsername,
+        url: String = this.url,
+    ): InternalLinkTypeAttachmentMenuBot {
+        return InternalLinkTypeAttachmentMenuBot(
+            targetChat = targetChat,
+            botUsername = botUsername,
+            url = url,
+        )
+    }
 }

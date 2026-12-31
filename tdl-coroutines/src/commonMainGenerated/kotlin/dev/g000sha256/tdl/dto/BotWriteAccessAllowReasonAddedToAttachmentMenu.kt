@@ -42,4 +42,11 @@ public class BotWriteAccessAllowReasonAddedToAttachmentMenu public constructor()
     override fun toString(): String {
         return "BotWriteAccessAllowReasonAddedToAttachmentMenu()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): BotWriteAccessAllowReasonAddedToAttachmentMenu {
+        return BotWriteAccessAllowReasonAddedToAttachmentMenu()
+    }
 }

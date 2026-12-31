@@ -67,4 +67,14 @@ public class StatisticalGraphData public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(jsonData: String = this.jsonData, zoomToken: String = this.zoomToken): StatisticalGraphData {
+        return StatisticalGraphData(
+            jsonData = jsonData,
+            zoomToken = zoomToken,
+        )
+    }
 }

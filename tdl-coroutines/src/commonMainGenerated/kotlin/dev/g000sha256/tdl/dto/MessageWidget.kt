@@ -149,4 +149,35 @@ public class MessageWidget public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        width: Int = this.width,
+        height: Int = this.height,
+        html: String = this.html,
+        publicData: String = this.publicData,
+        chatData: String = this.chatData,
+        widgetId: Long = this.widgetId,
+        caption: FormattedText = this.caption,
+        showCaptionAboveMedia: Boolean = this.showCaptionAboveMedia,
+        isCopy: Boolean = this.isCopy,
+        canSendQueries: Boolean = this.canSendQueries,
+        canSendBackgroundQueries: Boolean = this.canSendBackgroundQueries,
+    ): MessageWidget {
+        return MessageWidget(
+            width = width,
+            height = height,
+            html = html,
+            publicData = publicData,
+            chatData = chatData,
+            widgetId = widgetId,
+            caption = caption,
+            showCaptionAboveMedia = showCaptionAboveMedia,
+            isCopy = isCopy,
+            canSendQueries = canSendQueries,
+            canSendBackgroundQueries = canSendBackgroundQueries,
+        )
+    }
 }

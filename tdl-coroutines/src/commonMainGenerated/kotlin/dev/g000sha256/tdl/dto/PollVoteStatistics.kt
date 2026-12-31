@@ -58,4 +58,13 @@ public class PollVoteStatistics public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(voteGraph: StatisticalGraph = this.voteGraph): PollVoteStatistics {
+        return PollVoteStatistics(
+            voteGraph = voteGraph,
+        )
+    }
 }

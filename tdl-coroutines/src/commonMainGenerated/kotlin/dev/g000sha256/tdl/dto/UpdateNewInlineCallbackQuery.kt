@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -94,5 +94,24 @@ public class UpdateNewInlineCallbackQuery public constructor(
             append(payload)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        senderUserId: Long = this.senderUserId,
+        inlineMessageId: String = this.inlineMessageId,
+        chatInstance: Long = this.chatInstance,
+        payload: CallbackQueryPayload = this.payload,
+    ): UpdateNewInlineCallbackQuery {
+        return UpdateNewInlineCallbackQuery(
+            id = id,
+            senderUserId = senderUserId,
+            inlineMessageId = inlineMessageId,
+            chatInstance = chatInstance,
+            payload = payload,
+        )
     }
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -76,5 +76,20 @@ public class UpdateNewCustomQuery public constructor(
             append(timeout)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        data: String = this.data,
+        timeout: Int = this.timeout,
+    ): UpdateNewCustomQuery {
+        return UpdateNewCustomQuery(
+            id = id,
+            data = data,
+            timeout = timeout,
+        )
     }
 }

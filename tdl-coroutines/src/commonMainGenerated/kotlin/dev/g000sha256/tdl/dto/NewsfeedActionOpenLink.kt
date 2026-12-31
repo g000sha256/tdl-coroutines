@@ -58,4 +58,13 @@ public class NewsfeedActionOpenLink public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(isInApp: Boolean = this.isInApp): NewsfeedActionOpenLink {
+        return NewsfeedActionOpenLink(
+            isInApp = isInApp,
+        )
+    }
 }

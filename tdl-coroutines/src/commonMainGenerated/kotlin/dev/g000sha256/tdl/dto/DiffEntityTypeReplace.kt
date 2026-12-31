@@ -58,4 +58,13 @@ public class DiffEntityTypeReplace public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(oldText: String = this.oldText): DiffEntityTypeReplace {
+        return DiffEntityTypeReplace(
+            oldText = oldText,
+        )
+    }
 }

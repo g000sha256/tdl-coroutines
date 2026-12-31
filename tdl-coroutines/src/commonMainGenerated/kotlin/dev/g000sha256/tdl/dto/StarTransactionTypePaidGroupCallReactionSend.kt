@@ -59,4 +59,13 @@ public class StarTransactionTypePaidGroupCallReactionSend public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId): StarTransactionTypePaidGroupCallReactionSend {
+        return StarTransactionTypePaidGroupCallReactionSend(
+            chatId = chatId,
+        )
+    }
 }

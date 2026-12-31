@@ -58,4 +58,13 @@ public class SettingsSectionAppearance public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(subsection: String = this.subsection): SettingsSectionAppearance {
+        return SettingsSectionAppearance(
+            subsection = subsection,
+        )
+    }
 }

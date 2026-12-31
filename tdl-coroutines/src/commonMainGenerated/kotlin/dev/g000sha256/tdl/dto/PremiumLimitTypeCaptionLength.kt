@@ -42,4 +42,11 @@ public class PremiumLimitTypeCaptionLength public constructor() : PremiumLimitTy
     override fun toString(): String {
         return "PremiumLimitTypeCaptionLength()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PremiumLimitTypeCaptionLength {
+        return PremiumLimitTypeCaptionLength()
+    }
 }

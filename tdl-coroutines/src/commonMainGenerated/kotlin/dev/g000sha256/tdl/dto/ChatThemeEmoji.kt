@@ -58,4 +58,13 @@ public class ChatThemeEmoji public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(name: String = this.name): ChatThemeEmoji {
+        return ChatThemeEmoji(
+            name = name,
+        )
+    }
 }

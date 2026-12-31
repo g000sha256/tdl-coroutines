@@ -67,4 +67,14 @@ public class UpdateStoryStealthMode public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(activeUntilDate: Int = this.activeUntilDate, cooldownUntilDate: Int = this.cooldownUntilDate): UpdateStoryStealthMode {
+        return UpdateStoryStealthMode(
+            activeUntilDate = activeUntilDate,
+            cooldownUntilDate = cooldownUntilDate,
+        )
+    }
 }

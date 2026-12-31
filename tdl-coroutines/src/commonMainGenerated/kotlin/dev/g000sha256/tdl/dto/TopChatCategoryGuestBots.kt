@@ -42,4 +42,11 @@ public class TopChatCategoryGuestBots public constructor() : TopChatCategory() {
     override fun toString(): String {
         return "TopChatCategoryGuestBots()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): TopChatCategoryGuestBots {
+        return TopChatCategoryGuestBots()
+    }
 }

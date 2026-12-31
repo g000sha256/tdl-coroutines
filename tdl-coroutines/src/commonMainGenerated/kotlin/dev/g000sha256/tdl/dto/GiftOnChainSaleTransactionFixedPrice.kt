@@ -82,4 +82,19 @@ public class GiftOnChainSaleTransactionFixedPrice public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        saleAddress: String = this.saleAddress,
+        messages: Array<TonWalletMessage> = this.messages,
+        gaslessMessages: Array<TonWalletMessage> = this.gaslessMessages,
+    ): GiftOnChainSaleTransactionFixedPrice {
+        return GiftOnChainSaleTransactionFixedPrice(
+            saleAddress = saleAddress,
+            messages = messages,
+            gaslessMessages = gaslessMessages,
+        )
+    }
 }

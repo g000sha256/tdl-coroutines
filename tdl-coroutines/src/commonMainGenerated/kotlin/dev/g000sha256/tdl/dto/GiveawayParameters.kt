@@ -121,4 +121,27 @@ public class GiveawayParameters public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        boostedChatId: Long = this.boostedChatId,
+        additionalChatIds: LongArray = this.additionalChatIds,
+        winnersSelectionDate: Int = this.winnersSelectionDate,
+        onlyNewMembers: Boolean = this.onlyNewMembers,
+        hasPublicWinners: Boolean = this.hasPublicWinners,
+        countryCodes: Array<String> = this.countryCodes,
+        prizeDescription: String = this.prizeDescription,
+    ): GiveawayParameters {
+        return GiveawayParameters(
+            boostedChatId = boostedChatId,
+            additionalChatIds = additionalChatIds,
+            winnersSelectionDate = winnersSelectionDate,
+            onlyNewMembers = onlyNewMembers,
+            hasPublicWinners = hasPublicWinners,
+            countryCodes = countryCodes,
+            prizeDescription = prizeDescription,
+        )
+    }
 }

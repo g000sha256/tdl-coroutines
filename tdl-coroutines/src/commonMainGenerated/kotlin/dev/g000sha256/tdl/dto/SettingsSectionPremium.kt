@@ -42,4 +42,11 @@ public class SettingsSectionPremium public constructor() : SettingsSection() {
     override fun toString(): String {
         return "SettingsSectionPremium()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SettingsSectionPremium {
+        return SettingsSectionPremium()
+    }
 }

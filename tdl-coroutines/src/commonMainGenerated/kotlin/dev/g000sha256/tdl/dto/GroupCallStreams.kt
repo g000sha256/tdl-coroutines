@@ -61,4 +61,13 @@ public class GroupCallStreams public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(streams: Array<GroupCallStream> = this.streams): GroupCallStreams {
+        return GroupCallStreams(
+            streams = streams,
+        )
+    }
 }

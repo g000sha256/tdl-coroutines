@@ -59,4 +59,13 @@ public class LinkPreviewTypeTextCompositionStyle public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(customEmojiId: Long = this.customEmojiId): LinkPreviewTypeTextCompositionStyle {
+        return LinkPreviewTypeTextCompositionStyle(
+            customEmojiId = customEmojiId,
+        )
+    }
 }

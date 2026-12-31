@@ -85,4 +85,21 @@ public class VideoStoryboard public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        storyboardFile: File = this.storyboardFile,
+        width: Int = this.width,
+        height: Int = this.height,
+        mapFile: File = this.mapFile,
+    ): VideoStoryboard {
+        return VideoStoryboard(
+            storyboardFile = storyboardFile,
+            width = width,
+            height = height,
+            mapFile = mapFile,
+        )
+    }
 }

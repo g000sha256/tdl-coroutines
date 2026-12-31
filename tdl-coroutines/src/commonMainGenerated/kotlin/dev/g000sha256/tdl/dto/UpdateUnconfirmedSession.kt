@@ -67,4 +67,14 @@ public class UpdateUnconfirmedSession public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(session: UnconfirmedSession? = this.session, unconfirmedSessionCount: Int = this.unconfirmedSessionCount): UpdateUnconfirmedSession {
+        return UpdateUnconfirmedSession(
+            session = session,
+            unconfirmedSessionCount = unconfirmedSessionCount,
+        )
+    }
 }

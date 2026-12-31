@@ -86,4 +86,21 @@ public class NewsfeedInterestCategory public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Int = this.id,
+        title: String = this.title,
+        emoji: String = this.emoji,
+        customEmojiId: Long = this.customEmojiId,
+    ): NewsfeedInterestCategory {
+        return NewsfeedInterestCategory(
+            id = id,
+            title = title,
+            emoji = emoji,
+            customEmojiId = customEmojiId,
+        )
+    }
 }

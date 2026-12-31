@@ -193,4 +193,45 @@ public class ChatPermissions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        canSendBasicMessages: Boolean = this.canSendBasicMessages,
+        canSendAudios: Boolean = this.canSendAudios,
+        canSendDocuments: Boolean = this.canSendDocuments,
+        canSendPhotos: Boolean = this.canSendPhotos,
+        canSendVideos: Boolean = this.canSendVideos,
+        canSendVideoNotes: Boolean = this.canSendVideoNotes,
+        canSendVoiceNotes: Boolean = this.canSendVoiceNotes,
+        canSendPolls: Boolean = this.canSendPolls,
+        canSendOtherMessages: Boolean = this.canSendOtherMessages,
+        canAddLinkPreviews: Boolean = this.canAddLinkPreviews,
+        canReactToMessages: Boolean = this.canReactToMessages,
+        canEditTag: Boolean = this.canEditTag,
+        canChangeInfo: Boolean = this.canChangeInfo,
+        canInviteUsers: Boolean = this.canInviteUsers,
+        canPinMessages: Boolean = this.canPinMessages,
+        canCreateTopics: Boolean = this.canCreateTopics,
+    ): ChatPermissions {
+        return ChatPermissions(
+            canSendBasicMessages = canSendBasicMessages,
+            canSendAudios = canSendAudios,
+            canSendDocuments = canSendDocuments,
+            canSendPhotos = canSendPhotos,
+            canSendVideos = canSendVideos,
+            canSendVideoNotes = canSendVideoNotes,
+            canSendVoiceNotes = canSendVoiceNotes,
+            canSendPolls = canSendPolls,
+            canSendOtherMessages = canSendOtherMessages,
+            canAddLinkPreviews = canAddLinkPreviews,
+            canReactToMessages = canReactToMessages,
+            canEditTag = canEditTag,
+            canChangeInfo = canChangeInfo,
+            canInviteUsers = canInviteUsers,
+            canPinMessages = canPinMessages,
+            canCreateTopics = canCreateTopics,
+        )
+    }
 }

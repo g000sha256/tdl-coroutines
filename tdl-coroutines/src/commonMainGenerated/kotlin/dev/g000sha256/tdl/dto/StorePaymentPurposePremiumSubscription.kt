@@ -67,4 +67,14 @@ public class StorePaymentPurposePremiumSubscription public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(isRestore: Boolean = this.isRestore, isUpgrade: Boolean = this.isUpgrade): StorePaymentPurposePremiumSubscription {
+        return StorePaymentPurposePremiumSubscription(
+            isRestore = isRestore,
+            isUpgrade = isUpgrade,
+        )
+    }
 }

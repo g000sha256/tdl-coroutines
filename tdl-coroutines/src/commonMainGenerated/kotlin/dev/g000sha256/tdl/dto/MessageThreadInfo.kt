@@ -108,4 +108,25 @@ public class MessageThreadInfo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatId: Long = this.chatId,
+        messageThreadId: Long = this.messageThreadId,
+        replyInfo: MessageReplyInfo? = this.replyInfo,
+        unreadMessageCount: Int = this.unreadMessageCount,
+        messages: Array<Message> = this.messages,
+        draftMessage: DraftMessage? = this.draftMessage,
+    ): MessageThreadInfo {
+        return MessageThreadInfo(
+            chatId = chatId,
+            messageThreadId = messageThreadId,
+            replyInfo = replyInfo,
+            unreadMessageCount = unreadMessageCount,
+            messages = messages,
+            draftMessage = draftMessage,
+        )
+    }
 }

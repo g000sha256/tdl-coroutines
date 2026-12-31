@@ -170,4 +170,39 @@ public class InputMessageInvoice public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        invoice: Invoice = this.invoice,
+        title: String = this.title,
+        description: String = this.description,
+        photoUrl: String = this.photoUrl,
+        photoSize: Int = this.photoSize,
+        photoWidth: Int = this.photoWidth,
+        photoHeight: Int = this.photoHeight,
+        payload: ByteArray = this.payload,
+        providerToken: String = this.providerToken,
+        providerData: String = this.providerData,
+        startParameter: String = this.startParameter,
+        paidMedia: InputPaidMedia? = this.paidMedia,
+        paidMediaCaption: FormattedText? = this.paidMediaCaption,
+    ): InputMessageInvoice {
+        return InputMessageInvoice(
+            invoice = invoice,
+            title = title,
+            description = description,
+            photoUrl = photoUrl,
+            photoSize = photoSize,
+            photoWidth = photoWidth,
+            photoHeight = photoHeight,
+            payload = payload,
+            providerToken = providerToken,
+            providerData = providerData,
+            startParameter = startParameter,
+            paidMedia = paidMedia,
+            paidMediaCaption = paidMediaCaption,
+        )
+    }
 }

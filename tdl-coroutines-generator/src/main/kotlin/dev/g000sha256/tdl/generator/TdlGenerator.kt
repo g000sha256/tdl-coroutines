@@ -232,6 +232,36 @@ private fun buildToStringFunSpec(className: String, properties: List<Property>):
         .build()
 }
 
+private fun buildCopyFunSpec(className: String, properties: List<Property>): FunSpec {
+    val type = dtoTypeName(simpleName = className)
+    return FunSpec
+        .builder(name = "copy")
+        .addKdoc(format = "Returns a shallow copy with the specified properties replaced.")
+        .addModifier(modifier = KModifier.PUBLIC)
+        .addParameters(
+            parameterSpecs = properties.map { property ->
+                ParameterSpec
+                    .builder(name = property.name, type = property.type)
+                    .defaultValue(format = "this.%L", property.name)
+                    .build()
+            }
+        )
+        .returns(returnType = type)
+        .apply {
+            addStatement(format = "REMOVE_LINE")
+            if (properties.isEmpty()) {
+                addStatement(format = "return %T()", type)
+            } else {
+                addStatement(format = "return %T(", type)
+                properties.forEach { property ->
+                    addStatement(format = "    %L = %L,", property.name, property.name)
+                }
+                addStatement(format = ")")
+            }
+        }
+        .build()
+}
+
 //////  //////  //////
 //////  //////  //////
 //////  //////  //////
@@ -594,6 +624,9 @@ private fun writeDtoCommonElements(dtoCommonElements: List<CommonElement>, prope
                     )
                     .addFunction(
                         funSpec = buildToStringFunSpec(className = className, properties = properties)
+                    )
+                    .addFunction(
+                        funSpec = buildCopyFunSpec(className = className, properties = properties)
                     )
                     .build()
             )

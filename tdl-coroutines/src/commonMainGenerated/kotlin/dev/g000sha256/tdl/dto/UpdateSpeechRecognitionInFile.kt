@@ -68,4 +68,14 @@ public class UpdateSpeechRecognitionInFile public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(recognitionId: Long = this.recognitionId, partialText: String = this.partialText): UpdateSpeechRecognitionInFile {
+        return UpdateSpeechRecognitionInFile(
+            recognitionId = recognitionId,
+            partialText = partialText,
+        )
+    }
 }

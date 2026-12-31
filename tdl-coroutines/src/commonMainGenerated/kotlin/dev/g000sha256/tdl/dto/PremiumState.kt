@@ -94,4 +94,21 @@ public class PremiumState public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        state: FormattedText = this.state,
+        paymentOptions: Array<PremiumStatePaymentOption> = this.paymentOptions,
+        animations: Array<PremiumFeaturePromotionAnimation> = this.animations,
+        businessAnimations: Array<BusinessFeaturePromotionAnimation> = this.businessAnimations,
+    ): PremiumState {
+        return PremiumState(
+            state = state,
+            paymentOptions = paymentOptions,
+            animations = animations,
+            businessAnimations = businessAnimations,
+        )
+    }
 }

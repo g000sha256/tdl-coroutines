@@ -42,4 +42,11 @@ public class MessageSourceHistoryPreview public constructor() : MessageSource() 
     override fun toString(): String {
         return "MessageSourceHistoryPreview()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): MessageSourceHistoryPreview {
+        return MessageSourceHistoryPreview()
+    }
 }

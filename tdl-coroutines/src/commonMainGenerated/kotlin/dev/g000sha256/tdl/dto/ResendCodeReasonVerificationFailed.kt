@@ -58,4 +58,13 @@ public class ResendCodeReasonVerificationFailed public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(errorMessage: String = this.errorMessage): ResendCodeReasonVerificationFailed {
+        return ResendCodeReasonVerificationFailed(
+            errorMessage = errorMessage,
+        )
+    }
 }

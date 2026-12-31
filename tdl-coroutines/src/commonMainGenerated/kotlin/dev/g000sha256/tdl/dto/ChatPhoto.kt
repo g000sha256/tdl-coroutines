@@ -117,4 +117,27 @@ public class ChatPhoto public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        addedDate: Int = this.addedDate,
+        minithumbnail: Minithumbnail? = this.minithumbnail,
+        sizes: Array<PhotoSize> = this.sizes,
+        animation: AnimatedChatPhoto? = this.animation,
+        smallAnimation: AnimatedChatPhoto? = this.smallAnimation,
+        sticker: ChatPhotoSticker? = this.sticker,
+    ): ChatPhoto {
+        return ChatPhoto(
+            id = id,
+            addedDate = addedDate,
+            minithumbnail = minithumbnail,
+            sizes = sizes,
+            animation = animation,
+            smallAnimation = smallAnimation,
+            sticker = sticker,
+        )
+    }
 }

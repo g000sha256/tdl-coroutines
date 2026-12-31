@@ -59,4 +59,13 @@ public class JsonValueNumber public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(value: Double = this.value): JsonValueNumber {
+        return JsonValueNumber(
+            value = value,
+        )
+    }
 }

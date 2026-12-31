@@ -58,4 +58,13 @@ public class UpdateSpeedLimitNotification public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(isUpload: Boolean = this.isUpload): UpdateSpeedLimitNotification {
+        return UpdateSpeedLimitNotification(
+            isUpload = isUpload,
+        )
+    }
 }

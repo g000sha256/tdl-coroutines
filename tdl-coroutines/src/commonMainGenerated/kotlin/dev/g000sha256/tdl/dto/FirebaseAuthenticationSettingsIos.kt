@@ -67,4 +67,14 @@ public class FirebaseAuthenticationSettingsIos public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(deviceToken: String = this.deviceToken, isAppSandbox: Boolean = this.isAppSandbox): FirebaseAuthenticationSettingsIos {
+        return FirebaseAuthenticationSettingsIos(
+            deviceToken = deviceToken,
+            isAppSandbox = isAppSandbox,
+        )
+    }
 }

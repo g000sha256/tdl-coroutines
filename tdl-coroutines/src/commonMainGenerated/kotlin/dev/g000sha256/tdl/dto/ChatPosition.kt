@@ -86,4 +86,21 @@ public class ChatPosition public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        list: ChatList = this.list,
+        order: Long = this.order,
+        isPinned: Boolean = this.isPinned,
+        source: ChatSource? = this.source,
+    ): ChatPosition {
+        return ChatPosition(
+            list = list,
+            order = order,
+            isPinned = isPinned,
+            source = source,
+        )
+    }
 }

@@ -68,4 +68,14 @@ public class GiftUpgradePrice public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(date: Int = this.date, starCount: Long = this.starCount): GiftUpgradePrice {
+        return GiftUpgradePrice(
+            date = date,
+            starCount = starCount,
+        )
+    }
 }

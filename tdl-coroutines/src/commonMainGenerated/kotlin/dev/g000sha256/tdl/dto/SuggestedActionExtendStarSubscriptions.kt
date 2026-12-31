@@ -42,4 +42,11 @@ public class SuggestedActionExtendStarSubscriptions public constructor() : Sugge
     override fun toString(): String {
         return "SuggestedActionExtendStarSubscriptions()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SuggestedActionExtendStarSubscriptions {
+        return SuggestedActionExtendStarSubscriptions()
+    }
 }

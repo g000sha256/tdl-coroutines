@@ -42,4 +42,11 @@ public class UpgradedGiftOriginCraft public constructor() : UpgradedGiftOrigin()
     override fun toString(): String {
         return "UpgradedGiftOriginCraft()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): UpgradedGiftOriginCraft {
+        return UpgradedGiftOriginCraft()
+    }
 }

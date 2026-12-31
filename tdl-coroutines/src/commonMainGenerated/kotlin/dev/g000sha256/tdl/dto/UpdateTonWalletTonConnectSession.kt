@@ -58,4 +58,13 @@ public class UpdateTonWalletTonConnectSession public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(session: TonConnectSession = this.session): UpdateTonWalletTonConnectSession {
+        return UpdateTonWalletTonConnectSession(
+            session = session,
+        )
+    }
 }

@@ -58,4 +58,13 @@ public class InternalLinkTypeBusinessChat public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(linkName: String = this.linkName): InternalLinkTypeBusinessChat {
+        return InternalLinkTypeBusinessChat(
+            linkName = linkName,
+        )
+    }
 }

@@ -104,4 +104,25 @@ public class UpdateNewInlineQuery public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: Long = this.id,
+        senderUserId: Long = this.senderUserId,
+        userLocation: Location? = this.userLocation,
+        chatType: ChatType? = this.chatType,
+        query: String = this.query,
+        offset: String = this.offset,
+    ): UpdateNewInlineQuery {
+        return UpdateNewInlineQuery(
+            id = id,
+            senderUserId = senderUserId,
+            userLocation = userLocation,
+            chatType = chatType,
+            query = query,
+            offset = offset,
+        )
+    }
 }

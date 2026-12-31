@@ -70,4 +70,14 @@ public class InputStoryContentPhoto public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(photo: InputFile = this.photo, addedStickerFileIds: IntArray = this.addedStickerFileIds): InputStoryContentPhoto {
+        return InputStoryContentPhoto(
+            photo = photo,
+            addedStickerFileIds = addedStickerFileIds,
+        )
+    }
 }

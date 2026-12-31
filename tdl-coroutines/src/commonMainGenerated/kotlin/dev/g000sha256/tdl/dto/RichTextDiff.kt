@@ -67,4 +67,14 @@ public class RichTextDiff public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: RichText = this.text, oldText: RichText = this.oldText): RichTextDiff {
+        return RichTextDiff(
+            text = text,
+            oldText = oldText,
+        )
+    }
 }

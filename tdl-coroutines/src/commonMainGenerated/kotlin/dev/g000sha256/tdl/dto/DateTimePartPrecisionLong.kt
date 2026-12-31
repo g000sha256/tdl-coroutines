@@ -42,4 +42,11 @@ public class DateTimePartPrecisionLong public constructor() : DateTimePartPrecis
     override fun toString(): String {
         return "DateTimePartPrecisionLong()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): DateTimePartPrecisionLong {
+        return DateTimePartPrecisionLong()
+    }
 }

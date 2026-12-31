@@ -94,4 +94,23 @@ public class CommunityAdministratorRights public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        canManageCommunity: Boolean = this.canManageCommunity,
+        canChangeInfo: Boolean = this.canChangeInfo,
+        canEditChatList: Boolean = this.canEditChatList,
+        canPromoteMembers: Boolean = this.canPromoteMembers,
+        canBanMembers: Boolean = this.canBanMembers,
+    ): CommunityAdministratorRights {
+        return CommunityAdministratorRights(
+            canManageCommunity = canManageCommunity,
+            canChangeInfo = canChangeInfo,
+            canEditChatList = canEditChatList,
+            canPromoteMembers = canPromoteMembers,
+            canBanMembers = canBanMembers,
+        )
+    }
 }

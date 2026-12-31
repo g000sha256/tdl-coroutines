@@ -59,4 +59,13 @@ public class PollVoteRestrictionReasonMembershipRequired public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId): PollVoteRestrictionReasonMembershipRequired {
+        return PollVoteRestrictionReasonMembershipRequired(
+            chatId = chatId,
+        )
+    }
 }

@@ -86,4 +86,21 @@ public class VerificationStatus public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        isVerified: Boolean = this.isVerified,
+        isScam: Boolean = this.isScam,
+        isFake: Boolean = this.isFake,
+        botVerificationIconCustomEmojiId: Long = this.botVerificationIconCustomEmojiId,
+    ): VerificationStatus {
+        return VerificationStatus(
+            isVerified = isVerified,
+            isScam = isScam,
+            isFake = isFake,
+            botVerificationIconCustomEmojiId = botVerificationIconCustomEmojiId,
+        )
+    }
 }

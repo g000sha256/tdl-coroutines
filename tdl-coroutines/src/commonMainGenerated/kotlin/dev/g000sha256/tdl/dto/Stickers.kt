@@ -61,4 +61,13 @@ public class Stickers public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(stickers: Array<Sticker> = this.stickers): Stickers {
+        return Stickers(
+            stickers = stickers,
+        )
+    }
 }

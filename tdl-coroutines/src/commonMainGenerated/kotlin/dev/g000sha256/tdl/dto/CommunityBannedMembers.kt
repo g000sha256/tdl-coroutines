@@ -70,4 +70,14 @@ public class CommunityBannedMembers public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(totalCount: Int = this.totalCount, members: Array<CommunityBannedMember> = this.members): CommunityBannedMembers {
+        return CommunityBannedMembers(
+            totalCount = totalCount,
+            members = members,
+        )
+    }
 }

@@ -58,4 +58,13 @@ public class UpdateStakeDiceState public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(state: StakeDiceState = this.state): UpdateStakeDiceState {
+        return UpdateStakeDiceState(
+            state = state,
+        )
+    }
 }

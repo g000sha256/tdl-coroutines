@@ -42,4 +42,11 @@ public class InputPageBlockDivider public constructor() : InputPageBlock() {
     override fun toString(): String {
         return "InputPageBlockDivider()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): InputPageBlockDivider {
+        return InputPageBlockDivider()
+    }
 }

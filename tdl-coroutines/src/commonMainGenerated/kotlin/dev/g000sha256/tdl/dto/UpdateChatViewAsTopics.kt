@@ -68,4 +68,14 @@ public class UpdateChatViewAsTopics public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(chatId: Long = this.chatId, viewAsTopics: Boolean = this.viewAsTopics): UpdateChatViewAsTopics {
+        return UpdateChatViewAsTopics(
+            chatId = chatId,
+            viewAsTopics = viewAsTopics,
+        )
+    }
 }

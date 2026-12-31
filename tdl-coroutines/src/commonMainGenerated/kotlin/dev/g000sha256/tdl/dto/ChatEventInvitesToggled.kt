@@ -58,4 +58,13 @@ public class ChatEventInvitesToggled public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(canInviteUsers: Boolean = this.canInviteUsers): ChatEventInvitesToggled {
+        return ChatEventInvitesToggled(
+            canInviteUsers = canInviteUsers,
+        )
+    }
 }

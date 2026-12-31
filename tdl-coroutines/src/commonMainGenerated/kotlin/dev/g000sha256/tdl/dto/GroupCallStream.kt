@@ -77,4 +77,19 @@ public class GroupCallStream public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        channelId: Int = this.channelId,
+        scale: Int = this.scale,
+        timeOffset: Long = this.timeOffset,
+    ): GroupCallStream {
+        return GroupCallStream(
+            channelId = channelId,
+            scale = scale,
+            timeOffset = timeOffset,
+        )
+    }
 }

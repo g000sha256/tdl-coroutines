@@ -42,4 +42,11 @@ public class PremiumStoryFeatureStealthMode public constructor() : PremiumStoryF
     override fun toString(): String {
         return "PremiumStoryFeatureStealthMode()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): PremiumStoryFeatureStealthMode {
+        return PremiumStoryFeatureStealthMode()
+    }
 }

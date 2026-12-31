@@ -58,4 +58,13 @@ public class PollMediaDocument public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(document: Document = this.document): PollMediaDocument {
+        return PollMediaDocument(
+            document = document,
+        )
+    }
 }

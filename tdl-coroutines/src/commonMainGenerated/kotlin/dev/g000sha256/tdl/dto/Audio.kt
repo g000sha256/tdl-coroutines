@@ -134,4 +134,31 @@ public class Audio public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        duration: Int = this.duration,
+        title: String = this.title,
+        performer: String = this.performer,
+        fileName: String = this.fileName,
+        mimeType: String = this.mimeType,
+        albumCoverMinithumbnail: Minithumbnail? = this.albumCoverMinithumbnail,
+        albumCoverThumbnail: Thumbnail? = this.albumCoverThumbnail,
+        externalAlbumCovers: Array<Thumbnail> = this.externalAlbumCovers,
+        audio: File = this.audio,
+    ): Audio {
+        return Audio(
+            duration = duration,
+            title = title,
+            performer = performer,
+            fileName = fileName,
+            mimeType = mimeType,
+            albumCoverMinithumbnail = albumCoverMinithumbnail,
+            albumCoverThumbnail = albumCoverThumbnail,
+            externalAlbumCovers = externalAlbumCovers,
+            audio = audio,
+        )
+    }
 }

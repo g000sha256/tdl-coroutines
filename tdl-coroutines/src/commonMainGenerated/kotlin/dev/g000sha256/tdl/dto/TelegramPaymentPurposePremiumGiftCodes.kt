@@ -108,4 +108,25 @@ public class TelegramPaymentPurposePremiumGiftCodes public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        boostedChatId: Long = this.boostedChatId,
+        currency: String = this.currency,
+        amount: Long = this.amount,
+        userIds: LongArray = this.userIds,
+        monthCount: Int = this.monthCount,
+        text: FormattedText = this.text,
+    ): TelegramPaymentPurposePremiumGiftCodes {
+        return TelegramPaymentPurposePremiumGiftCodes(
+            boostedChatId = boostedChatId,
+            currency = currency,
+            amount = amount,
+            userIds = userIds,
+            monthCount = monthCount,
+            text = text,
+        )
+    }
 }

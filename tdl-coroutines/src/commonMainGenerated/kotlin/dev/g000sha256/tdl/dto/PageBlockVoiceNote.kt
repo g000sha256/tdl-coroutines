@@ -67,4 +67,14 @@ public class PageBlockVoiceNote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(voiceNote: VoiceNote = this.voiceNote, caption: PageBlockCaption? = this.caption): PageBlockVoiceNote {
+        return PageBlockVoiceNote(
+            voiceNote = voiceNote,
+            caption = caption,
+        )
+    }
 }

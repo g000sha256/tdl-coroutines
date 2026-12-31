@@ -59,4 +59,13 @@ public class UpdateWebAppMessageSent public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(webAppLaunchId: Long = this.webAppLaunchId): UpdateWebAppMessageSent {
+        return UpdateWebAppMessageSent(
+            webAppLaunchId = webAppLaunchId,
+        )
+    }
 }

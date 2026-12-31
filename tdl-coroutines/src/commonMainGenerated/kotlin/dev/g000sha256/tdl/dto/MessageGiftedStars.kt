@@ -131,4 +131,31 @@ public class MessageGiftedStars public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        gifterUserId: Long = this.gifterUserId,
+        receiverUserId: Long = this.receiverUserId,
+        currency: String = this.currency,
+        amount: Long = this.amount,
+        cryptocurrency: String = this.cryptocurrency,
+        cryptocurrencyAmount: Long = this.cryptocurrencyAmount,
+        starCount: Long = this.starCount,
+        transactionId: String = this.transactionId,
+        sticker: Sticker? = this.sticker,
+    ): MessageGiftedStars {
+        return MessageGiftedStars(
+            gifterUserId = gifterUserId,
+            receiverUserId = receiverUserId,
+            currency = currency,
+            amount = amount,
+            cryptocurrency = cryptocurrency,
+            cryptocurrencyAmount = cryptocurrencyAmount,
+            starCount = starCount,
+            transactionId = transactionId,
+            sticker = sticker,
+        )
+    }
 }

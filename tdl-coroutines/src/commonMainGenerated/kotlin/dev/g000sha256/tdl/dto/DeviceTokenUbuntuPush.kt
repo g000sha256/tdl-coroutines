@@ -58,4 +58,13 @@ public class DeviceTokenUbuntuPush public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(token: String = this.token): DeviceTokenUbuntuPush {
+        return DeviceTokenUbuntuPush(
+            token = token,
+        )
+    }
 }

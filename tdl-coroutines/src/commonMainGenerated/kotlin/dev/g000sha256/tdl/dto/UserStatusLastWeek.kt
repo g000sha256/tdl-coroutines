@@ -58,4 +58,13 @@ public class UserStatusLastWeek public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(byMyPrivacySettings: Boolean = this.byMyPrivacySettings): UserStatusLastWeek {
+        return UserStatusLastWeek(
+            byMyPrivacySettings = byMyPrivacySettings,
+        )
+    }
 }

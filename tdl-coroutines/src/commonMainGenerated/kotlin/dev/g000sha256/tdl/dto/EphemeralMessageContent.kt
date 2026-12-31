@@ -85,4 +85,21 @@ public class EphemeralMessageContent public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        canBeSaved: Boolean = this.canBeSaved,
+        hasTimestampedMedia: Boolean = this.hasTimestampedMedia,
+        content: MessageContent = this.content,
+        replyMarkup: ReplyMarkup? = this.replyMarkup,
+    ): EphemeralMessageContent {
+        return EphemeralMessageContent(
+            canBeSaved = canBeSaved,
+            hasTimestampedMedia = hasTimestampedMedia,
+            content = content,
+            replyMarkup = replyMarkup,
+        )
+    }
 }

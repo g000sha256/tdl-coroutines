@@ -95,4 +95,23 @@ public class DraftMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        replyTo: InputMessageReplyTo? = this.replyTo,
+        date: Int = this.date,
+        content: DraftMessageContent = this.content,
+        effectId: Long = this.effectId,
+        suggestedPostInfo: InputSuggestedPostInfo? = this.suggestedPostInfo,
+    ): DraftMessage {
+        return DraftMessage(
+            replyTo = replyTo,
+            date = date,
+            content = content,
+            effectId = effectId,
+            suggestedPostInfo = suggestedPostInfo,
+        )
+    }
 }

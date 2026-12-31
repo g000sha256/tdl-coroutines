@@ -42,4 +42,11 @@ public class CraftGiftResultInvalidGift public constructor() : CraftGiftResult()
     override fun toString(): String {
         return "CraftGiftResultInvalidGift()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): CraftGiftResultInvalidGift {
+        return CraftGiftResultInvalidGift()
+    }
 }

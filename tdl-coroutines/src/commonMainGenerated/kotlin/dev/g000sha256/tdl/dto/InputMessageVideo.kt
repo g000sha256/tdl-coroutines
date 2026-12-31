@@ -94,4 +94,23 @@ public class InputMessageVideo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        video: InputVideo = this.video,
+        caption: FormattedText? = this.caption,
+        showCaptionAboveMedia: Boolean = this.showCaptionAboveMedia,
+        selfDestructType: MessageSelfDestructType? = this.selfDestructType,
+        hasSpoiler: Boolean = this.hasSpoiler,
+    ): InputMessageVideo {
+        return InputMessageVideo(
+            video = video,
+            caption = caption,
+            showCaptionAboveMedia = showCaptionAboveMedia,
+            selfDestructType = selfDestructType,
+            hasSpoiler = hasSpoiler,
+        )
+    }
 }

@@ -67,4 +67,14 @@ public class StoryContentVideo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(video: StoryVideo = this.video, alternativeVideo: StoryVideo? = this.alternativeVideo): StoryContentVideo {
+        return StoryContentVideo(
+            video = video,
+            alternativeVideo = alternativeVideo,
+        )
+    }
 }

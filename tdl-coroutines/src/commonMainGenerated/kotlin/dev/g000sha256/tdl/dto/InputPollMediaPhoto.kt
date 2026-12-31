@@ -58,4 +58,13 @@ public class InputPollMediaPhoto public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(photo: InputPhoto = this.photo): InputPollMediaPhoto {
+        return InputPollMediaPhoto(
+            photo = photo,
+        )
+    }
 }

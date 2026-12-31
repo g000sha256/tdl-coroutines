@@ -92,4 +92,21 @@ public class MessageReactions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        reactions: Array<MessageReaction> = this.reactions,
+        areTags: Boolean = this.areTags,
+        paidReactors: Array<PaidReactor> = this.paidReactors,
+        canGetAddedReactions: Boolean = this.canGetAddedReactions,
+    ): MessageReactions {
+        return MessageReactions(
+            reactions = reactions,
+            areTags = areTags,
+            paidReactors = paidReactors,
+            canGetAddedReactions = canGetAddedReactions,
+        )
+    }
 }

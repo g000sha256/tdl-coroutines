@@ -61,4 +61,13 @@ public class ChatEvents public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(events: Array<ChatEvent> = this.events): ChatEvents {
+        return ChatEvents(
+            events = events,
+        )
+    }
 }

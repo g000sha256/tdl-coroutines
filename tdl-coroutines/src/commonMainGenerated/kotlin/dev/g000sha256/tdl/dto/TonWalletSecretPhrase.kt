@@ -58,4 +58,13 @@ public class TonWalletSecretPhrase public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(secretPhrase: String = this.secretPhrase): TonWalletSecretPhrase {
+        return TonWalletSecretPhrase(
+            secretPhrase = secretPhrase,
+        )
+    }
 }

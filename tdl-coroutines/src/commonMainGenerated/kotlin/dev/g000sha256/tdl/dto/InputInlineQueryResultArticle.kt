@@ -130,4 +130,31 @@ public class InputInlineQueryResultArticle public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        url: String = this.url,
+        title: String = this.title,
+        description: String = this.description,
+        thumbnailUrl: String = this.thumbnailUrl,
+        thumbnailWidth: Int = this.thumbnailWidth,
+        thumbnailHeight: Int = this.thumbnailHeight,
+        replyMarkup: ReplyMarkup? = this.replyMarkup,
+        inputMessageContent: InputMessageContent = this.inputMessageContent,
+    ): InputInlineQueryResultArticle {
+        return InputInlineQueryResultArticle(
+            id = id,
+            url = url,
+            title = title,
+            description = description,
+            thumbnailUrl = thumbnailUrl,
+            thumbnailWidth = thumbnailWidth,
+            thumbnailHeight = thumbnailHeight,
+            replyMarkup = replyMarkup,
+            inputMessageContent = inputMessageContent,
+        )
+    }
 }

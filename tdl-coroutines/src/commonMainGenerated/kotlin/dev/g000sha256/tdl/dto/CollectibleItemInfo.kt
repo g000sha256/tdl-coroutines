@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -103,5 +103,26 @@ public class CollectibleItemInfo public constructor(
             append(url)
             append(")")
         }
+    }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        purchaseDate: Int = this.purchaseDate,
+        currency: String = this.currency,
+        amount: Long = this.amount,
+        cryptocurrency: String = this.cryptocurrency,
+        cryptocurrencyAmount: Long = this.cryptocurrencyAmount,
+        url: String = this.url,
+    ): CollectibleItemInfo {
+        return CollectibleItemInfo(
+            purchaseDate = purchaseDate,
+            currency = currency,
+            amount = amount,
+            cryptocurrency = cryptocurrency,
+            cryptocurrencyAmount = cryptocurrencyAmount,
+            url = url,
+        )
     }
 }

@@ -42,4 +42,11 @@ public class SearchMessagesFilterEmpty public constructor() : SearchMessagesFilt
     override fun toString(): String {
         return "SearchMessagesFilterEmpty()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SearchMessagesFilterEmpty {
+        return SearchMessagesFilterEmpty()
+    }
 }

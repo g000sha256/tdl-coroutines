@@ -59,4 +59,13 @@ public class GiftResalePriceGram public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(gramCentCount: Long = this.gramCentCount): GiftResalePriceGram {
+        return GiftResalePriceGram(
+            gramCentCount = gramCentCount,
+        )
+    }
 }

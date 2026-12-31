@@ -144,4 +144,33 @@ public class MessagePaymentSuccessfulBot public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        currency: String = this.currency,
+        totalAmount: Long = this.totalAmount,
+        subscriptionUntilDate: Int = this.subscriptionUntilDate,
+        isRecurring: Boolean = this.isRecurring,
+        isFirstRecurring: Boolean = this.isFirstRecurring,
+        invoicePayload: ByteArray = this.invoicePayload,
+        shippingOptionId: String = this.shippingOptionId,
+        orderInfo: OrderInfo? = this.orderInfo,
+        telegramPaymentChargeId: String = this.telegramPaymentChargeId,
+        providerPaymentChargeId: String = this.providerPaymentChargeId,
+    ): MessagePaymentSuccessfulBot {
+        return MessagePaymentSuccessfulBot(
+            currency = currency,
+            totalAmount = totalAmount,
+            subscriptionUntilDate = subscriptionUntilDate,
+            isRecurring = isRecurring,
+            isFirstRecurring = isFirstRecurring,
+            invoicePayload = invoicePayload,
+            shippingOptionId = shippingOptionId,
+            orderInfo = orderInfo,
+            telegramPaymentChargeId = telegramPaymentChargeId,
+            providerPaymentChargeId = providerPaymentChargeId,
+        )
+    }
 }

@@ -95,4 +95,23 @@ public class SharedUser public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        userId: Long = this.userId,
+        firstName: String = this.firstName,
+        lastName: String = this.lastName,
+        username: String = this.username,
+        photo: Photo? = this.photo,
+    ): SharedUser {
+        return SharedUser(
+            userId = userId,
+            firstName = firstName,
+            lastName = lastName,
+            username = username,
+            photo = photo,
+        )
+    }
 }

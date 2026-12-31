@@ -103,4 +103,25 @@ public class InternalLinkTypeTonConnect public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        version: Int = this.version,
+        dappClientId: String = this.dappClientId,
+        connectRequest: TonConnectConnectRequest = this.connectRequest,
+        returnStrategy: String = this.returnStrategy,
+        rpcRequest: String = this.rpcRequest,
+        traceId: String = this.traceId,
+    ): InternalLinkTypeTonConnect {
+        return InternalLinkTypeTonConnect(
+            version = version,
+            dappClientId = dappClientId,
+            connectRequest = connectRequest,
+            returnStrategy = returnStrategy,
+            rpcRequest = rpcRequest,
+            traceId = traceId,
+        )
+    }
 }

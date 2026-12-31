@@ -67,4 +67,14 @@ public class RichTextHashtag public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: RichText = this.text, hashtag: String = this.hashtag): RichTextHashtag {
+        return RichTextHashtag(
+            text = text,
+            hashtag = hashtag,
+        )
+    }
 }

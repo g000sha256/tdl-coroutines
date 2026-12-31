@@ -76,4 +76,19 @@ public class GiftAuction public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        id: String = this.id,
+        giftsPerRound: Int = this.giftsPerRound,
+        startDate: Int = this.startDate,
+    ): GiftAuction {
+        return GiftAuction(
+            id = id,
+            giftsPerRound = giftsPerRound,
+            startDate = startDate,
+        )
+    }
 }

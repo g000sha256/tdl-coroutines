@@ -69,4 +69,14 @@ public class Point public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(x: Double = this.x, y: Double = this.y): Point {
+        return Point(
+            x = x,
+            y = y,
+        )
+    }
 }

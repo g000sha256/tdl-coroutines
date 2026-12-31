@@ -42,4 +42,11 @@ public class LinkPreviewTypeRequestManagedBot public constructor() : LinkPreview
     override fun toString(): String {
         return "LinkPreviewTypeRequestManagedBot()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): LinkPreviewTypeRequestManagedBot {
+        return LinkPreviewTypeRequestManagedBot()
+    }
 }

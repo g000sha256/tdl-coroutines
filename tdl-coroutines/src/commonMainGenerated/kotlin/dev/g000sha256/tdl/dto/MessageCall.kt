@@ -86,4 +86,21 @@ public class MessageCall public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        uniqueId: Long = this.uniqueId,
+        isVideo: Boolean = this.isVideo,
+        discardReason: CallDiscardReason = this.discardReason,
+        duration: Int = this.duration,
+    ): MessageCall {
+        return MessageCall(
+            uniqueId = uniqueId,
+            isVideo = isVideo,
+            discardReason = discardReason,
+            duration = duration,
+        )
+    }
 }

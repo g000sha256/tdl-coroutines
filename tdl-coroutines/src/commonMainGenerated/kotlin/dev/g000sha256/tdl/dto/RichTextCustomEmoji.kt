@@ -68,4 +68,14 @@ public class RichTextCustomEmoji public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(customEmojiId: Long = this.customEmojiId, alternativeText: String = this.alternativeText): RichTextCustomEmoji {
+        return RichTextCustomEmoji(
+            customEmojiId = customEmojiId,
+            alternativeText = alternativeText,
+        )
+    }
 }

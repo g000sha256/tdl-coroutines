@@ -101,4 +101,23 @@ public class PollMediaVideo public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        video: Video = this.video,
+        alternativeVideos: Array<AlternativeVideo> = this.alternativeVideos,
+        storyboards: Array<VideoStoryboard> = this.storyboards,
+        cover: Photo? = this.cover,
+        startTimestamp: Int = this.startTimestamp,
+    ): PollMediaVideo {
+        return PollMediaVideo(
+            video = video,
+            alternativeVideos = alternativeVideos,
+            storyboards = storyboards,
+            cover = cover,
+            startTimestamp = startTimestamp,
+        )
+    }
 }

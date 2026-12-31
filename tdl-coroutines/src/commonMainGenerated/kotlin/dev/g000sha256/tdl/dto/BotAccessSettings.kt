@@ -70,4 +70,14 @@ public class BotAccessSettings public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(isRestricted: Boolean = this.isRestricted, addedUserIds: LongArray = this.addedUserIds): BotAccessSettings {
+        return BotAccessSettings(
+            isRestricted = isRestricted,
+            addedUserIds = addedUserIds,
+        )
+    }
 }

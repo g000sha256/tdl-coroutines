@@ -97,4 +97,23 @@ public class CallProtocol public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        udpP2p: Boolean = this.udpP2p,
+        udpReflector: Boolean = this.udpReflector,
+        minLayer: Int = this.minLayer,
+        maxLayer: Int = this.maxLayer,
+        libraryVersions: Array<String> = this.libraryVersions,
+    ): CallProtocol {
+        return CallProtocol(
+            udpP2p = udpP2p,
+            udpReflector = udpReflector,
+            minLayer = minLayer,
+            maxLayer = maxLayer,
+            libraryVersions = libraryVersions,
+        )
+    }
 }

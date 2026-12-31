@@ -76,4 +76,19 @@ public class UpdateStoryPostFailed public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        story: Story = this.story,
+        error: Error = this.error,
+        errorType: CanPostStoryResult? = this.errorType,
+    ): UpdateStoryPostFailed {
+        return UpdateStoryPostFailed(
+            story = story,
+            error = error,
+            errorType = errorType,
+        )
+    }
 }

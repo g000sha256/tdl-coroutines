@@ -61,4 +61,13 @@ public class StoryPrivacySettingsSelectedUsers public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(userIds: LongArray = this.userIds): StoryPrivacySettingsSelectedUsers {
+        return StoryPrivacySettingsSelectedUsers(
+            userIds = userIds,
+        )
+    }
 }

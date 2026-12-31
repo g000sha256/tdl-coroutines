@@ -67,4 +67,14 @@ public class ChatEventEmojiStatusChanged public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(oldEmojiStatus: EmojiStatus? = this.oldEmojiStatus, newEmojiStatus: EmojiStatus? = this.newEmojiStatus): ChatEventEmojiStatusChanged {
+        return ChatEventEmojiStatusChanged(
+            oldEmojiStatus = oldEmojiStatus,
+            newEmojiStatus = newEmojiStatus,
+        )
+    }
 }

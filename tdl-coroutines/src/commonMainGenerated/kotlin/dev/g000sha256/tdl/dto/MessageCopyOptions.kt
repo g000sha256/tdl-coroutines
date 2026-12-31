@@ -85,4 +85,21 @@ public class MessageCopyOptions public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        sendCopy: Boolean = this.sendCopy,
+        replaceCaption: Boolean = this.replaceCaption,
+        newCaption: FormattedText? = this.newCaption,
+        newShowCaptionAboveMedia: Boolean = this.newShowCaptionAboveMedia,
+    ): MessageCopyOptions {
+        return MessageCopyOptions(
+            sendCopy = sendCopy,
+            replaceCaption = replaceCaption,
+            newCaption = newCaption,
+            newShowCaptionAboveMedia = newShowCaptionAboveMedia,
+        )
+    }
 }

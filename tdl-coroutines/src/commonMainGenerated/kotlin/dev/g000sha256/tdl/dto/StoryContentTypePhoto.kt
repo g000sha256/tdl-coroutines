@@ -42,4 +42,11 @@ public class StoryContentTypePhoto public constructor() : StoryContentType() {
     override fun toString(): String {
         return "StoryContentTypePhoto()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): StoryContentTypePhoto {
+        return StoryContentTypePhoto()
+    }
 }

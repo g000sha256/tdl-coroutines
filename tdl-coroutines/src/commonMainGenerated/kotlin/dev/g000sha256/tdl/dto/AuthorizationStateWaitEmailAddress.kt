@@ -67,4 +67,14 @@ public class AuthorizationStateWaitEmailAddress public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(allowAppleId: Boolean = this.allowAppleId, allowGoogleId: Boolean = this.allowGoogleId): AuthorizationStateWaitEmailAddress {
+        return AuthorizationStateWaitEmailAddress(
+            allowAppleId = allowAppleId,
+            allowGoogleId = allowGoogleId,
+        )
+    }
 }

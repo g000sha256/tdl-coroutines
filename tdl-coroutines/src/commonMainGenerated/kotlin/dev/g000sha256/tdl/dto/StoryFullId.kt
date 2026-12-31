@@ -68,4 +68,14 @@ public class StoryFullId public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(posterChatId: Long = this.posterChatId, storyId: Int = this.storyId): StoryFullId {
+        return StoryFullId(
+            posterChatId = posterChatId,
+            storyId = storyId,
+        )
+    }
 }

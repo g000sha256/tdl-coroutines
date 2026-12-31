@@ -113,4 +113,27 @@ public class ConnectedAffiliateProgram public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        url: String = this.url,
+        botUserId: Long = this.botUserId,
+        parameters: AffiliateProgramParameters = this.parameters,
+        connectionDate: Int = this.connectionDate,
+        isDisconnected: Boolean = this.isDisconnected,
+        userCount: Long = this.userCount,
+        revenueStarCount: Long = this.revenueStarCount,
+    ): ConnectedAffiliateProgram {
+        return ConnectedAffiliateProgram(
+            url = url,
+            botUserId = botUserId,
+            parameters = parameters,
+            connectionDate = connectionDate,
+            isDisconnected = isDisconnected,
+            userCount = userCount,
+            revenueStarCount = revenueStarCount,
+        )
+    }
 }

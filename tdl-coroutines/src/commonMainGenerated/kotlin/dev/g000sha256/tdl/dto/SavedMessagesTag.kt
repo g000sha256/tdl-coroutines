@@ -76,4 +76,19 @@ public class SavedMessagesTag public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        tag: ReactionType = this.tag,
+        label: String = this.label,
+        count: Int = this.count,
+    ): SavedMessagesTag {
+        return SavedMessagesTag(
+            tag = tag,
+            label = label,
+            count = count,
+        )
+    }
 }

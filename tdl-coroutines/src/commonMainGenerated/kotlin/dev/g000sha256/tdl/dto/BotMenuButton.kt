@@ -67,4 +67,14 @@ public class BotMenuButton public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(text: String = this.text, url: String = this.url): BotMenuButton {
+        return BotMenuButton(
+            text = text,
+            url = url,
+        )
+    }
 }

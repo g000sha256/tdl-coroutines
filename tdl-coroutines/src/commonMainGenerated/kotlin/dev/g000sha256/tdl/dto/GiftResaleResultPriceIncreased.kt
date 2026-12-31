@@ -58,4 +58,13 @@ public class GiftResaleResultPriceIncreased public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(price: GiftResalePrice = this.price): GiftResaleResultPriceIncreased {
+        return GiftResaleResultPriceIncreased(
+            price = price,
+        )
+    }
 }

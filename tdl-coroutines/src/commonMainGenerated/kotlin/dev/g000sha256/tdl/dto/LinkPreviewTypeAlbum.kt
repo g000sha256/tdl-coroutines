@@ -71,4 +71,14 @@ public class LinkPreviewTypeAlbum public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(media: Array<LinkPreviewAlbumMedia> = this.media, caption: String = this.caption): LinkPreviewTypeAlbum {
+        return LinkPreviewTypeAlbum(
+            media = media,
+            caption = caption,
+        )
+    }
 }

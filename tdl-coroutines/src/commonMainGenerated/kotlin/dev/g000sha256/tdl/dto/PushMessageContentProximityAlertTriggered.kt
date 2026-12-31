@@ -58,4 +58,13 @@ public class PushMessageContentProximityAlertTriggered public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(distance: Int = this.distance): PushMessageContentProximityAlertTriggered {
+        return PushMessageContentProximityAlertTriggered(
+            distance = distance,
+        )
+    }
 }

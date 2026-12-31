@@ -67,4 +67,14 @@ public class WelcomeMessage public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(id: Int = this.id, content: MessageContent = this.content): WelcomeMessage {
+        return WelcomeMessage(
+            id = id,
+            content = content,
+        )
+    }
 }

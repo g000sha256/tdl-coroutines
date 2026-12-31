@@ -42,4 +42,11 @@ public class SuggestedActionViewFirstTonWalletTransferHint public constructor() 
     override fun toString(): String {
         return "SuggestedActionViewFirstTonWalletTransferHint()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): SuggestedActionViewFirstTonWalletTransferHint {
+        return SuggestedActionViewFirstTonWalletTransferHint()
+    }
 }

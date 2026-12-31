@@ -42,4 +42,11 @@ public class LinkPreviewTypeUnsupported public constructor() : LinkPreviewType()
     override fun toString(): String {
         return "LinkPreviewTypeUnsupported()"
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(): LinkPreviewTypeUnsupported {
+        return LinkPreviewTypeUnsupported()
+    }
 }

@@ -61,4 +61,13 @@ public class AddedProxies public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(proxies: Array<AddedProxy> = this.proxies): AddedProxies {
+        return AddedProxies(
+            proxies = proxies,
+        )
+    }
 }

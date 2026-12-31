@@ -80,4 +80,19 @@ public class UpdateChatFolders public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        chatFolders: Array<ChatFolderInfo> = this.chatFolders,
+        mainChatListPosition: Int = this.mainChatListPosition,
+        areTagsEnabled: Boolean = this.areTagsEnabled,
+    ): UpdateChatFolders {
+        return UpdateChatFolders(
+            chatFolders = chatFolders,
+            mainChatListPosition = mainChatListPosition,
+            areTagsEnabled = areTagsEnabled,
+        )
+    }
 }

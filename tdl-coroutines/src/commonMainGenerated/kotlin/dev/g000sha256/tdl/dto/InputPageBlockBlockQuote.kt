@@ -71,4 +71,14 @@ public class InputPageBlockBlockQuote public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(blocks: Array<InputPageBlock> = this.blocks, credit: RichText? = this.credit): InputPageBlockBlockQuote {
+        return InputPageBlockBlockQuote(
+            blocks = blocks,
+            credit = credit,
+        )
+    }
 }

@@ -194,4 +194,45 @@ public class MessageUpgradedGift public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        gift: UpgradedGift = this.gift,
+        senderId: MessageSender? = this.senderId,
+        receiverId: MessageSender = this.receiverId,
+        origin: UpgradedGiftOrigin = this.origin,
+        receivedGiftId: String = this.receivedGiftId,
+        text: FormattedText = this.text,
+        isPrivate: Boolean = this.isPrivate,
+        isSaved: Boolean = this.isSaved,
+        canBeTransferred: Boolean = this.canBeTransferred,
+        wasTransferred: Boolean = this.wasTransferred,
+        transferStarCount: Long = this.transferStarCount,
+        dropOriginalDetailsStarCount: Long = this.dropOriginalDetailsStarCount,
+        nextTransferDate: Int = this.nextTransferDate,
+        nextResaleDate: Int = this.nextResaleDate,
+        mintDate: Int = this.mintDate,
+        craftDate: Int = this.craftDate,
+    ): MessageUpgradedGift {
+        return MessageUpgradedGift(
+            gift = gift,
+            senderId = senderId,
+            receiverId = receiverId,
+            origin = origin,
+            receivedGiftId = receivedGiftId,
+            text = text,
+            isPrivate = isPrivate,
+            isSaved = isSaved,
+            canBeTransferred = canBeTransferred,
+            wasTransferred = wasTransferred,
+            transferStarCount = transferStarCount,
+            dropOriginalDetailsStarCount = dropOriginalDetailsStarCount,
+            nextTransferDate = nextTransferDate,
+            nextResaleDate = nextResaleDate,
+            mintDate = mintDate,
+            craftDate = craftDate,
+        )
+    }
 }

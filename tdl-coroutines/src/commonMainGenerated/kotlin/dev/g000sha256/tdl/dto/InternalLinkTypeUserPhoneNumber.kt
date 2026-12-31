@@ -85,4 +85,21 @@ public class InternalLinkTypeUserPhoneNumber public constructor(
             append(")")
         }
     }
+
+    /**
+     * Returns a shallow copy with the specified properties replaced.
+     */
+    public fun copy(
+        phoneNumber: String = this.phoneNumber,
+        draftText: String = this.draftText,
+        openProfile: Boolean = this.openProfile,
+        unpaidMessagesToken: String = this.unpaidMessagesToken,
+    ): InternalLinkTypeUserPhoneNumber {
+        return InternalLinkTypeUserPhoneNumber(
+            phoneNumber = phoneNumber,
+            draftText = draftText,
+            openProfile = openProfile,
+            unpaidMessagesToken = unpaidMessagesToken,
+        )
+    }
 }
