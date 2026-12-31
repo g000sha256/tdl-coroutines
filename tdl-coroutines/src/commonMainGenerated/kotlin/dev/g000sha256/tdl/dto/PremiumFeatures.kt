@@ -32,7 +32,7 @@ import kotlin.String
 public class PremiumFeatures public constructor(
     public val features: Array<PremiumFeature>,
     public val limits: Array<PremiumLimit>,
-    public val paymentLink: InternalLinkType?,
+    public val paymentLink: InternalLinkType? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

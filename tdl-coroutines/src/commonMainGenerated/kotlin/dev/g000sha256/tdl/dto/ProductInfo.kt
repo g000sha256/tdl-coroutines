@@ -31,7 +31,7 @@ import kotlin.String
 public class ProductInfo public constructor(
     public val title: String,
     public val description: FormattedText,
-    public val photo: Photo?,
+    public val photo: Photo? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

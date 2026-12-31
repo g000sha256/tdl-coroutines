@@ -33,8 +33,8 @@ import kotlin.String
  */
 public class LinkPreviewTypeEmbeddedVideoPlayer public constructor(
     public val url: String,
-    public val video: Video?,
-    public val thumbnail: Photo?,
+    public val video: Video? = null,
+    public val thumbnail: Photo? = null,
     public val duration: Int,
     public val width: Int,
     public val height: Int,

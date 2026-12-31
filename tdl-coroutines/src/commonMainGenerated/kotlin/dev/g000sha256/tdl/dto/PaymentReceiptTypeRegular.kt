@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -35,8 +35,8 @@ import kotlin.String
 public class PaymentReceiptTypeRegular public constructor(
     public val paymentProviderUserId: Long,
     public val invoice: Invoice,
-    public val orderInfo: OrderInfo?,
-    public val shippingOption: ShippingOption?,
+    public val orderInfo: OrderInfo? = null,
+    public val shippingOption: ShippingOption? = null,
     public val credentialsTitle: String,
     public val tipAmount: Long,
 ) : PaymentReceiptType() {

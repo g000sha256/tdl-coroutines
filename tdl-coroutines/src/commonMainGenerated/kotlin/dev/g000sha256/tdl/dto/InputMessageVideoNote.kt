@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class InputMessageVideoNote public constructor(
     public val videoNote: InputVideoNote,
-    public val selfDestructType: MessageSelfDestructType?,
+    public val selfDestructType: MessageSelfDestructType? = null,
 ) : InputMessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

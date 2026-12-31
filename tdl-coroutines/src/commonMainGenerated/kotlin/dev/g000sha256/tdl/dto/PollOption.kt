@@ -39,13 +39,13 @@ import kotlin.String
 public class PollOption public constructor(
     public val id: String,
     public val text: FormattedText,
-    public val media: PollMedia?,
+    public val media: PollMedia? = null,
     public val voterCount: Int,
     public val votePercentage: Int,
     public val recentVoterIds: Array<MessageSender>,
     public val isChosen: Boolean,
     public val isBeingChosen: Boolean,
-    public val author: MessageSender?,
+    public val author: MessageSender? = null,
     public val additionDate: Int,
 ) {
     override fun equals(other: Any?): Boolean {

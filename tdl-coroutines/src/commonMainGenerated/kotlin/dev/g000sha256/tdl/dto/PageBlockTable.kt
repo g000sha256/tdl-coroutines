@@ -32,7 +32,7 @@ import kotlin.String
  * @property isCompact True, if table cells must have smaller indents.
  */
 public class PageBlockTable public constructor(
-    public val caption: RichText?,
+    public val caption: RichText? = null,
     public val cells: Array<Array<PageBlockTableCell>>,
     public val isBordered: Boolean,
     public val isStriped: Boolean,

@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class UpdateChatBackground public constructor(
     public val chatId: Long,
-    public val background: ChatBackground?,
+    public val background: ChatBackground? = null,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

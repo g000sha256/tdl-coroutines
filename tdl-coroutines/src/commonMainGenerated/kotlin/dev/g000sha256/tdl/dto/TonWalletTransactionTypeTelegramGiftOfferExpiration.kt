@@ -32,7 +32,7 @@ import kotlin.String
  * @property refundAmount The amount returned to the buyer, in the smallest units of TON Grams.
  */
 public class TonWalletTransactionTypeTelegramGiftOfferExpiration public constructor(
-    public val nft: TonNft?,
+    public val nft: TonNft? = null,
     public val offerAddress: String,
     public val counterpartyAddress: String,
     public val price: Long,

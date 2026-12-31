@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class InputPageBlockVideo public constructor(
     public val video: InputVideo,
-    public val caption: PageBlockCaption?,
+    public val caption: PageBlockCaption? = null,
     public val hasSpoiler: Boolean,
 ) : InputPageBlock() {
     override fun equals(other: Any?): Boolean {

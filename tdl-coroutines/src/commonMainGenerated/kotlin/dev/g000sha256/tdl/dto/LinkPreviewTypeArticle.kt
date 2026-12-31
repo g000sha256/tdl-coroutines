@@ -27,7 +27,7 @@ import kotlin.String
  * @property photo Article's main photo; may be null.
  */
 public class LinkPreviewTypeArticle public constructor(
-    public val photo: Photo?,
+    public val photo: Photo? = null,
 ) : LinkPreviewType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

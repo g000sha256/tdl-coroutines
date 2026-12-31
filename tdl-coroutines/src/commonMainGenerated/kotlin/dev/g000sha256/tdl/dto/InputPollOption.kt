@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class InputPollOption public constructor(
     public val text: FormattedText,
-    public val media: InputPollMedia?,
+    public val media: InputPollMedia? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

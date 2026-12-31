@@ -37,7 +37,7 @@ public class Background public constructor(
     public val isDefault: Boolean,
     public val isDark: Boolean,
     public val name: String,
-    public val document: Document?,
+    public val document: Document? = null,
     public val type: BackgroundType,
 ) {
     override fun equals(other: Any?): Boolean {

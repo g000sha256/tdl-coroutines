@@ -33,7 +33,7 @@ import kotlin.String
 public class BotVerificationParameters public constructor(
     public val iconCustomEmojiId: Long,
     public val organizationName: String,
-    public val defaultCustomDescription: FormattedText?,
+    public val defaultCustomDescription: FormattedText? = null,
     public val canSetCustomDescription: Boolean,
 ) {
     override fun equals(other: Any?): Boolean {

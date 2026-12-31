@@ -29,7 +29,7 @@ import kotlin.String
  * @property gramAmount The pre-filled amount to send, in the smallest units of TON Grams.
  */
 public class InternalLinkTypeTonWalletTransfer public constructor(
-    public val `receiver`: TonWalletTransferReceiver?,
+    public val `receiver`: TonWalletTransferReceiver? = null,
     public val gramAmount: Long,
 ) : InternalLinkType() {
     override fun equals(other: Any?): Boolean {

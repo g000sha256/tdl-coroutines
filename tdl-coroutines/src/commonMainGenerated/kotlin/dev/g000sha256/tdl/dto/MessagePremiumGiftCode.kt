@@ -39,7 +39,7 @@ import kotlin.String
  * @property code The gift code.
  */
 public class MessagePremiumGiftCode public constructor(
-    public val creatorId: MessageSender?,
+    public val creatorId: MessageSender? = null,
     public val text: FormattedText,
     public val isFromGiveaway: Boolean,
     public val isUnclaimed: Boolean,
@@ -49,7 +49,7 @@ public class MessagePremiumGiftCode public constructor(
     public val cryptocurrencyAmount: Long,
     public val monthCount: Int,
     public val dayCount: Int,
-    public val sticker: Sticker?,
+    public val sticker: Sticker? = null,
     public val code: String,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {

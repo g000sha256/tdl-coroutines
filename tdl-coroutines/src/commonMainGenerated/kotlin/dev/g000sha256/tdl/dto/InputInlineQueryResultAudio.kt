@@ -38,7 +38,7 @@ public class InputInlineQueryResultAudio public constructor(
     public val performer: String,
     public val audioUrl: String,
     public val audioDuration: Int,
-    public val replyMarkup: ReplyMarkup?,
+    public val replyMarkup: ReplyMarkup? = null,
     public val inputMessageContent: InputMessageContent,
 ) : InputInlineQueryResult() {
     override fun equals(other: Any?): Boolean {

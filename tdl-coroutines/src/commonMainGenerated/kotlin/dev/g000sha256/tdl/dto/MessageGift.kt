@@ -48,7 +48,7 @@ import kotlin.String
  */
 public class MessageGift public constructor(
     public val gift: Gift,
-    public val senderId: MessageSender?,
+    public val senderId: MessageSender? = null,
     public val receiverId: MessageSender,
     public val receivedGiftId: String,
     public val text: FormattedText,

@@ -30,8 +30,8 @@ import kotlin.String
  */
 public class MessageText public constructor(
     public val text: FormattedText,
-    public val linkPreview: LinkPreview?,
-    public val linkPreviewOptions: LinkPreviewOptions?,
+    public val linkPreview: LinkPreview? = null,
+    public val linkPreviewOptions: LinkPreviewOptions? = null,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

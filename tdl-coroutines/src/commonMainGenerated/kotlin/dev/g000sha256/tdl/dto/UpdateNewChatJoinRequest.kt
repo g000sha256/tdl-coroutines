@@ -35,7 +35,7 @@ public class UpdateNewChatJoinRequest public constructor(
     public val chatId: Long,
     public val request: ChatJoinRequest,
     public val userChatId: Long,
-    public val inviteLink: ChatInviteLink?,
+    public val inviteLink: ChatInviteLink? = null,
     public val queryId: Long,
 ) : Update() {
     override fun equals(other: Any?): Boolean {

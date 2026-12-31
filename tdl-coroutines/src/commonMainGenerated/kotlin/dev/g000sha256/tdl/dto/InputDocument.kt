@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class InputDocument public constructor(
     public val document: InputFile,
-    public val thumbnail: InputThumbnail?,
+    public val thumbnail: InputThumbnail? = null,
     public val disableContentTypeDetection: Boolean,
 ) {
     override fun equals(other: Any?): Boolean {

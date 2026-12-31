@@ -44,8 +44,8 @@ import kotlin.String
 public class InputMessagePoll public constructor(
     public val question: FormattedText,
     public val options: Array<InputPollOption>,
-    public val description: FormattedText?,
-    public val media: InputPollMedia?,
+    public val description: FormattedText? = null,
+    public val media: InputPollMedia? = null,
     public val isAnonymous: Boolean,
     public val allowsMultipleAnswers: Boolean,
     public val allowsRevoting: Boolean,

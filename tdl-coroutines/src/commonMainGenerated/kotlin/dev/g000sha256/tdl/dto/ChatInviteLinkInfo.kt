@@ -45,15 +45,15 @@ public class ChatInviteLinkInfo public constructor(
     public val accessibleFor: Int,
     public val type: InviteLinkChatType,
     public val title: String,
-    public val photo: ChatPhotoInfo?,
+    public val photo: ChatPhotoInfo? = null,
     public val accentColorId: Int,
     public val description: String,
     public val memberCount: Int,
     public val memberUserIds: LongArray,
-    public val subscriptionInfo: ChatInviteLinkSubscriptionInfo?,
+    public val subscriptionInfo: ChatInviteLinkSubscriptionInfo? = null,
     public val createsJoinRequest: Boolean,
     public val isPublic: Boolean,
-    public val verificationStatus: VerificationStatus?,
+    public val verificationStatus: VerificationStatus? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

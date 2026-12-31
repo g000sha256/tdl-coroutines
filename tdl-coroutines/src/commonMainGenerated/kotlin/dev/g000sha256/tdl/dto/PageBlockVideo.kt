@@ -31,8 +31,8 @@ import kotlin.String
  * @property hasSpoiler True, if the video preview must be covered by a spoiler animation.
  */
 public class PageBlockVideo public constructor(
-    public val video: Video?,
-    public val caption: PageBlockCaption?,
+    public val video: Video? = null,
+    public val caption: PageBlockCaption? = null,
     public val needAutoplay: Boolean,
     public val isLooped: Boolean,
     public val hasSpoiler: Boolean,

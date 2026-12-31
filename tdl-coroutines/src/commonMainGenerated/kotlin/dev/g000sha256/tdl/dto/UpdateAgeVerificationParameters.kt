@@ -27,7 +27,7 @@ import kotlin.String
  * @property parameters Parameters for the age verification; may be null if age verification isn't needed.
  */
 public class UpdateAgeVerificationParameters public constructor(
-    public val parameters: AgeVerificationParameters?,
+    public val parameters: AgeVerificationParameters? = null,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

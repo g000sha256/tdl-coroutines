@@ -40,7 +40,7 @@ import kotlin.String
  */
 public class ForumTopic public constructor(
     public val info: ForumTopicInfo,
-    public val lastMessage: Message?,
+    public val lastMessage: Message? = null,
     public val order: Long,
     public val isPinned: Boolean,
     public val unreadCount: Int,
@@ -50,7 +50,7 @@ public class ForumTopic public constructor(
     public val unreadReactionCount: Int,
     public val unreadPollVoteCount: Int,
     public val notificationSettings: ChatNotificationSettings,
-    public val draftMessage: DraftMessage?,
+    public val draftMessage: DraftMessage? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

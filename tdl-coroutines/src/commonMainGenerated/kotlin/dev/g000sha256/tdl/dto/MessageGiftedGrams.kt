@@ -36,7 +36,7 @@ public class MessageGiftedGrams public constructor(
     public val receiverUserId: Long,
     public val gramAmount: Long,
     public val transactionId: String,
-    public val sticker: Sticker?,
+    public val sticker: Sticker? = null,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

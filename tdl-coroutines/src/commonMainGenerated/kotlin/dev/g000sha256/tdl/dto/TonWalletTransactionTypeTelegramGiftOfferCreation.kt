@@ -34,7 +34,7 @@ import kotlin.String
  * @property expirationDate Point in time (Unix timestamp) when the offer expires; 0 if unknown.
  */
 public class TonWalletTransactionTypeTelegramGiftOfferCreation public constructor(
-    public val nft: TonNft?,
+    public val nft: TonNft? = null,
     public val offerAddress: String,
     public val counterpartyAddress: String,
     public val price: Long,

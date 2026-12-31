@@ -37,8 +37,8 @@ public class SavedMessagesTopic public constructor(
     public val type: SavedMessagesTopicType,
     public val isPinned: Boolean,
     public val order: Long,
-    public val lastMessage: Message?,
-    public val draftMessage: DraftMessage?,
+    public val lastMessage: Message? = null,
+    public val draftMessage: DraftMessage? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

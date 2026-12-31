@@ -38,7 +38,7 @@ public class PremiumPaymentOption public constructor(
     public val discountPercentage: Int,
     public val monthCount: Int,
     public val storeProductId: String,
-    public val paymentLink: InternalLinkType?,
+    public val paymentLink: InternalLinkType? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

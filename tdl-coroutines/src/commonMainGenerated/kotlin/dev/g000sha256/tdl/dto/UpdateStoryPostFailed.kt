@@ -31,7 +31,7 @@ import kotlin.String
 public class UpdateStoryPostFailed public constructor(
     public val story: Story,
     public val error: Error,
-    public val errorType: CanPostStoryResult?,
+    public val errorType: CanPostStoryResult? = null,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

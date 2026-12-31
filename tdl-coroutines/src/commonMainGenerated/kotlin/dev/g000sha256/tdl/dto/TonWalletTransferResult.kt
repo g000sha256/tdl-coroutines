@@ -32,7 +32,7 @@ import kotlin.String
 public class TonWalletTransferResult public constructor(
     public val isGasless: Boolean,
     public val msgHash: ByteArray,
-    public val transaction: TonWalletTransaction?,
+    public val transaction: TonWalletTransaction? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

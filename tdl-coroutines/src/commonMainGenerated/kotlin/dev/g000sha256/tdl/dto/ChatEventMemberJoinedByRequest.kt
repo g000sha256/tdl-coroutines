@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class ChatEventMemberJoinedByRequest public constructor(
     public val approverUserId: Long,
-    public val inviteLink: ChatInviteLink?,
+    public val inviteLink: ChatInviteLink? = null,
 ) : ChatEventAction() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

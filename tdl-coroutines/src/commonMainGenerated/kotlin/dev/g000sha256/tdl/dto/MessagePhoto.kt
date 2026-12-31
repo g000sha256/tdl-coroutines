@@ -33,7 +33,7 @@ import kotlin.String
  */
 public class MessagePhoto public constructor(
     public val photo: Photo,
-    public val video: Video?,
+    public val video: Video? = null,
     public val caption: FormattedText,
     public val showCaptionAboveMedia: Boolean,
     public val hasSpoiler: Boolean,

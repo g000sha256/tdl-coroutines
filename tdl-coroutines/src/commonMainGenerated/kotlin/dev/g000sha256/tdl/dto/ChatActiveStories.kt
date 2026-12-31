@@ -35,7 +35,7 @@ import kotlin.String
  */
 public class ChatActiveStories public constructor(
     public val chatId: Long,
-    public val list: StoryList?,
+    public val list: StoryList? = null,
     public val order: Long,
     public val canBeArchived: Boolean,
     public val maxReadStoryId: Int,

@@ -55,7 +55,7 @@ import kotlin.String
  */
 public class Supergroup public constructor(
     public val id: Long,
-    public val usernames: Usernames?,
+    public val usernames: Usernames? = null,
     public val date: Int,
     public val status: ChatMemberStatus,
     public val memberCount: Int,
@@ -74,13 +74,13 @@ public class Supergroup public constructor(
     public val isForum: Boolean,
     public val isDirectMessagesGroup: Boolean,
     public val isAdministeredDirectMessagesGroup: Boolean,
-    public val verificationStatus: VerificationStatus?,
+    public val verificationStatus: VerificationStatus? = null,
     public val hasDirectMessagesGroup: Boolean,
     public val hasForumTabs: Boolean,
     public val hasForumSidebar: Boolean,
-    public val restrictionInfo: RestrictionInfo?,
+    public val restrictionInfo: RestrictionInfo? = null,
     public val paidMessageStarCount: Long,
-    public val activeStoryState: ActiveStoryState?,
+    public val activeStoryState: ActiveStoryState? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

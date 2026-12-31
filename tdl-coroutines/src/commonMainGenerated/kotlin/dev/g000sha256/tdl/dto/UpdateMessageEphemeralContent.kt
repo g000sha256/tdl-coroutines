@@ -32,7 +32,7 @@ import kotlin.String
 public class UpdateMessageEphemeralContent public constructor(
     public val chatId: Long,
     public val messageId: Long,
-    public val ephemeralContent: EphemeralMessageContent?,
+    public val ephemeralContent: EphemeralMessageContent? = null,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

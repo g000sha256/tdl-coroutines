@@ -36,10 +36,10 @@ import kotlin.String
 public class PageBlockEmbedded public constructor(
     public val url: String,
     public val html: String,
-    public val posterPhoto: Photo?,
+    public val posterPhoto: Photo? = null,
     public val width: Int,
     public val height: Int,
-    public val caption: PageBlockCaption?,
+    public val caption: PageBlockCaption? = null,
     public val isFullWidth: Boolean,
     public val allowScrolling: Boolean,
 ) : PageBlock() {

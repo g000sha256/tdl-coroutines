@@ -64,7 +64,7 @@ public class Poll public constructor(
     public val openPeriod: Int,
     public val closeDate: Int,
     public val isClosed: Boolean,
-    public val voteRestrictionReason: PollVoteRestrictionReason?,
+    public val voteRestrictionReason: PollVoteRestrictionReason? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

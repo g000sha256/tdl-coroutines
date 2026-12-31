@@ -37,12 +37,12 @@ import kotlin.String
 public class MessageReplyToMessage public constructor(
     public val chatId: Long,
     public val messageId: Long,
-    public val quote: TextQuote?,
+    public val quote: TextQuote? = null,
     public val checklistTaskId: Int,
     public val pollOptionId: String,
-    public val origin: MessageOrigin?,
+    public val origin: MessageOrigin? = null,
     public val originSendDate: Int,
-    public val content: MessageContent?,
+    public val content: MessageContent? = null,
 ) : MessageReplyTo() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -29,7 +29,7 @@ import kotlin.String
  * @property amount The amount received for the gift, in the smallest units of TON Grams.
  */
 public class TonWalletTransactionTypeTelegramGiftSale public constructor(
-    public val nft: TonNft?,
+    public val nft: TonNft? = null,
     public val amount: Long,
 ) : TonWalletTransactionType() {
     override fun equals(other: Any?): Boolean {

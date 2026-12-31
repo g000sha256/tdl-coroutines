@@ -33,7 +33,7 @@ public class DraftMessageContentVideoNote public constructor(
     public val filePath: String,
     public val duration: Int,
     public val length: Int,
-    public val selfDestructType: MessageSelfDestructType?,
+    public val selfDestructType: MessageSelfDestructType? = null,
 ) : DraftMessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

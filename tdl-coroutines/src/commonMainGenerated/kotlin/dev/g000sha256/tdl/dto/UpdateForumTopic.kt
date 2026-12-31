@@ -46,7 +46,7 @@ public class UpdateForumTopic public constructor(
     public val unreadReactionCount: Int,
     public val unreadPollVoteCount: Int,
     public val notificationSettings: ChatNotificationSettings,
-    public val draftMessage: DraftMessage?,
+    public val draftMessage: DraftMessage? = null,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

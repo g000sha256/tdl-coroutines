@@ -38,14 +38,14 @@ import kotlin.String
  * @property onlyPreview Pass true to get fake messages instead of actually sending them.
  */
 public class MessageSendOptions public constructor(
-    public val suggestedPostInfo: InputSuggestedPostInfo?,
+    public val suggestedPostInfo: InputSuggestedPostInfo? = null,
     public val disableNotification: Boolean,
     public val fromBackground: Boolean,
     public val protectContent: Boolean,
     public val allowPaidBroadcast: Boolean,
     public val paidMessageStarCount: Long,
     public val updateOrderOfInstalledStickerSets: Boolean,
-    public val schedulingState: MessageSchedulingState?,
+    public val schedulingState: MessageSchedulingState? = null,
     public val effectId: Long,
     public val sendingId: Int,
     public val onlyPreview: Boolean,

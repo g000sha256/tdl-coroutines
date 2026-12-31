@@ -27,7 +27,7 @@ import kotlin.String
  * @property topicId Identifier of the topic in which the users will be mentioned; pass null if none.
  */
 public class ChatMembersFilterMention public constructor(
-    public val topicId: MessageTopic?,
+    public val topicId: MessageTopic? = null,
 ) : ChatMembersFilter() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

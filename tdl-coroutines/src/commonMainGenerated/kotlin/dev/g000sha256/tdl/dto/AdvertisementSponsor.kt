@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class AdvertisementSponsor public constructor(
     public val url: String,
-    public val photo: Photo?,
+    public val photo: Photo? = null,
     public val info: String,
 ) {
     override fun equals(other: Any?): Boolean {

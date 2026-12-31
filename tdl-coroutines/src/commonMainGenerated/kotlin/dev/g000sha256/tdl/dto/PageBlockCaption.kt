@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class PageBlockCaption public constructor(
     public val text: RichText,
-    public val credit: RichText?,
+    public val credit: RichText? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

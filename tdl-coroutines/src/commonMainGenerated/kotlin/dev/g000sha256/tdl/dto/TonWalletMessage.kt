@@ -37,7 +37,7 @@ public class TonWalletMessage public constructor(
     public val gramAmount: Long,
     public val sendMode: Int,
     public val body: ByteArray,
-    public val initialState: TonSmartContractInitialState?,
+    public val initialState: TonSmartContractInitialState? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

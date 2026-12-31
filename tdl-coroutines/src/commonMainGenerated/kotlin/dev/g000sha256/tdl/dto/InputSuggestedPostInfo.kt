@@ -28,7 +28,7 @@ import kotlin.String
  * @property sendDate Point in time (Unix timestamp) when the post is expected to be published; pass 0 if the date isn't restricted. If specified, then the date must be getOption(&quot;suggested&#95;post&#95;send&#95;delay&#95;min&quot;)-getOption(&quot;suggested&#95;post&#95;send&#95;delay&#95;max&quot;) seconds in the future.
  */
 public class InputSuggestedPostInfo public constructor(
-    public val price: SuggestedPostPrice?,
+    public val price: SuggestedPostPrice? = null,
     public val sendDate: Int,
 ) {
     override fun equals(other: Any?): Boolean {

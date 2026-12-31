@@ -59,7 +59,7 @@ import kotlin.String
 public class Story public constructor(
     public val id: Int,
     public val posterChatId: Long,
-    public val posterId: MessageSender?,
+    public val posterId: MessageSender? = null,
     public val date: Int,
     public val isBeingPosted: Boolean,
     public val isBeingEdited: Boolean,
@@ -76,14 +76,14 @@ public class Story public constructor(
     public val canGetStatistics: Boolean,
     public val canGetInteractions: Boolean,
     public val hasExpiredViewers: Boolean,
-    public val repostInfo: StoryRepostInfo?,
-    public val interactionInfo: StoryInteractionInfo?,
-    public val chosenReactionType: ReactionType?,
+    public val repostInfo: StoryRepostInfo? = null,
+    public val interactionInfo: StoryInteractionInfo? = null,
+    public val chosenReactionType: ReactionType? = null,
     public val privacySettings: StoryPrivacySettings,
     public val content: StoryContent,
     public val areas: Array<StoryArea>,
     public val caption: FormattedText,
-    public val music: Audio?,
+    public val music: Audio? = null,
     public val albumIds: IntArray,
 ) {
     override fun equals(other: Any?): Boolean {

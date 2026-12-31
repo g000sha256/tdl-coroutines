@@ -31,7 +31,7 @@ import kotlin.String
 public class VideoChat public constructor(
     public val groupCallId: Int,
     public val hasParticipants: Boolean,
-    public val defaultParticipantId: MessageSender?,
+    public val defaultParticipantId: MessageSender? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

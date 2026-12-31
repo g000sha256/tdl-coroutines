@@ -32,7 +32,7 @@ import kotlin.String
 public class StarSubscriptionTypeBot public constructor(
     public val isCanceledByBot: Boolean,
     public val title: String,
-    public val photo: Photo?,
+    public val photo: Photo? = null,
     public val invoiceLink: String,
 ) : StarSubscriptionType() {
     override fun equals(other: Any?): Boolean {

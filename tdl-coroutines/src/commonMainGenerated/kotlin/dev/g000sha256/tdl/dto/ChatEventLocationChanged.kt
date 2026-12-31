@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -28,8 +28,8 @@ import kotlin.String
  * @property newLocation New location; may be null.
  */
 public class ChatEventLocationChanged public constructor(
-    public val oldLocation: ChatLocation?,
-    public val newLocation: ChatLocation?,
+    public val oldLocation: ChatLocation? = null,
+    public val newLocation: ChatLocation? = null,
 ) : ChatEventAction() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

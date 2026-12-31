@@ -37,11 +37,11 @@ import kotlin.String
 public class ChatPhoto public constructor(
     public val id: Long,
     public val addedDate: Int,
-    public val minithumbnail: Minithumbnail?,
+    public val minithumbnail: Minithumbnail? = null,
     public val sizes: Array<PhotoSize>,
-    public val animation: AnimatedChatPhoto?,
-    public val smallAnimation: AnimatedChatPhoto?,
-    public val sticker: ChatPhotoSticker?,
+    public val animation: AnimatedChatPhoto? = null,
+    public val smallAnimation: AnimatedChatPhoto? = null,
+    public val sticker: ChatPhotoSticker? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

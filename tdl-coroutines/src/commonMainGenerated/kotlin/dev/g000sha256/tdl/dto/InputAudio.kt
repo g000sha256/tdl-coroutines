@@ -32,7 +32,7 @@ import kotlin.String
  */
 public class InputAudio public constructor(
     public val audio: InputFile,
-    public val albumCoverThumbnail: InputThumbnail?,
+    public val albumCoverThumbnail: InputThumbnail? = null,
     public val duration: Int,
     public val title: String,
     public val performer: String,

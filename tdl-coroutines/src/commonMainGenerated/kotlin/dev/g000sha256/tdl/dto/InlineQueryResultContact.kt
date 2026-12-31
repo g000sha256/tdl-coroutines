@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -31,7 +31,7 @@ import kotlin.String
 public class InlineQueryResultContact public constructor(
     public val id: String,
     public val contact: Contact,
-    public val thumbnail: Thumbnail?,
+    public val thumbnail: Thumbnail? = null,
 ) : InlineQueryResult() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

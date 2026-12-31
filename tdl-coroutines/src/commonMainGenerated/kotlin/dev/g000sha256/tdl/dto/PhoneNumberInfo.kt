@@ -30,7 +30,7 @@ import kotlin.String
  * @property isAnonymous True, if the phone number was bought at https://fragment.com and isn't tied to a SIM card. Information about the phone number can be received using getCollectibleItemInfo.
  */
 public class PhoneNumberInfo public constructor(
-    public val country: CountryInfo?,
+    public val country: CountryInfo? = null,
     public val countryCallingCode: String,
     public val formattedPhoneNumber: String,
     public val isAnonymous: Boolean,

@@ -51,8 +51,8 @@ public class InputMessageInvoice public constructor(
     public val providerToken: String,
     public val providerData: String,
     public val startParameter: String,
-    public val paidMedia: InputPaidMedia?,
-    public val paidMediaCaption: FormattedText?,
+    public val paidMedia: InputPaidMedia? = null,
+    public val paidMediaCaption: FormattedText? = null,
 ) : InputMessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

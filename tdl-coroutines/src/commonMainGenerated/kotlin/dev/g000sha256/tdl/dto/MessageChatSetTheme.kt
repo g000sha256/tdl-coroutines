@@ -27,7 +27,7 @@ import kotlin.String
  * @property theme New theme for the chat; may be null if the chat theme was reset to the default one.
  */
 public class MessageChatSetTheme public constructor(
-    public val theme: ChatTheme?,
+    public val theme: ChatTheme? = null,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

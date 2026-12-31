@@ -46,7 +46,7 @@ public class MessageGiftedPremium public constructor(
     public val cryptocurrencyAmount: Long,
     public val monthCount: Int,
     public val dayCount: Int,
-    public val sticker: Sticker?,
+    public val sticker: Sticker? = null,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

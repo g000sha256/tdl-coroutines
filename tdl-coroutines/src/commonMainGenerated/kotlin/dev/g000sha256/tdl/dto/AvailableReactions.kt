@@ -38,7 +38,7 @@ public class AvailableReactions public constructor(
     public val popularReactions: Array<AvailableReaction>,
     public val allowCustomEmoji: Boolean,
     public val areTags: Boolean,
-    public val unavailabilityReason: ReactionUnavailabilityReason?,
+    public val unavailabilityReason: ReactionUnavailabilityReason? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -49,8 +49,8 @@ public class DirectMessagesChatTopic public constructor(
     public val lastReadInboxMessageId: Long,
     public val lastReadOutboxMessageId: Long,
     public val unreadReactionCount: Long,
-    public val lastMessage: Message?,
-    public val draftMessage: DraftMessage?,
+    public val lastMessage: Message? = null,
+    public val draftMessage: DraftMessage? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

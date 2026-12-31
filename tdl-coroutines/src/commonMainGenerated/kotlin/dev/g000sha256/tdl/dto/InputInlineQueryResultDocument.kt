@@ -44,7 +44,7 @@ public class InputInlineQueryResultDocument public constructor(
     public val thumbnailUrl: String,
     public val thumbnailWidth: Int,
     public val thumbnailHeight: Int,
-    public val replyMarkup: ReplyMarkup?,
+    public val replyMarkup: ReplyMarkup? = null,
     public val inputMessageContent: InputMessageContent,
 ) : InputInlineQueryResult() {
     override fun equals(other: Any?): Boolean {

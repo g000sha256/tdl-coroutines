@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class PageBlockChatLink public constructor(
     public val title: String,
-    public val photo: ChatPhotoInfo?,
+    public val photo: ChatPhotoInfo? = null,
     public val accentColorId: Int,
     public val username: String,
 ) : PageBlock() {

@@ -39,7 +39,7 @@ public class UpdateNewWidgetCopyQuery public constructor(
     public val queryType: WidgetQueryType,
     public val data: ByteArray,
     public val widgetId: Long,
-    public val walletCard: TonWalletCard?,
+    public val walletCard: TonWalletCard? = null,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

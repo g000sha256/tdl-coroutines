@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class UpdateChatTextCompositionParameters public constructor(
     public val chatId: Long,
-    public val textCompositionParameters: TextCompositionParameters?,
+    public val textCompositionParameters: TextCompositionParameters? = null,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

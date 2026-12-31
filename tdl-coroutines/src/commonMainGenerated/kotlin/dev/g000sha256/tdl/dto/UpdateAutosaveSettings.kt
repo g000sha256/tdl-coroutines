@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class UpdateAutosaveSettings public constructor(
     public val scope: AutosaveSettingsScope,
-    public val settings: ScopeAutosaveSettings?,
+    public val settings: ScopeAutosaveSettings? = null,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

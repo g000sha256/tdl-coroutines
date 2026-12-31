@@ -40,7 +40,7 @@ public class InputMessageWidget public constructor(
     public val html: String,
     public val publicData: String,
     public val chatData: String,
-    public val caption: FormattedText?,
+    public val caption: FormattedText? = null,
     public val showCaptionAboveMedia: Boolean,
     public val allowQueries: Boolean,
     public val isShared: Boolean,

@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class PollMediaLink public constructor(
     public val url: String,
-    public val linkPreview: LinkPreview?,
+    public val linkPreview: LinkPreview? = null,
 ) : PollMedia() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

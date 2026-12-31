@@ -30,8 +30,8 @@ import kotlin.String
  * @property hasSpoiler True, if the animation preview must be covered by a spoiler animation.
  */
 public class PageBlockAnimation public constructor(
-    public val animation: Animation?,
-    public val caption: PageBlockCaption?,
+    public val animation: Animation? = null,
+    public val caption: PageBlockCaption? = null,
     public val needAutoplay: Boolean,
     public val hasSpoiler: Boolean,
 ) : PageBlock() {

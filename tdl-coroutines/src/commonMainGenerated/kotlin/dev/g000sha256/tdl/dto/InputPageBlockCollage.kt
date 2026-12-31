@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class InputPageBlockCollage public constructor(
     public val blocks: Array<InputPageBlock>,
-    public val caption: PageBlockCaption?,
+    public val caption: PageBlockCaption? = null,
 ) : InputPageBlock() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

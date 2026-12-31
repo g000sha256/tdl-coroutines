@@ -36,10 +36,10 @@ import kotlin.String
 public class MessageThreadInfo public constructor(
     public val chatId: Long,
     public val messageThreadId: Long,
-    public val replyInfo: MessageReplyInfo?,
+    public val replyInfo: MessageReplyInfo? = null,
     public val unreadMessageCount: Int,
     public val messages: Array<Message>,
-    public val draftMessage: DraftMessage?,
+    public val draftMessage: DraftMessage? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

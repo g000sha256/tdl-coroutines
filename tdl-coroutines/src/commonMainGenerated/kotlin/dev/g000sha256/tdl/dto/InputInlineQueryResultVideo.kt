@@ -46,7 +46,7 @@ public class InputInlineQueryResultVideo public constructor(
     public val videoWidth: Int,
     public val videoHeight: Int,
     public val videoDuration: Int,
-    public val replyMarkup: ReplyMarkup?,
+    public val replyMarkup: ReplyMarkup? = null,
     public val inputMessageContent: InputMessageContent,
 ) : InputInlineQueryResult() {
     override fun equals(other: Any?): Boolean {

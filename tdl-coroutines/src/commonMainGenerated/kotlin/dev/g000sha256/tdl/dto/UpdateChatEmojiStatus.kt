@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class UpdateChatEmojiStatus public constructor(
     public val chatId: Long,
-    public val emojiStatus: EmojiStatus?,
+    public val emojiStatus: EmojiStatus? = null,
 ) : Update() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

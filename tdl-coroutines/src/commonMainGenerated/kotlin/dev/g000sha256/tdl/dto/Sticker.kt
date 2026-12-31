@@ -43,7 +43,7 @@ public class Sticker public constructor(
     public val emoji: String,
     public val format: StickerFormat,
     public val fullType: StickerFullType,
-    public val thumbnail: Thumbnail?,
+    public val thumbnail: Thumbnail? = null,
     public val sticker: File,
 ) {
     override fun equals(other: Any?): Boolean {

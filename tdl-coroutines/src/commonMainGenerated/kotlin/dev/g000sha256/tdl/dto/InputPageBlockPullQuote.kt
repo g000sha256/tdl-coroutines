@@ -29,7 +29,7 @@ import kotlin.String
  */
 public class InputPageBlockPullQuote public constructor(
     public val text: RichText,
-    public val credit: RichText?,
+    public val credit: RichText? = null,
 ) : InputPageBlock() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

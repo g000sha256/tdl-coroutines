@@ -35,7 +35,7 @@ import kotlin.String
  * @property useDate Point in time (Unix timestamp) when the code was activated; 0 if none.
  */
 public class PremiumGiftCodeInfo public constructor(
-    public val creatorId: MessageSender?,
+    public val creatorId: MessageSender? = null,
     public val creationDate: Int,
     public val isFromGiveaway: Boolean,
     public val giveawayMessageId: Long,

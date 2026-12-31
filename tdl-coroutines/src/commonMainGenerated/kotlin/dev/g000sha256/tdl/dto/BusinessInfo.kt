@@ -34,14 +34,14 @@ import kotlin.String
  * @property startPage Information about the start page of the account; may be null if none.
  */
 public class BusinessInfo public constructor(
-    public val location: BusinessLocation?,
-    public val openingHours: BusinessOpeningHours?,
-    public val localOpeningHours: BusinessOpeningHours?,
+    public val location: BusinessLocation? = null,
+    public val openingHours: BusinessOpeningHours? = null,
+    public val localOpeningHours: BusinessOpeningHours? = null,
     public val nextOpenIn: Int,
     public val nextCloseIn: Int,
-    public val greetingMessageSettings: BusinessGreetingMessageSettings?,
-    public val awayMessageSettings: BusinessAwayMessageSettings?,
-    public val startPage: BusinessStartPage?,
+    public val greetingMessageSettings: BusinessGreetingMessageSettings? = null,
+    public val awayMessageSettings: BusinessAwayMessageSettings? = null,
+    public val startPage: BusinessStartPage? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

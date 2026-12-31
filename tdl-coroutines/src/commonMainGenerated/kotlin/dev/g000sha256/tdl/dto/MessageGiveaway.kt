@@ -33,7 +33,7 @@ public class MessageGiveaway public constructor(
     public val parameters: GiveawayParameters,
     public val winnerCount: Int,
     public val prize: GiveawayPrize,
-    public val sticker: Sticker?,
+    public val sticker: Sticker? = null,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

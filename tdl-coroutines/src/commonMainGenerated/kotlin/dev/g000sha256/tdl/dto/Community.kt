@@ -38,7 +38,7 @@ public class Community public constructor(
     public val id: Long,
     public val haveAccess: Boolean,
     public val name: String,
-    public val photo: ChatPhotoInfo?,
+    public val photo: ChatPhotoInfo? = null,
     public val date: Int,
     public val status: CommunityMemberStatus,
     public val permissions: CommunityPermissions,

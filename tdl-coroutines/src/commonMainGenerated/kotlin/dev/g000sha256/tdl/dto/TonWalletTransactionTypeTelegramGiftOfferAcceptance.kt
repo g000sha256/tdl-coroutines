@@ -33,7 +33,7 @@ import kotlin.String
  * @property serviceFeeAmount The service fee for the offer, in the smallest units of TON Grams.
  */
 public class TonWalletTransactionTypeTelegramGiftOfferAcceptance public constructor(
-    public val nft: TonNft?,
+    public val nft: TonNft? = null,
     public val isBuyer: Boolean,
     public val offerAddress: String,
     public val counterpartyAddress: String,

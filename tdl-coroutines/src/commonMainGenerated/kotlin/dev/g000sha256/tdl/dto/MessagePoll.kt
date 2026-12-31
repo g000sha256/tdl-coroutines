@@ -32,7 +32,7 @@ import kotlin.String
 public class MessagePoll public constructor(
     public val poll: Poll,
     public val description: FormattedText,
-    public val media: PollMedia?,
+    public val media: PollMedia? = null,
     public val canAddOption: Boolean,
 ) : MessageContent() {
     override fun equals(other: Any?): Boolean {

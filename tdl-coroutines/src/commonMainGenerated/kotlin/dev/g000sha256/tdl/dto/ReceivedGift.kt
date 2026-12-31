@@ -53,7 +53,7 @@ import kotlin.String
  */
 public class ReceivedGift public constructor(
     public val receivedGiftId: String,
-    public val senderId: MessageSender?,
+    public val senderId: MessageSender? = null,
     public val text: FormattedText,
     public val uniqueGiftNumber: Int,
     public val isPrivate: Boolean,

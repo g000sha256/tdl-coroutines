@@ -36,7 +36,7 @@ public class ProfilePhoto public constructor(
     public val id: Long,
     public val small: File,
     public val big: File,
-    public val minithumbnail: Minithumbnail?,
+    public val minithumbnail: Minithumbnail? = null,
     public val hasAnimation: Boolean,
     public val isPersonal: Boolean,
 ) {

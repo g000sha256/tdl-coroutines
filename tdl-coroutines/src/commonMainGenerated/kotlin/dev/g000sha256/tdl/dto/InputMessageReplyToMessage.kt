@@ -32,7 +32,7 @@ import kotlin.String
  */
 public class InputMessageReplyToMessage public constructor(
     public val messageId: Long,
-    public val quote: InputTextQuote?,
+    public val quote: InputTextQuote? = null,
     public val checklistTaskId: Int,
     public val pollOptionId: String,
 ) : InputMessageReplyTo() {

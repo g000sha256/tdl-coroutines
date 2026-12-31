@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class LinkPreviewTypeChat public constructor(
     public val type: InviteLinkChatType,
-    public val photo: ChatPhoto?,
+    public val photo: ChatPhoto? = null,
     public val createsJoinRequest: Boolean,
 ) : LinkPreviewType() {
     override fun equals(other: Any?): Boolean {

@@ -35,7 +35,7 @@ public class StarTransactionTypeBotInvoiceSale public constructor(
     public val userId: Long,
     public val productInfo: ProductInfo,
     public val invoicePayload: ByteArray,
-    public val affiliate: AffiliateInfo?,
+    public val affiliate: AffiliateInfo? = null,
 ) : StarTransactionType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

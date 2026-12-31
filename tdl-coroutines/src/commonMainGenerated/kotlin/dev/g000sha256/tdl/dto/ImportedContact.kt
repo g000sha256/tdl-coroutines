@@ -33,7 +33,7 @@ public class ImportedContact public constructor(
     public val phoneNumber: String,
     public val firstName: String,
     public val lastName: String,
-    public val note: FormattedText?,
+    public val note: FormattedText? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

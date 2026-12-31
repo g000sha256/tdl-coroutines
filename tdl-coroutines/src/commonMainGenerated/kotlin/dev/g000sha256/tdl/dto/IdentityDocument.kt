@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -34,10 +34,10 @@ import kotlin.String
  */
 public class IdentityDocument public constructor(
     public val number: String,
-    public val expirationDate: Date?,
+    public val expirationDate: Date? = null,
     public val frontSide: DatedFile,
-    public val reverseSide: DatedFile?,
-    public val selfie: DatedFile?,
+    public val reverseSide: DatedFile? = null,
+    public val selfie: DatedFile? = null,
     public val translation: Array<DatedFile>,
 ) {
     override fun equals(other: Any?): Boolean {

@@ -27,7 +27,7 @@ import kotlin.String
  * @property contentType The type of the content of the story to post; may be null if unspecified.
  */
 public class InternalLinkTypeNewStory public constructor(
-    public val contentType: StoryContentType?,
+    public val contentType: StoryContentType? = null,
 ) : InternalLinkType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -33,7 +33,7 @@ public class EphemeralMessageContent public constructor(
     public val canBeSaved: Boolean,
     public val hasTimestampedMedia: Boolean,
     public val content: MessageContent,
-    public val replyMarkup: ReplyMarkup?,
+    public val replyMarkup: ReplyMarkup? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

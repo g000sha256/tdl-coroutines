@@ -31,7 +31,7 @@ import kotlin.String
  */
 public class InputSticker public constructor(
     public val sticker: InputFile,
-    public val thumbnail: InputThumbnail?,
+    public val thumbnail: InputThumbnail? = null,
     public val width: Int,
     public val height: Int,
 ) {

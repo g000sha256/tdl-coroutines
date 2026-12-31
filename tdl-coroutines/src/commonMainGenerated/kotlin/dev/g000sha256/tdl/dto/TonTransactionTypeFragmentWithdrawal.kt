@@ -27,7 +27,7 @@ import kotlin.String
  * @property withdrawalState State of the withdrawal; may be null for refunds from Fragment.
  */
 public class TonTransactionTypeFragmentWithdrawal public constructor(
-    public val withdrawalState: RevenueWithdrawalState?,
+    public val withdrawalState: RevenueWithdrawalState? = null,
 ) : TonTransactionType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

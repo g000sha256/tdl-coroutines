@@ -34,7 +34,7 @@ import kotlin.String
  */
 public class InputAnimation public constructor(
     public val animation: InputFile,
-    public val thumbnail: InputThumbnail?,
+    public val thumbnail: InputThumbnail? = null,
     public val addedStickerFileIds: IntArray,
     public val duration: Int,
     public val width: Int,

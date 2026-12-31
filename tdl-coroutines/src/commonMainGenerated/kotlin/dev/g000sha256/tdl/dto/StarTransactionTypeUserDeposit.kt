@@ -30,7 +30,7 @@ import kotlin.String
  */
 public class StarTransactionTypeUserDeposit public constructor(
     public val userId: Long,
-    public val sticker: Sticker?,
+    public val sticker: Sticker? = null,
 ) : StarTransactionType() {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

@@ -44,7 +44,7 @@ public class TextCompositionStyle public constructor(
     public val installCount: Int,
     public val prompt: String,
     public val creatorUserId: Long,
-    public val englishExample: TextCompositionStyleExample?,
+    public val englishExample: TextCompositionStyleExample? = null,
 ) {
     override fun equals(other: Any?): Boolean {
         if (other === this) {

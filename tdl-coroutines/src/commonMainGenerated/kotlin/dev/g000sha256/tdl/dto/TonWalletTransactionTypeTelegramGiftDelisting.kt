@@ -29,7 +29,7 @@ import kotlin.String
  * @property amount The cost of the action including refunds, in the smallest units of TON Grams; negative for outgoing transactions.
  */
 public class TonWalletTransactionTypeTelegramGiftDelisting public constructor(
-    public val nft: TonNft?,
+    public val nft: TonNft? = null,
     public val amount: Long,
 ) : TonWalletTransactionType() {
     override fun equals(other: Any?): Boolean {

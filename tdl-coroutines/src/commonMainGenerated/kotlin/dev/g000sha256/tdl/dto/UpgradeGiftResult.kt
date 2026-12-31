@@ -36,7 +36,7 @@ import kotlin.String
  * @property mintDate Point in time (Unix timestamp) when the gift can be minted as an NFT; can be in the past.
  */
 public class UpgradeGiftResult public constructor(
-    public val gift: UpgradedGift?,
+    public val gift: UpgradedGift? = null,
     public val receivedGiftId: String,
     public val isSaved: Boolean,
     public val canBeTransferred: Boolean,

@@ -43,7 +43,7 @@ import kotlin.String
  */
 public class ChatFolder public constructor(
     public val name: ChatFolderName,
-    public val icon: ChatFolderIcon?,
+    public val icon: ChatFolderIcon? = null,
     public val colorId: Int,
     public val isShareable: Boolean,
     public val pinnedChatIds: LongArray,

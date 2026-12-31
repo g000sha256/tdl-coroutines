@@ -31,7 +31,7 @@ import kotlin.String
  * @property canBeDeclined True, if the suggested post can be declined by the current user using declineSuggestedPost; updates aren't sent when the value of this field changes.
  */
 public class SuggestedPostInfo public constructor(
-    public val price: SuggestedPostPrice?,
+    public val price: SuggestedPostPrice? = null,
     public val sendDate: Int,
     public val state: SuggestedPostState,
     public val canBeApproved: Boolean,

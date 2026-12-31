@@ -32,7 +32,7 @@ import kotlin.String
  * @property isAnonymous True, if the reactor is anonymous.
  */
 public class PaidReactor public constructor(
-    public val senderId: MessageSender?,
+    public val senderId: MessageSender? = null,
     public val starCount: Long,
     public val isTop: Boolean,
     public val isMe: Boolean,
