@@ -1,5 +1,5 @@
 /*
- * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2027 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -41,12 +41,5 @@ public class ReportReasonUnrelatedLocation public constructor() : ReportReason()
 
     override fun toString(): String {
         return "ReportReasonUnrelatedLocation()"
-    }
-
-    /**
-     * Returns a shallow copy with the specified properties replaced.
-     */
-    public fun copy(): ReportReasonUnrelatedLocation {
-        return ReportReasonUnrelatedLocation()
     }
 }

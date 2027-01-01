@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 Georgii Ippolitov (g000sha256)
+ * Copyright 2026-2027 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -41,12 +41,5 @@ public class SearchChatTypeFilterChannel public constructor() : SearchChatTypeFi
 
     override fun toString(): String {
         return "SearchChatTypeFilterChannel()"
-    }
-
-    /**
-     * Returns a shallow copy with the specified properties replaced.
-     */
-    public fun copy(): SearchChatTypeFilterChannel {
-        return SearchChatTypeFilterChannel()
     }
 }

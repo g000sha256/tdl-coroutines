@@ -249,15 +249,11 @@ private fun buildCopyFunSpec(className: String, properties: List<Property>): Fun
         .returns(returnType = type)
         .apply {
             addStatement(format = "REMOVE_LINE")
-            if (properties.isEmpty()) {
-                addStatement(format = "return %T()", type)
-            } else {
-                addStatement(format = "return %T(", type)
-                properties.forEach { property ->
-                    addStatement(format = "    %L = %L,", property.name, property.name)
-                }
-                addStatement(format = ")")
+            addStatement(format = "return %T(", type)
+            properties.forEach { property ->
+                addStatement(format = "    %L = %L,", property.name, property.name)
             }
+            addStatement(format = ")")
         }
         .build()
 }
@@ -625,9 +621,13 @@ private fun writeDtoCommonElements(dtoCommonElements: List<CommonElement>, prope
                     .addFunction(
                         funSpec = buildToStringFunSpec(className = className, properties = properties)
                     )
-                    .addFunction(
-                        funSpec = buildCopyFunSpec(className = className, properties = properties)
-                    )
+                    .apply {
+                        if (properties.isNotEmpty()) {
+                            addFunction(
+                                funSpec = buildCopyFunSpec(className = className, properties = properties)
+                            )
+                        }
+                    }
                     .build()
             )
             .setIndent()
