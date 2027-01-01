@@ -1,5 +1,5 @@
 /*
- * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2027 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -1230,50 +1230,8 @@ private fun writeDeserializer(dtoCommonElements: List<CommonElement>) {
                         .build()
                 )
                 .addFunction(
-                    funSpec = FunSpec
-                        .builder(name = "deserialize")
-                        .addModifier(modifier = KModifier.INTERNAL)
-                        .addParameter(
-                            parameterSpec = ParameterSpec
-                                .builder(name = "json", type = STRING)
-                                .build()
-                        )
-                        .returns(
-                            returnType = TypeName(
-                                packageName = "kotlin",
-                                simpleName = "Triple",
-                                generics = buildList {
-                                    add(element = INT)
-                                    add(element = LONG)
-                                    add(element = ANY)
-                                },
-                            ),
-                        )
-                        .addStatement(
-                            format = "val jsonObject = %T(json = json)",
-                            utilTypeName(simpleName = "parseJsonObject"),
-                        )
-                        .addStatement(
-                            format = "val type = jsonObject.%T(key = \"@type\")",
-                            utilTypeName(simpleName = "getString"),
-                        )
-                        .addStatement(
-                            format = "val clientId = jsonObject.%T(key = \"@client_id\")",
-                            utilTypeName(simpleName = "getInt"),
-                        )
-                        .addStatement(
-                            format = "val requestId = jsonObject.%T(key = \"@extra\")",
-                            utilTypeName(simpleName = "getLong"),
-                        )
-                        .addStatement(format = "val dto = deserialize(type = type, jsonObject = jsonObject)")
-                        .addStatement(
-                            format = "return %T(first = clientId, second = requestId, third = dto)",
-                            TypeName(packageName = "kotlin", simpleName = "Triple"),
-                        )
-                        .build()
-                )
-                .addFunction(
                     funSpec = buildDtoDispatch(name = "deserialize")
+                        .addModifier(modifier = KModifier.INTERNAL)
                         .beginControlFlow(controlFlow = "when")
                         .apply {
                             dtoNameGroups.forEachIndexed { index, names ->
@@ -1291,6 +1249,7 @@ private fun writeDeserializer(dtoCommonElements: List<CommonElement>) {
                 .addFunctions(
                     funSpecs = dtoNameGroups.mapIndexed { index, names ->
                         buildDtoDispatch(name = "deserializeGroup${index + 1}")
+                            .addModifier(modifier = KModifier.PRIVATE)
                             .beginControlFlow(controlFlow = "when(type)")
                             .apply {
                                 names.forEach { name ->
@@ -1557,7 +1516,6 @@ private fun writeDeserializer(dtoCommonElements: List<CommonElement>) {
 private fun buildDtoDispatch(name: String): FunSpec.Builder {
     return FunSpec
         .builder(name = name)
-        .addModifier(modifier = KModifier.PRIVATE)
         .addParameter(name = "type", type = STRING)
         .addParameter(
             name = "jsonObject",
