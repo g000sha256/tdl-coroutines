@@ -1,5 +1,5 @@
 /*
- * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2027 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -2655,27 +2655,14 @@ import dev.g000sha256.tdl.util.getObjectsArray
 import dev.g000sha256.tdl.util.getObjectsNullable
 import dev.g000sha256.tdl.util.getString
 import dev.g000sha256.tdl.util.getStrings
-import dev.g000sha256.tdl.util.parseJsonObject
 import kotlin.Any
-import kotlin.Int
-import kotlin.Long
 import kotlin.String
 import kotlin.Suppress
-import kotlin.Triple
 import kotlinx.serialization.json.JsonObject
 
 @Suppress("unused")
 internal class TdlDeserializer internal constructor() {
-    internal fun deserialize(json: String): Triple<Int, Long, Any> {
-        val jsonObject = parseJsonObject(json = json)
-        val type = jsonObject.getString(key = "@type")
-        val clientId = jsonObject.getInt(key = "@client_id")
-        val requestId = jsonObject.getLong(key = "@extra")
-        val dto = deserialize(type = type, jsonObject = jsonObject)
-        return Triple(first = clientId, second = requestId, third = dto)
-    }
-
-    private fun deserialize(type: String, jsonObject: JsonObject): Any {
+    internal fun deserialize(type: String, jsonObject: JsonObject): Any {
         when {
             type <= "chatBoostFeatures" -> return deserializeGroup1(type = type, jsonObject = jsonObject)
             type <= "emojiCategoryTypeChatPhoto" -> return deserializeGroup2(type = type, jsonObject = jsonObject)

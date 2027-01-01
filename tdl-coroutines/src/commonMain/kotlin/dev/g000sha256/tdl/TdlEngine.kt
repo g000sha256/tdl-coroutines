@@ -1,5 +1,5 @@
 /*
- * Copyright 2025-2026 Georgii Ippolitov (g000sha256)
+ * Copyright 2025-2027 Georgii Ippolitov (g000sha256)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,9 +16,14 @@
 
 package dev.g000sha256.tdl
 
+import dev.g000sha256.tdl.dto.Error
 import dev.g000sha256.tdl.dto.Update
 import dev.g000sha256.tdl.serialization.serialize
 import dev.g000sha256.tdl.util.buildJsonObjectString
+import dev.g000sha256.tdl.util.getInt
+import dev.g000sha256.tdl.util.getLong
+import dev.g000sha256.tdl.util.getString
+import dev.g000sha256.tdl.util.parseJsonObject
 import dev.g000sha256.tdl.util.put
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.incrementAndFetch
@@ -75,7 +80,7 @@ internal class TdlEngine(
                 native
                     .receive(timeoutInSeconds = MAX_TIMEOUT)
                     .let { json -> json ?: continue }
-                    .let { json -> deserializer.deserialize(json = json) }
+                    .let { json -> deserialize(json = json) }
                     .also { triple -> events.emit(value = triple) }
             }
         }
@@ -119,5 +124,28 @@ internal class TdlEngine(
                 .first { triple -> triple.first == clientId && triple.second == requestId }
                 .third
         }
+    }
+
+    private fun deserialize(json: String): Triple<Int, Long, Any> {
+        val jsonObject = parseJsonObject(json = json)
+
+        val clientId = jsonObject.getInt(key = "@client_id")
+        require(value = clientId > 0) { "Invalid client ID: $clientId" }
+
+        val requestId = jsonObject.getLong(key = "@extra")
+        require(value = requestId >= 0L) { "Invalid request ID: $requestId" }
+
+        val type = jsonObject.getString(key = "@type")
+        val isTypeNotBlank = type.isNotBlank()
+        require(value = isTypeNotBlank) { "DTO type must not be blank" }
+
+        val dto = try {
+            deserializer.deserialize(type = type, jsonObject = jsonObject)
+        } catch (exception: Exception) {
+            val detail = exception.message ?: exception::class.simpleName ?: "Unknown error"
+            Error(code = 0, message = "Failed to deserialize TDLib response: $detail")
+        }
+
+        return Triple(first = clientId, second = requestId, third = dto)
     }
 }
