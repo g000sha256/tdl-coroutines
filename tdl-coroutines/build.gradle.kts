@@ -322,6 +322,19 @@ publishing {
     }
 }
 
+val rootPublicationTaskName = "publishKotlinMultiplatformPublicationToSonatypeMavenCentralRepository"
+
+val platformPublicationTasks = tasks
+    .withType<PublishToMavenRepository>()
+    .matching { task ->
+        return@matching task.name != rootPublicationTaskName && task.name.endsWith(suffix = "PublicationToSonatypeMavenCentralRepository")
+    }
+
+tasks
+    .withType<PublishToMavenRepository>()
+    .matching { task -> task.name == rootPublicationTaskName }
+    .configureEach { mustRunAfter(platformPublicationTasks) }
+
 signing {
     sign(publishing.publications)
 }
