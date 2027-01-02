@@ -364,6 +364,13 @@ private fun KotlinOnlyTarget<KotlinNativeCompilation>.configureCompilations(plat
 
                 val libsFile = file("generated/$platform/libs")
                 extraOpts("-libraryPath", libsFile.absolutePath)
+
+                tasks.named<Task>(name = interopProcessingTaskName) {
+                    libsFile
+                        .resolve(relative = "libtdjson.a")
+                        .let { file -> inputs.file(file) }
+                        .withPathSensitivity(PathSensitivity.RELATIVE)
+                }
             }
         }
     }
